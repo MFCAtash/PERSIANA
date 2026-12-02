@@ -19,3 +19,11 @@ storybook-static/
 # phase7:run output (send the zip, do not commit)
 docs/phase-7/return-pack/
 docs/phase-7/phase7-return-pack.zip
+
+# Python generated
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+

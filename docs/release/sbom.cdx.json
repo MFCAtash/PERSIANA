@@ -3,7 +3,7 @@
   "specVersion": "1.5",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-02T22:06:23.887Z",
+    "timestamp": "2026-12-02T22:33:43.777Z",
     "component": {
       "type": "application",
       "name": "persiana",
@@ -5587,7 +5587,7 @@
       "name": "@playwright/test",
       "version": "1.65.1",
       "purl": "pkg:npm/%40playwright/test@1.65.1",
-      "scope": "optional",
+      "scope": "required",
       "licenses": [
         {
           "license": {
@@ -7666,7 +7666,7 @@
       "name": "@types/react",
       "version": "19.3.2",
       "purl": "pkg:npm/%40types/react@19.3.2",
-      "scope": "optional",
+      "scope": "required",
       "licenses": [
         {
           "license": {
@@ -11473,7 +11473,7 @@
       "name": "csstype",
       "version": "3.2.4",
       "purl": "pkg:npm/csstype@3.2.4",
-      "scope": "optional",
+      "scope": "required",
       "licenses": [
         {
           "license": {
@@ -20977,7 +20977,7 @@
       "name": "playwright",
       "version": "1.65.1",
       "purl": "pkg:npm/playwright@1.65.1",
-      "scope": "optional",
+      "scope": "required",
       "licenses": [
         {
           "license": {
@@ -21004,7 +21004,7 @@
       "name": "playwright-core",
       "version": "1.65.1",
       "purl": "pkg:npm/playwright-core@1.65.1",
-      "scope": "optional",
+      "scope": "required",
       "licenses": [
         {
           "license": {
