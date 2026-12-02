@@ -23,7 +23,8 @@ def ratio(a, b):
 hexrgb = lambda h: tuple(int(h[i:i + 2], 16) for i in (1, 3, 5))
 rows, fails = [], []
 with sync_playwright() as p:
-    br = p.chromium.launch()
+    # Prefer an already-installed Chrome over downloading a separate Python browser.
+    br = p.chromium.launch(channel="chrome")
     for e in M["elements"]:
         if e["kind"] == "clip":
             continue
