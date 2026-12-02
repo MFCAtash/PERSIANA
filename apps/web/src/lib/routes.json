@@ -1,0 +1,15 @@
+[
+  { "path": "/", "theme": "dark", "indexable": true },
+  { "path": "/works/", "theme": "dark", "indexable": true },
+  { "path": "/explore/", "theme": "dark", "indexable": true },
+  { "path": "/gallery/", "theme": "dark", "indexable": true },
+  { "path": "/video/", "theme": "dark", "indexable": true },
+  { "path": "/design/", "theme": "dark", "indexable": false },
+  { "path": "/favorites/", "theme": "dark", "indexable": false },
+  { "path": "/architecture/", "theme": "editorial", "indexable": true },
+  { "path": "/journal/", "theme": "editorial", "indexable": true },
+  { "path": "/about/", "theme": "editorial", "indexable": true },
+  { "path": "/contact/", "theme": "editorial", "indexable": true },
+  { "path": "/privacy/", "theme": "editorial", "indexable": true },
+  { "path": "/offline/", "theme": "dark", "indexable": false }
+]

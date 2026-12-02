@@ -1,0 +1,42 @@
+# persepolis — داده ساختاریافته (مشتق از متن دریافتی؛ تأییدنشده)
+slug: persepolis
+intake_order: 2
+pilot: true
+audience: visitors
+name_fa: "تخت جمشید"
+name_en: "Persepolis"
+category: cultural
+unesco_year: 1979
+province: "فارس"
+serial: false
+status: draft
+verified: false
+confidence: unverified
+card_summary_fa: "مجموعه سلطنتی و تشریفاتی هخامنشیان در فارس که ساخت آن حدود ۵۱۸ پ.م به فرمان داریوش اول آغاز شد؛ نقش‌برجسته‌های نمایندگان ملت‌ها از شاخص‌ترین ویژگی‌های آن است."   # از متن دریافتی خلاصه شده؛ بازبینی شود
+highlights_fa:
+  - "پلکان ورودی و دروازه ملل"
+  - "کاخ آپادانا و نقش‌برجسته‌های هیئت‌های نمایندگی"
+  - "کاخ تچر و تالار صدستون"
+identity_table_fa:   # عین جدول مشخصات متن دریافتی
+  - {key: "نام فارسی", value: "تخت جمشید"}
+  - {key: "نام بین‌المللی", value: "Persepolis"}
+  - {key: "نام باستانی", value: "پارسه (Parsa)"}
+  - {key: "استان", value: "فارس"}
+  - {key: "موقعیت", value: "حدود ۱۰ کیلومتری شمال‌شرقی مرودشت"}
+  - {key: "بنیان‌گذار اصلی", value: "داریوش بزرگ"}
+  - {key: "آغاز ساخت", value: "حدود ۵۱۸ پیش از میلاد"}
+  - {key: "حکومت", value: "هخامنشیان"}
+  - {key: "کاربری", value: "مجموعه سلطنتی و تشریفاتی"}
+  - {key: "سال ثبت جهانی", value: "۱۹۷۹"}
+  - {key: "معیارهای ثبت", value: "(i)، (iii)، (vi)"}
+sections_fa:   # عنوان بخش‌های متن دریافتی
+  - "شناسنامه تاریخی و جغرافیایی"
+  - "تاریخچه و شکل‌گیری"
+  - "معماری و بخش‌های اصلی"
+  - "نقش‌برجسته‌ها و مفهوم تمدنی"
+  - "اهمیت جهانی"
+media_summary: {received_unique: 9, approved: 0, needs_review: 9, hero_candidate: none}
+body_file: fa.draft.md
+media_file: media.yaml
+facts_file: facts.md
+todo: [unesco_id, coordinates, sources, voice, 14-section structure, alt_text_fa, alt_text_en]

@@ -1,0 +1,54 @@
+name: api
+# Phase 8 backend: unit tests (no database), HTTP tests, a real PostgreSQL+PostGIS run of the migration and the seed, and a contract fuzz.
+# FIRST RUN: this workflow was written without access to PostgreSQL, FastAPI or GitHub Actions; expect to fix small things on the first run.
+on:
+  pull_request:
+    paths: ['apps/api/**', 'api/**', 'content/heritage/**', '.github/workflows/api.yml']
+  push:
+    branches: [main]
+    paths: ['apps/api/**', 'api/**', 'content/heritage/**', '.github/workflows/api.yml']
+permissions: { contents: read }
+jobs:
+  test:
+    name: tests + migration + seed (PostGIS 16)
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgis/postgis:16-3.4
+        env: { POSTGRES_PASSWORD: postgres, POSTGRES_DB: persiana_test }
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 12
+    env:
+      PERSIANA_TEST_DATABASE_URL: postgresql://postgres:postgres@localhost:5432/persiana_test
+      PGPASSWORD: postgres
+    defaults: { run: { working-directory: apps/api } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12', cache: pip, cache-dependency-path: apps/api/pyproject.toml }
+      - run: pip install -e ".[dev]"
+      - run: ruff check .
+      - name: unit + HTTP + DB integration tests
+        run: python -m pytest -q
+      - name: seed dry run on the real content (parity check)
+        run: python -m persiana_api.seed --dry-run
+      - name: migration up / down / up on a fresh database
+        env: { PERSIANA_DATABASE_URL: 'postgresql+psycopg://postgres:postgres@localhost:5432/persiana_mig' }
+        run: |
+          psql -h localhost -U postgres -c 'CREATE DATABASE persiana_mig'
+          alembic upgrade head && alembic downgrade base && alembic upgrade head
+  contract-fuzz:
+    name: schemathesis against the running API (advisory until it has passed once)
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    defaults: { run: { working-directory: apps/api } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install -e ".[dev]"
+      - run: |
+          uvicorn persiana_api.app:app --port 8000 &
+          sleep 3
+          schemathesis run ../../api/openapi.yaml --base-url http://127.0.0.1:8000 --checks all --hypothesis-max-examples 50

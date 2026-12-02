@@ -1,0 +1,41 @@
+# وضعیت مجوز تصاویر (تولید خودکار)
+
+اجرا: `python3 scripts/license-register.py report`  ·  ثبت و ویرایش: `docs/phase-0/image-license-register.csv`
+
+**معیار آمادگی انتشار هر اثر:** دست‌کم `required_minimum` (پیش‌فرض ۵) تصویر با `status=approved` **و** `license_verified=yes` (منبع، عکاس، مجوز مجاز، ثبت‌شده)، بدون واترمارک/متن روی عکس/تصویر غیرعکاسی؛ و دست‌کم یک Hero آماده.
+
+> «approved» فعلی تصمیم مالک (override) است و **مجوز را تأیید نمی‌کند**. تا verified نشدن، انتشار عمومی مجاز نیست.
+
+| اثر | کل | approved | مجوزِ تأییدشده | آمادهٔ انتشار | مسدودکننده (واترمارک/…) | لازم | Hero آماده | وضعیت |
+|---|---|---|---|---|---|---|---|---|
+| persepolis | 10 | 10 | 0 | 0 | 0 | 5 | ✘ | ⛔ ناکافی |
+| pasargadae | 7 | 7 | 0 | 0 | 2 | 5 | ✘ | ⛔ ناکافی |
+| chogha-zanbil | 5 | 5 | 0 | 0 | 0 | 5 | ✘ | ⛔ ناکافی |
+| bisotun | 7 | 7 | 0 | 0 | 3 | 5 | ✘ | ⛔ ناکافی |
+| takht-e-soleyman | 8 | 8 | 0 | 0 | 2 | 5 | ✘ | ⛔ ناکافی |
+| naqsh-e-jahan | 8 | 8 | 0 | 0 | 1 | 5 | ✘ | ⛔ ناکافی |
+| armenian-monastic-ensembles | 6 | 6 | 0 | 0 | 1 | 5 | ✘ | ⛔ ناکافی |
+| shushtar-hydraulic-system | 4 | 4 | 0 | 0 | 1 | 5 | ✘ | ⛔ ناکافی |
+| persian-garden | 19 | 19 | 0 | 0 | 8 | 5 | ✘ | ⛔ ناکافی |
+| hyrcanian-forests | 7 | 7 | 0 | 0 | 3 | 5 | ✘ | ⛔ ناکافی |
+
+**جمع:** 81 تصویر؛ approved 81؛ مجوز تأییدشده 0؛ آمادهٔ انتشار 0؛ مسدودکننده 21.
+
+## مشکلات خودکار (تعداد تصویر)
+
+| مشکل | تعداد |
+|---|---|
+| no-source | 81 |
+| no-author | 81 |
+| licence-missing-or-not-allowed | 81 |
+| low-res | 74 |
+| WATERMARK | 20 |
+| hero<1600w | 11 |
+| non-photo? | 1 |
+
+## ‌اقدام پیشنهادی
+
+1. `replace`: تصاویر دارای واترمارک/متن/غیرعکاسی را با تصویر مجاز جایگزین کنید (راهنما: `docs/phase-0/image-license-guide.md`).
+2. `find-licence`: برای هر عکس صفحهٔ منبع را پیدا کنید و source_url/author/license را در CSV بنویسید؛ فقط پس از بررسی `license_verified=yes`.
+3. `find-larger`: نسخهٔ بزرگ‌تر (≥ ۸۰۰ پیکسل ضلع کوتاه؛ Hero ≥ ۲۴۰۰ پهنا) بگیرید.
+4. `python3 scripts/license-register.py apply` سپس `report`.

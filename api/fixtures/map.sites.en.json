@@ -1,0 +1,155 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     52.89,
+     29.93
+    ]
+   },
+   "properties": {
+    "slug": "persepolis",
+    "name": "Persepolis",
+    "category": "cultural"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     53.17,
+     30.2
+    ]
+   },
+   "properties": {
+    "slug": "pasargadae",
+    "name": "Pasargadae",
+    "category": "cultural"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     48.52,
+     32.01
+    ]
+   },
+   "properties": {
+    "slug": "chogha-zanbil",
+    "name": "Chogha Zanbil",
+    "category": "cultural"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     47.44,
+     34.39
+    ]
+   },
+   "properties": {
+    "slug": "bisotun",
+    "name": "Bisotun",
+    "category": "cultural"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     47.23,
+     36.6
+    ]
+   },
+   "properties": {
+    "slug": "takht-e-soleyman",
+    "name": "Takht-e Soleyman",
+    "category": "cultural"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     51.68,
+     32.66
+    ]
+   },
+   "properties": {
+    "slug": "naqsh-e-jahan",
+    "name": "Meidan Emam, Esfahan",
+    "category": "cultural"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     45.06,
+     38.97
+    ]
+   },
+   "properties": {
+    "slug": "armenian-monastic-ensembles",
+    "name": "Armenian Monastic Ensembles of Iran",
+    "category": "cultural"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     48.85,
+     32.05
+    ]
+   },
+   "properties": {
+    "slug": "shushtar-hydraulic-system",
+    "name": "Shushtar Historical Hydraulic System",
+    "category": "cultural"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     53.0,
+     30.9
+    ]
+   },
+   "properties": {
+    "slug": "persian-garden",
+    "name": "The Persian Garden",
+    "category": "cultural"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     53.6,
+     36.7
+    ]
+   },
+   "properties": {
+    "slug": "hyrcanian-forests",
+    "name": "Hyrcanian Forests",
+    "category": "natural"
+   }
+  }
+ ]
+}

@@ -1,0 +1,459 @@
+openapi: 3.1.0
+info:
+  title: PERSIANA API
+  version: 1.0.0-draft
+  description: >
+    Read-only API. In the MVP the web app uses it only for search, map data,
+    nearest sites and health (ADR-0001). Other endpoints serve the Full-Stack
+    showcase and contract tests. Content is seeded from repository files.
+servers:
+  - url: http://localhost:8000
+    description: local
+paths:
+  /health:
+    get:
+      operationId: getHealth
+      summary: Liveness
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Health" }
+  /health/ready:
+    get:
+      operationId: getReady
+      summary: Readiness (database reachable, migrations applied)
+      responses:
+        "200":
+          description: Ready
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Health" }
+        "503":
+          description: Not ready
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+  /api/v1/heritage:
+    get:
+      operationId: listHeritage
+      summary: List heritage sites
+      parameters:
+        - { $ref: "#/components/parameters/Locale" }
+        - name: category
+          in: query
+          schema: { $ref: "#/components/schemas/Category" }
+        - { name: province, in: query, schema: { type: string } }
+        - { name: period, in: query, schema: { type: string } }
+        - { name: style, in: query, schema: { type: string } }
+        - { name: q, in: query, schema: { type: string, maxLength: 100 } }
+        - name: sort
+          in: query
+          schema: { type: string, enum: [name, year, relevance], default: name }
+        - { $ref: "#/components/parameters/Page" }
+        - { $ref: "#/components/parameters/PageSize" }
+      responses:
+        "200":
+          description: Paged list
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/HeritagePage" }
+        "422": { $ref: "#/components/responses/ValidationError" }
+  /api/v1/heritage/{slug}:
+    get:
+      operationId: getHeritage
+      parameters:
+        - { $ref: "#/components/parameters/Slug" }
+        - { $ref: "#/components/parameters/Locale" }
+      responses:
+        "200":
+          description: Site detail
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/HeritageDetail" }
+        "404": { $ref: "#/components/responses/NotFound" }
+  /api/v1/heritage/{slug}/components:
+    get:
+      operationId: listHeritageComponents
+      summary: Components of serial sites
+      parameters:
+        - { $ref: "#/components/parameters/Slug" }
+        - { $ref: "#/components/parameters/Locale" }
+      responses:
+        "200":
+          description: Components
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/HeritageComponent" }
+        "404": { $ref: "#/components/responses/NotFound" }
+  /api/v1/provinces:
+    get:
+      operationId: listProvinces
+      parameters: [ { $ref: "#/components/parameters/Locale" } ]
+      responses:
+        "200":
+          description: Provinces
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/Taxon" }
+  /api/v1/periods:
+    get:
+      operationId: listPeriods
+      parameters: [ { $ref: "#/components/parameters/Locale" } ]
+      responses:
+        "200":
+          description: Historical periods
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/Taxon" }
+  /api/v1/styles:
+    get:
+      operationId: listStyles
+      parameters: [ { $ref: "#/components/parameters/Locale" } ]
+      responses:
+        "200":
+          description: Architecture styles
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/Taxon" }
+  /api/v1/elements:
+    get:
+      operationId: listElements
+      parameters: [ { $ref: "#/components/parameters/Locale" } ]
+      responses:
+        "200":
+          description: Architectural elements
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/Taxon" }
+  /api/v1/architecture/{type}/{slug}:
+    get:
+      operationId: getArchitecture
+      parameters:
+        - name: type
+          in: path
+          required: true
+          schema: { type: string, enum: [period, element] }
+        - { $ref: "#/components/parameters/Slug" }
+        - { $ref: "#/components/parameters/Locale" }
+      responses:
+        "200":
+          description: Period or element with related sites
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ArchitecturePage" }
+        "404": { $ref: "#/components/responses/NotFound" }
+  /api/v1/articles:
+    get:
+      operationId: listArticles
+      parameters:
+        - { $ref: "#/components/parameters/Locale" }
+        - { $ref: "#/components/parameters/Page" }
+        - { $ref: "#/components/parameters/PageSize" }
+      responses:
+        "200":
+          description: Articles
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ArticlePage" }
+  /api/v1/articles/{slug}:
+    get:
+      operationId: getArticle
+      parameters:
+        - { $ref: "#/components/parameters/Slug" }
+        - { $ref: "#/components/parameters/Locale" }
+      responses:
+        "200":
+          description: Article
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Article" }
+        "404": { $ref: "#/components/responses/NotFound" }
+  /api/v1/map/sites:
+    get:
+      operationId: getMapSites
+      summary: All sites as GeoJSON
+      parameters: [ { $ref: "#/components/parameters/Locale" } ]
+      responses:
+        "200":
+          description: FeatureCollection of Points
+          content:
+            application/geo+json:
+              schema: { $ref: "#/components/schemas/GeoJsonFeatureCollection" }
+  /api/v1/map/nearby:
+    get:
+      operationId: getNearbySites
+      summary: Sites near a point (PostGIS)
+      parameters:
+        - { $ref: "#/components/parameters/Locale" }
+        - { name: lng, in: query, required: true, schema: { type: number, minimum: -180, maximum: 180 } }
+        - { name: lat, in: query, required: true, schema: { type: number, minimum: -90, maximum: 90 } }
+        - { name: radius_km, in: query, schema: { type: number, minimum: 1, maximum: 1000, default: 100 } }
+        - { name: limit, in: query, schema: { type: integer, minimum: 1, maximum: 20, default: 5 } }
+      responses:
+        "200":
+          description: Nearest sites with distance
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/NearbySite" }
+        "422": { $ref: "#/components/responses/ValidationError" }
+  /api/v1/search:
+    get:
+      operationId: search
+      summary: Persian-aware search (normalizeFa, FTS + pg_trgm)
+      parameters:
+        - { $ref: "#/components/parameters/Locale" }
+        - { name: q, in: query, required: true, schema: { type: string, minLength: 1, maxLength: 100 } }
+        - { name: limit, in: query, schema: { type: integer, minimum: 1, maximum: 50, default: 10 } }
+      responses:
+        "200":
+          description: Results
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/SearchResult" }
+        "422": { $ref: "#/components/responses/ValidationError" }
+components:
+  parameters:
+    Locale:
+      name: locale
+      in: query
+      schema: { type: string, enum: [fa, en], default: fa }
+    Slug:
+      name: slug
+      in: path
+      required: true
+      schema: { type: string, pattern: "^[a-z0-9-]+$" }
+    Page:
+      name: page
+      in: query
+      schema: { type: integer, minimum: 1, default: 1 }
+    PageSize:
+      name: page_size
+      in: query
+      schema: { type: integer, minimum: 1, maximum: 50, default: 12 }
+  responses:
+    NotFound:
+      description: Not found
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
+    ValidationError:
+      description: Invalid parameters
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
+  schemas:
+    Health:
+      type: object
+      required: [status]
+      properties:
+        status: { type: string, enum: [ok, degraded] }
+        version: { type: string }
+    Error:
+      type: object
+      required: [code, message]
+      properties:
+        code: { type: string }
+        message: { type: string }
+    Category:
+      type: string
+      enum: [cultural, natural, intangible, tentative]
+    Confidence:
+      type: string
+      enum: [confirmed, probable, disputed, unverified]
+    Localized:
+      type: object
+      required: [fa, en]
+      properties:
+        fa: { type: string }
+        en: { type: string }
+    Taxon:
+      type: object
+      required: [slug, name]
+      properties:
+        slug: { type: string }
+        name: { $ref: "#/components/schemas/Localized" }
+    Point:
+      type: object
+      required: [lng, lat]
+      properties:
+        lng: { type: number }
+        lat: { type: number }
+    Media:
+      type: object
+      required: [type, path, alt, author, license]
+      properties:
+        type: { type: string, enum: [image, video] }
+        path: { type: string }
+        alt: { $ref: "#/components/schemas/Localized" }
+        caption: { $ref: "#/components/schemas/Localized" }
+        author: { type: string }
+        license: { type: string }
+        license_url: { type: string, format: uri }
+        source_url: { type: string, format: uri }
+        attribution: { type: string }
+        width: { type: integer }
+        height: { type: integer }
+        blur: { type: string }
+    Source:
+      type: object
+      required: [title, tier]
+      properties:
+        title: { type: string }
+        author: { type: string }
+        year: { type: integer }
+        url: { type: string, format: uri }
+        tier: { type: integer, minimum: 1, maximum: 5 }
+        accessed_at: { type: string, format: date }
+    FactNote:
+      type: object
+      required: [kind, text]
+      properties:
+        section: { type: string }
+        kind: { type: string, enum: [disputed, state_party_statement, legend] }
+        text: { $ref: "#/components/schemas/Localized" }
+        source: { $ref: "#/components/schemas/Source" }
+    HeritageSummary:
+      type: object
+      required: [slug, unesco_id, name, category, verified, confidence]
+      properties:
+        slug: { type: string }
+        unesco_id: { type: integer }
+        name: { $ref: "#/components/schemas/Localized" }
+        summary: { $ref: "#/components/schemas/Localized" }
+        category: { $ref: "#/components/schemas/Category" }
+        unesco_year: { type: integer }
+        serial: { type: boolean }
+        province: { $ref: "#/components/schemas/Taxon" }
+        period: { $ref: "#/components/schemas/Taxon" }
+        style: { $ref: "#/components/schemas/Taxon" }
+        cover: { $ref: "#/components/schemas/Media" }
+        point: { $ref: "#/components/schemas/Point" }
+        verified: { type: boolean }
+        confidence: { $ref: "#/components/schemas/Confidence" }
+    HeritageDetail:
+      allOf:
+        - $ref: "#/components/schemas/HeritageSummary"
+        - type: object
+          properties:
+            criteria: { type: array, items: { type: string } }
+            area_ha: { type: [number, "null"] }
+            buffer_ha: { type: [number, "null"] }
+            body: { $ref: "#/components/schemas/Localized" }
+            media: { type: array, items: { $ref: "#/components/schemas/Media" } }
+            sources: { type: array, items: { $ref: "#/components/schemas/Source" } }
+            fact_notes: { type: array, items: { $ref: "#/components/schemas/FactNote" } }
+            related: { type: array, items: { $ref: "#/components/schemas/HeritageSummary" } }
+            verified_at: { type: [string, "null"], format: date }
+    HeritageComponent:
+      type: object
+      required: [slug, name]
+      properties:
+        slug: { type: string }
+        name: { $ref: "#/components/schemas/Localized" }
+        province: { type: string }
+        city: { type: string }
+        short_text: { $ref: "#/components/schemas/Localized" }
+        point: { $ref: "#/components/schemas/Point" }
+        order: { type: integer }
+        verified: { type: boolean }
+        confidence: { $ref: "#/components/schemas/Confidence" }
+    Pagination:
+      type: object
+      required: [page, page_size, total]
+      properties:
+        page: { type: integer }
+        page_size: { type: integer }
+        total: { type: integer }
+    HeritagePage:
+      type: object
+      required: [items, pagination]
+      properties:
+        items: { type: array, items: { $ref: "#/components/schemas/HeritageSummary" } }
+        pagination: { $ref: "#/components/schemas/Pagination" }
+    ArchitecturePage:
+      type: object
+      required: [type, slug, name]
+      properties:
+        type: { type: string, enum: [period, element] }
+        slug: { type: string }
+        name: { $ref: "#/components/schemas/Localized" }
+        summary: { $ref: "#/components/schemas/Localized" }
+        cover: { $ref: "#/components/schemas/Media" }
+        sites: { type: array, items: { $ref: "#/components/schemas/HeritageSummary" } }
+    Article:
+      type: object
+      required: [slug, title]
+      properties:
+        slug: { type: string }
+        title: { $ref: "#/components/schemas/Localized" }
+        body: { $ref: "#/components/schemas/Localized" }
+        category: { type: string }
+        published_at: { type: string, format: date }
+        sources: { type: array, items: { $ref: "#/components/schemas/Source" } }
+        related: { type: array, items: { $ref: "#/components/schemas/HeritageSummary" } }
+    ArticlePage:
+      type: object
+      required: [items, pagination]
+      properties:
+        items: { type: array, items: { $ref: "#/components/schemas/Article" } }
+        pagination: { $ref: "#/components/schemas/Pagination" }
+    GeoJsonFeatureCollection:
+      type: object
+      required: [type, features]
+      properties:
+        type: { type: string, enum: [FeatureCollection] }
+        features:
+          type: array
+          items:
+            type: object
+            required: [type, geometry, properties]
+            properties:
+              type: { type: string, enum: [Feature] }
+              geometry:
+                type: object
+                required: [type, coordinates]
+                properties:
+                  type: { type: string, enum: [Point] }
+                  coordinates:
+                    type: array
+                    items: { type: number }
+                    minItems: 2
+                    maxItems: 2
+              properties:
+                type: object
+                properties:
+                  slug: { type: string }
+                  name: { type: string }
+                  category: { $ref: "#/components/schemas/Category" }
+    NearbySite:
+      allOf:
+        - $ref: "#/components/schemas/HeritageSummary"
+        - type: object
+          required: [distance_km]
+          properties:
+            distance_km: { type: number }
+    SearchResult:
+      type: object
+      required: [slug, kind, title, score]
+      properties:
+        slug: { type: string }
+        kind: { type: string, enum: [heritage, architecture, article] }
+        title: { type: string }
+        snippet: { type: string }
+        score: { type: number }

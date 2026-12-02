@@ -1,0 +1,676 @@
+/* PERSIANA · Theme Families (ADR-0019) — GENERATED from theme-families.source.json.
+   Do not edit by hand. Load AFTER tokens.css, ui.css, components.css and maqams.css.
+   data-theme remains dark|editorial (ADR-0003); data-maqam carries the family.
+   Usage: <html data-theme="editorial" data-maqam="shushtar-water" data-mode="editorial"> */
+
+[data-maqam='persepolis-stone'][data-mode='cinematic'] {
+  color-scheme: dark;
+  --tf-canvas: #101010;
+  --tf-surface: #222120;
+  --tf-ink: #F5F1E8;
+  --tf-accent: #C5A15B;
+  --tf-secondary: #3DB4BA;
+  --tf-tertiary: #6F9BCB;
+  --tf-surface1: var(--tf-surface);
+  --tf-surface2: color-mix(in srgb, var(--tf-canvas) 88%, var(--tf-ink));
+  --tf-surface3: color-mix(in srgb, var(--tf-canvas) 80%, var(--tf-ink));
+  --tf-ink-soft: color-mix(in srgb, var(--tf-ink) 78%, var(--tf-canvas));
+  --tf-accent-strong: color-mix(in srgb, var(--tf-accent) 82%, white);
+  --tf-accent-hover: color-mix(in srgb, var(--tf-accent) 88%, white);
+  --tf-accent-active: color-mix(in srgb, var(--tf-accent) 80%, black);
+  --tf-on-accent: #0b0f16;
+  --tf-border-strong: color-mix(in srgb, var(--tf-accent) 80%, var(--tf-canvas));
+  --tf-focus: var(--tf-secondary);
+  --tf-state-hover: color-mix(in srgb, var(--tf-accent) 10%, transparent);
+  --tf-state-selected: color-mix(in srgb, var(--tf-accent) 14%, transparent);
+  --tf-success: #7ED0A4;
+  --tf-error: #F08C82;
+  --tf-warning: #E8BD63;
+  --tf-info: #86BEEA;
+}
+
+[data-maqam='persepolis-stone'][data-mode='editorial'] {
+  color-scheme: light;
+  --tf-canvas: #F6F2E9;
+  --tf-surface: #EFE8D9;
+  --tf-ink: #25221D;
+  --tf-accent: #7A5F2E;
+  --tf-secondary: #1B6E73;
+  --tf-tertiary: #234B73;
+  --tf-surface1: var(--tf-surface);
+  --tf-surface2: color-mix(in srgb, var(--tf-canvas) 88%, var(--tf-ink));
+  --tf-surface3: color-mix(in srgb, var(--tf-canvas) 80%, var(--tf-ink));
+  --tf-ink-soft: color-mix(in srgb, var(--tf-ink) 78%, var(--tf-canvas));
+  --tf-accent-strong: color-mix(in srgb, var(--tf-accent) 82%, black);
+  --tf-accent-hover: color-mix(in srgb, var(--tf-accent) 88%, black);
+  --tf-accent-active: color-mix(in srgb, var(--tf-accent) 80%, black);
+  --tf-on-accent: #ffffff;
+  --tf-border-strong: color-mix(in srgb, var(--tf-accent) 80%, var(--tf-canvas));
+  --tf-focus: var(--tf-secondary);
+  --tf-state-hover: color-mix(in srgb, var(--tf-accent) 10%, transparent);
+  --tf-state-selected: color-mix(in srgb, var(--tf-accent) 14%, transparent);
+  --tf-success: #2E6B4D;
+  --tf-error: #A3302A;
+  --tf-warning: #7F5200;
+  --tf-info: #234B73;
+}
+
+[data-maqam='naqsh-tile'][data-mode='cinematic'] {
+  color-scheme: dark;
+  --tf-canvas: #0B2533;
+  --tf-surface: #103A40;
+  --tf-ink: #F6F2E9;
+  --tf-accent: #E0A526;
+  --tf-secondary: #35C2C6;
+  --tf-tertiary: #6F9BCB;
+  --tf-surface1: var(--tf-surface);
+  --tf-surface2: color-mix(in srgb, var(--tf-canvas) 88%, var(--tf-ink));
+  --tf-surface3: color-mix(in srgb, var(--tf-canvas) 80%, var(--tf-ink));
+  --tf-ink-soft: color-mix(in srgb, var(--tf-ink) 78%, var(--tf-canvas));
+  --tf-accent-strong: color-mix(in srgb, var(--tf-accent) 82%, white);
+  --tf-accent-hover: color-mix(in srgb, var(--tf-accent) 88%, white);
+  --tf-accent-active: color-mix(in srgb, var(--tf-accent) 80%, black);
+  --tf-on-accent: #0b0f16;
+  --tf-border-strong: color-mix(in srgb, var(--tf-accent) 80%, var(--tf-canvas));
+  --tf-focus: var(--tf-secondary);
+  --tf-state-hover: color-mix(in srgb, var(--tf-accent) 10%, transparent);
+  --tf-state-selected: color-mix(in srgb, var(--tf-accent) 14%, transparent);
+  --tf-success: #7ED0A4;
+  --tf-error: #F08C82;
+  --tf-warning: #E8BD63;
+  --tf-info: #86BEEA;
+}
+
+[data-maqam='naqsh-tile'][data-mode='editorial'] {
+  color-scheme: light;
+  --tf-canvas: #F6F2E9;
+  --tf-surface: #E7EEF0;
+  --tf-ink: #1F3F66;
+  --tf-accent: #1F3F66;
+  --tf-secondary: #1B6E73;
+  --tf-tertiary: #234B73;
+  --tf-surface1: var(--tf-surface);
+  --tf-surface2: color-mix(in srgb, var(--tf-canvas) 88%, var(--tf-ink));
+  --tf-surface3: color-mix(in srgb, var(--tf-canvas) 80%, var(--tf-ink));
+  --tf-ink-soft: color-mix(in srgb, var(--tf-ink) 78%, var(--tf-canvas));
+  --tf-accent-strong: color-mix(in srgb, var(--tf-accent) 82%, black);
+  --tf-accent-hover: color-mix(in srgb, var(--tf-accent) 88%, black);
+  --tf-accent-active: color-mix(in srgb, var(--tf-accent) 80%, black);
+  --tf-on-accent: #ffffff;
+  --tf-border-strong: color-mix(in srgb, var(--tf-accent) 80%, var(--tf-canvas));
+  --tf-focus: var(--tf-secondary);
+  --tf-state-hover: color-mix(in srgb, var(--tf-accent) 10%, transparent);
+  --tf-state-selected: color-mix(in srgb, var(--tf-accent) 14%, transparent);
+  --tf-success: #2E6B4D;
+  --tf-error: #A3302A;
+  --tf-warning: #7F5200;
+  --tf-info: #234B73;
+}
+
+[data-maqam='chogha-adobe'][data-mode='cinematic'] {
+  color-scheme: dark;
+  --tf-canvas: #3B2A1E;
+  --tf-surface: #4A3728;
+  --tf-ink: #E3CBA3;
+  --tf-accent: #E8B163;
+  --tf-secondary: #6FA3C7;
+  --tf-tertiary: #9CBF6B;
+  --tf-surface1: var(--tf-surface);
+  --tf-surface2: color-mix(in srgb, var(--tf-canvas) 88%, var(--tf-ink));
+  --tf-surface3: color-mix(in srgb, var(--tf-canvas) 80%, var(--tf-ink));
+  --tf-ink-soft: color-mix(in srgb, var(--tf-ink) 78%, var(--tf-canvas));
+  --tf-accent-strong: color-mix(in srgb, var(--tf-accent) 82%, white);
+  --tf-accent-hover: color-mix(in srgb, var(--tf-accent) 88%, white);
+  --tf-accent-active: color-mix(in srgb, var(--tf-accent) 80%, black);
+  --tf-on-accent: #0b0f16;
+  --tf-border-strong: color-mix(in srgb, var(--tf-accent) 80%, var(--tf-canvas));
+  --tf-focus: var(--tf-secondary);
+  --tf-state-hover: color-mix(in srgb, var(--tf-accent) 10%, transparent);
+  --tf-state-selected: color-mix(in srgb, var(--tf-accent) 14%, transparent);
+  --tf-success: #7ED0A4;
+  --tf-error: #F08C82;
+  --tf-warning: #E8BD63;
+  --tf-info: #86BEEA;
+}
+
+[data-maqam='chogha-adobe'][data-mode='editorial'] {
+  color-scheme: light;
+  --tf-canvas: #E3CBA3;
+  --tf-surface: #F4EBDD;
+  --tf-ink: #3B2A1E;
+  --tf-accent: #6B4D1A;
+  --tf-secondary: #155E63;
+  --tf-tertiary: #234B73;
+  --tf-surface1: var(--tf-surface);
+  --tf-surface2: color-mix(in srgb, var(--tf-canvas) 88%, var(--tf-ink));
+  --tf-surface3: color-mix(in srgb, var(--tf-canvas) 80%, var(--tf-ink));
+  --tf-ink-soft: color-mix(in srgb, var(--tf-ink) 78%, var(--tf-canvas));
+  --tf-accent-strong: color-mix(in srgb, var(--tf-accent) 82%, black);
+  --tf-accent-hover: color-mix(in srgb, var(--tf-accent) 88%, black);
+  --tf-accent-active: color-mix(in srgb, var(--tf-accent) 80%, black);
+  --tf-on-accent: #ffffff;
+  --tf-border-strong: color-mix(in srgb, var(--tf-accent) 80%, var(--tf-canvas));
+  --tf-focus: var(--tf-secondary);
+  --tf-state-hover: color-mix(in srgb, var(--tf-accent) 10%, transparent);
+  --tf-state-selected: color-mix(in srgb, var(--tf-accent) 14%, transparent);
+  --tf-success: #2E6B4D;
+  --tf-error: #A3302A;
+  --tf-warning: #7F5200;
+  --tf-info: #234B73;
+}
+
+[data-maqam='pasargadae-green'][data-mode='cinematic'] {
+  color-scheme: dark;
+  --tf-canvas: #16251B;
+  --tf-surface: #1E3324;
+  --tf-ink: #E8EFE2;
+  --tf-accent: #9CBF6B;
+  --tf-secondary: #5B8FA8;
+  --tf-tertiary: #8FB3D0;
+  --tf-surface1: var(--tf-surface);
+  --tf-surface2: color-mix(in srgb, var(--tf-canvas) 88%, var(--tf-ink));
+  --tf-surface3: color-mix(in srgb, var(--tf-canvas) 80%, var(--tf-ink));
+  --tf-ink-soft: color-mix(in srgb, var(--tf-ink) 78%, var(--tf-canvas));
+  --tf-accent-strong: color-mix(in srgb, var(--tf-accent) 82%, white);
+  --tf-accent-hover: color-mix(in srgb, var(--tf-accent) 88%, white);
+  --tf-accent-active: color-mix(in srgb, var(--tf-accent) 80%, black);
+  --tf-on-accent: #0b0f16;
+  --tf-border-strong: color-mix(in srgb, var(--tf-accent) 80%, var(--tf-canvas));
+  --tf-focus: var(--tf-secondary);
+  --tf-state-hover: color-mix(in srgb, var(--tf-accent) 10%, transparent);
+  --tf-state-selected: color-mix(in srgb, var(--tf-accent) 14%, transparent);
+  --tf-success: #7ED0A4;
+  --tf-error: #F08C82;
+  --tf-warning: #E8BD63;
+  --tf-info: #86BEEA;
+}
+
+[data-maqam='pasargadae-green'][data-mode='editorial'] {
+  color-scheme: light;
+  --tf-canvas: #EEF1E6;
+  --tf-surface: #FBFDF7;
+  --tf-ink: #2B3A2B;
+  --tf-accent: #3F5A3F;
+  --tf-secondary: #1B6E73;
+  --tf-tertiary: #234B73;
+  --tf-surface1: var(--tf-surface);
+  --tf-surface2: color-mix(in srgb, var(--tf-canvas) 88%, var(--tf-ink));
+  --tf-surface3: color-mix(in srgb, var(--tf-canvas) 80%, var(--tf-ink));
+  --tf-ink-soft: color-mix(in srgb, var(--tf-ink) 78%, var(--tf-canvas));
+  --tf-accent-strong: color-mix(in srgb, var(--tf-accent) 82%, black);
+  --tf-accent-hover: color-mix(in srgb, var(--tf-accent) 88%, black);
+  --tf-accent-active: color-mix(in srgb, var(--tf-accent) 80%, black);
+  --tf-on-accent: #ffffff;
+  --tf-border-strong: color-mix(in srgb, var(--tf-accent) 80%, var(--tf-canvas));
+  --tf-focus: var(--tf-secondary);
+  --tf-state-hover: color-mix(in srgb, var(--tf-accent) 10%, transparent);
+  --tf-state-selected: color-mix(in srgb, var(--tf-accent) 14%, transparent);
+  --tf-success: #2E6B4D;
+  --tf-error: #A3302A;
+  --tf-warning: #7F5200;
+  --tf-info: #234B73;
+}
+
+[data-maqam='bisotun-stone'][data-mode='cinematic'] {
+  color-scheme: dark;
+  --tf-canvas: #1C2024;
+  --tf-surface: #262C31;
+  --tf-ink: #EAF0F2;
+  --tf-accent: #C98B5B;
+  --tf-secondary: #86BEEA;
+  --tf-tertiary: #A5673F;
+  --tf-surface1: var(--tf-surface);
+  --tf-surface2: color-mix(in srgb, var(--tf-canvas) 88%, var(--tf-ink));
+  --tf-surface3: color-mix(in srgb, var(--tf-canvas) 80%, var(--tf-ink));
+  --tf-ink-soft: color-mix(in srgb, var(--tf-ink) 78%, var(--tf-canvas));
+  --tf-accent-strong: color-mix(in srgb, var(--tf-accent) 82%, white);
+  --tf-accent-hover: color-mix(in srgb, var(--tf-accent) 88%, white);
+  --tf-accent-active: color-mix(in srgb, var(--tf-accent) 80%, black);
+  --tf-on-accent: #0b0f16;
+  --tf-border-strong: color-mix(in srgb, var(--tf-accent) 80%, var(--tf-canvas));
+  --tf-focus: var(--tf-secondary);
+  --tf-state-hover: color-mix(in srgb, var(--tf-accent) 10%, transparent);
+  --tf-state-selected: color-mix(in srgb, var(--tf-accent) 14%, transparent);
+  --tf-success: #7ED0A4;
+  --tf-error: #F08C82;
+  --tf-warning: #E8BD63;
+  --tf-info: #86BEEA;
+}
+
+[data-maqam='bisotun-stone'][data-mode='editorial'] {
+  color-scheme: light;
+  --tf-canvas: #EAF0F2;
+  --tf-surface: #FAFCFD;
+  --tf-ink: #20262B;
+  --tf-accent: #8A5331;
+  --tf-secondary: #234B73;
+  --tf-tertiary: #1B6E73;
+  --tf-surface1: var(--tf-surface);
+  --tf-surface2: color-mix(in srgb, var(--tf-canvas) 88%, var(--tf-ink));
+  --tf-surface3: color-mix(in srgb, var(--tf-canvas) 80%, var(--tf-ink));
+  --tf-ink-soft: color-mix(in srgb, var(--tf-ink) 78%, var(--tf-canvas));
+  --tf-accent-strong: color-mix(in srgb, var(--tf-accent) 82%, black);
+  --tf-accent-hover: color-mix(in srgb, var(--tf-accent) 88%, black);
+  --tf-accent-active: color-mix(in srgb, var(--tf-accent) 80%, black);
+  --tf-on-accent: #ffffff;
+  --tf-border-strong: color-mix(in srgb, var(--tf-accent) 80%, var(--tf-canvas));
+  --tf-focus: var(--tf-secondary);
+  --tf-state-hover: color-mix(in srgb, var(--tf-accent) 10%, transparent);
+  --tf-state-selected: color-mix(in srgb, var(--tf-accent) 14%, transparent);
+  --tf-success: #2E6B4D;
+  --tf-error: #A3302A;
+  --tf-warning: #7F5200;
+  --tf-info: #234B73;
+}
+
+[data-maqam='takht-fire'][data-mode='cinematic'] {
+  color-scheme: dark;
+  --tf-canvas: #171412;
+  --tf-surface: #221C18;
+  --tf-ink: #F6EEE4;
+  --tf-accent: #E8763F;
+  --tf-secondary: #5BA6C7;
+  --tf-tertiary: #D9A531;
+  --tf-surface1: var(--tf-surface);
+  --tf-surface2: color-mix(in srgb, var(--tf-canvas) 88%, var(--tf-ink));
+  --tf-surface3: color-mix(in srgb, var(--tf-canvas) 80%, var(--tf-ink));
+  --tf-ink-soft: color-mix(in srgb, var(--tf-ink) 78%, var(--tf-canvas));
+  --tf-accent-strong: color-mix(in srgb, var(--tf-accent) 82%, white);
+  --tf-accent-hover: color-mix(in srgb, var(--tf-accent) 88%, white);
+  --tf-accent-active: color-mix(in srgb, var(--tf-accent) 80%, black);
+  --tf-on-accent: #0b0f16;
+  --tf-border-strong: color-mix(in srgb, var(--tf-accent) 80%, var(--tf-canvas));
+  --tf-focus: var(--tf-secondary);
+  --tf-state-hover: color-mix(in srgb, var(--tf-accent) 10%, transparent);
+  --tf-state-selected: color-mix(in srgb, var(--tf-accent) 14%, transparent);
+  --tf-success: #7ED0A4;
+  --tf-error: #F08C82;
+  --tf-warning: #E8BD63;
+  --tf-info: #86BEEA;
+}
+
+[data-maqam='takht-fire'][data-mode='editorial'] {
+  color-scheme: light;
+  --tf-canvas: #F7F0E8;
+  --tf-surface: #FFFBF6;
+  --tf-ink: #2A1A12;
+  --tf-accent: #9E3B18;
+  --tf-secondary: #1B6E73;
+  --tf-tertiary: #234B73;
+  --tf-surface1: var(--tf-surface);
+  --tf-surface2: color-mix(in srgb, var(--tf-canvas) 88%, var(--tf-ink));
+  --tf-surface3: color-mix(in srgb, var(--tf-canvas) 80%, var(--tf-ink));
+  --tf-ink-soft: color-mix(in srgb, var(--tf-ink) 78%, var(--tf-canvas));
+  --tf-accent-strong: color-mix(in srgb, var(--tf-accent) 82%, black);
+  --tf-accent-hover: color-mix(in srgb, var(--tf-accent) 88%, black);
+  --tf-accent-active: color-mix(in srgb, var(--tf-accent) 80%, black);
+  --tf-on-accent: #ffffff;
+  --tf-border-strong: color-mix(in srgb, var(--tf-accent) 80%, var(--tf-canvas));
+  --tf-focus: var(--tf-secondary);
+  --tf-state-hover: color-mix(in srgb, var(--tf-accent) 10%, transparent);
+  --tf-state-selected: color-mix(in srgb, var(--tf-accent) 14%, transparent);
+  --tf-success: #2E6B4D;
+  --tf-error: #A3302A;
+  --tf-warning: #7F5200;
+  --tf-info: #234B73;
+}
+
+[data-maqam='armenian-basalt'][data-mode='cinematic'] {
+  color-scheme: dark;
+  --tf-canvas: #1D1D20;
+  --tf-surface: #2A2A2E;
+  --tf-ink: #EFE3D0;
+  --tf-accent: #D9826B;
+  --tf-secondary: #6F9BCB;
+  --tf-tertiary: #C46A55;
+  --tf-surface1: var(--tf-surface);
+  --tf-surface2: color-mix(in srgb, var(--tf-canvas) 88%, var(--tf-ink));
+  --tf-surface3: color-mix(in srgb, var(--tf-canvas) 80%, var(--tf-ink));
+  --tf-ink-soft: color-mix(in srgb, var(--tf-ink) 78%, var(--tf-canvas));
+  --tf-accent-strong: color-mix(in srgb, var(--tf-accent) 82%, white);
+  --tf-accent-hover: color-mix(in srgb, var(--tf-accent) 88%, white);
+  --tf-accent-active: color-mix(in srgb, var(--tf-accent) 80%, black);
+  --tf-on-accent: #0b0f16;
+  --tf-border-strong: color-mix(in srgb, var(--tf-accent) 80%, var(--tf-canvas));
+  --tf-focus: var(--tf-secondary);
+  --tf-state-hover: color-mix(in srgb, var(--tf-accent) 10%, transparent);
+  --tf-state-selected: color-mix(in srgb, var(--tf-accent) 14%, transparent);
+  --tf-success: #7ED0A4;
+  --tf-error: #F08C82;
+  --tf-warning: #E8BD63;
+  --tf-info: #86BEEA;
+}
+
+[data-maqam='armenian-basalt'][data-mode='editorial'] {
+  color-scheme: light;
+  --tf-canvas: #EFE3D0;
+  --tf-surface: #FBF6ED;
+  --tf-ink: #2E2E31;
+  --tf-accent: #8A3325;
+  --tf-secondary: #1B6E73;
+  --tf-tertiary: #234B73;
+  --tf-surface1: var(--tf-surface);
+  --tf-surface2: color-mix(in srgb, var(--tf-canvas) 88%, var(--tf-ink));
+  --tf-surface3: color-mix(in srgb, var(--tf-canvas) 80%, var(--tf-ink));
+  --tf-ink-soft: color-mix(in srgb, var(--tf-ink) 78%, var(--tf-canvas));
+  --tf-accent-strong: color-mix(in srgb, var(--tf-accent) 82%, black);
+  --tf-accent-hover: color-mix(in srgb, var(--tf-accent) 88%, black);
+  --tf-accent-active: color-mix(in srgb, var(--tf-accent) 80%, black);
+  --tf-on-accent: #ffffff;
+  --tf-border-strong: color-mix(in srgb, var(--tf-accent) 80%, var(--tf-canvas));
+  --tf-focus: var(--tf-secondary);
+  --tf-state-hover: color-mix(in srgb, var(--tf-accent) 10%, transparent);
+  --tf-state-selected: color-mix(in srgb, var(--tf-accent) 14%, transparent);
+  --tf-success: #2E6B4D;
+  --tf-error: #A3302A;
+  --tf-warning: #7F5200;
+  --tf-info: #234B73;
+}
+
+[data-maqam='shushtar-water'][data-mode='cinematic'] {
+  color-scheme: dark;
+  --tf-canvas: #0E2236;
+  --tf-surface: #14304A;
+  --tf-ink: #EAF2F6;
+  --tf-accent: #7FB8D8;
+  --tf-secondary: #6DBF93;
+  --tf-tertiary: #E0AE4B;
+  --tf-surface1: var(--tf-surface);
+  --tf-surface2: color-mix(in srgb, var(--tf-canvas) 88%, var(--tf-ink));
+  --tf-surface3: color-mix(in srgb, var(--tf-canvas) 80%, var(--tf-ink));
+  --tf-ink-soft: color-mix(in srgb, var(--tf-ink) 78%, var(--tf-canvas));
+  --tf-accent-strong: color-mix(in srgb, var(--tf-accent) 82%, white);
+  --tf-accent-hover: color-mix(in srgb, var(--tf-accent) 88%, white);
+  --tf-accent-active: color-mix(in srgb, var(--tf-accent) 80%, black);
+  --tf-on-accent: #0b0f16;
+  --tf-border-strong: color-mix(in srgb, var(--tf-accent) 80%, var(--tf-canvas));
+  --tf-focus: var(--tf-secondary);
+  --tf-state-hover: color-mix(in srgb, var(--tf-accent) 10%, transparent);
+  --tf-state-selected: color-mix(in srgb, var(--tf-accent) 14%, transparent);
+  --tf-success: #7ED0A4;
+  --tf-error: #F08C82;
+  --tf-warning: #E8BD63;
+  --tf-info: #86BEEA;
+}
+
+[data-maqam='shushtar-water'][data-mode='editorial'] {
+  color-scheme: light;
+  --tf-canvas: #EDF3F6;
+  --tf-surface: #FBFDFF;
+  --tf-ink: #1C4E7C;
+  --tf-accent: #1C4E7C;
+  --tf-secondary: #3F7A5F;
+  --tf-tertiary: #234B73;
+  --tf-surface1: var(--tf-surface);
+  --tf-surface2: color-mix(in srgb, var(--tf-canvas) 88%, var(--tf-ink));
+  --tf-surface3: color-mix(in srgb, var(--tf-canvas) 80%, var(--tf-ink));
+  --tf-ink-soft: color-mix(in srgb, var(--tf-ink) 78%, var(--tf-canvas));
+  --tf-accent-strong: color-mix(in srgb, var(--tf-accent) 82%, black);
+  --tf-accent-hover: color-mix(in srgb, var(--tf-accent) 88%, black);
+  --tf-accent-active: color-mix(in srgb, var(--tf-accent) 80%, black);
+  --tf-on-accent: #ffffff;
+  --tf-border-strong: color-mix(in srgb, var(--tf-accent) 80%, var(--tf-canvas));
+  --tf-focus: var(--tf-secondary);
+  --tf-state-hover: color-mix(in srgb, var(--tf-accent) 10%, transparent);
+  --tf-state-selected: color-mix(in srgb, var(--tf-accent) 14%, transparent);
+  --tf-success: #2E6B4D;
+  --tf-error: #A3302A;
+  --tf-warning: #7F5200;
+  --tf-info: #234B73;
+}
+
+[data-maqam='persian-garden'][data-mode='cinematic'] {
+  color-scheme: dark;
+  --tf-canvas: #14261B;
+  --tf-surface: #1B3325;
+  --tf-ink: #F1EBDD;
+  --tf-accent: #D9B36A;
+  --tf-secondary: #9CBF6B;
+  --tf-tertiary: #4FA3A0;
+  --tf-surface1: var(--tf-surface);
+  --tf-surface2: color-mix(in srgb, var(--tf-canvas) 88%, var(--tf-ink));
+  --tf-surface3: color-mix(in srgb, var(--tf-canvas) 80%, var(--tf-ink));
+  --tf-ink-soft: color-mix(in srgb, var(--tf-ink) 78%, var(--tf-canvas));
+  --tf-accent-strong: color-mix(in srgb, var(--tf-accent) 82%, white);
+  --tf-accent-hover: color-mix(in srgb, var(--tf-accent) 88%, white);
+  --tf-accent-active: color-mix(in srgb, var(--tf-accent) 80%, black);
+  --tf-on-accent: #0b0f16;
+  --tf-border-strong: color-mix(in srgb, var(--tf-accent) 80%, var(--tf-canvas));
+  --tf-focus: var(--tf-secondary);
+  --tf-state-hover: color-mix(in srgb, var(--tf-accent) 10%, transparent);
+  --tf-state-selected: color-mix(in srgb, var(--tf-accent) 14%, transparent);
+  --tf-success: #7ED0A4;
+  --tf-error: #F08C82;
+  --tf-warning: #E8BD63;
+  --tf-info: #86BEEA;
+}
+
+[data-maqam='persian-garden'][data-mode='editorial'] {
+  color-scheme: light;
+  --tf-canvas: #F1F4E8;
+  --tf-surface: #FBFDF7;
+  --tf-ink: #1F3525;
+  --tf-accent: #3F7A5F;
+  --tf-secondary: #C0442F;
+  --tf-tertiary: #234B73;
+  --tf-surface1: var(--tf-surface);
+  --tf-surface2: color-mix(in srgb, var(--tf-canvas) 88%, var(--tf-ink));
+  --tf-surface3: color-mix(in srgb, var(--tf-canvas) 80%, var(--tf-ink));
+  --tf-ink-soft: color-mix(in srgb, var(--tf-ink) 78%, var(--tf-canvas));
+  --tf-accent-strong: color-mix(in srgb, var(--tf-accent) 82%, black);
+  --tf-accent-hover: color-mix(in srgb, var(--tf-accent) 88%, black);
+  --tf-accent-active: color-mix(in srgb, var(--tf-accent) 80%, black);
+  --tf-on-accent: #ffffff;
+  --tf-border-strong: color-mix(in srgb, var(--tf-accent) 80%, var(--tf-canvas));
+  --tf-focus: var(--tf-secondary);
+  --tf-state-hover: color-mix(in srgb, var(--tf-accent) 10%, transparent);
+  --tf-state-selected: color-mix(in srgb, var(--tf-accent) 14%, transparent);
+  --tf-success: #2E6B4D;
+  --tf-error: #A3302A;
+  --tf-warning: #7F5200;
+  --tf-info: #234B73;
+}
+
+[data-maqam='hyrcanian-mist'][data-mode='cinematic'] {
+  color-scheme: dark;
+  --tf-canvas: #142018;
+  --tf-surface: #1C2C22;
+  --tf-ink: #E4EDE6;
+  --tf-accent: #A8CDB6;
+  --tf-secondary: #7FA6D9;
+  --tf-tertiary: #D9A531;
+  --tf-surface1: var(--tf-surface);
+  --tf-surface2: color-mix(in srgb, var(--tf-canvas) 88%, var(--tf-ink));
+  --tf-surface3: color-mix(in srgb, var(--tf-canvas) 80%, var(--tf-ink));
+  --tf-ink-soft: color-mix(in srgb, var(--tf-ink) 78%, var(--tf-canvas));
+  --tf-accent-strong: color-mix(in srgb, var(--tf-accent) 82%, white);
+  --tf-accent-hover: color-mix(in srgb, var(--tf-accent) 88%, white);
+  --tf-accent-active: color-mix(in srgb, var(--tf-accent) 80%, black);
+  --tf-on-accent: #0b0f16;
+  --tf-border-strong: color-mix(in srgb, var(--tf-accent) 80%, var(--tf-canvas));
+  --tf-focus: var(--tf-secondary);
+  --tf-state-hover: color-mix(in srgb, var(--tf-accent) 10%, transparent);
+  --tf-state-selected: color-mix(in srgb, var(--tf-accent) 14%, transparent);
+  --tf-success: #7ED0A4;
+  --tf-error: #F08C82;
+  --tf-warning: #E8BD63;
+  --tf-info: #86BEEA;
+}
+
+[data-maqam='hyrcanian-mist'][data-mode='editorial'] {
+  color-scheme: light;
+  --tf-canvas: #DCE6DF;
+  --tf-surface: #F5F9F6;
+  --tf-ink: #1E3B2C;
+  --tf-accent: #2F5A40;
+  --tf-secondary: #1B6E73;
+  --tf-tertiary: #234B73;
+  --tf-surface1: var(--tf-surface);
+  --tf-surface2: color-mix(in srgb, var(--tf-canvas) 88%, var(--tf-ink));
+  --tf-surface3: color-mix(in srgb, var(--tf-canvas) 80%, var(--tf-ink));
+  --tf-ink-soft: color-mix(in srgb, var(--tf-ink) 78%, var(--tf-canvas));
+  --tf-accent-strong: color-mix(in srgb, var(--tf-accent) 82%, black);
+  --tf-accent-hover: color-mix(in srgb, var(--tf-accent) 88%, black);
+  --tf-accent-active: color-mix(in srgb, var(--tf-accent) 80%, black);
+  --tf-on-accent: #ffffff;
+  --tf-border-strong: color-mix(in srgb, var(--tf-accent) 80%, var(--tf-canvas));
+  --tf-focus: var(--tf-secondary);
+  --tf-state-hover: color-mix(in srgb, var(--tf-accent) 10%, transparent);
+  --tf-state-selected: color-mix(in srgb, var(--tf-accent) 14%, transparent);
+  --tf-success: #2E6B4D;
+  --tf-error: #A3302A;
+  --tf-warning: #7F5200;
+  --tf-info: #234B73;
+}
+
+[data-maqam='safavid-isfahani'][data-mode='cinematic'] {
+  color-scheme: dark;
+  --tf-canvas: #1A1520;
+  --tf-surface: #251E2B;
+  --tf-ink: #F4EAD8;
+  --tf-accent: #E2B867;
+  --tf-secondary: #35C2C6;
+  --tf-tertiary: #D96B5E;
+  --tf-surface1: var(--tf-surface);
+  --tf-surface2: color-mix(in srgb, var(--tf-canvas) 88%, var(--tf-ink));
+  --tf-surface3: color-mix(in srgb, var(--tf-canvas) 80%, var(--tf-ink));
+  --tf-ink-soft: color-mix(in srgb, var(--tf-ink) 78%, var(--tf-canvas));
+  --tf-accent-strong: color-mix(in srgb, var(--tf-accent) 82%, white);
+  --tf-accent-hover: color-mix(in srgb, var(--tf-accent) 88%, white);
+  --tf-accent-active: color-mix(in srgb, var(--tf-accent) 80%, black);
+  --tf-on-accent: #0b0f16;
+  --tf-border-strong: color-mix(in srgb, var(--tf-accent) 80%, var(--tf-canvas));
+  --tf-focus: var(--tf-secondary);
+  --tf-state-hover: color-mix(in srgb, var(--tf-accent) 10%, transparent);
+  --tf-state-selected: color-mix(in srgb, var(--tf-accent) 14%, transparent);
+  --tf-success: #7ED0A4;
+  --tf-error: #F08C82;
+  --tf-warning: #E8BD63;
+  --tf-info: #86BEEA;
+}
+
+[data-maqam='safavid-isfahani'][data-mode='editorial'] {
+  color-scheme: light;
+  --tf-canvas: #F6F1E6;
+  --tf-surface: #FFFBF2;
+  --tf-ink: #2B2419;
+  --tf-accent: #7A5F2E;
+  --tf-secondary: #1B6E73;
+  --tf-tertiary: #B23A2E;
+  --tf-surface1: var(--tf-surface);
+  --tf-surface2: color-mix(in srgb, var(--tf-canvas) 88%, var(--tf-ink));
+  --tf-surface3: color-mix(in srgb, var(--tf-canvas) 80%, var(--tf-ink));
+  --tf-ink-soft: color-mix(in srgb, var(--tf-ink) 78%, var(--tf-canvas));
+  --tf-accent-strong: color-mix(in srgb, var(--tf-accent) 82%, black);
+  --tf-accent-hover: color-mix(in srgb, var(--tf-accent) 88%, black);
+  --tf-accent-active: color-mix(in srgb, var(--tf-accent) 80%, black);
+  --tf-on-accent: #ffffff;
+  --tf-border-strong: color-mix(in srgb, var(--tf-accent) 80%, var(--tf-canvas));
+  --tf-focus: var(--tf-secondary);
+  --tf-state-hover: color-mix(in srgb, var(--tf-accent) 10%, transparent);
+  --tf-state-selected: color-mix(in srgb, var(--tf-accent) 14%, transparent);
+  --tf-success: #2E6B4D;
+  --tf-error: #A3302A;
+  --tf-warning: #7F5200;
+  --tf-info: #234B73;
+}
+
+[data-maqam='sasanian-silver'][data-mode='cinematic'] {
+  color-scheme: dark;
+  --tf-canvas: #14213A;
+  --tf-surface: #1C2C4A;
+  --tf-ink: #E8EDF3;
+  --tf-accent: #C9CED3;
+  --tf-secondary: #6F9BCB;
+  --tf-tertiary: #D9B36A;
+  --tf-surface1: var(--tf-surface);
+  --tf-surface2: color-mix(in srgb, var(--tf-canvas) 88%, var(--tf-ink));
+  --tf-surface3: color-mix(in srgb, var(--tf-canvas) 80%, var(--tf-ink));
+  --tf-ink-soft: color-mix(in srgb, var(--tf-ink) 78%, var(--tf-canvas));
+  --tf-accent-strong: color-mix(in srgb, var(--tf-accent) 82%, white);
+  --tf-accent-hover: color-mix(in srgb, var(--tf-accent) 88%, white);
+  --tf-accent-active: color-mix(in srgb, var(--tf-accent) 80%, black);
+  --tf-on-accent: #0b0f16;
+  --tf-border-strong: color-mix(in srgb, var(--tf-accent) 80%, var(--tf-canvas));
+  --tf-focus: var(--tf-secondary);
+  --tf-state-hover: color-mix(in srgb, var(--tf-accent) 10%, transparent);
+  --tf-state-selected: color-mix(in srgb, var(--tf-accent) 14%, transparent);
+  --tf-success: #7ED0A4;
+  --tf-error: #F08C82;
+  --tf-warning: #E8BD63;
+  --tf-info: #86BEEA;
+}
+
+[data-maqam='sasanian-silver'][data-mode='editorial'] {
+  color-scheme: light;
+  --tf-canvas: #EFF1F3;
+  --tf-surface: #FAFBFC;
+  --tf-ink: #1E2733;
+  --tf-accent: #4A5563;
+  --tf-secondary: #234B73;
+  --tf-tertiary: #1B6E73;
+  --tf-surface1: var(--tf-surface);
+  --tf-surface2: color-mix(in srgb, var(--tf-canvas) 88%, var(--tf-ink));
+  --tf-surface3: color-mix(in srgb, var(--tf-canvas) 80%, var(--tf-ink));
+  --tf-ink-soft: color-mix(in srgb, var(--tf-ink) 78%, var(--tf-canvas));
+  --tf-accent-strong: color-mix(in srgb, var(--tf-accent) 82%, black);
+  --tf-accent-hover: color-mix(in srgb, var(--tf-accent) 88%, black);
+  --tf-accent-active: color-mix(in srgb, var(--tf-accent) 80%, black);
+  --tf-on-accent: #ffffff;
+  --tf-border-strong: color-mix(in srgb, var(--tf-accent) 80%, var(--tf-canvas));
+  --tf-focus: var(--tf-secondary);
+  --tf-state-hover: color-mix(in srgb, var(--tf-accent) 10%, transparent);
+  --tf-state-selected: color-mix(in srgb, var(--tf-accent) 14%, transparent);
+  --tf-success: #2E6B4D;
+  --tf-error: #A3302A;
+  --tf-warning: #7F5200;
+  --tf-info: #234B73;
+}
+
+/* Generic re-pointing: family ingredients → semantic tokens. */
+:is([data-maqam='persepolis-stone'], [data-maqam='naqsh-tile'], [data-maqam='chogha-adobe'], [data-maqam='pasargadae-green'], [data-maqam='bisotun-stone'], [data-maqam='takht-fire'], [data-maqam='armenian-basalt'], [data-maqam='shushtar-water'], [data-maqam='persian-garden'], [data-maqam='hyrcanian-mist'], [data-maqam='safavid-isfahani'], [data-maqam='sasanian-silver'])[data-mode='cinematic'],
+:is([data-maqam='persepolis-stone'], [data-maqam='naqsh-tile'], [data-maqam='chogha-adobe'], [data-maqam='pasargadae-green'], [data-maqam='bisotun-stone'], [data-maqam='takht-fire'], [data-maqam='armenian-basalt'], [data-maqam='shushtar-water'], [data-maqam='persian-garden'], [data-maqam='hyrcanian-mist'], [data-maqam='safavid-isfahani'], [data-maqam='sasanian-silver'])[data-mode='editorial'] {
+  --color-bg-canvas: var(--tf-canvas);
+  --color-bg-surface1: var(--tf-surface1);
+  --color-bg-surface2: var(--tf-surface2);
+  --color-bg-surface3: var(--tf-surface3);
+  --color-bg-overlay: color-mix(in srgb, var(--tf-canvas) 76%, transparent);
+  --color-bg-scrim: color-mix(in srgb, var(--tf-canvas) 90%, transparent);
+  --color-text-primary: var(--tf-ink);
+  --color-text-secondary: var(--tf-ink-soft);
+  --color-text-accent: var(--tf-accent);
+  --color-text-accent-strong: var(--tf-accent-strong);
+  --color-text-on-accent: var(--tf-on-accent);
+  --color-text-on-overlay: var(--tf-ink);
+  --color-text-disabled: color-mix(in srgb, var(--tf-ink) 45%, var(--tf-canvas));
+  --color-text-link: var(--tf-accent);
+  --color-text-link-hover: var(--tf-accent-strong);
+  --color-border-subtle: color-mix(in srgb, var(--tf-ink) 16%, transparent);
+  --color-border-strong: var(--tf-border-strong);
+  --color-border-accent: var(--tf-accent);
+  --color-accent-primary: var(--tf-accent);
+  --color-accent-primary-hover: var(--tf-accent-hover);
+  --color-accent-primary-active: var(--tf-accent-active);
+  --color-accent-secondary: var(--tf-secondary);
+  --color-accent-tertiary: var(--tf-tertiary);
+  --color-state-hover: var(--tf-state-hover);
+  --color-state-active: color-mix(in srgb, var(--tf-accent) 18%, transparent);
+  --color-state-selected: var(--tf-state-selected);
+  --color-state-disabled-bg: color-mix(in srgb, var(--tf-ink) 6%, transparent);
+  --color-focus-ring: var(--tf-focus);
+  --color-focus-offset: var(--tf-canvas);
+  --color-status-success-fg: var(--tf-success);
+  --color-status-success-bg: color-mix(in srgb, var(--tf-success) 12%, transparent);
+  --color-status-error-fg: var(--tf-error);
+  --color-status-error-bg: color-mix(in srgb, var(--tf-error) 12%, transparent);
+  --color-status-warning-fg: var(--tf-warning);
+  --color-status-warning-bg: color-mix(in srgb, var(--tf-warning) 12%, transparent);
+  --color-status-info-fg: var(--tf-info);
+  --color-status-info-bg: color-mix(in srgb, var(--tf-info) 12%, transparent);
+  --color-ornament-primary: var(--tf-accent);
+  --color-ornament-secondary: var(--tf-secondary);
+  --color-ornament-subtle: color-mix(in srgb, var(--tf-accent) 14%, transparent);
+  --color-ornament-relief: color-mix(in srgb, var(--tf-ink) 2%, transparent);
+  background-color: var(--tf-canvas);
+  color: var(--tf-ink);
+}

@@ -1,0 +1,16 @@
+node_modules
+.next
+out
+dist
+coverage
+package-lock.json
+apps/web/public/fonts
+apps/web/public/media
+apps/web/public/ornaments
+apps/web/public/data
+*.md
+*.html
+*.csv
+content
+design
+docs

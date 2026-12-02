@@ -1,0 +1,31 @@
+# CONTENT guide (skeleton — complete from the Atlas appendix and the Persepolis sample)
+
+## Files per work
+content/heritage/{slug}/fa.mdx (reference) · en.mdx (after Persian approval) · facts.md · media.yaml
+
+## Frontmatter
+See content-schema/frontmatter.schema.json (validated by validate-content).
+
+## Body: 14 required sections + optional "narratives and beliefs" (always labelled)
+TODO(you): paste the 14 section names exactly as in the Atlas appendix / Persepolis sample.
+
+## Source hierarchy
+1 UNESCO / ICOMOS official · 2 scholarly · 3 Encyclopaedia Iranica and similar · 4 reputable media/books · 5 general.
+No invented links. Every claim → source. Legends only in the labelled section. Rewrite, never copy, UNESCO text.
+
+## Confidence levels (facts.md table: claim | source | confidence)
+confirmed · probable · disputed (+ a list of "unverified").
+
+## Voice
+One voice per work (table of 29 voices in the Atlas appendix). Pasargadae: "beginner, simple, measured".
+
+## Quality checklist per work
+[ ] intro 250–400 words   [ ] ≥5 features, ≥3 "did you know"   [ ] facts.md complete
+[ ] sources open and real   [ ] ≥5 licensed images logged in media.yaml   [ ] fa approved before en
+[ ] verified=true before status=published
+
+
+## Pilot and pipeline (roadmap v6, ADR-0007)
+Pilot manifest: `content/heritage/_pilot.yaml` (ten works, slugs, serial components, candidate UNESCO ids). Stages per work: C0 raw text (`fa.draft.md`, done) -> C1 `facts.md` skeleton (done) -> C2 match identity with the official UNESCO page -> C3 convert to the 14 sections and voice (`fa.mdx`; needs the Persepolis sample and the Atlas appendix) -> C4 verify claims, add sources, attribute disputed claims -> C5 English translation and human review. `status=published` only with `verified=true`.
+Disputed or numeric claims are marked **H** in each `facts.md`. Images: put files in `content/media-inbox/` named `{slug}__{role}__{nn}.jpg` with an optional `credits.csv`, then run `python3 scripts/media-intake.py`.
+Review of the received texts: `docs/phase-0/content-intake-review.md`. Generated table: `docs/phase-0/pilot-status.md`.

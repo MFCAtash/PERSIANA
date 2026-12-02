@@ -1,0 +1,146 @@
+work_slug: chogha-zanbil
+note: تصاویر پس از ارسال با scripts/media-intake.py وارد می‌شوند. status فقط approved | needs-review |
+  rejected.
+file_naming: '{slug}__{role}__{nn}.jpg  (role: hero|portrait|overview|detail|interior|context|component-<n>)'
+required_minimum: 5
+target: 8
+required_roles:
+- hero-landscape-2400w
+- portrait-crop
+- overview-or-aerial
+- architectural-detail
+shot_list_suggested:
+- زیگورات از دور
+- پلکان و طبقات
+- آجر کتیبه‌دار ایلامی
+- حصارها و دروازه‌ها
+- سامانه آب
+images:
+- file_name: chogha-zanbil-01-front-overview.jpg
+  source_url: ''
+  author: ''
+  license: ''
+  license_version: ''
+  attribution_text: ''
+  width: 750
+  height: 500
+  role: context
+  sha256: 857713c25613d9ce1986588667e13dfdce86e174469d3da0ca00ed7c2d6a8dd4
+  accessed_at: '2026-11-03'
+  status: approved
+  notes: 'phase-0 intake image; OWNER OVERRIDE 2026-11-03: approved for use by owner decision; source/author/licence
+    not verified (resolve before public release)'
+  alt_fa: ''
+  alt_en: ''
+- file_name: chogha-zanbil-02-corner-low-angle.jpg
+  source_url: ''
+  author: ''
+  license: ''
+  license_version: ''
+  attribution_text: ''
+  width: 768
+  height: 1024
+  role: detail
+  sha256: 21e591664ab085bfe5e6dfb0989738d5260f02f729bab25ab47d9f0168b215b2
+  accessed_at: '2026-11-03'
+  status: approved
+  notes: 'phase-0 intake image; OWNER OVERRIDE 2026-11-03: approved for use by owner decision; source/author/licence
+    not verified (resolve before public release)'
+  alt_fa: ''
+  alt_en: ''
+- file_name: chogha-zanbil-03-aerial.webp
+  source_url: ''
+  author: ''
+  license: ''
+  license_version: ''
+  attribution_text: ''
+  width: 1080
+  height: 1350
+  role: overview
+  sha256: 7f067812c7a9fe6b5c9997eb4f870c55dfe5672133527f5bec0d67fddac29804
+  accessed_at: '2026-11-03'
+  status: approved
+  notes: 'phase-0 intake image; OWNER OVERRIDE 2026-11-03: approved for use by owner decision; source/author/licence
+    not verified (resolve before public release)'
+  alt_fa: ''
+  alt_en: ''
+- file_name: chogha-zanbil-04-stairs-and-round-structure.jpg
+  source_url: ''
+  author: ''
+  license: ''
+  license_version: ''
+  attribution_text: ''
+  width: 640
+  height: 457
+  role: detail
+  sha256: 4b2112c69230de24eaacb9681a9e599ac8fb470de0a81e19358ae66bf2ac5c99
+  accessed_at: '2026-11-03'
+  status: approved
+  notes: 'phase-0 intake image; OWNER OVERRIDE 2026-11-03: approved for use by owner decision; source/author/licence
+    not verified (resolve before public release)'
+  alt_fa: ''
+  alt_en: ''
+- file_name: chogha-zanbil-05-front-warm-light.jpg
+  source_url: ''
+  author: ''
+  license: ''
+  license_version: ''
+  attribution_text: ''
+  width: 640
+  height: 426
+  role: context
+  sha256: d91626e59a3255616d24d255c039d9707c3be4173bfcd14fd48881831418a25e
+  accessed_at: '2026-11-03'
+  status: approved
+  notes: 'phase-0 intake image; OWNER OVERRIDE 2026-11-03: approved for use by owner decision; source/author/licence
+    not verified (resolve before public release)'
+  alt_fa: ''
+  alt_en: ''
+
+- file_name: chogha-zanbil__hero__03-blue-sky.jpg
+  source_url: ''
+  author: ''
+  license: ''
+  license_version: ''
+  attribution_text: ''
+  width: 1400
+  height: 1867
+  role: hero
+  sha256: 69fca4a84841f8e978872ffdcb43f5b498b3956043542bc07510434ebc8b00f8
+  accessed_at: '2026-11-28'
+  status: approved
+  notes: 'owner-supplied photograph 2026-11-28; watermark removed; approved by owner decision; source/author/licence not verified (resolve before public release)'
+  alt_fa: 'زیگورات چغازنبیل زیر آسمان آبی و ابرهای پرپر'
+  alt_en: 'The Chogha Zanbil ziggurat under a bright blue sky'
+
+- file_name: chogha-zanbil__hero__03-aerial.jpg
+  source_url: ""
+  author: ""
+  license: ""
+  license_version: ""
+  attribution_text: ""
+  width: 1080
+  height: 808
+  role: hero
+  sha256: 40877931c2a6b5420db4221219175989478328ea85d052655288d8b82857a32f
+  accessed_at: 2026-12-02
+  status: approved
+  notes: owner-supplied photograph 2026-12-02; approved by owner decision; source/author/licence not verified (resolve before public release)
+  alt_fa: نمای هوایی زیگورات چغازنبیل
+  alt_en: Aerial view of the Chogha Zanbil ziggurat
+
+- file_name: chogha-zanbil__overview__03-ziggurat.jpg
+  source_url: ""
+  author: ""
+  license: ""
+  license_version: ""
+  attribution_text: ""
+  width: 399
+  height: 501
+  role: overview
+  sha256: c61cb76fa50221039969b9891f54cc4227b3903547f2ed41088159fbb02da94a
+  accessed_at: 2026-12-02
+  status: approved
+  notes: owner-supplied photograph 2026-12-02; approved by owner decision; source/author/licence not verified (resolve before public release)
+  alt_fa: زیگورات چغازنبیل و دیوارهای خشتی آن
+  alt_en: The Chogha Zanbil ziggurat and its mud-brick walls

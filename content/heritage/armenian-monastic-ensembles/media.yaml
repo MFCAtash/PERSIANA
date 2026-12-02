@@ -1,0 +1,127 @@
+work_slug: armenian-monastic-ensembles
+note: تصاویر پس از ارسال با scripts/media-intake.py وارد می‌شوند. status فقط approved | needs-review |
+  rejected.
+file_naming: '{slug}__{role}__{nn}.jpg  (role: hero|portrait|overview|detail|interior|context|component-<n>)'
+required_minimum: 5
+target: 8
+required_roles:
+- hero-landscape-2400w
+- portrait-crop
+- overview-or-aerial
+- architectural-detail
+shot_list_suggested:
+- 'هر جزء: نمای کلی'
+- 'هر جزء: جزئیات سنگ‌تراشی/نقش‌برجسته'
+- برج ناقوس استپانوس
+- زورزور در محل جدید
+images:
+- file_name: armenian-monastic-ensembles__component-2__01.jpg
+  source_url: ''
+  author: ''
+  license: ''
+  license_version: ''
+  attribution_text: ''
+  width: 588
+  height: 441
+  role: component-2
+  sha256: 550cf759c8ad02f6cd00ff3c8b249812a57dd7d380e44f52c8ebcfca8de88f09
+  accessed_at: '2026-11-03'
+  status: approved
+  notes: 'جزء ۲ (جلفا)؛ داربست مرمت دیده می‌شود؛ منبع و عکاس نامشخص; license missing/not allowed; author
+    missing; source_url missing; shorter side <800px; OWNER OVERRIDE 2026-11-03: approved for use by owner
+    decision; source/author/licence not verified (resolve before public release)'
+  alt_fa: سنگ‌تراشی و قاب‌های نقش‌دار نمای کلیسای سنت استپانوس
+  alt_en: Carved stonework and relief panels on the facade of St. Stepanos Church
+- file_name: armenian-monastic-ensembles__context__01.jpg
+  source_url: ''
+  author: ''
+  license: ''
+  license_version: ''
+  attribution_text: ''
+  width: 557
+  height: 551
+  role: context
+  sha256: 1376fcadc0d2d062397b1e3b8cb9967b7ddc93de0eef0d6739d3f7866280a430
+  accessed_at: '2026-11-03'
+  status: approved
+  notes: 'فقط زمینه: کلیسا تشخیص‌داده‌نشده و جزو سه جزء ثبت‌شده به نظر نمی‌رسد؛ واترمارک iranwatching
+    روی تصویر; license missing/not allowed; author missing; source_url missing; shorter side <800px; OWNER
+    OVERRIDE 2026-11-03: approved for use by owner decision; source/author/licence not verified (resolve
+    before public release)'
+  alt_fa: کلیسایی آجری با گنبد مخروطی و صلیب‌های سنگی
+  alt_en: A brick church with a conical dome and stone crosses
+- file_name: armenian-monastic-ensembles__hero__01.jpg
+  source_url: ''
+  author: ''
+  license: ''
+  license_version: ''
+  attribution_text: ''
+  width: 588
+  height: 393
+  role: hero
+  sha256: 41facf6099df3a5ac0d05ff09bbb48f88dd506a7424994b0311dbfb9f9f89849
+  accessed_at: '2026-11-03'
+  status: approved
+  notes: 'جزء ۱؛ منبع و عکاس نامشخص؛ عرض 588; license missing/not allowed; author missing; source_url
+    missing; hero width 588<2400 (low-res); shorter side <800px; OWNER OVERRIDE 2026-11-03: approved for
+    use by owner decision; source/author/licence not verified (resolve before public release)'
+  alt_fa: 'قره‌کلیسا (صومعه تادئوس مقدس): دو گنبد مخروطی و دیوارهای سنگی سیاه و سفید زیر آسمان آبی'
+  alt_en: 'St. Thaddeus Monastery (Qara Kelisa): two conical domes and black-and-white stone walls under
+    a blue sky'
+- file_name: armenian-monastic-ensembles__interior__01.jpg
+  source_url: ''
+  author: ''
+  license: ''
+  license_version: ''
+  attribution_text: ''
+  width: 678
+  height: 452
+  role: interior
+  sha256: f796040edbd43d4d7fb6f0cafff5f9c26e86788112dccd80ec546f1c4eb4842d
+  accessed_at: '2026-11-03'
+  status: approved
+  notes: 'فقط زمینه: وانک اصفهان جزو سه جزء ثبت‌شده نیست؛ منبع نامشخص; license missing/not allowed; author
+    missing; source_url missing; shorter side <800px; OWNER OVERRIDE 2026-11-03: approved for use by owner
+    decision; source/author/licence not verified (resolve before public release)'
+  alt_fa: درون کلیسای وانک اصفهان با نقاشی‌های دیواری و لوستر
+  alt_en: Interior of Vank Cathedral in Isfahan with wall paintings and chandeliers
+- file_name: armenian-monastic-ensembles__portrait__01.jpg
+  source_url: ''
+  author: ''
+  license: ''
+  license_version: ''
+  attribution_text: ''
+  width: 800
+  height: 1083
+  role: portrait
+  sha256: b8274f2551058590f703713222c7d8019e589f6e72da790d8370f65ffffc4064
+  accessed_at: '2026-11-03'
+  status: approved
+  notes: 'جزء ۱؛ منبع و عکاس نامشخص؛ چاپ‌شده/اسکن‌شده به نظر می‌رسد; license missing/not allowed; author
+    missing; source_url missing; OWNER OVERRIDE 2026-11-03: approved for use by owner decision; source/author/licence
+    not verified (resolve before public release)'
+  alt_fa: قره‌کلیسا با دو گنبد مخروطی و حصار سنگی، نمای عمودی
+  alt_en: St. Thaddeus Monastery with its two conical domes and stone enclosure wall, vertical view
+- file_name: armenian-monastic-ensembles__portrait__02.jpg
+  source_url: ''
+  author: ''
+  license: ''
+  license_version: ''
+  attribution_text: ''
+  width: 476
+  height: 644
+  role: portrait
+  sha256: 06335fd93d1e0c92c5f44b03a584192d47690481af64032394a6db140188129f
+  accessed_at: '2026-11-03'
+  status: approved
+  notes: 'جزء ۱؛ نسخه کم‌کیفیت‌تر portrait__01; license missing/not allowed; author missing; source_url
+    missing; shorter side <800px; OWNER OVERRIDE 2026-11-03: approved for use by owner decision; source/author/licence
+    not verified (resolve before public release)'
+  alt_fa: قره‌کلیسا و حصار سنگی، نمای عمودی
+  alt_en: St. Thaddeus Monastery and its stone wall, vertical view
+per_component_images: در صورت امکان حداقل ۱ تصویر برای هر جزء؛ جزء بدون تصویر با نشانگر «تصویر در دست
+  تهیه» نمایش داده می‌شود
+components:
+- قره‌کلیسا (کلیسای تادئوس مقدس) — چالدران، آذربایجان غربی
+- کلیسای سنت استپانوس — جلفا، آذربایجان شرقی
+- نمازخانه زورزور — ماکو، آذربایجان غربی

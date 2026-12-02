@@ -1,0 +1,212 @@
+"""All read queries of the API, framework-free, returning exactly the shapes of api/openapi.yaml (checked by tests/test_contract.py).
+`Index` is the in-memory, file-derived index. The same functions are what the database-backed repository must reproduce (ADR-0001, docs/data-model.md)."""
+from __future__ import annotations
+
+from typing import Any, Literal
+
+from . import __version__
+from .content import Site, Taxon
+from .geo import haversine_km
+from .textfa import normalize_fa
+
+Locale = Literal["fa", "en"]
+CATEGORIES = ("cultural", "natural", "intangible", "tentative")
+
+
+class QueryError(ValueError):
+    """Invalid parameters (HTTP 422)."""
+
+
+class NotFound(LookupError):
+    """Unknown slug (HTTP 404)."""
+
+
+def _clean(d: dict[str, Any]) -> dict[str, Any]:
+    return {k: v for k, v in d.items() if v is not None}
+
+
+def _trigrams(s: str) -> set[str]:
+    s = f"  {s} "
+    return {s[i : i + 3] for i in range(len(s) - 2)}
+
+
+def similarity(a: str, b: str) -> float:
+    """Jaccard similarity of character trigrams (what pg_trgm's % operator approximates)."""
+    ta, tb = _trigrams(a), _trigrams(b)
+    return len(ta & tb) / len(ta | tb) if ta and tb else 0.0
+
+
+def _page(items: list[Any], page: int, page_size: int) -> tuple[list[Any], dict[str, int]]:
+    if page < 1 or not 1 <= page_size <= 50:
+        raise QueryError("page must be >= 1 and page_size between 1 and 50")
+    start = (page - 1) * page_size
+    return items[start : start + page_size], {"page": page, "page_size": page_size, "total": len(items)}
+
+
+class Index:
+    def __init__(self, sites: list[Site]):
+        self.sites = sorted(sites, key=lambda s: s.slug)
+        self._by_slug = {s.slug: s for s in self.sites}
+        self._haystack = {s.slug: self._build_haystack(s) for s in self.sites}
+
+    # ---- shapes -----------------------------------------------------------------
+    @staticmethod
+    def _cover(site: Site) -> dict[str, Any] | None:
+        pick = next((m for m in site.media if m.get("_role") == "hero"), site.media[0] if site.media else None)
+        return {k: v for k, v in pick.items() if not k.startswith("_")} if pick else None
+
+    def summary(self, s: Site) -> dict[str, Any]:
+        return _clean({
+            "slug": s.slug, "unesco_id": s.unesco_id, "name": dict(s.name),
+            "summary": dict(s.summary) if any(s.summary.values()) else None,
+            "category": s.category, "unesco_year": s.unesco_year, "serial": s.serial,
+            "province": s.province.as_dict() if s.province else None,
+            "period": s.period.as_dict() if s.period else None,
+            "style": s.style.as_dict() if s.style else None,
+            "cover": self._cover(s),
+            "point": {"lng": s.point[0], "lat": s.point[1]} if s.point else None,
+            "verified": s.verified, "confidence": s.confidence,
+        })
+
+    def detail(self, s: Site) -> dict[str, Any]:
+        rel = [x for x in self.sites if x.slug != s.slug and (x.province == s.province and s.province or x.category == s.category)]
+        rel.sort(key=lambda x: (x.province != s.province, x.slug))
+        d = self.summary(s)
+        d.update({
+            "criteria": list(s.criteria), "area_ha": s.area_ha, "buffer_ha": s.buffer_ha,
+            "body": dict(s.body),
+            "media": [{k: v for k, v in m.items() if not k.startswith("_")} for m in s.media],
+            "sources": [dict(x) for x in s.sources],
+            "fact_notes": [],  # facts.md is not structured yet (data-model: fact_notes); never invented here
+            "related": [self.summary(x) for x in rel[:3]],
+            "verified_at": s.verified_at,
+        })
+        return d
+
+    # ---- search ------------------------------------------------------------------
+    @staticmethod
+    def _build_haystack(s: Site) -> dict[str, Any]:
+        return {
+            "names": [normalize_fa(s.name["fa"]), normalize_fa(s.name["en"])],
+            "others": [normalize_fa(x) for x in s.other_names],
+            "summary": normalize_fa(" ".join(s.summary.values())),
+            "body": normalize_fa(" ".join(s.body.values())),
+        }
+
+    def _score(self, s: Site, q: str, tokens: list[str]) -> float:
+        h = self._haystack[s.slug]
+        names = [n for n in h["names"] if n]
+        if q in names:
+            return 100.0
+        if any(n.startswith(q) for n in names):
+            return 80.0
+        if tokens and any(all(t in n for t in tokens) for n in names):
+            return 60.0
+        if any(q in n for n in names):
+            return 50.0
+        if any(q in o for o in h["others"]):
+            return 45.0
+        if q in h["summary"]:
+            return 30.0
+        if q in h["body"]:
+            return 10.0
+        fuzz = max((similarity(q, n) for n in names + h["others"]), default=0.0)
+        return round(20.0 * fuzz, 2) if fuzz >= 0.35 else 0.0
+
+    def _ranked(self, q: str) -> list[tuple[float, Site]]:
+        nq = normalize_fa(q)
+        if not nq:
+            raise QueryError("q must not be empty")
+        tokens = nq.split(" ")
+        scored = [(self._score(s, nq, tokens), s) for s in self.sites]
+        return sorted(((sc, s) for sc, s in scored if sc > 0), key=lambda t: (-t[0], t[1].slug))
+
+    def search(self, q: str, locale: Locale = "fa", limit: int = 10) -> list[dict[str, Any]]:
+        if not 1 <= len(q) <= 100 or not 1 <= limit <= 50:
+            raise QueryError("q length 1..100 and limit 1..50")
+        out = []
+        for score, s in self._ranked(q)[:limit]:
+            snippet = (s.summary.get(locale) or s.summary.get("fa") or "")[:160]
+            out.append(_clean({"slug": s.slug, "kind": "heritage", "title": s.name[locale] or s.name["fa"], "snippet": snippet or None, "score": score}))
+        return out
+
+    # ---- lists -------------------------------------------------------------------
+    def list_heritage(self, *, locale: Locale = "fa", category: str | None = None, province: str | None = None, period: str | None = None,
+                      style: str | None = None, q: str | None = None, sort: str = "name", page: int = 1, page_size: int = 12) -> dict[str, Any]:
+        if category is not None and category not in CATEGORIES:
+            raise QueryError(f"category must be one of {', '.join(CATEGORIES)}")
+        if sort not in ("name", "year", "relevance"):
+            raise QueryError("sort must be name, year or relevance")
+        if q is not None and len(q) > 100:
+            raise QueryError("q too long")
+        items = self.sites
+        for key, val in (("province", province), ("period", period), ("style", style)):
+            if val:
+                items = [s for s in items if (t := getattr(s, key)) is not None and t.slug == val]
+        if category:
+            items = [s for s in items if s.category == category]
+        scores: dict[str, float] = {}
+        if q and q.strip():
+            ranked = self._ranked(q)
+            scores = {s.slug: sc for sc, s in ranked}
+            items = [s for s in items if s.slug in scores]
+        if sort == "relevance" and scores:
+            items = sorted(items, key=lambda s: (-scores[s.slug], s.slug))
+        elif sort == "year":
+            items = sorted(items, key=lambda s: (s.unesco_year is None, s.unesco_year or 0, s.slug))
+        else:
+            items = sorted(items, key=lambda s: (normalize_fa(s.name[locale] or s.name["fa"]), s.slug))
+        chunk, pagination = _page(items, page, page_size)
+        return {"items": [self.summary(s) for s in chunk], "pagination": pagination}
+
+    def get_heritage(self, slug: str) -> dict[str, Any]:
+        s = self._by_slug.get(slug)
+        if s is None:
+            raise NotFound(slug)
+        return self.detail(s)
+
+    def components(self, slug: str) -> list[dict[str, Any]]:
+        s = self._by_slug.get(slug)
+        if s is None:
+            raise NotFound(slug)
+        if not s.serial:
+            return []
+        # components are plain names in frontmatter for now: slug/order are derived, English falls back to the Persian text
+        return [{"slug": f"{s.slug}-{i}", "name": {"fa": c, "en": c}, "order": i, "verified": s.verified, "confidence": s.confidence}
+                for i, c in enumerate(s.components, start=1)]
+
+    def _taxa(self, key: str) -> list[dict[str, Any]]:
+        seen: dict[str, Taxon] = {}
+        for s in self.sites:
+            t = getattr(s, key)
+            if t is not None:
+                seen.setdefault(t.slug, t)
+        return [t.as_dict() for t in sorted(seen.values(), key=lambda t: (normalize_fa(t.fa), t.slug))]
+
+    def provinces(self) -> list[dict[str, Any]]:
+        return self._taxa("province")
+
+    def periods(self) -> list[dict[str, Any]]:
+        return self._taxa("period")
+
+    def styles(self) -> list[dict[str, Any]]:
+        return self._taxa("style")
+
+    def elements(self) -> list[dict[str, Any]]:
+        return []  # architectural elements have no content yet (content/architecture holds only the template)
+
+    # ---- map ---------------------------------------------------------------------
+    def map_sites(self, locale: Locale = "fa") -> dict[str, Any]:
+        feats = [{"type": "Feature", "geometry": {"type": "Point", "coordinates": [s.point[0], s.point[1]]},
+                  "properties": {"slug": s.slug, "name": s.name[locale] or s.name["fa"], "category": s.category}}
+                 for s in self.sites if s.point]
+        return {"type": "FeatureCollection", "features": feats}
+
+    def nearby(self, lng: float, lat: float, radius_km: float = 100, limit: int = 5, locale: Locale = "fa") -> list[dict[str, Any]]:
+        if not (-180 <= lng <= 180 and -90 <= lat <= 90 and 1 <= radius_km <= 1000 and 1 <= limit <= 20):
+            raise QueryError("lng/lat/radius_km/limit out of range")
+        found = sorted(((haversine_km(lng, lat, s.point[0], s.point[1]), s) for s in self.sites if s.point), key=lambda t: (t[0], t[1].slug))
+        return [{**self.summary(s), "distance_km": round(d, 1)} for d, s in found if d <= radius_km][:limit]
+
+    def health(self) -> dict[str, str]:
+        return {"status": "ok", "version": __version__}

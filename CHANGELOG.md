@@ -1,0 +1,164 @@
+# Changelog
+
+## Unreleased - Source citations, editorial components, security-header hardening (unverified build; nothing installed/built/browser-run)
+- **Sources now appear on work pages.** `SourcesList` existed but only architecture/journal pages used it, so a published work never showed its sources. The work page renders it after the text; each entry has `id="src-<n>"` and `:target` is highlighted.
+- **`<Cite n={k} />`** (`@persiana/ui`): inline `[k]` marker linking to `#src-k`; localized digit and accessible name through the MDX components map (`Work.citeLabel`, fa/en). A bad `n` throws. The content loader reports a `<Cite>` with no matching frontmatter source as a content **error** (`lib/content/cites.ts`, `tests/cites.test.ts`). Works in `.mdx` only: drafts (`.draft.md`) are plain markdown.
+- **`PullQuote`, `Accordion`/`AccordionItem`** (native `<details>`, no JS, tokens only) in `@persiana/ui`, also available in `.mdx`; stories + tests (`tests/editorial.test.tsx`).
+- **Draft badge** in the work header next to the title (the page already had the draft note and the "unverified" row).
+- **Security headers (ADR-0017):** `scripts/lib/headers.mjs` single source; HSTS, COOP, CORP, X-Permitted-Cross-Domain-Policies, wider Permissions-Policy; CSP lines brought back in line with `scripts/lib/csp.mjs`; nginx fixed so HTML pages actually get the headers (shared snippet included in every location); `npm run headers:audit` + `headers:test`, wired into CI and `selftest:tools`. CSP is still Report-Only; no HSTS preload.
+- **Backend + database (phase 8 start, ADR-0018), `apps/api`:** framework-free query core (`content`, `queries`, `textfa`, `geo`) that reads published+verified works from `content/` and returns exactly the shapes of `api/openapi.yaml`; thin FastAPI layer (`app.py`, contract-first, ETag, `{code,message}` errors); PostgreSQL/PostGIS `db/schema.sql` from `docs/data-model.md`; Alembic migration `0001`; seed (`persiana_api.seed`: deterministic UUIDv5 rows, parity check, upsert+delete sync); Dockerfile; `.github/workflows/api.yml` (tests, PostGIS migration up/down/up, schemathesis advisory). 69 tests: 56 run here (contract-validated, mutation-checked), 13 skipped because FastAPI/PostgreSQL were unavailable. With today's content (0 published of 10) every list is empty by design. `npm run api:test`, `npm run api:seed:dry`.
+- Checked here: new components rendered with React 19 SSR (13 checks), header audit + 12 unit tests (also mutation-style: each weakness is detected), ds-audit, static-check, syntax of every changed TS/TSX file. **Not checked:** `tsc`, ESLint, Vitest, `next build`, Storybook, a browser.
+
+## 0.17.0 - Measurable progress, content work orders, next-steps list (unverified build; nothing installed/built/browser-run)
+- **`npm run progress`** (`scripts/progress.py`, `docs/progress-model.json`): written vs verified per phase, per track and overall; the content line is computed from `facts.md`, `media.yaml`, the licence register and the body files. Self-test is a `phase7:check` gate.
+- **`npm run content:brief`** (`scripts/content-brief.py`): `docs/content-work/<slug>.md` for persepolis, persian-garden, takht-e-soleyman (or `--all`): UNESCO identity check, every claim with the kind of source it needs, image licence status, promote steps. Never edits content, never invents a source.
+- `docs/phase-7/NEXT-STEPS.fa.md`: the six remaining front-end steps (run, fix, audits, content, design, release) with who/command/expected output.
+- Roadmap v6.5 (`docs/roadmap/PERSIANA-Final-Roadmap-v6.5-Phase7-tooling.txt`): sections 31-32 record phases 4-7 (the roadmap had stopped at phase 3) and the measured-progress tooling.
+- Not done because it cannot be done here: the real install/build/test run, Figma, content sourcing, licences, domain/host.
+
+## 0.16.0 - One-command verification (7.0-7.3) and measured case study (7.6) (unverified build; nothing installed/built/browser-run)
+- **`npm run phase7:run`** (`scripts/phase7-run.mjs`): ordered chain doctor -> install/ci -> tokens/contrast/fixtures/contract -> lint -> typecheck -> unit + coverage ratchet -> build -> smoke/ds/net audit -> links/hreflang/sitemap -> perf -> CSP -> SBOM -> npm audit -> Storybook -> Playwright + axe -> Lighthouse CI -> review shots -> case-study fill -> `phase7:check`. Continues after failures by default; `--stop`, `--quick`, `--browsers` (Firefox/WebKit/Pixel 7/iPhone 14), `--docker` (visual baselines), `--only=`, `--dry-run`. Writes `docs/phase-7/phase7-run-report.md` and `phase7-return-pack.zip` (one file to send back). Tested offline: dry-run plan, `--only=gates,casestudy` end to end (report, steps.json, zip).
+- **`npm run case-study:fill`** (`scripts/case-study-fill.mjs`): fills the case-study Results table from real outputs only (Lighthouse worst run, perf report, coverage summary, e2e status); `--check` fails while any `[MEASURE]` remains. Self-test `scripts/test-case-study-fill.mjs` (found and fixed a rounding bug: CLS 0.04 printed as 0).
+- **`phase7:check`** now also gates: Lighthouse thresholds per run (verified to fail on planted bad data), coverage baseline, Storybook build, case study complete; plus the self-test and plan of the new tools.
+- `docs/phase-7/STEP-7.0-RUNBOOK.fa.md` rewritten around the single command; `docs/phase-7/README.md` lists what was added and what code cannot do (Figma, sourced content, staging testers).
+- Not done because it cannot be done here (no network, no Figma, no sources): the real install/build/test/Lighthouse/axe run, 7.4, 7.11, any content for 7.7-7.10 (nothing was invented). Offline gates: `static:check` 0 problems, `ds:audit` 0, selftests pass.
+
+## 0.15.0 - Phase 7 tooling and front-end completion (unverified build; nothing installed/built/browser-run)
+- **7.7 Journal:** index lists listable articles (cards); article page template `apps/web/templates/journal-article-page.tsx` (contents, reading progress, print, sources, related works, JSON-LD); `npm run journal:status|enable|disable` installs the route only when a published + verified + sourced article exists (empty `generateStaticParams` under export stays untested); CI runs `journal:status`; `content/journal/_template`.
+- **7.8 Architecture element descriptions:** `architecture-model.ts` (Zod + publish policy), `architecture-content.ts` loader (`content/architecture/<key>/<locale>.mdx`), element page renders a verified description + visible **Sources list**, indexable per language only then; `content/architecture/_template`. No description was written (no source exists).
+- **`SourcesList` component** + `Sources` messages (fa/en) used by element and journal pages.
+- **7.12 Map clustering:** `lib/cluster.ts` (pure, deterministic) wired into `ExploreMap`; inactive below 24 pins (today 10 -> map unchanged); focusable cluster bubble with count; ADR-0016.
+- **7.2 Audits:** `scripts/links-audit.mjs` (internal links/anchors, canonical, hreflang reciprocity, h1, html lang/dir, sitemap vs noindex) with self-test (9 planted errors found); Playwright `E2E_BROWSERS=all` adds Firefox, WebKit, Pixel 7, iPhone 14 (`npm run e2e:browsers`); Lighthouse (main) now covers every indexable route x fa/en + 3 works.
+- **7.3 Security:** `scripts/sbom.mjs` (CycloneDX 1.5 from package-lock.json) + self-test + CI artifact; `npm run csp:enforce`.
+- **7.5/7.6 Release:** workflow `deploy-production.yml` (tag v*: content gate, indexing ON, export audits, CSP enforce, refuses X-Robots-Tag, SBOM, Cloudflare Pages, production environment approval) and `deploy-storybook.yml`; `docs/phase-7/DEPLOY-RUNBOOK.md`; draft `docs/case-study/FRONTEND-CASE-STUDY.md` (measured numbers are placeholders).
+- **`npm run phase7:check`:** one PASS/FAIL/SKIP table for all release gates (offline-safe, never a fake PASS); `npm run selftest:tools`.
+- **Docs:** `docs/phase-7/` (README with 7.0-7.12 status, STEP-7.0 runbook (fa), JOURNAL, ARCHITECTURE-ELEMENTS, TIMELINE-VIDEO-DATA, EN-TRANSLATION-GUIDE, BROWSER-MATRIX, FIGMA-COMPARE, DEPLOY-RUNBOOK, OWNER-DECISIONS (fa)).
+- Tests added: `architecture-model`, `cluster` (vitest). Offline gates after this change: `static:check` 0 problems, `ds:audit` 0, `net:audit` clean, `csp:test` 8/8, tool self-tests pass. **Not run (no network):** install, tsc, lint, vitest, build, Playwright, axe, Lighthouse, Docker. Not possible here: 7.0 (needs owner machine), 7.4 (needs Figma file), domain/HTTPS, user test, content verification, licences.
+
+## 0.14.0 - Front-end completion pass: section numbers, element pages, timeline, video, journal pipeline (unverified build)
+- **Section numbers wired into article headings:** `rehypeSectionNumbers` (runs after rehype-slug, ids/ToC unchanged) prefixes each `h2` of a work with the Phase 4 `SectionNumber` markup; only the first carries `data-sig` (page budget <= 3). `SectionNumber` gained `counted`.
+- **Architecture element pages** `/architecture/<element>/` (5 elements, both locales, noindex until a sourced `description` exists). Shows works whose own text uses the term (derived cross-reference, labelled unverified). Index now links to each element.
+- **Per-work timeline** (`meta.yaml: timeline:`) and **self-hosted video** (`media.yaml: videos:`) rendered on the work page through `Timeline` / `VideoFacade`. A timeline event shows only if `verified: true` + `source` + a title in that language; videos only if `approved`. `sync-assets` copies approved video/poster/caption files; `validate-content.py` checks them. Nothing renders today because no such data exists (nothing was invented).
+- **Journal pipeline:** schema + loader + listing policy (published, verified, >= 1 source) with tests; the route file is documented in `docs/phase-6/JOURNAL-ROUTE.md` and intentionally not switched on (empty `generateStaticParams` under `output: export` is untested).
+- Tests: `section-numbers`, `architecture`, `timeline-video`, `journal` (vitest), `e2e/phase7.spec.ts`, SectionNumber `counted` (ui). `static:check` now reads up to 4000 chars of a component for props (VideoFacade false positive).
+- Offline gates after this change: `static:check` 0 problems (97 files), `ds:audit` 0, `net:audit` clean, `csp:test` 8/8. Not run (no network here): install, tsc, lint, vitest, build, Playwright.
+
+## 0.13.0 - Phase 6b: search and reading UX (unverified build)
+- Global search: header button and "/" key open a dialog over the static index (keyboard navigation, focus restore, "no results"/error states; heritage works only until other kinds have pages).
+- Work page: scroll-spy table of contents + collapsible contents block on phones (the old ToC was desktop-only), reading-progress bar, copy-link and print, print stylesheet (system colours only).
+- Tests: `search-ui.test.ts`, `e2e/ux.spec.ts` (search incl. axe, ToC spy, phone contents, progress, copy link, print). Stories for Timeline/VideoFacade.
+- `docs/FRONTEND-ROADMAP.md`: single status table for components, pages, UX features and gates.
+
+## 0.12.0 - Phase 6 (media and interaction) + content/release tooling (unverified build)
+- **Fix (build blocker):** `Dialog`, `Lightbox`, `Tabs`, `Tooltip` in `@persiana/ui` use hooks but lacked `'use client'`; Server Components import the barrel, so `next build` would fail. `static:check` now guards every file.
+- UI: `Timeline`, `VideoFacade` (click-to-load, self-hosted only, visible credit and caption notice); web: `Reveal`/arch reveal and `PageTransition` (motion only with no-preference, never on first paint, nothing hidden without JS), related works scoring, inscription-year timeline on Architecture.
+- CSP: `scripts/csp.mjs` (audit/write, report-only or enforce, optional per-page hashes), `scripts/lib/csp.mjs`, `npm run csp:test`; ADR-0015.
+- Content workflow: `content:queue` (readiness per work, writes `docs/phase-5/CONTENT-QUEUE.md`), `content:mvp` (exit 1 until >= 3 works READY), `content:promote <slug>` (fa.draft.md -> fa.mdx only when every claim has a source; never marks anything verified).
+- Tests: `related.test.ts`, `phase6.test.tsx` (ui), `e2e/phase6.spec.ts` (CLS <= 0.1 on every page, reduced motion, no-JS, console errors).
+- Docs: `docs/phase-6/` (README, second user-test protocol), `docs/release/RELEASE-CHECKLIST.md` (v1.0.0), `docs/phase-5/CLOSEOUT.md` (empty template).
+
+## 0.11.1 - Phase 5 verification kit (5.15 / 5.16)
+- `npm run verify:phase5` (one command: static, DS audit, network audit, doctor, tokens, lint, typecheck, unit, coverage, build, smoke, export net audit, perf, e2e+axe -> `docs/phase-5/verify-report.md`); `--quick`, `--only=`, `--keep-going`.
+- `npm run static:check`: offline cross-check of imports/exports, message keys, CSS class names and UI props for code that has not been compiled (77 files, 0 problems; self-tested with planted errors).
+- `npm run review:shots`: screenshots of every page x 6 widths x fa/en + `layout-report.json`/`PROBLEMS.md` (overflow, nav wrapping, broken images, console errors).
+- Header: below 1200 px the menu button stays (6 links + favourites + language do not fit at 1024).
+- `docs/phase-5/VERIFY.md` (run guide, visual checklist, expected first-run failures, close-out criteria). CI also runs `static-check`.
+
+## 0.11.0 - Phase 5 pages (unverified build)
+- Pages: gallery, favourites, architecture, journal (index), about, contact (mailto), privacy; error/loading/not-found per route group; home extended; works list with province/period/type/sort/pagination in the URL.
+- Favourites (localStorage `persiana:favorites:v1`, cross-tab sync, SSR-safe), Lightbox gallery with always-visible credit, `sitemap.xml`/`robots.txt` (closed until release), `pageMetadata` (canonical, hreflang, OG), translation-pending pages stay noindex.
+- **Fix:** client components `WorksBrowser`/`ExploreMap` lacked their message namespaces (`LocaleShell` sent only Nav+Common).
+- Tooling: `ds:audit`, `net:audit`, `phase5:check`; smoke now reads `lib/routes.json` and checks robots/sitemap; e2e `phase5.spec.ts` (6-width matrix, touch targets, favourites, filters, lightbox, no outbound network); axe covers every route.
+- ADR-0014; `docs/phase-5/README.md`. Nothing here was installed, type-checked, built or browser-tested (no network): see that README.
+
+## 0.10.0 - Phase 4 design system in code, first-run tooling (unreleased)
+- `@persiana/ui` 0.2.0: Button, Card, Input/Textarea/Select, Tabs, Dialog, Lightbox, Tooltip, Pagination, Skeleton; signature elements PersianPattern (parametric), OrnamentalDivider, FriezeStrip, RosetteLoader, SectionNumber; typed geometry port; `components.css` (tokens only).
+- Stories for all of them (Theme x Direction), unit + axe tests (not yet run with Vitest: no network when written).
+- `npm run doctor` (preflight), `npm run smoke` (audit of the static export; also in CI), `npm run cf:setup` (Cloudflare Pages preview secrets/variables via gh), `first-run:docker`.
+- `npm run first-run` / `first-run:b` (writes `docs/phase-3/first-run-report.md`), `docs/phase-3/FIRST-RUN.md` (steps A and B, Cloudflare Pages setup), `docs/phase-4/README.md`.
+
+## 0.4.0 - Roadmap v6, pilot = ten supplied works (2026-11-02)
+- Decision D1 closed (ADR-0007). `docs/roadmap/PERSIANA-Final-Roadmap-v6-Pilot10.txt` replaces v5: new pilot list, content batches B-E re-cut (20 remaining works; Iran now 30 per UNESCO states-party page, Alamut 2026), updated phase-0 items, new section 26.
+- Added `content/heritage/_pilot.yaml`, `facts.md` skeletons (84 claims) and tailored `media.yaml` for all ten works.
+- Added `scripts/media-intake.py` (photo intake and licence audit) and `scripts/pilot-status.py`.
+- PRD, STATUS, CONTENT, sitemap and review updated; package.json 0.4.0.
+
+## 0.3.0 - Roadmap v5, frontend-first (2026-11-02)
+- New `docs/roadmap/PERSIANA-Final-Roadmap-v5-FrontendFirst.txt`: section 9 rewritten (front end first, release v1.0.0 at end of phase 7; backend moved to phase 8, full DevOps to phase 9), new section 25 (changes and status).
+- ADR-0006 (frontend-first sequencing), `docs/STATUS.md`.
+
+## 0.2.0 - Phase 2 foundations (2026-11-02)
+- Added 2.1 art direction: 3 identity keywords, 28-reference mood board (md + html).
+- Added 2.2 brand: ivan-and-star symbol, constructed wordmark, 5 lockups x 3 colour versions, favicon/app-icon set, brand guidelines and sheet.
+- Added 2.3 tokens: single JSON source, CSS/Tailwind/TS/DTCG/Tokens Studio/Figma outputs, contrast gate (100 checks).
+- Added 2.4 SVG library: 5 patterns, 5 friezes (tile + strip), 5 rosettes, 5 dividers, 4 frames (clip + outline), sprite, manifest, verification.
+- Added 2.5 components: specification for 8 base components with all states, rendered state sheet in 4 panels (2 themes x LTR/RTL).
+- ADR-0004 (token pipeline), ADR-0005 (SVG ornaments). PRD and ARCHITECTURE updated.
+
+## 0.1.0 - Phase 1 pack
+PRD, architecture, DevOps, content, sitemap, data model, API contract, content schema, ADR-0001..0003.
+
+## 0.4.1 - Bisotun photos (2026-11-03)
+- 7 Bisotun photos ingested via media-intake.py (hero, overview, 2 portrait, 2 detail, 1 context); all `needs-review` (no source/author/licence; all below 800px short side; hero 1050w; two carry karnaval.ir watermark; one has a text overlay; one looks like a non-photographic render).
+- Four Taq-e Bostan photos kept separately in content/media-extra/taq-e-bostan/ (not Bisotun).
+
+## 0.4.2 - Takht-e Soleyman photos (2026-11-03)
+- 8 photos ingested (hero, 2 detail, context, 4 overview); all needs-review: no source/author/licence, all below 800px short side, hero 740w, several with site logos/watermarks or text overlay. No portrait crop yet.
+
+## 0.4.3 - Naqsh-e Jahan photos (2026-11-03)
+- 8 photos ingested (hero, context, 2 detail, 3 overview, 1 portrait); all needs-review: no source/author/licence; hero is 1400w with respina24 watermark; most below 800px short side.
+
+## 0.4.4 - Naqsh-e Jahan images set to approved by owner override (2026-11-03)
+- All 8 images marked approved in media.yaml and audit CSV, copied to content/heritage/naqsh-e-jahan/images/. Source/author/licence remain blank and the override is recorded in notes.
+
+## 0.4.5 - Armenian ensembles photos (2026-11-03)
+- 6 photos ingested (hero, 2 portrait, component-2, interior, context), all needs-review. Components 1 (St. Thaddeus) and 2 (St. Stepanos) have images; component 3 (Zorzor) none. Vank (Isfahan) and an unidentified brick church are context only. One Khor Virap (Armenia) photo kept in content/media-extra/khor-virap-armenia/.
+
+## 0.4.6 - Shushtar photos (2026-11-03)
+- 4 photos ingested (hero, overview, portrait, detail), all needs-review: no source/author/licence; one watermarked; 3 of 4 under 800px short side.
+
+## 0.4.7 - Persian Garden photos (2026-11-03)
+- 19 photos ingested (hero, portrait, detail, overview; component-3 Fin x3, component-4 Eram x2, component-5 Shahzadeh x6, component-6 Dolat Abad x2; 2 context). One exact duplicate (Shahzadeh) received and skipped. All needs-review. Components 1, 2, 7, 8, 9 have no photos. Two pavilion photos appear to be Qazvin's Chehel Sotoun, not one of the nine; kept as context.
+
+## 0.4.8 - Hyrcanian Forests photos (2026-11-03)
+- 7 photos ingested (hero, 2 overview, detail, 3 context); one exact duplicate skipped. All needs-review; none identify the specific component/location; no portrait crop. All 10 pilot works now have at least photos received.
+
+## 0.4.9 - Pasargadae photos (2026-11-03)
+- 7 photos of the Tomb of Cyrus ingested (hero, overview, 2 portrait, 3 context); all needs-review. No photos yet of Tall-e Takht, the Gate/Audience/Private palaces or the royal garden; no architectural-detail image.
+
+## 0.9.0 — Phase 3 completed as far as offline work allows
+- 3.5 `@persiana/api-client` (Zod, timeout/retry, ApiError) + MSW mocks (incl. API-down) + data-source adapter with degraded-mode fallback; OpenAPI contract checker (`scripts/check-api-contract.py`, fixtures from content, self-tests).
+- 3.6 `@persiana/search` (Persian-aware, dependency-free, 9 tests), build-time docs + `WorksBrowser` (search, category chips, ?q=), static GeoJSON.
+- 3.7 Storybook 9 config (themes × RTL/LTR, a11y addon errors fail), stories, RTL + axe component tests.
+- 3.8 Playwright: navigation/search/work/map/a11y specs, visual specs (Docker-only), pinned image + runner script.
+- 3.9 CI: quality/build/e2e/lighthouse, coverage thresholds + ratchet, security (audit, gitleaks, dependency review), dependabot. 3.10 preview + staging deploy workflows (Cloudflare Pages, noindex).
+- 3.11 sharp image pipeline (AVIF/WebP/JPEG, blur), `<ResponsiveImage>`, JSON-LD (no geo until verified), OG images, perf budget script + budget file. ADR-0012, ADR-0013, docs/ci.md.
+- Not verified offline: everything that needs the installed npm packages (see docs/phase-3/README.md).
+
+## 0.8.0 — Phase 3 foundation (monorepo, tokens+fonts wiring, next-intl, content layer)
+- Monorepo (npm workspaces): `apps/web` (Next.js 16, App Router, TS strict, Tailwind 3 + token preset, next-intl 4, static export), `packages/ui` (primitives + ui.css generated from the Phase 2 comps), `packages/shared-utils` (normalizeFa, digits, locale, cn; 12/12 tests pass), `packages/design-tokens`, `packages/fonts`.
+- Tokens + fonts: `tokens.css` and `ui.css` imported in both root layouts; `<html lang dir data-theme>` server-rendered per page via route groups (ADR-0010); Amiri/Lateef from `/fonts/fonts.css`.
+- i18n: `/fa` (RTL, default) and `/en` (LTR), `localePrefix: always`, no middleware; messages fa/en with parity test; language switch; hreflang alternates; all pages noindex until the release gate.
+- Content layer (ADR-0011): Zod schemas (draft-tolerant, publish-strict), loader for `_pilot/meta/media/_geo` + `fa.mdx|fa.draft.md`, markdown/MDX rendering, TOC, GeoJSON, image credit rules; `scripts/validate-content.py` (+ shared fixtures, 12/12) validates all 10 works with 0 errors; `content:release` gate.
+- Pages: home, works list, work detail (10 works), explore (SVG map + list), static 404.html.
+- Fixed a Phase 2 defect found by the new map test: the schematic Iran outline was clipped at the south (viewBox 800x520). New projection/viewBox 660x580 in comps, prototype and app.
+- NOT verified offline: `next build`, ESLint, web/ui Vitest, rendering of the React pages (no network, dependencies not installed). See docs/phase-3/README.md.
+
+## 0.7.0 — Phase 2 development (2.1–2.11 as far as code can go)
+- 2.1/2.2 extended: composition rules, photography/motion/iconography, anti-cliché list, logo usage, OG images (fa/en); `docs/design/SIGNOFF.md`.
+- 2.5 extended: page-level components + `components-extended.html` (both themes, fa/en). Fixed a hard-coded colour in the lightbox placeholder (caught by the new gate).
+- 2.6 Figma build guide (the .fig itself is the owner's step).
+- 2.7 wireframes (9 pages, mobile + desktop). 2.8 high-fidelity comps: 9 pages x fa/en, fixed theme per page, screens at 390/1440.
+- 2.9 interactive prototype (hero, arch reveal, lightbox, map, reduced motion; tested).
+- 2.10 user-test kit. 2.11 automated Design Review Gate (18 pages x 14 checks, 0 failures) + owner checklist.
+- Open: Figma file, real user test, owner judgement items in the gate report, licensed photos, verified texts.
+
+## 0.6.0 — Phase 0 completion (Persian fonts, tooling, register)
+- Persian fonts: Amiri (display+reading) and Lateef (UI): `packages/fonts`, `apps/web/public/fonts`, ADR-0008, tokens 1.1.0 (`--font-ui`), Persian lockup rebuilt with embedded Amiri Bold subset, pairing test page.
+- `scripts/check-env.mjs` (tool/network reachability), `scripts/license-register.py` (image licence register: export/apply/report/gate), `scripts/phase0-check.py` (exit check).
+- ADR-0009 static host (proposed: Cloudflare Pages + Nginx fallback), `deploy/` templates, README, PREREQUISITES, repo files (.nvmrc, .editorconfig, .gitattributes, CI, CONTRIBUTING, NOTICE), F1/F2 handoff and provisional MDX template.
+- Fixed: photo count is 81 (not 74).
+- Open (owner): F1/F2, photo licences (0 verified, ~22 need replacement), run env:check, confirm host/domain, brotli for .woff2.
+
+## 0.5.0 - All photos approved by owner override (2026-11-03)
+- All 81 images of all ten works set to `approved` in media.yaml and the audit CSV, copied to content/heritage/{slug}/images/. Phase-0 Persepolis (10) and Chogha Zanbil (5) images registered in media.yaml. Source/author/licence stay blank; override recorded in each note. Taq-e Bostan and Khor Virap photos remain outside the pilot works.

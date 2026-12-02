@@ -1,0 +1,10 @@
+# ADR-0012: Data-source adapter, typed API client, MSW, and static search
+Status: accepted · Date: 2026-11-04 · Phase 3 (roadmap 3.5–3.6)
+## Decision
+- UI code depends only on `DataSource` (`apps/web/src/lib/data/source.ts`): `static` (default; `NEXT_PUBLIC_USE_API=false`), `api` (typed client), `fallback` (API first; network/5xx/timeout → static; 4xx are real answers and never masked). The degraded state is shown to the user ("offline index").
+- `@persiana/api-client`: Zod response schemas + `createApiClient` (timeout, one retry on GET network/5xx, `ApiError.unavailable`). The contract is `api/openapi.yaml`; `scripts/check-api-contract.py` validates every fixture against it (JSON-Schema subset, with a self-test that proves it rejects broken documents) and checks client `@operationId` tags. Zod and the Python checker read the same fixtures (`api/fixtures`, built from `content/`).
+- MSW (`@persiana/api-client/mocks`): handlers for health, heritage list/detail, map sites, nearby, search + a "down" handler set (503) for degraded-mode tests. Node server for Vitest; browser worker for dev (`NEXT_PUBLIC_API_MOCKING=enabled`, after `npx msw init`).
+- Static search: `@persiana/search` is dependency-free (9 tests): `normalizeFa` at build (`scripts/build-search-docs.ts` → `public/data/search.<locale>.json`) and at query time; ranking exact > prefix > word-prefix > substring, AND over terms, field weights (title 10, aliases 8, province/period 3, summary 1), trigram (Dice) typo tolerance only when nothing matched. MiniSearch/Fuse were considered; for ≤ ~100 documents a 100-line implementation is smaller, offline-testable and fully controllable for Persian. Re-evaluate beyond ~1,000 documents.
+- Static GeoJSON `public/data/works.<locale>.geojson` (approximate positions flagged) serves the map fallback and the adapter.
+## Consequences
++ v1 needs no backend; Phase 8 switches one flag. − Fixtures use the UNVERIFIED unesco_id candidates (marked verified:false) because the API schema requires an integer.

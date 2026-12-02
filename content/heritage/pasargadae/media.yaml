@@ -1,0 +1,216 @@
+work_slug: pasargadae
+note: تصاویر پس از ارسال با scripts/media-intake.py وارد می‌شوند. status فقط approved | needs-review |
+  rejected.
+file_naming: '{slug}__{role}__{nn}.jpg  (role: hero|portrait|overview|detail|interior|context|component-<n>)'
+required_minimum: 5
+target: 8
+required_roles:
+- hero-landscape-2400w
+- portrait-crop
+- overview-or-aerial
+- architectural-detail
+shot_list_suggested:
+- آرامگاه کوروش (نمای کلی و سکو)
+- تل تخت
+- کاخ دروازه
+- باغ سلطنتی/نقشه باغ
+- نمای دشت
+images:
+- file_name: pasargadae__context__01.jpg
+  source_url: ''
+  author: ''
+  license: ''
+  license_version: ''
+  attribution_text: ''
+  width: 399
+  height: 501
+  role: context
+  sha256: 876d6328c1dbe365c9af283dd06966be22569c71bdafd3bff00fcfc3124f720d
+  accessed_at: '2026-11-03'
+  status: approved
+  notes: 'منبع و عکاس نامشخص؛ ضلع کوتاه 399; license missing/not allowed; author missing; source_url missing;
+    shorter side <800px; OWNER OVERRIDE 2026-11-03: approved for use by owner decision; source/author/licence
+    not verified (resolve before public release)'
+  alt_fa: آرامگاه کوروش در شب با کهکشان راه شیری
+  alt_en: The Tomb of Cyrus at night under the Milky Way
+- file_name: pasargadae__context__02.jpg
+  source_url: ''
+  author: ''
+  license: ''
+  license_version: ''
+  attribution_text: ''
+  width: 515
+  height: 596
+  role: context
+  sha256: 5ad627cc45a7fe04c7990bf72e3031d0ea2e97e0ff9208d1c048d634625e3a46
+  accessed_at: '2026-11-03'
+  status: approved
+  notes: 'واترمارک سایت روی تصویر؛ مجاز نیست مگر با اجازه کتبی؛ ظاهراً ویرایش‌شده; license missing/not
+    allowed; author missing; source_url missing; shorter side <800px; OWNER OVERRIDE 2026-11-03: approved
+    for use by owner decision; source/author/licence not verified (resolve before public release)'
+  alt_fa: آرامگاه کوروش زیر ابرهای تیره
+  alt_en: The Tomb of Cyrus under dark clouds
+- file_name: pasargadae__context__03.jpg
+  source_url: ''
+  author: ''
+  license: ''
+  license_version: ''
+  attribution_text: ''
+  width: 547
+  height: 365
+  role: context
+  sha256: af7fdd9fe423776e06153ab86b6b2f8442c0733c41f95b6dce0d0fa1091192f6
+  accessed_at: '2026-11-03'
+  status: approved
+  notes: 'واترمارک سایت روی تصویر؛ مجاز نیست مگر با اجازه کتبی; license missing/not allowed; author missing;
+    source_url missing; shorter side <800px; OWNER OVERRIDE 2026-11-03: approved for use by owner decision;
+    source/author/licence not verified (resolve before public release)'
+  alt_fa: آرامگاه کوروش با آسمان صاف و چمنزار
+  alt_en: The Tomb of Cyrus under a clear sky with grass in front
+- file_name: pasargadae__hero__01.jpg
+  source_url: ''
+  author: ''
+  license: ''
+  license_version: ''
+  attribution_text: ''
+  width: 800
+  height: 573
+  role: context
+  sha256: 69bc077e7cc553d58af3047ee6d22fea9171c599f444a38b506ab4fcb85149e3
+  accessed_at: '2026-11-03'
+  status: approved
+  notes: 'منبع و عکاس نامشخص؛ عرض 800 (لازم 2400); license missing/not allowed; author missing; source_url
+    missing; hero width 800<2400 (low-res); shorter side <800px; OWNER OVERRIDE 2026-11-03: approved for
+    use by owner decision; source/author/licence not verified (resolve before public release)'
+  alt_fa: آرامگاه کوروش بزرگ در پاسارگاد با پایه پلکانی زیر آسمان طوفانی
+  alt_en: The Tomb of Cyrus the Great at Pasargadae on its stepped base under a stormy sky
+- file_name: pasargadae__overview__01.jpg
+  source_url: ''
+  author: ''
+  license: ''
+  license_version: ''
+  attribution_text: ''
+  width: 387
+  height: 516
+  role: overview
+  sha256: 57ecb6c4a90db6d0d672ed31a5875769a520483d6592a4bc4bd33ab9cacd00f6
+  accessed_at: '2026-11-03'
+  status: approved
+  notes: 'منبع و عکاس نامشخص؛ ضلع کوتاه 387; license missing/not allowed; author missing; source_url missing;
+    shorter side <800px; OWNER OVERRIDE 2026-11-03: approved for use by owner decision; source/author/licence
+    not verified (resolve before public release)'
+  alt_fa: 'نمای از بالا: آرامگاه کوروش، محوطه و دشت مرغاب'
+  alt_en: 'View from above: the Tomb of Cyrus, its enclosure and the Morghab plain'
+- file_name: pasargadae__portrait__01.jpg
+  source_url: ''
+  author: ''
+  license: ''
+  license_version: ''
+  attribution_text: ''
+  width: 465
+  height: 659
+  role: portrait
+  sha256: dce22f3f2add1e4e07932fb47eaef6ce86b8432edf07f8aabfb1eb68c0165632
+  accessed_at: '2026-11-03'
+  status: approved
+  notes: 'منبع و عکاس نامشخص؛ ضلع کوتاه 465; license missing/not allowed; author missing; source_url missing;
+    shorter side <800px; OWNER OVERRIDE 2026-11-03: approved for use by owner decision; source/author/licence
+    not verified (resolve before public release)'
+  alt_fa: آرامگاه کوروش هنگام غروب با آسمان بنفش
+  alt_en: The Tomb of Cyrus at dusk under a violet sky
+- file_name: pasargadae__portrait__02.jpg
+  source_url: ''
+  author: ''
+  license: ''
+  license_version: ''
+  attribution_text: ''
+  width: 399
+  height: 501
+  role: portrait
+  sha256: d9e53b893a4bdd255fcd1d38e4bd8ffde40a9885818760e9a7880b94bed3e48b
+  accessed_at: '2026-11-03'
+  status: approved
+  notes: 'منبع و عکاس نامشخص؛ ضلع کوتاه 399; license missing/not allowed; author missing; source_url missing;
+    shorter side <800px; OWNER OVERRIDE 2026-11-03: approved for use by owner decision; source/author/licence
+    not verified (resolve before public release)'
+  alt_fa: آرامگاه کوروش با نزدیک‌نمایی از پایه و اتاقک، آسمان ابری
+  alt_en: The Tomb of Cyrus, close view of the base and chamber, cloudy sky
+
+- file_name: pasargadae__hero__02-night.jpg
+  source_url: ''
+  author: ''
+  license: ''
+  license_version: ''
+  attribution_text: ''
+  width: 1400
+  height: 1824
+  role: hero
+  sha256: 97719c8563d1bf75d6fbfb9d7dc3bdd54e2f4b06e66c6f62579208af59686497
+  accessed_at: '2026-11-27'
+  status: approved
+  notes: 'owner-supplied photograph 2026-11-27; approved by owner decision; source/author/licence not verified (resolve before public release)'
+  alt_fa: 'آرامگاه کوروش در شب و زیر آسمان پرستاره'
+  alt_en: 'The Tomb of Cyrus at night under a starry sky'
+- file_name: pasargadae__hero-secondary__01-cloudy.jpg
+  source_url: ''
+  author: ''
+  license: ''
+  license_version: ''
+  attribution_text: ''
+  width: 1400
+  height: 1758
+  role: hero-secondary
+  sha256: f10055f9cd773dc4ad473c8bf8f03ba391d02bee154e28f085eaae6d962ad7e0
+  accessed_at: '2026-11-27'
+  status: approved
+  notes: 'owner-supplied photograph 2026-11-27; approved by owner decision; source/author/licence not verified (resolve before public release)'
+  alt_fa: 'آرامگاه کوروش زیر آسمان ابری'
+  alt_en: 'The Tomb of Cyrus under a cloudy sky'
+
+- file_name: pasargadae__hero__03-cyrus-milky-way.jpg
+  source_url: ""
+  author: ""
+  license: ""
+  license_version: ""
+  attribution_text: ""
+  width: 1080
+  height: 1364
+  role: hero
+  sha256: f66cae48ab06fbf8517bd69c9dd8415410a6e342ad87330bee21b42d2405f905
+  accessed_at: 2026-12-02
+  status: approved
+  notes: owner-supplied photograph 2026-12-02; approved by owner decision; source/author/licence not verified (resolve before public release)
+  alt_fa: آرامگاه کوروش بزرگ زیر آسمان پرستاره و راه شیری
+  alt_en: The tomb of Cyrus the Great beneath a starry sky and the Milky Way
+
+- file_name: pasargadae__detail__03-cyrus-dusk.jpg
+  source_url: ""
+  author: ""
+  license: ""
+  license_version: ""
+  attribution_text: ""
+  width: 485
+  height: 632
+  role: detail
+  sha256: 1513a7bbac3c980dc7438e885d38f46fc9e1cdb170c75d160a86be9f06b78ec0
+  accessed_at: 2026-12-02
+  status: approved
+  notes: owner-supplied photograph 2026-12-02; approved by owner decision; source/author/licence not verified (resolve before public release)
+  alt_fa: آرامگاه کوروش در گرگ‌ومیش
+  alt_en: The tomb of Cyrus at dusk
+
+- file_name: pasargadae__detail__04-cyrus-golden.jpg
+  source_url: ""
+  author: ""
+  license: ""
+  license_version: ""
+  attribution_text: ""
+  width: 1080
+  height: 828
+  role: detail
+  sha256: 869c969adc58462e7f970bb640c4090290036f6381c02ceba9becc0aa82606c6
+  accessed_at: 2026-12-02
+  status: approved
+  notes: owner-supplied photograph 2026-12-02; approved by owner decision; source/author/licence not verified (resolve before public release)
+  alt_fa: آرامگاه کوروش در نور طلایی
+  alt_en: The tomb of Cyrus in golden light

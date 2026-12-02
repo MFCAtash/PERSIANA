@@ -1,0 +1,222 @@
+{
+  "$meta": {
+    "name": "persiana-tokens",
+    "version": "1.1.0",
+    "phase": "2.3",
+    "description": "Single source of truth for PERSIANA design tokens. Build with `node scripts/build.mjs`; verify with `node scripts/contrast.mjs`. Themes: dark (Dark Luxury) and editorial (Editorial). One fixed theme per page (ADR-0003).",
+    "themes": {
+      "dark": { "label": "Dark Luxury", "colorScheme": "dark" },
+      "editorial": { "label": "Editorial", "colorScheme": "light" }
+    }
+  },
+
+  "color": {
+    "primitive": {
+      "persianBlack": "#101010",
+      "charcoal": "#191919",
+      "ash": "#222120",
+      "umber": "#2C2A27",
+      "antiqueGold": "#C5A15B",
+      "goldLight": "#D2B374",
+      "goldDeep": "#AE8D48",
+      "champagne": "#E4D2A6",
+      "warmWhite": "#F5F1E8",
+      "mutedGray": "#9B968C",
+      "ivory": "#F6F2E9",
+      "paper": "#FCFAF5",
+      "linen": "#EFE8D9",
+      "sand": "#DED2BD",
+      "stone": "#B9A88D",
+      "darkInk": "#25221D",
+      "inkSoft": "#5A5348",
+      "persianGold": "#A9874E",
+      "goldInk": "#7A5F2E",
+      "goldInkHover": "#6B5226",
+      "goldInkActive": "#5A4420",
+      "turquoise": "#238C91",
+      "turquoiseLight": "#3DB4BA",
+      "turquoiseDeep": "#1B6E73",
+      "deepLapis": "#234B73",
+      "lapisLight": "#6F9BCB",
+      "successLight": "#6DBF93",
+      "successDeep": "#2E6B4D",
+      "errorLight": "#EA7B72",
+      "errorDeep": "#A3302A",
+      "warningLight": "#E0AE4B",
+      "warningDeep": "#7F5200",
+      "infoLight": "#6FAFDD",
+      "borderGoldDark": "#7D6D47",
+      "borderStoneLight": "#867C66",
+      "disabledDark": "#6E6A63",
+      "disabledLight": "#8A8376"
+    },
+    "theme": {
+      "dark": {
+        "bg":      { "canvas": "{persianBlack}", "surface1": "{charcoal}", "surface2": "{ash}", "surface3": "{umber}", "overlay": { "base": "{persianBlack}", "alpha": 0.72 }, "scrim": { "base": "{persianBlack}", "alpha": 0.88 } },
+        "text":    { "primary": "{warmWhite}", "secondary": "{mutedGray}", "accent": "{antiqueGold}", "accentStrong": "{champagne}", "onAccent": "{persianBlack}", "onOverlay": "{warmWhite}", "disabled": "{disabledDark}", "link": "{champagne}", "linkHover": "{antiqueGold}" },
+        "border":  { "subtle": { "base": "{antiqueGold}", "alpha": 0.22 }, "strong": "{borderGoldDark}", "accent": "{antiqueGold}" },
+        "accent":  { "primary": "{antiqueGold}", "primaryHover": "{goldLight}", "primaryActive": "{goldDeep}", "secondary": "{turquoiseLight}", "tertiary": "{lapisLight}" },
+        "state":   { "hover": { "base": "{antiqueGold}", "alpha": 0.10 }, "active": { "base": "{antiqueGold}", "alpha": 0.18 }, "selected": { "base": "{antiqueGold}", "alpha": 0.14 }, "disabledBg": { "base": "{warmWhite}", "alpha": 0.06 } },
+        "focus":   { "ring": "{turquoiseLight}", "offset": "{persianBlack}" },
+        "status":  {
+          "success": { "fg": "{successLight}", "bg": { "base": "{successLight}", "alpha": 0.12 } },
+          "error":   { "fg": "{errorLight}",   "bg": { "base": "{errorLight}",   "alpha": 0.12 } },
+          "warning": { "fg": "{warningLight}", "bg": { "base": "{warningLight}", "alpha": 0.12 } },
+          "info":    { "fg": "{infoLight}",    "bg": { "base": "{infoLight}",    "alpha": 0.12 } }
+        },
+        "ornament": { "primary": "{antiqueGold}", "secondary": "{turquoiseLight}", "subtle": { "base": "{antiqueGold}", "alpha": 0.14 }, "relief": { "base": "{warmWhite}", "alpha": 0.02 } }
+      },
+      "editorial": {
+        "bg":      { "canvas": "{ivory}", "surface1": "{paper}", "surface2": "{linen}", "surface3": "{sand}", "overlay": { "base": "{darkInk}", "alpha": 0.66 }, "scrim": { "base": "{darkInk}", "alpha": 0.82 } },
+        "text":    { "primary": "{darkInk}", "secondary": "{inkSoft}", "accent": "{goldInk}", "accentStrong": "{goldInkHover}", "onAccent": "{paper}", "onOverlay": "{paper}", "disabled": "{disabledLight}", "link": "{goldInk}", "linkHover": "{goldInkHover}" },
+        "border":  { "subtle": { "base": "{darkInk}", "alpha": 0.14 }, "strong": "{borderStoneLight}", "accent": "{persianGold}" },
+        "accent":  { "primary": "{goldInk}", "primaryHover": "{goldInkHover}", "primaryActive": "{goldInkActive}", "secondary": "{turquoiseDeep}", "tertiary": "{deepLapis}" },
+        "state":   { "hover": { "base": "{goldInk}", "alpha": 0.08 }, "active": { "base": "{goldInk}", "alpha": 0.14 }, "selected": { "base": "{goldInk}", "alpha": 0.10 }, "disabledBg": { "base": "{darkInk}", "alpha": 0.06 } },
+        "focus":   { "ring": "{turquoiseDeep}", "offset": "{paper}" },
+        "status":  {
+          "success": { "fg": "{successDeep}", "bg": { "base": "{successDeep}", "alpha": 0.10 } },
+          "error":   { "fg": "{errorDeep}",   "bg": { "base": "{errorDeep}",   "alpha": 0.10 } },
+          "warning": { "fg": "{warningDeep}", "bg": { "base": "{warningDeep}", "alpha": 0.10 } },
+          "info":    { "fg": "{deepLapis}",   "bg": { "base": "{deepLapis}",   "alpha": 0.10 } }
+        },
+        "ornament": { "primary": "{persianGold}", "secondary": "{turquoise}", "subtle": { "base": "{persianGold}", "alpha": 0.20 }, "relief": { "base": "{darkInk}", "alpha": 0.02 } }
+      }
+    }
+  },
+
+  "typography": {
+    "family": {
+      "faBody":    "Amiri, 'Noto Naskh Arabic', Tahoma, 'Times New Roman', serif",
+      "faDisplay": "Amiri, 'Noto Naskh Arabic', Tahoma, 'Times New Roman', serif",
+      "faUi":      "'Lateef Persiana', Lateef, Amiri, 'Noto Naskh Arabic', Tahoma, sans-serif",
+      "enBody":    "Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif",
+      "enDisplay": "'Playfair Display', Georgia, 'Times New Roman', serif",
+      "mono":      "ui-monospace, 'SF Mono', Menlo, Consolas, monospace"
+    },
+    "weight": { "regular": 400, "medium": 500, "semibold": 600, "bold": 700 },
+    "scale": {
+      "display": { "size": "clamp(2.75rem, 1.6rem + 4.8vw, 5rem)",    "lhEn": 1.05, "lhFa": 1.35, "weight": 600, "trackingEn": "-0.01em", "role": "display" },
+      "h1":      { "size": "clamp(2.25rem, 1.6rem + 2.8vw, 3.5rem)",  "lhEn": 1.10, "lhFa": 1.40, "weight": 600, "trackingEn": "-0.005em", "role": "display" },
+      "h2":      { "size": "clamp(1.75rem, 1.4rem + 1.5vw, 2.5rem)",  "lhEn": 1.20, "lhFa": 1.50, "weight": 600, "trackingEn": "0em", "role": "display" },
+      "h3":      { "size": "clamp(1.375rem, 1.2rem + 0.8vw, 1.75rem)","lhEn": 1.25, "lhFa": 1.55, "weight": 600, "trackingEn": "0em", "role": "display" },
+      "h4":      { "size": "1.25rem",  "lhEn": 1.30, "lhFa": 1.60, "weight": 600, "trackingEn": "0em", "role": "body" },
+      "bodyLg":  { "size": "1.125rem", "lhEn": 1.60, "lhFa": 2.00, "weight": 400, "trackingEn": "0em", "role": "body" },
+      "body":    { "size": "1rem",     "lhEn": 1.60, "lhFa": 1.90, "weight": 400, "trackingEn": "0em", "role": "body" },
+      "bodySm":  { "size": "0.875rem", "lhEn": 1.50, "lhFa": 1.80, "weight": 400, "trackingEn": "0em", "role": "body" },
+      "caption": { "size": "0.8125rem","lhEn": 1.45, "lhFa": 1.75, "weight": 400, "trackingEn": "0.01em", "role": "body" },
+      "overline":{ "size": "0.75rem",  "lhEn": 1.30, "lhFa": 1.60, "weight": 600, "trackingEn": "0.14em", "role": "body" }
+    },
+    "rules": [
+      "Letter-spacing is 0 for Persian text at every size (tracking breaks Arabic-script joining). trackingEn applies to Latin only.",
+      "Persian uses the larger line-height (lhFa) token; apply via :lang(fa) / [dir=rtl].",
+      "Persian numerals in running Persian text; Latin numerals in en. Use tabular-nums for tables and year ranges.",
+      "Minimum body size 16px (1rem) on mobile; caption never below 13px.",
+      "Persian fonts (ADR-0008, decided in Phase 0): Amiri = display + reading text; Lateef = UI (navigation, buttons, labels, captions, overline). Both SIL OFL 1.1, self-hosted from packages/fonts. 'Lateef Persiana' is a @font-face alias of Lateef with size-adjust so its glyphs match Amiri's visual size; never use plain Lateef next to Amiri without it.",
+      "Latin text keeps Inter (body) and Playfair Display (display); Persian text that contains Latin falls back to Amiri's own Latin glyphs."
+    ]
+  },
+
+  "space": { "0": "0", "px": "1px", "0.5": "2px", "1": "4px", "2": "8px", "3": "12px", "4": "16px", "5": "20px", "6": "24px", "8": "32px", "10": "40px", "12": "48px", "16": "64px", "20": "80px", "24": "96px", "32": "128px" },
+
+  "layout": {
+    "container": { "sm": "100%", "md": "720px", "lg": "960px", "xl": "1200px", "xxl": "1360px", "prose": "68ch" },
+    "gutter": { "360": "16px", "768": "24px", "1024": "32px", "1280": "40px", "1440": "48px" },
+    "columns": { "360": 4, "768": 8, "1024": 12, "1280": 12, "1440": 12 },
+    "sectionY": { "360": "64px", "768": "96px", "1024": "128px" }
+  },
+
+  "radius": { "none": "0", "xs": "2px", "sm": "4px", "md": "8px", "lg": "12px", "xl": "20px", "pill": "999px", "round": "50%" },
+
+  "border": { "hairline": "1px", "fine": "1.5px", "regular": "2px", "heavy": "4px" },
+
+  "shadow": {
+    "dark": {
+      "sm": "0 1px 2px rgb(0 0 0 / 0.60)",
+      "md": "0 8px 24px rgb(0 0 0 / 0.55)",
+      "lg": "0 24px 64px rgb(0 0 0 / 0.60)",
+      "glow": "0 0 0 1px rgb(197 161 91 / 0.35), 0 0 32px rgb(197 161 91 / 0.12)",
+      "inset": "inset 0 1px 0 rgb(245 241 232 / 0.06)"
+    },
+    "editorial": {
+      "sm": "0 1px 2px rgb(37 34 29 / 0.10)",
+      "md": "0 6px 20px rgb(37 34 29 / 0.10)",
+      "lg": "0 20px 56px rgb(37 34 29 / 0.14)",
+      "glow": "0 0 0 1px rgb(122 95 46 / 0.35), 0 0 24px rgb(122 95 46 / 0.10)",
+      "inset": "inset 0 1px 0 rgb(255 255 255 / 0.60)"
+    }
+  },
+
+  "motion": {
+    "duration": { "instant": "100ms", "fast": "200ms", "base": "320ms", "slow": "480ms", "slower": "800ms" },
+    "easing": {
+      "standard": "cubic-bezier(0.22, 1, 0.36, 1)",
+      "inOut": "cubic-bezier(0.65, 0, 0.35, 1)",
+      "in": "cubic-bezier(0.4, 0, 1, 1)",
+      "linear": "linear"
+    },
+    "stagger": "60ms",
+    "distance": { "reveal": "16px", "parallax": "24px" },
+    "reducedMotion": { "duration": "0.01ms", "fadeDuration": "150ms", "note": "prefers-reduced-motion: no parallax, no mask reveal, no rotation; only a short fade or nothing." },
+    "presets": {
+      "reveal":     { "duration": "slow",   "easing": "standard", "property": "opacity, transform" },
+      "archReveal": { "duration": "slower", "easing": "standard", "property": "clip-path" },
+      "hover":      { "duration": "fast",   "easing": "standard", "property": "color, background-color, border-color, box-shadow, transform" },
+      "pageTransition": { "duration": "base", "easing": "inOut", "property": "opacity" },
+      "rosetteLoader":  { "duration": "slower*8", "easing": "linear", "property": "rotate (6.4s per turn)" }
+    }
+  },
+
+  "breakpoint": { "xs": "360px", "sm": "768px", "md": "1024px", "lg": "1280px", "xl": "1440px" },
+
+  "zIndex": { "base": 0, "raised": 10, "sticky": 100, "header": 200, "dropdown": 250, "overlay": 300, "modal": 400, "lightbox": 500, "toast": 600, "skipLink": 700 },
+
+  "size": {
+    "control": { "sm": "36px", "md": "44px", "lg": "52px" },
+    "tapTarget": "44px",
+    "icon": { "xs": "14px", "sm": "16px", "md": "20px", "lg": "24px", "xl": "32px" },
+    "focusRingWidth": "2px",
+    "focusRingOffset": "2px",
+    "headerHeight": { "mobile": "64px", "desktop": "80px" }
+  },
+
+  "ornament": {
+    "stroke": { "hairline": 1, "fine": 1.5, "regular": 2 },
+    "opacity": { "pattern": 0.10, "patternStrong": 0.18, "frieze": 0.55, "divider": 1, "relief": 0.02 },
+    "maxPerPage": 3,
+    "rule": "At most 2-3 signature elements active per page (roadmap section 3.4)."
+  },
+
+  "$contrastRules": {
+    "note": "min is WCAG 2.x contrast ratio. text = 4.5, large text = 3.0, UI/graphics = 3.0. 'decor' pairs are decorative (not required by WCAG) and reported as informational with the stated floor.",
+    "backgrounds": ["bg.canvas", "bg.surface1", "bg.surface2"],
+    "rules": [
+      { "fg": "text.primary",      "min": 7.0, "kind": "text",  "label": "Primary text" },
+      { "fg": "text.secondary",    "min": 4.5, "kind": "text",  "label": "Secondary text" },
+      { "fg": "text.accent",       "min": 4.5, "kind": "text",  "label": "Accent text (gold / Gold Ink)" },
+      { "fg": "text.accentStrong", "min": 4.5, "kind": "text",  "label": "Strong accent text" },
+      { "fg": "text.link",         "min": 4.5, "kind": "text",  "label": "Link" },
+      { "fg": "border.strong",     "min": 3.0, "kind": "ui",    "label": "Strong border / input outline" },
+      { "fg": "focus.ring",        "min": 3.0, "kind": "ui",    "label": "Focus ring" },
+      { "fg": "accent.secondary",  "min": 3.0, "kind": "ui",    "label": "Secondary accent (icons, large)" },
+      { "fg": "status.success.fg", "min": 4.5, "kind": "text",  "label": "Success text" },
+      { "fg": "status.error.fg",   "min": 4.5, "kind": "text",  "label": "Error text" },
+      { "fg": "status.warning.fg", "min": 4.5, "kind": "text",  "label": "Warning text" },
+      { "fg": "status.info.fg",    "min": 4.5, "kind": "text",  "label": "Info text" },
+      { "fg": "ornament.primary",  "min": 3.0, "kind": "ui",    "backgrounds": ["bg.canvas", "bg.surface1"], "label": "Primary ornament / large display gold (Persian Gold: large text and decor only; canvas and surface-1 only)" }
+    ],
+    "pairs": [
+      { "fg": "text.onAccent", "bg": "accent.primary",       "min": 4.5, "kind": "text", "label": "Button label on primary" },
+      { "fg": "text.onAccent", "bg": "accent.primaryHover",  "min": 4.5, "kind": "text", "label": "Button label on primary (hover)" },
+      { "fg": "text.onAccent", "bg": "accent.primaryActive", "min": 4.5, "kind": "text", "label": "Button label on primary (active)" },
+      { "fg": "text.primary",  "bg": "state.hover",          "over": "bg.canvas", "min": 7.0, "kind": "text", "label": "Text on hover overlay" },
+      { "fg": "text.primary",  "bg": "state.selected",       "over": "bg.canvas", "min": 7.0, "kind": "text", "label": "Text on selected overlay" },
+      { "fg": "text.onOverlay", "bg": "bg.overlay",         "over": "bg.canvas", "min": 4.5, "kind": "text", "label": "Text on image overlay (flat canvas baseline; photo content must be checked per image)" },
+      { "fg": "text.onOverlay", "bg": "bg.scrim",           "over": "bg.canvas", "min": 7.0, "kind": "text", "label": "Text on modal scrim" },
+      { "fg": "status.success.fg", "bg": "status.success.bg", "over": "bg.canvas", "min": 4.5, "kind": "text", "label": "Success text on its tint" },
+      { "fg": "status.error.fg",   "bg": "status.error.bg",   "over": "bg.canvas", "min": 4.5, "kind": "text", "label": "Error text on its tint" },
+      { "fg": "status.warning.fg", "bg": "status.warning.bg", "over": "bg.canvas", "min": 4.5, "kind": "text", "label": "Warning text on its tint" },
+      { "fg": "status.info.fg",    "bg": "status.info.bg",    "over": "bg.canvas", "min": 4.5, "kind": "text", "label": "Info text on its tint" },
+      { "fg": "text.accent",   "bg": "bg.surface3", "min": 4.5, "kind": "text", "label": "Accent text on surface-3 (sand): must NOT be used for small text if this fails", "advisory": true }
+    ]
+  }
+}

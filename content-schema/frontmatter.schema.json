@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://persiana.local/schemas/heritage-frontmatter.json",
+  "title": "PERSIANA heritage frontmatter (draft v0.1)",
+  "type": "object",
+  "required": ["slug", "locale", "unesco_id", "name_fa", "name_en", "category", "unesco_year",
+               "serial", "province", "coordinates", "period", "voice", "status", "sources",
+               "verified", "confidence"],
+  "additionalProperties": true,
+  "properties": {
+    "slug": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+    "slug_fa": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+    "slug_en": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+    "locale": { "enum": ["fa", "en"] },
+    "unesco_id": { "type": "integer", "minimum": 1 },
+    "name_fa": { "type": "string", "minLength": 1 },
+    "name_en": { "type": "string", "minLength": 1 },
+    "other_names": { "type": "array", "items": { "type": "string" } },
+    "order_in_atlas": { "type": "integer", "minimum": 1 },
+    "chapter": { "type": "string" },
+    "category": { "enum": ["cultural", "natural", "intangible", "tentative"] },
+    "unesco_year": { "type": "integer", "minimum": 1978 },
+    "criteria": { "type": "array", "items": { "type": "string", "pattern": "^(i|ii|iii|iv|v|vi|vii|viii|ix|x)$" } },
+    "serial": { "type": "boolean" },
+    "components": { "type": "array", "items": { "type": "string" } },
+    "province": { "type": "string" },
+    "nearest_city": { "type": "string" },
+    "coordinates": {
+      "type": "array", "minItems": 2, "maxItems": 2,
+      "prefixItems": [
+        { "type": "number", "minimum": 43, "maximum": 64, "description": "lng (Iran bounding range)" },
+        { "type": "number", "minimum": 24, "maximum": 40, "description": "lat (Iran bounding range)" }
+      ]
+    },
+    "period": { "type": "string" },
+    "civilization": { "type": "string" },
+    "area_ha": { "type": ["number", "null"], "minimum": 0 },
+    "buffer_ha": { "type": ["number", "null"], "minimum": 0 },
+    "area_ha_proposed": { "type": ["number", "null"], "minimum": 0 },
+    "buffer_ha_proposed": { "type": ["number", "null"], "minimum": 0 },
+    "voice": { "type": "string" },
+    "status": { "enum": ["draft", "reviewed", "published"] },
+    "sources": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["title", "tier"],
+        "properties": {
+          "title": { "type": "string" },
+          "author": { "type": "string" },
+          "year": { "type": "integer" },
+          "url": { "type": "string", "format": "uri" },
+          "tier": { "type": "integer", "minimum": 1, "maximum": 5 },
+          "accessed_at": { "type": "string", "format": "date" }
+        }
+      }
+    },
+    "verified": { "type": "boolean" },
+    "confidence": { "enum": ["confirmed", "probable", "disputed", "unverified"] },
+    "verified_at": { "type": ["string", "null"], "format": "date" },
+    "verified_by": { "type": ["string", "null"] }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "status": { "const": "published" } }, "required": ["status"] },
+      "then": { "properties": { "verified": { "const": true } } }
+    }
+  ]
+}

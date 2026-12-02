@@ -1,0 +1,37 @@
+# hyrcanian-forests — داده ساختاریافته (مشتق از متن دریافتی؛ تأییدنشده)
+slug: hyrcanian-forests
+intake_order: 10
+pilot: true
+audience: visitors
+name_fa: "جنگل‌های هیرکانی"
+name_en: "Hyrcanian Forests"
+category: natural
+unesco_year: 2019
+province: "گلستان، مازندران و گیلان"
+serial: true
+status: draft
+verified: false
+confidence: unverified
+card_summary_fa: "جنگل‌های پهن‌برگ کهن ساحل جنوبی خزر و دامنه شمالی البرز، میراث طبیعی فرامرزی ایران و جمهوری آذربایجان با معیار (ix)."   # از متن دریافتی خلاصه شده؛ بازبینی شود
+highlights_fa:
+  - "قدمت زیست‌بومی حدود ۲۵ تا ۵۰ میلیون سال"
+  - "انجیلی، راش شرقی، بلوط، ممرز، توسکا، شمشاد"
+  - "پلنگ ایرانی، خرس قهوه‌ای، گرگ، بز وحشی"
+identity_table_fa:   # عین جدول مشخصات متن دریافتی
+  - {key: "استان‌ها", value: "گلستان، مازندران و گیلان"}
+  - {key: "گستره جغرافیایی", value: "دامنه‌های شمالی البرز و سواحل جنوبی دریای خزر"}
+  - {key: "قدمت زیست‌بومی", value: "حدود ۲۵ تا ۵۰ میلیون سال"}
+  - {key: "سال ثبت جهانی", value: "۲۰۱۹"}
+  - {key: "معیار ثبت", value: "معیار طبیعی (ix)"}
+  - {key: "نوع پرونده", value: "زنجیره‌ای و فرامرزی؛ ایران و جمهوری آذربایجان"}
+sections_fa:   # عنوان بخش‌های متن دریافتی
+  - "شناسنامه"
+  - "معرفی و پیشینه طبیعی"
+  - "ویژگی‌های جغرافیایی و زیست‌محیطی"
+  - "پوشش گیاهی و حیات‌وحش"
+  - "اهمیت جهانی و دلیل ثبت در یونسکو"
+  - "ثبت جهانی و گسترش پرونده"
+body_file: fa.draft.md
+media_file: media.yaml
+facts_file: facts.md
+todo: [unesco_id, coordinates, sources, voice, 14-section structure, alt_text_fa, alt_text_en]

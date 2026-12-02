@@ -1,0 +1,134 @@
+work_slug: shushtar-hydraulic-system
+note: تصاویر پس از ارسال با scripts/media-intake.py وارد می‌شوند. status فقط approved | needs-review |
+  rejected.
+file_naming: '{slug}__{role}__{nn}.jpg  (role: hero|portrait|overview|detail|interior|context|component-<n>)'
+required_minimum: 5
+target: 8
+required_roles:
+- hero-landscape-2400w
+- portrait-crop
+- overview-or-aerial
+- architectural-detail
+shot_list_suggested:
+- آبشارها و آسیاب‌ها
+- پل‌بند شادروان
+- قلعه سلاسل
+- بند میزان
+- تونل‌ها/کانال‌ها
+images:
+- file_name: shushtar-hydraulic-system__detail__01.jpg
+  source_url: ''
+  author: ''
+  license: ''
+  license_version: ''
+  attribution_text: ''
+  width: 1205
+  height: 800
+  role: detail
+  sha256: 7c7d4b4d2c05a2f78fbd85e568229f32d4a1a6c26276684c153b3d215bfdd4be
+  accessed_at: '2026-11-03'
+  status: approved
+  notes: 'واترمارک Fadak Trains روی تصویر؛ مجاز نیست مگر با اجازه کتبی; license missing/not allowed; author
+    missing; source_url missing; OWNER OVERRIDE 2026-11-03: approved for use by owner decision; source/author/licence
+    not verified (resolve before public release)'
+  alt_fa: آبشارها و بناهای سنگی کنار رود در شوشتر
+  alt_en: Waterfalls and rock-cut structures beside the river at Shushtar
+- file_name: shushtar-hydraulic-system__hero__01.jpg
+  source_url: ''
+  author: ''
+  license: ''
+  license_version: ''
+  attribution_text: ''
+  width: 1200
+  height: 630
+  role: context
+  sha256: b65269b468108b53a6f6355e5b3d062ca3531755a5f20a8fddf5c1d35cbd2bdc
+  accessed_at: '2026-11-03'
+  status: approved
+  notes: 'منبع و عکاس نامشخص؛ عرض 1200; license missing/not allowed; author missing; source_url missing;
+    hero width 1200<2400 (low-res); shorter side <800px; OWNER OVERRIDE 2026-11-03: approved for use by
+    owner decision; source/author/licence not verified (resolve before public release)'
+  alt_fa: آبشارهای کوچک و دهانه‌های سنگی سازه‌های آبی شوشتر بر کنار آب فیروزه‌ای
+  alt_en: Small waterfalls and rock-cut openings of the Shushtar hydraulic system beside turquoise water
+- file_name: shushtar-hydraulic-system__overview__01.jpg
+  source_url: ''
+  author: ''
+  license: ''
+  license_version: ''
+  attribution_text: ''
+  width: 538
+  height: 371
+  role: overview
+  sha256: 2387c8a73d79e5a0de84e372114e9e083e1a5b8d8e845eaf3f57feaaf9e3f0d7
+  accessed_at: '2026-11-03'
+  status: approved
+  notes: 'منبع و عکاس نامشخص؛ ضلع کوتاه 371; license missing/not allowed; author missing; source_url missing;
+    shorter side <800px; OWNER OVERRIDE 2026-11-03: approved for use by owner decision; source/author/licence
+    not verified (resolve before public release)'
+  alt_fa: 'نمای باز از سازه‌های آبی شوشتر: کانال، آبشارها و بناهای سنگی زیر آسمان ابری'
+  alt_en: 'Wide view of the Shushtar hydraulic system: channel, waterfalls and rock-cut structures under
+    a cloudy sky'
+- file_name: shushtar-hydraulic-system__portrait__01.jpg
+  source_url: ''
+  author: ''
+  license: ''
+  license_version: ''
+  attribution_text: ''
+  width: 770
+  height: 953
+  role: portrait
+  sha256: 074cf3b4464bbbec79cd44c2b48a1ffa7c56f7b39f2ab8ea67e7f7aa8336f6cc
+  accessed_at: '2026-11-03'
+  status: approved
+  notes: 'منبع و عکاس نامشخص؛ ظاهر انتشار در شبکه اجتماعی; license missing/not allowed; author missing;
+    source_url missing; shorter side <800px; OWNER OVERRIDE 2026-11-03: approved for use by owner decision;
+    source/author/licence not verified (resolve before public release)'
+  alt_fa: 'نمای عمودی از بالا: دیوارهای آجری، دهانه‌های گرد و آبراهه در شوشتر'
+  alt_en: 'Vertical high view: brick walls, round shafts and water channel at Shushtar'
+
+- file_name: shushtar-hydraulic-system__hero__02-daylight.jpg
+  source_url: ''
+  author: ''
+  license: ''
+  license_version: ''
+  attribution_text: ''
+  width: 1600
+  height: 1067
+  role: hero
+  sha256: 45f90a1d4360dabc2cf6c64122fab3da1bbf326ef8899cceee8048619c3fc838
+  accessed_at: '2026-11-28'
+  status: approved
+  notes: 'owner-supplied photograph 2026-11-28; approved by owner decision; source/author/licence not verified (resolve before public release)'
+  alt_fa: 'نمای هوایی از سازههای آبی و آبشارهای شوشتر در روز'
+  alt_en: 'Aerial view of the Shushtar hydraulic structures and waterfalls in daylight'
+- file_name: shushtar-hydraulic-system__hero-secondary__01-sunset.jpg
+  source_url: ''
+  author: ''
+  license: ''
+  license_version: ''
+  attribution_text: ''
+  width: 1600
+  height: 1207
+  role: hero-secondary
+  sha256: 3fa80d2a461c9c919f6fd3737dfb70efca3e4b7b68ee5e6ddd0af21425e71a90
+  accessed_at: '2026-11-28'
+  status: approved
+  notes: 'owner-supplied photograph 2026-11-28; black border removed; approved by owner decision; source/author/licence not verified (resolve before public release)'
+  alt_fa: 'سازههای آبی شوشتر هنگام غروب آفتاب'
+  alt_en: 'The Shushtar hydraulic structures at sunset'
+
+- file_name: shushtar-hydraulic-system__detail__03-river-stone.jpg
+  source_url: ""
+  author: ""
+  license: ""
+  license_version: ""
+  attribution_text: ""
+  width: 1080
+  height: 818
+  role: detail
+  sha256: 0512fd5e944463d3bcea917e9b824c22bee913001ad72b1fd94db93a4bbd73a7
+  accessed_at: 2026-12-02
+  status: approved
+  notes: owner-supplied photograph 2026-12-02; approved by owner decision; source/author/licence not verified (resolve before public release)
+  alt_fa: سازه‌های آبی شوشتر در بستر سنگی رود
+  alt_en: The Shushtar hydraulic structures in the rocky riverbed

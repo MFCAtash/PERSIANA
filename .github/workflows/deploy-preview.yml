@@ -1,0 +1,45 @@
+name: deploy-preview
+# Preview per pull request on a static host (ADR-0009: Cloudflare Pages is the PROPOSED host).
+# Enabled only when the repository variable DEPLOY_TARGET = cloudflare and the secrets below exist.
+on:
+  pull_request: { types: [opened, synchronize, reopened] }
+concurrency:
+  group: preview-${{ github.event.number }}
+  cancel-in-progress: true
+permissions: { contents: read, pull-requests: write }
+jobs:
+  preview:
+    # forks get no secrets; skip them
+    if: vars.DEPLOY_TARGET == 'cloudflare' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install -r requirements.txt && npm ci
+      - run: npm run build
+        env:
+          NEXT_PUBLIC_ALLOW_INDEXING: 'false'
+          NEXT_PUBLIC_SITE_URL: https://pr-${{ github.event.number }}.${{ vars.CF_PAGES_PROJECT }}.pages.dev
+      - name: Headers, redirects, and NO indexing for previews
+        run: |
+          cp deploy/cloudflare-pages/_redirects apps/web/out/_redirects
+          cp deploy/cloudflare-pages/_headers apps/web/out/_headers
+          printf '\n/*\n  X-Robots-Tag: noindex, nofollow\n' >> apps/web/out/_headers
+      - id: deploy
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy apps/web/out --project-name=${{ vars.CF_PAGES_PROJECT }} --branch=pr-${{ github.event.number }} --commit-dirty=true
+      - uses: actions/github-script@v7
+        with:
+          script: |
+            const url = '${{ steps.deploy.outputs.deployment-url }}';
+            const body = `🔎 **Preview** (noindex): ${url}/fa/\n\nCommit ${context.sha.slice(0, 7)} · photos and texts are unverified drafts.`;
+            const { data } = await github.rest.issues.listComments({ ...context.repo, issue_number: context.issue.number });
+            const mine = data.find(c => c.user.type === 'Bot' && c.body.startsWith('🔎 **Preview**'));
+            if (mine) await github.rest.issues.updateComment({ ...context.repo, comment_id: mine.id, body });
+            else await github.rest.issues.createComment({ ...context.repo, issue_number: context.issue.number, body });

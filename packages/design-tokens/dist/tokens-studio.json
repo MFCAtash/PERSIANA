@@ -1,0 +1,773 @@
+{
+  "global": {
+    "color": {
+      "primitive": {
+        "persianBlack": {
+          "value": "#101010",
+          "type": "color"
+        },
+        "charcoal": {
+          "value": "#191919",
+          "type": "color"
+        },
+        "ash": {
+          "value": "#222120",
+          "type": "color"
+        },
+        "umber": {
+          "value": "#2C2A27",
+          "type": "color"
+        },
+        "antiqueGold": {
+          "value": "#C5A15B",
+          "type": "color"
+        },
+        "goldLight": {
+          "value": "#D2B374",
+          "type": "color"
+        },
+        "goldDeep": {
+          "value": "#AE8D48",
+          "type": "color"
+        },
+        "champagne": {
+          "value": "#E4D2A6",
+          "type": "color"
+        },
+        "warmWhite": {
+          "value": "#F5F1E8",
+          "type": "color"
+        },
+        "mutedGray": {
+          "value": "#9B968C",
+          "type": "color"
+        },
+        "ivory": {
+          "value": "#F6F2E9",
+          "type": "color"
+        },
+        "paper": {
+          "value": "#FCFAF5",
+          "type": "color"
+        },
+        "linen": {
+          "value": "#EFE8D9",
+          "type": "color"
+        },
+        "sand": {
+          "value": "#DED2BD",
+          "type": "color"
+        },
+        "stone": {
+          "value": "#B9A88D",
+          "type": "color"
+        },
+        "darkInk": {
+          "value": "#25221D",
+          "type": "color"
+        },
+        "inkSoft": {
+          "value": "#5A5348",
+          "type": "color"
+        },
+        "persianGold": {
+          "value": "#A9874E",
+          "type": "color"
+        },
+        "goldInk": {
+          "value": "#7A5F2E",
+          "type": "color"
+        },
+        "goldInkHover": {
+          "value": "#6B5226",
+          "type": "color"
+        },
+        "goldInkActive": {
+          "value": "#5A4420",
+          "type": "color"
+        },
+        "turquoise": {
+          "value": "#238C91",
+          "type": "color"
+        },
+        "turquoiseLight": {
+          "value": "#3DB4BA",
+          "type": "color"
+        },
+        "turquoiseDeep": {
+          "value": "#1B6E73",
+          "type": "color"
+        },
+        "deepLapis": {
+          "value": "#234B73",
+          "type": "color"
+        },
+        "lapisLight": {
+          "value": "#6F9BCB",
+          "type": "color"
+        },
+        "successLight": {
+          "value": "#6DBF93",
+          "type": "color"
+        },
+        "successDeep": {
+          "value": "#2E6B4D",
+          "type": "color"
+        },
+        "errorLight": {
+          "value": "#EA7B72",
+          "type": "color"
+        },
+        "errorDeep": {
+          "value": "#A3302A",
+          "type": "color"
+        },
+        "warningLight": {
+          "value": "#E0AE4B",
+          "type": "color"
+        },
+        "warningDeep": {
+          "value": "#7F5200",
+          "type": "color"
+        },
+        "infoLight": {
+          "value": "#6FAFDD",
+          "type": "color"
+        },
+        "borderGoldDark": {
+          "value": "#7D6D47",
+          "type": "color"
+        },
+        "borderStoneLight": {
+          "value": "#867C66",
+          "type": "color"
+        },
+        "disabledDark": {
+          "value": "#6E6A63",
+          "type": "color"
+        },
+        "disabledLight": {
+          "value": "#8A8376",
+          "type": "color"
+        }
+      }
+    },
+    "space": {
+      "0": {
+        "value": "0",
+        "type": "spacing"
+      },
+      "1": {
+        "value": "4px",
+        "type": "spacing"
+      },
+      "2": {
+        "value": "8px",
+        "type": "spacing"
+      },
+      "3": {
+        "value": "12px",
+        "type": "spacing"
+      },
+      "4": {
+        "value": "16px",
+        "type": "spacing"
+      },
+      "5": {
+        "value": "20px",
+        "type": "spacing"
+      },
+      "6": {
+        "value": "24px",
+        "type": "spacing"
+      },
+      "8": {
+        "value": "32px",
+        "type": "spacing"
+      },
+      "10": {
+        "value": "40px",
+        "type": "spacing"
+      },
+      "12": {
+        "value": "48px",
+        "type": "spacing"
+      },
+      "16": {
+        "value": "64px",
+        "type": "spacing"
+      },
+      "20": {
+        "value": "80px",
+        "type": "spacing"
+      },
+      "24": {
+        "value": "96px",
+        "type": "spacing"
+      },
+      "32": {
+        "value": "128px",
+        "type": "spacing"
+      },
+      "px": {
+        "value": "1px",
+        "type": "spacing"
+      },
+      "0.5": {
+        "value": "2px",
+        "type": "spacing"
+      }
+    },
+    "radius": {
+      "none": {
+        "value": "0",
+        "type": "borderRadius"
+      },
+      "xs": {
+        "value": "2px",
+        "type": "borderRadius"
+      },
+      "sm": {
+        "value": "4px",
+        "type": "borderRadius"
+      },
+      "md": {
+        "value": "8px",
+        "type": "borderRadius"
+      },
+      "lg": {
+        "value": "12px",
+        "type": "borderRadius"
+      },
+      "xl": {
+        "value": "20px",
+        "type": "borderRadius"
+      },
+      "pill": {
+        "value": "999px",
+        "type": "borderRadius"
+      },
+      "round": {
+        "value": "50%",
+        "type": "borderRadius"
+      }
+    },
+    "motion": {
+      "duration": {
+        "instant": {
+          "value": "100ms",
+          "type": "other"
+        },
+        "fast": {
+          "value": "200ms",
+          "type": "other"
+        },
+        "base": {
+          "value": "320ms",
+          "type": "other"
+        },
+        "slow": {
+          "value": "480ms",
+          "type": "other"
+        },
+        "slower": {
+          "value": "800ms",
+          "type": "other"
+        }
+      },
+      "easing": {
+        "standard": {
+          "value": "cubic-bezier(0.22, 1, 0.36, 1)",
+          "type": "other"
+        },
+        "inOut": {
+          "value": "cubic-bezier(0.65, 0, 0.35, 1)",
+          "type": "other"
+        },
+        "in": {
+          "value": "cubic-bezier(0.4, 0, 1, 1)",
+          "type": "other"
+        },
+        "linear": {
+          "value": "linear",
+          "type": "other"
+        }
+      }
+    },
+    "breakpoint": {
+      "xs": {
+        "value": "360px",
+        "type": "sizing"
+      },
+      "sm": {
+        "value": "768px",
+        "type": "sizing"
+      },
+      "md": {
+        "value": "1024px",
+        "type": "sizing"
+      },
+      "lg": {
+        "value": "1280px",
+        "type": "sizing"
+      },
+      "xl": {
+        "value": "1440px",
+        "type": "sizing"
+      }
+    },
+    "zIndex": {
+      "base": {
+        "value": "0",
+        "type": "other"
+      },
+      "raised": {
+        "value": "10",
+        "type": "other"
+      },
+      "sticky": {
+        "value": "100",
+        "type": "other"
+      },
+      "header": {
+        "value": "200",
+        "type": "other"
+      },
+      "dropdown": {
+        "value": "250",
+        "type": "other"
+      },
+      "overlay": {
+        "value": "300",
+        "type": "other"
+      },
+      "modal": {
+        "value": "400",
+        "type": "other"
+      },
+      "lightbox": {
+        "value": "500",
+        "type": "other"
+      },
+      "toast": {
+        "value": "600",
+        "type": "other"
+      },
+      "skipLink": {
+        "value": "700",
+        "type": "other"
+      }
+    }
+  },
+  "dark": {
+    "color": {
+      "bg": {
+        "canvas": {
+          "value": "{color.primitive.persianBlack}",
+          "type": "color"
+        },
+        "surface1": {
+          "value": "{color.primitive.charcoal}",
+          "type": "color"
+        },
+        "surface2": {
+          "value": "{color.primitive.ash}",
+          "type": "color"
+        },
+        "surface3": {
+          "value": "{color.primitive.umber}",
+          "type": "color"
+        },
+        "overlay": {
+          "value": "#101010B8",
+          "type": "color"
+        },
+        "scrim": {
+          "value": "#101010E0",
+          "type": "color"
+        }
+      },
+      "text": {
+        "primary": {
+          "value": "{color.primitive.warmWhite}",
+          "type": "color"
+        },
+        "secondary": {
+          "value": "{color.primitive.mutedGray}",
+          "type": "color"
+        },
+        "accent": {
+          "value": "{color.primitive.antiqueGold}",
+          "type": "color"
+        },
+        "accentStrong": {
+          "value": "{color.primitive.champagne}",
+          "type": "color"
+        },
+        "onAccent": {
+          "value": "{color.primitive.persianBlack}",
+          "type": "color"
+        },
+        "onOverlay": {
+          "value": "{color.primitive.warmWhite}",
+          "type": "color"
+        },
+        "disabled": {
+          "value": "{color.primitive.disabledDark}",
+          "type": "color"
+        },
+        "link": {
+          "value": "{color.primitive.champagne}",
+          "type": "color"
+        },
+        "linkHover": {
+          "value": "{color.primitive.antiqueGold}",
+          "type": "color"
+        }
+      },
+      "border": {
+        "subtle": {
+          "value": "#C5A15B38",
+          "type": "color"
+        },
+        "strong": {
+          "value": "{color.primitive.borderGoldDark}",
+          "type": "color"
+        },
+        "accent": {
+          "value": "{color.primitive.antiqueGold}",
+          "type": "color"
+        }
+      },
+      "accent": {
+        "primary": {
+          "value": "{color.primitive.antiqueGold}",
+          "type": "color"
+        },
+        "primaryHover": {
+          "value": "{color.primitive.goldLight}",
+          "type": "color"
+        },
+        "primaryActive": {
+          "value": "{color.primitive.goldDeep}",
+          "type": "color"
+        },
+        "secondary": {
+          "value": "{color.primitive.turquoiseLight}",
+          "type": "color"
+        },
+        "tertiary": {
+          "value": "{color.primitive.lapisLight}",
+          "type": "color"
+        }
+      },
+      "state": {
+        "hover": {
+          "value": "#C5A15B1A",
+          "type": "color"
+        },
+        "active": {
+          "value": "#C5A15B2E",
+          "type": "color"
+        },
+        "selected": {
+          "value": "#C5A15B24",
+          "type": "color"
+        },
+        "disabledBg": {
+          "value": "#F5F1E80F",
+          "type": "color"
+        }
+      },
+      "focus": {
+        "ring": {
+          "value": "{color.primitive.turquoiseLight}",
+          "type": "color"
+        },
+        "offset": {
+          "value": "{color.primitive.persianBlack}",
+          "type": "color"
+        }
+      },
+      "status": {
+        "success": {
+          "fg": {
+            "value": "{color.primitive.successLight}",
+            "type": "color"
+          },
+          "bg": {
+            "value": "#6DBF931F",
+            "type": "color"
+          }
+        },
+        "error": {
+          "fg": {
+            "value": "{color.primitive.errorLight}",
+            "type": "color"
+          },
+          "bg": {
+            "value": "#EA7B721F",
+            "type": "color"
+          }
+        },
+        "warning": {
+          "fg": {
+            "value": "{color.primitive.warningLight}",
+            "type": "color"
+          },
+          "bg": {
+            "value": "#E0AE4B1F",
+            "type": "color"
+          }
+        },
+        "info": {
+          "fg": {
+            "value": "{color.primitive.infoLight}",
+            "type": "color"
+          },
+          "bg": {
+            "value": "#6FAFDD1F",
+            "type": "color"
+          }
+        }
+      },
+      "ornament": {
+        "primary": {
+          "value": "{color.primitive.antiqueGold}",
+          "type": "color"
+        },
+        "secondary": {
+          "value": "{color.primitive.turquoiseLight}",
+          "type": "color"
+        },
+        "subtle": {
+          "value": "#C5A15B24",
+          "type": "color"
+        },
+        "relief": {
+          "value": "#F5F1E805",
+          "type": "color"
+        }
+      }
+    }
+  },
+  "editorial": {
+    "color": {
+      "bg": {
+        "canvas": {
+          "value": "{color.primitive.ivory}",
+          "type": "color"
+        },
+        "surface1": {
+          "value": "{color.primitive.paper}",
+          "type": "color"
+        },
+        "surface2": {
+          "value": "{color.primitive.linen}",
+          "type": "color"
+        },
+        "surface3": {
+          "value": "{color.primitive.sand}",
+          "type": "color"
+        },
+        "overlay": {
+          "value": "#25221DA8",
+          "type": "color"
+        },
+        "scrim": {
+          "value": "#25221DD1",
+          "type": "color"
+        }
+      },
+      "text": {
+        "primary": {
+          "value": "{color.primitive.darkInk}",
+          "type": "color"
+        },
+        "secondary": {
+          "value": "{color.primitive.inkSoft}",
+          "type": "color"
+        },
+        "accent": {
+          "value": "{color.primitive.goldInk}",
+          "type": "color"
+        },
+        "accentStrong": {
+          "value": "{color.primitive.goldInkHover}",
+          "type": "color"
+        },
+        "onAccent": {
+          "value": "{color.primitive.paper}",
+          "type": "color"
+        },
+        "onOverlay": {
+          "value": "{color.primitive.paper}",
+          "type": "color"
+        },
+        "disabled": {
+          "value": "{color.primitive.disabledLight}",
+          "type": "color"
+        },
+        "link": {
+          "value": "{color.primitive.goldInk}",
+          "type": "color"
+        },
+        "linkHover": {
+          "value": "{color.primitive.goldInkHover}",
+          "type": "color"
+        }
+      },
+      "border": {
+        "subtle": {
+          "value": "#25221D24",
+          "type": "color"
+        },
+        "strong": {
+          "value": "{color.primitive.borderStoneLight}",
+          "type": "color"
+        },
+        "accent": {
+          "value": "{color.primitive.persianGold}",
+          "type": "color"
+        }
+      },
+      "accent": {
+        "primary": {
+          "value": "{color.primitive.goldInk}",
+          "type": "color"
+        },
+        "primaryHover": {
+          "value": "{color.primitive.goldInkHover}",
+          "type": "color"
+        },
+        "primaryActive": {
+          "value": "{color.primitive.goldInkActive}",
+          "type": "color"
+        },
+        "secondary": {
+          "value": "{color.primitive.turquoiseDeep}",
+          "type": "color"
+        },
+        "tertiary": {
+          "value": "{color.primitive.deepLapis}",
+          "type": "color"
+        }
+      },
+      "state": {
+        "hover": {
+          "value": "#7A5F2E14",
+          "type": "color"
+        },
+        "active": {
+          "value": "#7A5F2E24",
+          "type": "color"
+        },
+        "selected": {
+          "value": "#7A5F2E1A",
+          "type": "color"
+        },
+        "disabledBg": {
+          "value": "#25221D0F",
+          "type": "color"
+        }
+      },
+      "focus": {
+        "ring": {
+          "value": "{color.primitive.turquoiseDeep}",
+          "type": "color"
+        },
+        "offset": {
+          "value": "{color.primitive.paper}",
+          "type": "color"
+        }
+      },
+      "status": {
+        "success": {
+          "fg": {
+            "value": "{color.primitive.successDeep}",
+            "type": "color"
+          },
+          "bg": {
+            "value": "#2E6B4D1A",
+            "type": "color"
+          }
+        },
+        "error": {
+          "fg": {
+            "value": "{color.primitive.errorDeep}",
+            "type": "color"
+          },
+          "bg": {
+            "value": "#A3302A1A",
+            "type": "color"
+          }
+        },
+        "warning": {
+          "fg": {
+            "value": "{color.primitive.warningDeep}",
+            "type": "color"
+          },
+          "bg": {
+            "value": "#7F52001A",
+            "type": "color"
+          }
+        },
+        "info": {
+          "fg": {
+            "value": "{color.primitive.deepLapis}",
+            "type": "color"
+          },
+          "bg": {
+            "value": "#234B731A",
+            "type": "color"
+          }
+        }
+      },
+      "ornament": {
+        "primary": {
+          "value": "{color.primitive.persianGold}",
+          "type": "color"
+        },
+        "secondary": {
+          "value": "{color.primitive.turquoise}",
+          "type": "color"
+        },
+        "subtle": {
+          "value": "#A9874E33",
+          "type": "color"
+        },
+        "relief": {
+          "value": "#25221D05",
+          "type": "color"
+        }
+      }
+    }
+  },
+  "$themes": [
+    {
+      "id": "dark",
+      "name": "Dark Luxury",
+      "selectedTokenSets": {
+        "global": "source",
+        "dark": "enabled",
+        "editorial": "disabled"
+      }
+    },
+    {
+      "id": "editorial",
+      "name": "Editorial",
+      "selectedTokenSets": {
+        "global": "source",
+        "dark": "disabled",
+        "editorial": "enabled"
+      }
+    }
+  ],
+  "$metadata": {
+    "tokenSetOrder": [
+      "global",
+      "dark",
+      "editorial"
+    ]
+  }
+}

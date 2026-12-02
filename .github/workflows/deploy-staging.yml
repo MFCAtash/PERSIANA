@@ -1,0 +1,28 @@
+name: deploy-staging
+# main -> staging branch of the same Pages project (still noindex). Production deploy is Phase 9.
+on: { push: { branches: [main] } }
+concurrency: { group: staging, cancel-in-progress: true }
+permissions: { contents: read }
+jobs:
+  staging:
+    if: vars.DEPLOY_TARGET == 'cloudflare'
+    runs-on: ubuntu-latest
+    environment: staging
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install -r requirements.txt && npm ci
+      - run: npm run build
+        env: { NEXT_PUBLIC_ALLOW_INDEXING: 'false' }
+      - run: |
+          cp deploy/cloudflare-pages/_redirects apps/web/out/_redirects
+          cp deploy/cloudflare-pages/_headers apps/web/out/_headers
+          printf '\n/*\n  X-Robots-Tag: noindex, nofollow\n' >> apps/web/out/_headers
+      - uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy apps/web/out --project-name=${{ vars.CF_PAGES_PROJECT }} --branch=staging

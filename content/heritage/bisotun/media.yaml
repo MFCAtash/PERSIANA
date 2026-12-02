@@ -1,0 +1,155 @@
+work_slug: bisotun
+note: تصاویر پس از ارسال با scripts/media-intake.py وارد می‌شوند. status فقط approved | needs-review |
+  rejected.
+file_naming: '{slug}__{role}__{nn}.jpg  (role: hero|portrait|overview|detail|interior|context|component-<n>)'
+required_minimum: 5
+target: 8
+required_roles:
+- hero-landscape-2400w
+- portrait-crop
+- overview-or-aerial
+- architectural-detail
+shot_list_suggested:
+- نقش‌برجسته و کتیبه داریوش
+- نمای کوه بیستون
+- مجسمه هرکول
+- نقش‌برجسته مهرداد دوم و گودرز
+- کاروانسرا
+images:
+- file_name: bisotun__context__01.jpg
+  source_url: ''
+  author: ''
+  license: ''
+  license_version: ''
+  attribution_text: ''
+  width: 335
+  height: 597
+  role: context
+  sha256: 0059948668cd777b0f746792d7d20f60827083feb24ead0b0907a7425cbcf95c
+  accessed_at: '2026-11-03'
+  status: approved
+  notes: 'منبع نامشخص؛ ظاهر تصویر غیرعکاسی/بازسازی‌شده است و باید اصالتش تأیید شود; license missing/not
+    allowed; author missing; source_url missing; shorter side <800px; OWNER OVERRIDE 2026-11-03: approved
+    for use by owner decision; source/author/licence not verified (resolve before public release)'
+  alt_fa: نقش‌برجسته بیستون بر دیوارهٔ صخره با کتیبه در پایین
+  alt_en: The Bisotun relief on the cliff wall with inscription below
+- file_name: bisotun__detail__01.jpg
+  source_url: ''
+  author: ''
+  license: ''
+  license_version: ''
+  attribution_text: ''
+  width: 950
+  height: 767
+  role: detail
+  sha256: d370b2cb80c5ded25050f4793ff913558c645b4c27df2b3639effd26e28c0d04
+  accessed_at: '2026-11-03'
+  status: approved
+  notes: 'واترمارک karnaval.ir؛ مجاز نیست مگر با اجازه کتبی; license missing/not allowed; author missing;
+    source_url missing; shorter side <800px; OWNER OVERRIDE 2026-11-03: approved for use by owner decision;
+    source/author/licence not verified (resolve before public release)'
+  alt_fa: جزئیات نماد بالدار و کتیبه میخی بالای اسیران
+  alt_en: Detail of the winged symbol and cuneiform text above the captives
+- file_name: bisotun__detail__02.jpg
+  source_url: ''
+  author: ''
+  license: ''
+  license_version: ''
+  attribution_text: ''
+  width: 588
+  height: 474
+  role: detail
+  sha256: c3d1e392e19620e528cc54014d17c6de661b9eaab0857347ba7501ad610dd2cb
+  accessed_at: '2026-11-03'
+  status: approved
+  notes: 'واترمارک karnaval.ir؛ مجاز نیست مگر با اجازه کتبی; license missing/not allowed; author missing;
+    source_url missing; shorter side <800px; OWNER OVERRIDE 2026-11-03: approved for use by owner decision;
+    source/author/licence not verified (resolve before public release)'
+  alt_fa: جزئیات نماد بالدار، کتیبه و اسیران در نقش‌برجسته بیستون
+  alt_en: Detail of the winged symbol, inscription and captives in the Bisotun relief
+- file_name: bisotun__hero__01.jpg
+  source_url: ''
+  author: ''
+  license: ''
+  license_version: ''
+  attribution_text: ''
+  width: 1050
+  height: 445
+  role: context
+  sha256: 4f82a39dc991958b0face4217e49f515cb4d7c40126d1b1de17dae750914696a
+  accessed_at: '2026-11-03'
+  status: approved
+  notes: 'منبع و عکاس نامشخص؛ عرض 1050; license missing/not allowed; author missing; source_url missing;
+    hero width 1050<2400 (low-res); shorter side <800px; OWNER OVERRIDE 2026-11-03: approved for use by
+    owner decision; source/author/licence not verified (resolve before public release)'
+  alt_fa: 'نقش‌برجسته بزرگ بیستون: پادشاه با دست بالاآمده، نماد بالدار بالای صحنه و ردیف اسیران بسته به
+    یک طناب، میان کتیبه‌های میخی'
+  alt_en: 'The great Bisotun relief: a king with raised hand, a winged symbol above the scene and a row
+    of roped captives among cuneiform inscriptions'
+- file_name: bisotun__overview__01.jpg
+  source_url: ''
+  author: ''
+  license: ''
+  license_version: ''
+  attribution_text: ''
+  width: 678
+  height: 452
+  role: overview
+  sha256: ae25d34460c8d84db88d612794cdc7622e295d9938478324bc9160e7f0ef39c5
+  accessed_at: '2026-11-03'
+  status: approved
+  notes: 'منبع و عکاس نامشخص; license missing/not allowed; author missing; source_url missing; shorter
+    side <800px; OWNER OVERRIDE 2026-11-03: approved for use by owner decision; source/author/licence
+    not verified (resolve before public release)'
+  alt_fa: نمای کلی نقش‌برجسته و کتیبه بیستون روی صخره
+  alt_en: Overall view of the Bisotun relief and inscription on the rock face
+- file_name: bisotun__portrait__01.jpg
+  source_url: ''
+  author: ''
+  license: ''
+  license_version: ''
+  attribution_text: ''
+  width: 360
+  height: 513
+  role: portrait
+  sha256: dac42d9b9650e97b76d0f3a01ee93fe394f3a56b431394ed8c7ccbd8090138c7
+  accessed_at: '2026-11-03'
+  status: approved
+  notes: 'منبع و عکاس نامشخص; license missing/not allowed; author missing; source_url missing; shorter
+    side <800px; OWNER OVERRIDE 2026-11-03: approved for use by owner decision; source/author/licence
+    not verified (resolve before public release)'
+  alt_fa: نمای عمودی از پادشاه و ردیف اسیران در نقش‌برجسته بیستون
+  alt_en: Vertical view of the king and the row of captives in the Bisotun relief
+- file_name: bisotun__portrait__02.jpg
+  source_url: ''
+  author: ''
+  license: ''
+  license_version: ''
+  attribution_text: ''
+  width: 416
+  height: 738
+  role: portrait
+  sha256: 9d5aeb81213f326641660396c77a01a9bae7e154afa5d31cf3ebef278a962597
+  accessed_at: '2026-11-03'
+  status: approved
+  notes: 'دارای نوشته روی تصویر (کوه بیستون)؛ باید نسخه بدون نوشته گرفته شود; license missing/not allowed;
+    author missing; source_url missing; shorter side <800px; OWNER OVERRIDE 2026-11-03: approved for use
+    by owner decision; source/author/licence not verified (resolve before public release)'
+  alt_fa: نمای عمودی نقش‌برجسته و کتیبه‌های میخی بیستون
+  alt_en: Vertical view of the Bisotun relief and cuneiform inscriptions
+
+- file_name: bisotun__hero__02-relief-darius.jpg
+  source_url: ''
+  author: ''
+  license: ''
+  license_version: ''
+  attribution_text: ''
+  width: 1400
+  height: 1758
+  role: hero
+  sha256: 9f7ef7197743ea2e277fba4f832dc056cdd3975e19af85b68f1487ddcde06715
+  accessed_at: '2026-11-28'
+  status: approved
+  notes: 'owner-supplied photograph 2026-11-28; no text overlaid; approved by owner decision; source/author/licence not verified (resolve before public release)'
+  alt_fa: 'نقشبرجستهٔ داریوش و کتیبههای میخی بیستون'
+  alt_en: 'The Darius relief and cuneiform inscriptions at Bisotun'

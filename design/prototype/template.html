@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PERSIANA — پروتوتایپ تعاملات (فاز ۲.۹)</title>
+<link rel="stylesheet" href="../../packages/fonts/fonts.css"><link rel="stylesheet" href="../../packages/design-tokens/dist/tokens.css">
+<style>
+*{box-sizing:border-box}body{margin:0;background:var(--color-bg-canvas);color:var(--color-text-primary);font:var(--text-body-size)/var(--text-body-lh) var(--font-body)}
+h1,h2,h3{font-family:var(--font-display);margin:0}.ui{font-family:var(--font-ui)}.wrap{max-width:var(--container-xl);margin-inline:auto;padding-inline:var(--gutter)}
+.bar{position:sticky;top:0;z-index:var(--z-header);background:var(--color-bg-surface1);border-bottom:1px solid var(--color-border-subtle);padding:var(--space-2) 0;font-family:var(--font-ui)}
+.bar .wrap{display:flex;gap:var(--space-3);align-items:center;flex-wrap:wrap}.bar a{color:var(--color-text-secondary);text-decoration:none;padding:var(--space-2) var(--space-3);min-height:var(--tap-target);display:inline-flex;align-items:center}.bar a:hover{color:var(--color-text-accent)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:var(--control-md);padding-inline:var(--space-6);border:1px solid var(--color-border-accent);border-radius:var(--radius-xs);background:transparent;color:var(--color-text-accent);font:600 1rem var(--font-ui);cursor:pointer;text-decoration:none;transition:background-color var(--duration-fast) var(--ease-standard)}
+.btn:hover{background:var(--color-state-hover)}.btn.p{background:var(--color-accent-primary);color:var(--color-text-on-accent)}.btn.p:hover{background:var(--color-accent-primary-hover)}
+:focus-visible{outline:none;box-shadow:0 0 0 var(--focus-ring-offset) var(--color-focus-offset),0 0 0 calc(var(--focus-ring-offset) + var(--focus-ring-width)) var(--color-focus-ring)}
+section{padding-block:var(--section-y)}.ov{font:var(--text-overline-weight) var(--text-overline-size) var(--font-ui);color:var(--color-text-accent);margin:0 0 var(--space-2)}
+.tag{display:inline-block;font:12px var(--font-ui);border:1px solid var(--color-border-accent);color:var(--color-text-accent);border-radius:99px;padding:0 10px}
+#hero{min-height:92vh;position:relative;display:grid;align-items:center;overflow:hidden}
+#hero .bg{position:absolute;inset:-6% 0;background:url(HEROURL) center/cover;opacity:.45;will-change:transform}
+#hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,var(--color-bg-canvas),transparent 55%),radial-gradient(60% 60% at 50% 40%,transparent,var(--color-bg-canvas))}
+#hero .wrap{position:relative;z-index:1}#hero h1{font-size:var(--text-display-size);line-height:var(--text-display-lh);opacity:0;transform:translateY(var(--distance-reveal));animation:in var(--duration-slower) var(--ease-standard) .15s forwards}
+#hero p.lead{max-width:var(--container-prose);color:var(--color-text-secondary);opacity:0;animation:in var(--duration-slower) var(--ease-standard) .35s forwards}
+@keyframes in{to{opacity:1;transform:none}}
+.arch-wrap{display:grid;gap:var(--space-8);align-items:center}@media(min-width:1024px){.arch-wrap{grid-template-columns:1fr 1fr}}
+.arch{aspect-ratio:4/5;max-width:480px;width:100%;margin-inline:auto;overflow:hidden;border:1px solid var(--color-border-accent);background:var(--color-bg-surface2);border-radius:50% 50% 0 0/38% 38% 0 0;clip-path:inset(100% 0 0 0);transition:clip-path var(--duration-slower) var(--ease-standard)}
+.arch.in{clip-path:inset(0 0 0 0)}.arch img{width:100%;height:100%;object-fit:cover;transform:scale(1.12);transition:transform 1.4s var(--ease-standard)}.arch.in img{transform:scale(1)}
+.grid{display:grid;gap:var(--space-3);grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}.grid button{padding:0;border:1px solid var(--color-border-subtle);background:var(--color-bg-surface2);border-radius:var(--radius-xs);cursor:zoom-in;overflow:hidden;aspect-ratio:4/3}.grid img{width:100%;height:100%;object-fit:cover;transition:transform var(--duration-base) var(--ease-standard)}.grid button:hover img{transform:scale(1.05)}
+#lb{position:fixed;inset:0;z-index:var(--z-lightbox);background:var(--color-bg-scrim);display:none;flex-direction:column;padding:var(--space-4);color:var(--color-text-on-overlay)}#lb.open{display:flex}
+#lb .top{display:flex;justify-content:space-between;align-items:center;font-family:var(--font-ui)}#lb .stage{flex:1;display:flex;align-items:center;justify-content:center;gap:var(--space-3);min-height:0}#lb img{max-width:100%;max-height:68vh;object-fit:contain;border-radius:var(--radius-xs)}#lb .cr{font:13px var(--font-ui);text-align:center;margin-top:var(--space-3)}
+.map{display:grid;gap:var(--space-6)}@media(min-width:1024px){.map{grid-template-columns:1.6fr 1fr}}.map svg{width:100%;height:auto;background:var(--color-bg-surface1);border:1px solid var(--color-border-subtle);border-radius:var(--radius-sm)}
+.pin{cursor:pointer}.pin circle{fill:var(--color-accent-primary);stroke:var(--color-bg-canvas);stroke-width:2;transition:r var(--duration-fast)}.pin:hover circle,.pin.sel circle{r:12;stroke:var(--color-focus-ring);stroke-width:3}.pin text{font:14px var(--font-ui);fill:var(--color-text-primary);paint-order:stroke;stroke:var(--color-bg-surface1);stroke-width:4px;opacity:0;transition:opacity var(--duration-fast)}.pin:hover text,.pin:focus text,.pin.sel text{opacity:1}
+.card{background:var(--color-bg-surface1);border:1px solid var(--color-border-subtle);border-radius:var(--radius-sm);padding:var(--space-5)}
+.rm{font:13px var(--font-ui);color:var(--color-text-secondary)}
+@media (prefers-reduced-motion:reduce){#hero h1,#hero p.lead{animation:none;opacity:1;transform:none}.arch{clip-path:none;transition:none}.arch img{transform:none;transition:none}#hero .bg{transform:none!important}}
+</style></head><body>
+<div class="bar"><div class="wrap"><strong class="ui">پروتوتایپ ۲.۹</strong><a href="#hero">۱ Hero</a><a href="#arch">۲ Arch Reveal</a><a href="#gal">۳ Lightbox</a><a href="#map">۴ نقشه</a>
+<span style="flex:1"></span><button class="btn" id="lang" type="button" aria-pressed="false">EN</button><span class="rm" id="rm"></span></div></div>
+<main>
+<section id="hero" aria-labelledby="h1"><div class="bg" id="bg" role="presentation"></div><div class="wrap"><p class="ov" data-i="ov">میراث جهانی ایران</p><h1 id="h1" data-i="h1">فراتر از تاریخ،<br>در قلب میراث پارسی</h1><p class="lead" data-i="lead" style="margin-top:var(--space-5)">پوستر ثابت با حرکت بسیار ملایم؛ با Reduced Motion بدون هیچ حرکتی.</p><div style="display:flex;gap:var(--space-3);margin-top:var(--space-6);flex-wrap:wrap"><a class="btn p" href="#gal" data-i="c1">کاوش آثار</a><a class="btn" href="#map" data-i="c2">نقشهٔ ایران</a></div></div></section>
+<section id="arch"><div class="wrap arch-wrap"><div><p class="ov" data-i="ov2">Arch Reveal</p><h2 style="font-size:var(--text-h1-size);line-height:var(--text-h1-lh)" data-i="h2">قاب ایوان با پرده‌برداری هنگام ورود به دید</h2><p class="lead ui" style="color:var(--color-text-secondary)" data-i="p2">با اسکرول، تصویر از پایین قاب باز می‌شود (۸۰۰ms، منحنی استاندارد). با Reduced Motion بی‌درنگ نمایان است.</p></div><div class="arch" id="archEl"><img src="HEROURL" alt="دروازهٔ ملل در تخت جمشید"></div></div></section>
+<section id="gal"><div class="wrap"><p class="ov" data-i="ov3">Lightbox</p><h2 style="font-size:var(--text-h2-size);margin-bottom:var(--space-6)" data-i="h3">گالری با کردیت</h2><div class="grid" id="grid"></div><p class="rm" data-i="p3" style="margin-top:var(--space-4)">کلیک/Enter باز می‌کند · Esc می‌بندد · ←/→ جابه‌جا می‌کند · فوکوس داخل پنجره می‌ماند و به دکمهٔ مبدأ برمی‌گردد.</p></div></section>
+<section id="map"><div class="wrap"><p class="ov" data-i="ov4">نقشه</p><h2 style="font-size:var(--text-h2-size);margin-bottom:var(--space-6)" data-i="h4">نقشهٔ SVG با پین‌های قابل‌فوکوس</h2><div class="map"><svg id="svg" viewBox="0 0 660 580" role="group" aria-label="نقشهٔ شماتیک"></svg><aside class="card" aria-live="polite"><span class="tag" id="mc">فرهنگی</span><h3 id="mt" style="font-size:var(--text-h3-size);margin:var(--space-3) 0">تخت جمشید</h3><p class="ui" style="color:var(--color-text-secondary)" id="mp">فارس</p><a class="btn p" href="../pages/details.fa.html" style="margin-top:var(--space-4)">خواندن اثر</a></aside></div></div></section>
+</main>
+<div id="lb" role="dialog" aria-modal="true" aria-label="نمایشگر تصویر" hidden><div class="top"><span id="lbn"></span><button class="btn" id="lbx" type="button">بستن ✕</button></div><div class="stage"><button class="btn" id="lbp" type="button" aria-label="قبلی">›</button><img id="lbi" alt=""><button class="btn" id="lbnx" type="button" aria-label="بعدی">‹</button></div><p class="cr" id="lbc"></p></div>
+<script>
+const W=DATAJSON;
+const IRAN=[[44,39.4],[44.8,39.7],[45.5,38.9],[46.5,38.9],[48,38.8],[48.9,38.4],[49.5,37.6],[50.3,37],[51.5,36.8],[53,36.9],[54,37.3],[55,37.2],[56,38],[57.2,38.2],[58.5,37.7],[60,36.6],[60.8,34.5],[60.5,33.6],[60.9,31.5],[61.7,31.4],[61.8,30],[62.5,29.4],[61.5,28],[62.4,26.6],[63.2,25.2],[61.6,25.1],[59,25.4],[57.3,25.7],[56.4,27.1],[54.5,26.6],[52.5,27.5],[51,28.8],[50.2,30.1],[48.9,30.2],[48,30],[47.7,31],[46.1,32.9],[45.4,33.9],[45.5,35],[44.8,36.5],[44.1,37.5],[44.4,38.4]];
+const P=([lo,la])=>[Math.round(30+(lo-43.5)*30),Math.round(30+(40.2-la)*35)];
+const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.getElementById('rm').textContent=rm?'Reduced Motion: فعال — حرکت‌ها غیرفعال':'Reduced Motion: غیرفعال';
+const bg=document.getElementById('bg');if(!rm)addEventListener('scroll',()=>{bg.style.transform='translateY('+(scrollY*0.08)+'px)'},{passive:true});
+const ae=document.getElementById('archEl');if(rm||!('IntersectionObserver'in window))ae.classList.add('in');else new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){ae.classList.add('in');o.disconnect()}}),{threshold:.35}).observe(ae.parentElement);
+const items=W.flatMap(w=>w.imgs.slice(0,2).map(s=>({s,n:w.fa,e:w.en}))).slice(0,12);let cur=0,origin=null;
+const grid=document.getElementById('grid'),lb=document.getElementById('lb');
+items.forEach((it,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label',it.n+' — '+(i+1));b.innerHTML='<img loading="lazy" alt="" src="'+it.s+'">';b.onclick=()=>openLb(i,b);grid.appendChild(b)});
+function show(i){cur=(i+items.length)%items.length;const it=items[cur];lbi.src=it.s;lbi.alt=it.n;lbn.textContent=(cur+1)+' / '+items.length;lbc.textContent=it.n+' — عکاس و مجوز: در دست تکمیل (نمونه)'}
+function openLb(i,o){origin=o;show(i);lb.hidden=false;lb.classList.add('open');lbx.focus();document.body.style.overflow='hidden'}
+function closeLb(){lb.classList.remove('open');lb.hidden=true;document.body.style.overflow='';origin&&origin.focus()}
+lbx.onclick=closeLb;lbp.onclick=()=>show(cur-1);lbnx.onclick=()=>show(cur+1);
+addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;if(e.key==='Escape')closeLb();if(e.key==='ArrowLeft')show(cur+1);if(e.key==='ArrowRight')show(cur-1);
+ if(e.key==='Tab'){const f=[lbx,lbp,lbnx];const k=f.indexOf(document.activeElement);e.preventDefault();f[(k+(e.shiftKey?-1:1)+f.length)%f.length].focus()}});
+lb.addEventListener('click',e=>{if(e.target===lb)closeLb()});
+const svg=document.getElementById('svg');let h='<path d="M'+IRAN.map(p=>P(p).join(' ')).join('L')+'Z" fill="var(--color-state-selected)" stroke="var(--color-border-accent)" stroke-width="2" stroke-linejoin="round"/>';
+W.forEach((w,i)=>{const [x,y]=P([w.ll[1],w.ll[0]]);h+='<g class="pin'+(i?'':' sel')+'" tabindex="0" role="button" data-i="'+i+'" aria-label="'+w.fa+'" transform="translate('+x+' '+y+')"><circle r="9"/><text y="-18" text-anchor="middle">'+w.fa+'</text></g>'});
+svg.innerHTML=h;
+function pick(i){svg.querySelectorAll('.pin').forEach(p=>p.classList.toggle('sel',p.dataset.i==i));const w=W[i];mt.textContent=w.fa;mp.textContent=w.prov.join('، ')+' · '+w.period;mc.textContent=w.cat==='cultural'?'فرهنگی':'طبیعی'}
+svg.addEventListener('click',e=>{const p=e.target.closest('.pin');p&&pick(p.dataset.i)});svg.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const p=e.target.closest('.pin');if(p){e.preventDefault();pick(p.dataset.i)}}});
+const EN={ov:'Iran’s World Heritage',h1:'Beyond History,<br>Into Persian Heritage',lead:'A still poster with very gentle motion; none at all under Reduced Motion.',c1:'Explore the works',c2:'Open the map',ov2:'Arch Reveal',h2:'The iwan frame unveils as it enters view',p2:'On scroll the image opens from the bottom of the frame (800 ms, standard easing). Under Reduced Motion it is simply visible.',ov3:'Lightbox',h3:'A gallery with credits',p3:'Click/Enter opens · Esc closes · ←/→ navigate · focus stays inside and returns to the trigger.',ov4:'Map',h4:'An SVG map with focusable pins'};
+const FA={};document.querySelectorAll('[data-i]').forEach(n=>FA[n.dataset.i]=n.innerHTML);
+lang.onclick=()=>{const en=lang.getAttribute('aria-pressed')!=='true';lang.setAttribute('aria-pressed',en);lang.textContent=en?'فا':'EN';const r=document.documentElement;r.lang=en?'en':'fa';r.dir=en?'ltr':'rtl';document.querySelectorAll('[data-i]').forEach(n=>n.innerHTML=(en?EN:FA)[n.dataset.i]||n.innerHTML);document.body.style.fontFamily=en?'var(--font-en-body)':''}
+</script></body></html>

@@ -1,0 +1,216 @@
+import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { isLocale, localizeDigits, type Locale } from '@persiana/shared-utils';
+import { AudioFacade, Badge, Breadcrumb, buttonClass, CompareSlider, Container, Divider, FactsBox, Note, PoeticEpigraph, ReadingComfort, Timeline, VideoFacade, type Fact } from '@persiana/ui';
+import { ArticleTools } from '@/components/ArticleTools';
+import { ReadingProgress } from '@/components/ReadingProgress';
+import { ScrollSpyToc } from '@/components/ScrollSpyToc';
+import { HeritageImageMap } from '@/components/HeritageImageMap';
+import { ResponsiveImage } from '@/components/ResponsiveImage';
+import { FavoriteButton } from '@/components/favorites';
+import { SourcesList } from '@/components/SourcesList';
+import { Reveal } from '@/components/Reveal';
+import { GalleryGrid } from '@/components/GalleryGrid';
+import { WorkCard } from '@/components/WorkCard';
+import { Link } from '@/i18n/navigation';
+import { routing } from '@/i18n/routing';
+import { getWork, getWorks, getWorkSlugs, heroImage, imageAlt, imageCredit, renderBody, usableImages, workName, type Work } from '@/lib/content';
+import { breadcrumbLd, placeLd, safeJson } from '@/lib/jsonld';
+import { lightboxItem, lightboxLabels } from '@/lib/gallery';
+import { listingItem } from '@/lib/listing-items';
+import { relatedTo } from '@/lib/related';
+import { workTimeline } from '@/lib/timeline';
+import { usableVideos, videoCredit, videoSources, videoTitle } from '@/lib/video';
+import { pageMetadata, SITE_URL } from '@/lib/seo';
+import { narrationFor, narrationPresentation } from '@/lib/narration';
+import { epigraphFor } from '@/lib/poetry';
+import { restorationPair } from '@/lib/restoration';
+import { extractToc, splitLeadHeading } from '@/lib/toc';
+
+type Params = { locale: string; slug: string };
+
+export function generateStaticParams(): Params[] {
+  return routing.locales.flatMap((locale) => getWorkSlugs().map((slug) => ({ locale, slug })));
+}
+export const dynamicParams = false;
+
+export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
+  const { locale, slug } = await params;
+  const work = getWork(slug);
+  if (!isLocale(locale) || !work) return {};
+  // indexable only when published AND a body exists in this language (a missing translation stays noindex, roadmap 5.13)
+  const indexable = work.meta.status === 'published' && work.bodies[locale] !== null;
+  return pageMetadata({ locale, path: `/works/${slug}/`, title: workName(work, locale), description: locale === 'fa' ? work.meta.card_summary_fa : undefined, indexable, type: 'article' });
+}
+
+function facts(work: Work, locale: Locale, t: Awaited<ReturnType<typeof getTranslations>>, c: Awaited<ReturnType<typeof getTranslations>>): Fact[] {
+  const unverified = <Badge tone="warning">{c('unverified')}</Badge>;
+  if (locale === 'fa' && work.meta.identity_table_fa.length > 0) {
+    // verbatim rows from the received text; the confidence row is ours
+    return [...work.meta.identity_table_fa.map((r) => ({ label: r.key, value: r.value })), { label: t('confidence'), value: work.meta.confidence === 'unverified' ? unverified : work.meta.confidence }];
+  }
+  const criteria = work.bodies.fa?.frontmatter.criteria?.join(', ');
+  return [
+    { label: t('type'), value: c(work.meta.category) },
+    ...(work.meta.unesco_year ? [{ label: t('inscribed'), value: localizeDigits(work.meta.unesco_year, locale) }] : []),
+    ...(criteria ? [{ label: t('criteria'), value: criteria }] : []),
+    { label: t('confidence'), value: work.meta.confidence === 'unverified' ? unverified : work.meta.confidence },
+  ];
+}
+
+export default async function WorkPage({ params }: { params: Promise<Params> }) {
+  const { locale, slug } = await params;
+  if (!isLocale(locale)) notFound();
+  setRequestLocale(locale);
+  const work = getWork(slug);
+  if (!work) notFound();
+
+  const [t, c, lb] = await Promise.all([getTranslations({ locale, namespace: 'Work' }), getTranslations({ locale, namespace: 'Common' }), getTranslations({ locale, namespace: 'Lightbox' })]);
+  const body = work.bodies[locale];
+  const { title: lead, rest } = body ? splitLeadHeading(body.source) : { title: null, rest: '' };
+  const content = body ? await renderBody({ ...body, source: rest }, { sectionNumbers: true, citeLabel: (n) => t('citeLabel', { n }) }) : null;
+  const toc = body ? extractToc(rest) : [];
+  const hero = heroImage(work);
+  const secondary = usableImages(work).find((i) => i.role === 'hero-secondary');
+  const name = workName(work, locale);
+  const gallery = usableImages(work).filter((i) => i !== hero && i !== secondary).slice(0, 6);
+  const timeline = workTimeline(work.meta, locale);
+  const videos = usableVideos(work.media.videos);
+  const epigraph = epigraphFor(work, locale);
+  const compare = restorationPair(work, locale);
+  const narration = narrationFor(work, locale);
+  const audio = narration ? narrationPresentation(narration, work.slug, name, locale) : null;
+  const all = getWorks();
+  const relatedSlugs = relatedTo(work.slug, all.map((w) => listingItem(w, locale))).map((i) => i.slug);
+  const related = relatedSlugs.map((s) => all.find((w) => w.slug === s)).filter((w): w is NonNullable<typeof w> => Boolean(w));
+  const pins = getWorks().flatMap((w) => (w.coordinates ? [{ slug: w.slug, name: workName(w, locale), lng: w.coordinates[0], lat: w.coordinates[1] }] : []));
+
+  const pageUrl = `${SITE_URL}/${locale}/works/${slug}/`;
+  const ld = [
+    placeLd({ name, url: pageUrl, locale, description: locale === 'fa' ? work.meta.card_summary_fa : undefined, coordinates: work.coordinates, coordinatesVerified: work.coordinatesVerified }),
+    breadcrumbLd([{ name: t('home'), url: `${SITE_URL}/${locale}/` }, { name: t('works'), url: `${SITE_URL}/${locale}/works/` }, { name }]),
+  ];
+
+  return (
+    <>
+      {ld.map((o, i) => <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJson(o) }} />)}
+      <ReadingProgress />
+      <Container style={{ paddingBlockStart: 'var(--space-6)' }}>
+        <Breadcrumb label={t('breadcrumb')} items={[{ label: t('home'), href: `/${locale}/` }, { label: t('works'), href: `/${locale}/works/` }, { label: name }]} />
+        <header className="hero-ed hero-ed--clean" data-hero-layout={hero && hero.height > hero.width ? 'portrait' : 'landscape'} data-hero-count={secondary ? '2' : '1'}>
+          <div className="hero-ed-pair">
+            {hero ? (
+              <figure className="hero-ed-frame hero-ed-frame-main">
+                <ResponsiveImage work={work} image={hero} alt={imageAlt(hero, work, locale)} priority sizes="(min-width: 768px) 58vw, 100vw" className="hero-ed-photo" />
+              </figure>
+            ) : null}
+            {secondary ? (
+              <figure className="hero-ed-frame hero-ed-frame-side">
+                <ResponsiveImage work={work} image={secondary} alt={imageAlt(secondary, work, locale)} sizes="(min-width: 768px) 38vw, 100vw" className="hero-ed-photo" />
+              </figure>
+            ) : null}
+          </div>
+        </header>
+        <div className="work-hero-meta">
+          <p className="overline">{[locale === 'fa' ? work.meta.province : null, locale === 'fa' ? work.bodies.fa?.frontmatter.period : null].filter(Boolean).join(' · ')}</p>
+          {work.meta.status !== 'published' ? <div><Badge tone="warning">{c('draft')}</Badge></div> : null}
+          <h1 className="t-display">{name}</h1>
+          <FavoriteButton slug={work.slug} name={name} />
+          {hero ? <p className="cap">{imageCredit(hero, locale)}</p> : null}
+        </div>
+        <ArticleTools copyLabel={t('copyLink')} copiedLabel={t('copied')} failedLabel={t('copyFailed')} printLabel={t('print')} />
+        <div style={{ marginBlockStart: 'var(--space-3)' }}><ReadingComfort locale={locale} labels={{ group: t('readingComfort') }} /></div>
+      </Container>
+
+      <Container className="sec">
+        <div className="detail">
+          <ScrollSpyToc items={toc.map((h) => ({ id: h.id, label: h.label }))} label={t('toc')} mobileLabel={t('tocMobile')} />
+          <article className="article prose-body" lang={body ? locale : undefined}>
+            {work.meta.status !== 'published' ? <Note>{c('draftNote')}</Note> : null}
+            {locale === 'en' && !body ? <Note>{c('enPending')}</Note> : null}
+            {lead ? <p className="lead" style={{ color: 'var(--color-text-primary)' }}>{lead}</p> : null}
+            <Divider theme="editorial" />
+            {content}
+            <section aria-labelledby="epigraph-h" style={{ marginBlockStart: 'var(--space-8)' }}>
+              <h2 id="epigraph-h" className="t-h4" style={{ marginBlockEnd: 'var(--space-2)' }}>{t('poeticMargin')}</h2>
+              <PoeticEpigraph verse={epigraph.verse} poet={epigraph.poet} translation={epigraph.translation} side="end" />
+            </section>
+            <SourcesList locale={locale} sources={body?.frontmatter.sources ?? []} />
+          </article>
+          <FactsBox
+            title={t('keyFacts')}
+            facts={facts(work, locale, t, c)}
+            footer={<Link className={buttonClass({ variant: 'secondary', size: 'sm' })} href="/explore">{t('onMap')}</Link>}
+          />
+        </div>
+
+        <section aria-labelledby="map-h" style={{ marginBlockStart: 'var(--space-16)' }}>
+          <h2 id="map-h" className="t-h3" style={{ marginBlockEnd: 'var(--space-4)' }}>{t('approxMap')}</h2>
+          <div className="wrap"><HeritageImageMap pins={pins} highlight={work.slug} label={`${t('approxMap')}: ${name}`} locale={locale} compact /></div>
+        </section>
+
+        {timeline.length > 0 ? (
+          <section aria-labelledby="tl-h" style={{ marginBlockStart: 'var(--space-16)' }}>
+            <h2 id="tl-h" className="t-h3" style={{ marginBlockEnd: 'var(--space-4)' }}>{t('timeline')}</h2>
+            <Timeline label={t('timeline')} headingLevel={3} items={timeline.map((r) => ({ id: r.id, label: r.label, title: r.title, ...(r.text ? { body: r.text } : {}) }))} />
+          </section>
+        ) : null}
+
+        {videos.length > 0 ? (
+          <section aria-labelledby="vid-h" style={{ marginBlockStart: 'var(--space-16)' }}>
+            <h2 id="vid-h" className="t-h3" style={{ marginBlockEnd: 'var(--space-4)' }}>{t('video')}</h2>
+            {videos.map((v) => (
+              <VideoFacade
+                key={v.file_name}
+                {...videoSources(work.slug, v, locale)}
+                width={v.width}
+                height={v.height}
+                title={videoTitle(v, locale, name)}
+                playLabel={t('playVideo')}
+                captionsMissing={t('captionsMissing')}
+                credit={videoCredit(v, locale)}
+                creditMissing={t('videoCreditMissing')}
+              />
+            ))}
+          </section>
+        ) : null}
+
+        {compare ? (
+          <section aria-labelledby="compare-h" style={{ marginBlockStart: 'var(--space-16)' }}>
+            <h2 id="compare-h" className="t-h3" style={{ marginBlockEnd: 'var(--space-4)' }}>{t('compareTitle')}</h2>
+            <CompareSlider before={compare.before} after={compare.after} labels={compare.labels} />
+          </section>
+        ) : null}
+
+        {audio ? (
+          <section aria-labelledby="audio-h" style={{ marginBlockStart: 'var(--space-16)' }}>
+            <h2 id="audio-h" className="t-h3" style={{ marginBlockEnd: 'var(--space-4)' }}>{t('audioTitle')}</h2>
+            <AudioFacade src={audio.src} title={audio.title} playLabel={audio.playLabel} pauseLabel={audio.pauseLabel} credit={audio.credit} />
+          </section>
+        ) : null}
+
+        {gallery.length > 0 ? (
+          <section aria-labelledby="gal-h" style={{ marginBlockStart: 'var(--space-16)' }}>
+            <h2 id="gal-h" className="t-h3" style={{ marginBlockEnd: 'var(--space-4)' }}>{t('gallery')}</h2>
+            <GalleryGrid
+              locale={locale}
+              labels={lightboxLabels((k) => lb(k))}
+              entries={gallery.map((im) => {
+                const ref = { id: `${work.slug}/${im.file_name}`, work, image: im };
+                return { id: ref.id, workSlug: work.slug, workName: name, thumb: <ResponsiveImage work={work} image={im} alt="" sizes="(min-width: 1024px) 25vw, 50vw" />, lightbox: lightboxItem(ref, locale), credit: imageCredit(im, locale) };
+              })}
+            />
+          </section>
+        ) : null}
+
+        {related.length > 0 ? (
+          <section aria-labelledby="rel-h" style={{ marginBlockStart: 'var(--space-16)' }}>
+            <h2 id="rel-h" className="t-h3" style={{ marginBlockEnd: 'var(--space-4)' }}>{t('related')}</h2>
+            <Reveal className="cards">{related.map((w) => <WorkCard key={w.slug} work={w} locale={locale} />)}</Reveal>
+          </section>
+        ) : null}
+      </Container>
+    </>
+  );
+}

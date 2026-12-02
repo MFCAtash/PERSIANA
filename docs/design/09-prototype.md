@@ -1,0 +1,2 @@
+# 2.9 Interaction prototype
+`design/prototype/index.html` (open in a browser): ① Hero (staggered fade-up, gentle parallax) ② Arch Reveal on scroll ③ Gallery + Lightbox (focus trap, Esc, ←/→, returns focus, credit line) ④ SVG map (focusable pins, selection card). FA/EN toggle switches direction. Under `prefers-reduced-motion` every animation/parallax is removed (tested in Chromium in both modes: no console errors, focus returns to trigger, reveal completes).

@@ -1,0 +1,21 @@
+
+content/media-originals/
+
+# Phase 3 — generated / local
+node_modules/
+.next/
+out/
+coverage/
+*.tsbuildinfo
+.env*.local
+apps/web/public/media/
+apps/web/public/data/
+apps/web/public/ornaments/
+apps/web/playwright-report/
+apps/web/test-results/
+.lighthouseci/
+storybook-static/
+
+# phase7:run output (send the zip, do not commit)
+docs/phase-7/return-pack/
+docs/phase-7/phase7-return-pack.zip

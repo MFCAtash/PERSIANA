@@ -1,0 +1,41 @@
+# naqsh-e-jahan — داده ساختاریافته (مشتق از متن دریافتی؛ تأییدنشده)
+slug: naqsh-e-jahan
+intake_order: 3
+pilot: true
+audience: visitors
+name_fa: "میدان نقش جهان"
+name_en: "Meidan Emam, Esfahan"
+category: cultural
+unesco_year: 1979
+province: "اصفهان"
+serial: false
+status: draft
+verified: false
+confidence: unverified
+card_summary_fa: "میدان بزرگ دوره صفوی در اصفهان که شاه عباس اول آن را به‌عنوان مرکز سیاسی، مذهبی و تجاری پایتخت ساخت؛ دو مسجد، عالی‌قاپو و سردر قیصریه چهار سوی آن‌اند."   # از متن دریافتی خلاصه شده؛ بازبینی شود
+highlights_fa:
+  - "مسجد شاه با کاشی‌کاری هفت‌رنگ"
+  - "مسجد شیخ لطف‌الله بدون مناره و حیاط متعارف"
+  - "عالی‌قاپو و تالار موسیقی با تزئینات گچی"
+identity_table_fa:   # عین جدول مشخصات متن دریافتی
+  - {key: "نام", value: "میدان نقش جهان"}
+  - {key: "نام بین‌المللی", value: "Meidan Emam, Esfahan"}
+  - {key: "نام‌های دیگر", value: "میدان امام، میدان شاه"}
+  - {key: "استان", value: "اصفهان"}
+  - {key: "موقعیت", value: "مرکز تاریخی شهر اصفهان"}
+  - {key: "بنیان‌گذار", value: "شاه عباس اول"}
+  - {key: "دوره ساخت", value: "اوایل قرن هفدهم میلادی"}
+  - {key: "دوره تاریخی", value: "صفوی"}
+  - {key: "کاربری", value: "حکومتی، مذهبی، اقتصادی و اجتماعی"}
+  - {key: "سال ثبت جهانی", value: "۱۹۷۹"}
+  - {key: "معیارهای ثبت", value: "(i)، (v)، (vi)"}
+sections_fa:   # عنوان بخش‌های متن دریافتی
+  - "شناسنامه تاریخی و جغرافیایی"
+  - "تاریخچه و شکل‌گیری"
+  - "معماری و اجزای اصلی"
+  - "کارکرد اجتماعی و اقتصادی"
+  - "اهمیت جهانی"
+body_file: fa.draft.md
+media_file: media.yaml
+facts_file: facts.md
+todo: [unesco_id, coordinates, sources, voice, 14-section structure, alt_text_fa, alt_text_en]

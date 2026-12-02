@@ -1,0 +1,10 @@
+{
+  "name": "@persiana/shared-utils",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "sideEffects": false,
+  "exports": { ".": "./src/index.ts" },
+  "scripts": { "test": "vitest run --coverage", "typecheck": "tsc --noEmit" },
+  "devDependencies": { "@vitest/coverage-v8": "^3.2.0", "typescript": "^5.9.0", "vitest": "^3.2.0" }
+}

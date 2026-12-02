@@ -1,0 +1,495 @@
+[
+ {
+  "slug": "persepolis",
+  "fa": "تخت جمشید",
+  "en": "Persepolis",
+  "cat": "cultural",
+  "year": 1979,
+  "prov": [
+   "فارس"
+  ],
+  "period": "هخامنشی",
+  "serial": false,
+  "imgs": [
+   "../../content/heritage/persepolis/images/persepolis-03-gate-of-all-nations-dusk.jpg",
+   "../../content/heritage/persepolis/images/persepolis-01-walkway-and-columns.jpg",
+   "../../content/heritage/persepolis/images/persepolis-02-columns-and-reliefs.jpg",
+   "../../content/heritage/persepolis/images/persepolis-03-gate-of-all-nations-dusk.jpg",
+   "../../content/heritage/persepolis/images/persepolis-04-elevated-view-of-site.jpg",
+   "../../content/heritage/persepolis/images/persepolis-05-night-gate-figures-lowres.jpg"
+  ],
+  "wh": [
+   [
+    720,
+    659
+   ],
+   [
+    495,
+    619
+   ],
+   [
+    663,
+    462
+   ],
+   [
+    720,
+    659
+   ],
+   [
+    600,
+    396
+   ],
+   [
+    371,
+    539
+   ]
+  ],
+  "ll": [
+   29.93,
+   52.89
+  ]
+ },
+ {
+  "slug": "pasargadae",
+  "fa": "پاسارگاد",
+  "en": "Pasargadae",
+  "cat": "cultural",
+  "year": 2004,
+  "prov": [
+   "فارس"
+  ],
+  "period": "هخامنشی",
+  "serial": false,
+  "imgs": [
+   "../../content/heritage/pasargadae/images/pasargadae__hero__01.jpg",
+   "../../content/heritage/pasargadae/images/pasargadae__context__01.jpg",
+   "../../content/heritage/pasargadae/images/pasargadae__hero__01.jpg",
+   "../../content/heritage/pasargadae/images/pasargadae__overview__01.jpg",
+   "../../content/heritage/pasargadae/images/pasargadae__portrait__01.jpg",
+   "../../content/heritage/pasargadae/images/pasargadae__portrait__02.jpg"
+  ],
+  "wh": [
+   [
+    800,
+    573
+   ],
+   [
+    399,
+    501
+   ],
+   [
+    800,
+    573
+   ],
+   [
+    387,
+    516
+   ],
+   [
+    465,
+    659
+   ],
+   [
+    399,
+    501
+   ]
+  ],
+  "ll": [
+   30.2,
+   53.17
+  ]
+ },
+ {
+  "slug": "chogha-zanbil",
+  "fa": "چغازنبیل",
+  "en": "Chogha Zanbil",
+  "cat": "cultural",
+  "year": 1979,
+  "prov": [
+   "خوزستان"
+  ],
+  "period": "ایلامی",
+  "serial": false,
+  "imgs": [
+   "../../content/heritage/chogha-zanbil/images/chogha-zanbil-01-front-overview.jpg",
+   "../../content/heritage/chogha-zanbil/images/chogha-zanbil-05-front-warm-light.jpg",
+   "../../content/heritage/chogha-zanbil/images/chogha-zanbil-01-front-overview.jpg",
+   "../../content/heritage/chogha-zanbil/images/chogha-zanbil-02-corner-low-angle.jpg",
+   "../../content/heritage/chogha-zanbil/images/chogha-zanbil-03-aerial.webp",
+   "../../content/heritage/chogha-zanbil/images/chogha-zanbil-04-stairs-and-round-structure.jpg"
+  ],
+  "wh": [
+   [
+    750,
+    500
+   ],
+   [
+    640,
+    426
+   ],
+   [
+    750,
+    500
+   ],
+   [
+    768,
+    1024
+   ],
+   [
+    1080,
+    1350
+   ],
+   [
+    640,
+    457
+   ]
+  ],
+  "ll": [
+   32.01,
+   48.52
+  ]
+ },
+ {
+  "slug": "bisotun",
+  "fa": "بیستون",
+  "en": "Bisotun",
+  "cat": "cultural",
+  "year": 2006,
+  "prov": [
+   "کرمانشاه"
+  ],
+  "period": "هخامنشی (با لایه‌های ماد، اشکانی، ساسانی، ایلخانی)",
+  "serial": false,
+  "imgs": [
+   "../../content/heritage/bisotun/images/bisotun__hero__01.jpg",
+   "../../content/heritage/bisotun/images/bisotun__context__01.jpg",
+   "../../content/heritage/bisotun/images/bisotun__hero__01.jpg",
+   "../../content/heritage/bisotun/images/bisotun__overview__01.jpg",
+   "../../content/heritage/bisotun/images/bisotun__portrait__01.jpg",
+   "../../content/heritage/bisotun/images/bisotun__portrait__02.jpg"
+  ],
+  "wh": [
+   [
+    1050,
+    445
+   ],
+   [
+    335,
+    597
+   ],
+   [
+    1050,
+    445
+   ],
+   [
+    678,
+    452
+   ],
+   [
+    360,
+    513
+   ],
+   [
+    416,
+    738
+   ]
+  ],
+  "ll": [
+   34.39,
+   47.44
+  ]
+ },
+ {
+  "slug": "takht-e-soleyman",
+  "fa": "تخت سلیمان",
+  "en": "Takht-e Soleyman",
+  "cat": "cultural",
+  "year": 2003,
+  "prov": [
+   "آذربایجان غربی"
+  ],
+  "period": "ساسانی (با لایه‌های ماد، هخامنشی، اشکانی، ایلخانی)",
+  "serial": false,
+  "imgs": [
+   "../../content/heritage/takht-e-soleyman/images/takht-e-soleyman__hero__01.jpg",
+   "../../content/heritage/takht-e-soleyman/images/takht-e-soleyman__context__01.jpg",
+   "../../content/heritage/takht-e-soleyman/images/takht-e-soleyman__detail__01.jpg",
+   "../../content/heritage/takht-e-soleyman/images/takht-e-soleyman__hero__01.jpg",
+   "../../content/heritage/takht-e-soleyman/images/takht-e-soleyman__overview__01.jpg",
+   "../../content/heritage/takht-e-soleyman/images/takht-e-soleyman__overview__03.jpg"
+  ],
+  "wh": [
+   [
+    740,
+    411
+   ],
+   [
+    640,
+    480
+   ],
+   [
+    800,
+    557
+   ],
+   [
+    740,
+    411
+   ],
+   [
+    800,
+    600
+   ],
+   [
+    516,
+    387
+   ]
+  ],
+  "ll": [
+   36.6,
+   47.23
+  ]
+ },
+ {
+  "slug": "naqsh-e-jahan",
+  "fa": "میدان نقش جهان",
+  "en": "Meidan Emam, Esfahan",
+  "cat": "cultural",
+  "year": 1979,
+  "prov": [
+   "اصفهان"
+  ],
+  "period": "صفوی",
+  "serial": false,
+  "imgs": [
+   "../../content/heritage/naqsh-e-jahan/images/naqsh-e-jahan__context__01.jpg",
+   "../../content/heritage/naqsh-e-jahan/images/naqsh-e-jahan__detail__01.jpg",
+   "../../content/heritage/naqsh-e-jahan/images/naqsh-e-jahan__detail__02.jpg",
+   "../../content/heritage/naqsh-e-jahan/images/naqsh-e-jahan__overview__01.jpg",
+   "../../content/heritage/naqsh-e-jahan/images/naqsh-e-jahan__overview__02.jpg",
+   "../../content/heritage/naqsh-e-jahan/images/naqsh-e-jahan__overview__03.jpg"
+  ],
+  "wh": [
+   [
+    1080,
+    1080
+   ],
+   [
+    588,
+    393
+   ],
+   [
+    588,
+    330
+   ],
+   [
+    500,
+    500
+   ],
+   [
+    588,
+    441
+   ],
+   [
+    495,
+    619
+   ]
+  ],
+  "ll": [
+   32.66,
+   51.68
+  ]
+ },
+ {
+  "slug": "armenian-monastic-ensembles",
+  "fa": "کلیساهای ارامنه ایران",
+  "en": "Armenian Monastic Ensembles of Iran",
+  "cat": "cultural",
+  "year": 2008,
+  "prov": [
+   "آذربایجان غربی",
+   "آذربایجان شرقی"
+  ],
+  "period": "از قرن هفتم میلادی به بعد",
+  "serial": true,
+  "imgs": [
+   "../../content/heritage/armenian-monastic-ensembles/images/armenian-monastic-ensembles__hero__01.jpg",
+   "../../content/heritage/armenian-monastic-ensembles/images/armenian-monastic-ensembles__component-2__01.jpg",
+   "../../content/heritage/armenian-monastic-ensembles/images/armenian-monastic-ensembles__hero__01.jpg",
+   "../../content/heritage/armenian-monastic-ensembles/images/armenian-monastic-ensembles__interior__01.jpg",
+   "../../content/heritage/armenian-monastic-ensembles/images/armenian-monastic-ensembles__portrait__01.jpg",
+   "../../content/heritage/armenian-monastic-ensembles/images/armenian-monastic-ensembles__portrait__02.jpg"
+  ],
+  "wh": [
+   [
+    588,
+    393
+   ],
+   [
+    588,
+    441
+   ],
+   [
+    588,
+    393
+   ],
+   [
+    678,
+    452
+   ],
+   [
+    800,
+    1083
+   ],
+   [
+    476,
+    644
+   ]
+  ],
+  "ll": [
+   38.97,
+   45.06
+  ]
+ },
+ {
+  "slug": "shushtar-hydraulic-system",
+  "fa": "سازه‌های آبی تاریخی شوشتر",
+  "en": "Shushtar Historical Hydraulic System",
+  "cat": "cultural",
+  "year": 2009,
+  "prov": [
+   "خوزستان"
+  ],
+  "period": "ساسانی (قرن سوم میلادی) با ریشه پیش‌تر",
+  "serial": false,
+  "imgs": [
+   "../../content/heritage/shushtar-hydraulic-system/images/shushtar-hydraulic-system__hero__01.jpg",
+   "../../content/heritage/shushtar-hydraulic-system/images/shushtar-hydraulic-system__hero__01.jpg",
+   "../../content/heritage/shushtar-hydraulic-system/images/shushtar-hydraulic-system__overview__01.jpg",
+   "../../content/heritage/shushtar-hydraulic-system/images/shushtar-hydraulic-system__portrait__01.jpg"
+  ],
+  "wh": [
+   [
+    1200,
+    630
+   ],
+   [
+    1200,
+    630
+   ],
+   [
+    538,
+    371
+   ],
+   [
+    770,
+    953
+   ]
+  ],
+  "ll": [
+   32.05,
+   48.85
+  ]
+ },
+ {
+  "slug": "persian-garden",
+  "fa": "باغ ایرانی",
+  "en": "The Persian Garden",
+  "cat": "cultural",
+  "year": 2011,
+  "prov": [
+   "فارس",
+   "اصفهان",
+   "کرمان",
+   "یزد",
+   "مازندران",
+   "خراسان جنوبی"
+  ],
+  "period": "هخامنشی تا قاجار",
+  "serial": true,
+  "imgs": [
+   "../../content/heritage/persian-garden/images/persian-garden__component-3__02.jpg",
+   "../../content/heritage/persian-garden/images/persian-garden__component-4__01.jpg",
+   "../../content/heritage/persian-garden/images/persian-garden__component-4__02.jpg",
+   "../../content/heritage/persian-garden/images/persian-garden__component-5__01.jpg",
+   "../../content/heritage/persian-garden/images/persian-garden__component-5__02.jpg",
+   "../../content/heritage/persian-garden/images/persian-garden__component-6__01.jpg"
+  ],
+  "wh": [
+   [
+    588,
+    408
+   ],
+   [
+    588,
+    390
+   ],
+   [
+    588,
+    393
+   ],
+   [
+    501,
+    612
+   ],
+   [
+    365,
+    547
+   ],
+   [
+    588,
+    393
+   ]
+  ],
+  "ll": [
+   30.9,
+   53.0
+  ]
+ },
+ {
+  "slug": "hyrcanian-forests",
+  "fa": "جنگل‌های هیرکانی",
+  "en": "Hyrcanian Forests",
+  "cat": "natural",
+  "year": 2019,
+  "prov": [
+   "گیلان",
+   "مازندران",
+   "گلستان"
+  ],
+  "period": "زیست‌بوم کهن (حدود ۲۵ تا ۵۰ میلیون سال، طبق متن)",
+  "serial": true,
+  "imgs": [
+   "../../content/heritage/hyrcanian-forests/images/hyrcanian-forests__hero__01.jpg",
+   "../../content/heritage/hyrcanian-forests/images/hyrcanian-forests__detail__01.jpg",
+   "../../content/heritage/hyrcanian-forests/images/hyrcanian-forests__hero__01.jpg",
+   "../../content/heritage/hyrcanian-forests/images/hyrcanian-forests__overview__01.jpg",
+   "../../content/heritage/hyrcanian-forests/images/hyrcanian-forests__overview__02.jpg"
+  ],
+  "wh": [
+   [
+    696,
+    441
+   ],
+   [
+    269,
+    187
+   ],
+   [
+    696,
+    441
+   ],
+   [
+    423,
+    300
+   ],
+   [
+    400,
+    400
+   ]
+  ],
+  "ll": [
+   36.7,
+   53.6
+  ]
+ }
+]

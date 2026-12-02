@@ -1,0 +1,16 @@
+{
+  "_note": "Phase weights and the written/verified estimates are judgement, made explicit here so they can be argued with and changed. 'written' = the deliverable exists in the repo; 'verified' = it was run, measured or approved by the owner. The content line is NOT in this file: scripts/progress.py computes it from facts.md, media.yaml, the licence register and the body files.",
+  "phases": [
+    {"id": "0", "name": "Prerequisites", "track": "frontend", "weight": 3, "written": 55, "verified": 45, "basis": "D1, fonts (ADR-0008), tooling done; open: licences, host/domain, F1/F2, env:check run"},
+    {"id": "1", "name": "PRD, IA, data model, API contract", "track": "frontend", "weight": 5, "written": 85, "verified": 60, "basis": "pack delivered, contract checker passes; exit criteria not approved by owner"},
+    {"id": "2", "name": "Visual identity and UI/UX", "track": "frontend", "weight": 12, "written": 80, "verified": 60, "basis": "2.1-2.5 and 2.7-2.11 delivered; Figma file (2.6) and user test not done"},
+    {"id": "3", "name": "Frontend infrastructure and slice", "track": "frontend", "weight": 10, "written": 90, "verified": 20, "basis": "written; only offline gates ran; no install/build"},
+    {"id": "4", "name": "Design System in code", "track": "frontend", "weight": 10, "written": 90, "verified": 20, "basis": "written; behaviour checked in Chromium via esbuild bundle (28/28) only"},
+    {"id": "5", "name": "Pages", "track": "frontend", "weight": 12, "written": 85, "verified": 20, "basis": "all pages exist fa/en; 156 page views reviewed offline via SSR; no next build"},
+    {"id": "6", "name": "Media and interaction", "track": "frontend", "weight": 7, "written": 85, "verified": 15, "basis": "components and wiring written; no media assets, no browser run"},
+    {"id": "7", "name": "QA, performance, SEO, a11y, release v1", "track": "frontend", "weight": 8, "written": 55, "verified": 10, "basis": "one-command tooling written and self-tested; the real run has not happened"},
+    {"id": "8", "name": "Backend and data connection", "track": "backend", "weight": 10, "written": 8, "verified": 0, "basis": "only openapi.yaml, fixtures, MSW client and contract checker; no FastAPI, DB or Alembic"},
+    {"id": "9", "name": "Full DevOps, hardening, v2", "track": "devops", "weight": 5, "written": 20, "verified": 10, "basis": "CI/security/deploy workflows, nginx and cloudflare configs written; nothing executed"}
+  ],
+  "content_weight": 18
+}

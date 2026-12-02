@@ -1,0 +1,275 @@
+work_slug: persepolis
+note: تصاویر پس از ارسال با scripts/media-intake.py وارد می‌شوند. status فقط approved | needs-review |
+  rejected.
+file_naming: '{slug}__{role}__{nn}.jpg  (role: hero|portrait|overview|detail|interior|context|component-<n>)'
+required_minimum: 5
+target: 8
+required_roles:
+- hero-landscape-2400w
+- portrait-crop
+- overview-or-aerial
+- architectural-detail
+shot_list_suggested:
+- دروازه ملل
+- پلکان آپادانا و نقش‌برجسته هیئت‌ها
+- تالار صدستون
+- کاخ تچر
+- نمای کلی/هوایی
+- جزئیات ستون و سرستون
+images:
+- file_name: persepolis-01-walkway-and-columns.jpg
+  source_url: ''
+  author: ''
+  license: ''
+  license_version: ''
+  attribution_text: ''
+  width: 495
+  height: 619
+  role: context
+  sha256: c0bfd5e0e07c336e74ab9fad4c2ff3b14bf8acf0bc8686156ed1d3dd904b837d
+  accessed_at: '2026-11-03'
+  status: approved
+  notes: 'phase-0 intake image; OWNER OVERRIDE 2026-11-03: approved for use by owner decision; source/author/licence
+    not verified (resolve before public release)'
+  alt_fa: ''
+  alt_en: ''
+- file_name: persepolis-02-columns-and-reliefs.jpg
+  source_url: ''
+  author: ''
+  license: ''
+  license_version: ''
+  attribution_text: ''
+  width: 663
+  height: 462
+  role: detail
+  sha256: c158e1f65bf941522a4ff04f73a764aa461e74162b96833be2f9db67fd487c21
+  accessed_at: '2026-11-03'
+  status: approved
+  notes: 'phase-0 intake image; OWNER OVERRIDE 2026-11-03: approved for use by owner decision; source/author/licence
+    not verified (resolve before public release)'
+  alt_fa: ''
+  alt_en: ''
+- file_name: persepolis-03-gate-of-all-nations-dusk.jpg
+  source_url: ''
+  author: ''
+  license: ''
+  license_version: ''
+  attribution_text: ''
+  width: 720
+  height: 659
+  role: context
+  sha256: 2de5dcab5ffa59654e7cc8238d1d40d9228f9e4dff78a539f27a9d36bcb0cd48
+  accessed_at: '2026-11-03'
+  status: approved
+  notes: 'phase-0 intake image; OWNER OVERRIDE 2026-11-03: approved for use by owner decision; source/author/licence
+    not verified (resolve before public release)'
+  alt_fa: ''
+  alt_en: ''
+- file_name: persepolis-04-elevated-view-of-site.jpg
+  source_url: ''
+  author: ''
+  license: ''
+  license_version: ''
+  attribution_text: ''
+  width: 600
+  height: 396
+  role: overview
+  sha256: 6461f5eb30d7a6cbfdcd6a3b710fba6ac86871b7b2c0ba6ffdd882d7eb8df16a
+  accessed_at: '2026-11-03'
+  status: approved
+  notes: 'phase-0 intake image; OWNER OVERRIDE 2026-11-03: approved for use by owner decision; source/author/licence
+    not verified (resolve before public release)'
+  alt_fa: ''
+  alt_en: ''
+- file_name: persepolis-05-night-gate-figures-lowres.jpg
+  source_url: ''
+  author: ''
+  license: ''
+  license_version: ''
+  attribution_text: ''
+  width: 371
+  height: 539
+  role: context
+  sha256: dbde2c61684367587635201a2103958b3b9cac67e477a8b5712ed31a4e02c481
+  accessed_at: '2026-11-03'
+  status: approved
+  notes: 'phase-0 intake image; OWNER OVERRIDE 2026-11-03: approved for use by owner decision; source/author/licence
+    not verified (resolve before public release)'
+  alt_fa: ''
+  alt_en: ''
+- file_name: persepolis-06-reliefs-guards-and-winged-disc.jpg
+  source_url: ''
+  author: ''
+  license: ''
+  license_version: ''
+  attribution_text: ''
+  width: 2212
+  height: 1659
+  role: detail
+  sha256: 17f9fc56de06b6ba5c6167294bce3f4f3556a6667f7085d5c78ee6b953d8baf1
+  accessed_at: '2026-11-03'
+  status: approved
+  notes: 'phase-0 intake image; OWNER OVERRIDE 2026-11-03: approved for use by owner decision; source/author/licence
+    not verified (resolve before public release)'
+  alt_fa: ''
+  alt_en: ''
+- file_name: persepolis-07-night-gate-figures.jpg
+  source_url: ''
+  author: ''
+  license: ''
+  license_version: ''
+  attribution_text: ''
+  width: 796
+  height: 1151
+  role: context
+  sha256: 094be962b6a61af9330760f08930bfeebc7661378674284bb7e45fd829fa6964
+  accessed_at: '2026-11-03'
+  status: approved
+  notes: 'phase-0 intake image; OWNER OVERRIDE 2026-11-03: approved for use by owner decision; source/author/licence
+    not verified (resolve before public release)'
+  alt_fa: ''
+  alt_en: ''
+- file_name: persepolis-08-lion-bull-relief.jpg
+  source_url: ''
+  author: ''
+  license: ''
+  license_version: ''
+  attribution_text: ''
+  width: 402
+  height: 497
+  role: detail
+  sha256: 151df889b5135051085ebea6ac1ace6207c0e38703cb18f66b3da84735f03ac0
+  accessed_at: '2026-11-03'
+  status: approved
+  notes: 'phase-0 intake image; OWNER OVERRIDE 2026-11-03: approved for use by owner decision; source/author/licence
+    not verified (resolve before public release)'
+  alt_fa: ''
+  alt_en: ''
+- file_name: persepolis-09-stairway.jpg
+  source_url: ''
+  author: ''
+  license: ''
+  license_version: ''
+  attribution_text: ''
+  width: 600
+  height: 340
+  role: detail
+  sha256: c652c22259c8a4e2d2b57d7c04bec884d36b1af96ab26b66316275cc772fc5aa
+  accessed_at: '2026-11-03'
+  status: approved
+  notes: 'phase-0 intake image; OWNER OVERRIDE 2026-11-03: approved for use by owner decision; source/author/licence
+    not verified (resolve before public release)'
+  alt_fa: ''
+  alt_en: ''
+- file_name: persepolis-10-night-panorama-doorways.jpg
+  source_url: ''
+  author: ''
+  license: ''
+  license_version: ''
+  attribution_text: ''
+  width: 1920
+  height: 1080
+  role: overview
+  sha256: 1afe36ca9cf082f0cc557a41a10f76690e4846567724389628545dbfb0e52dd2
+  accessed_at: '2026-11-03'
+  status: approved
+  notes: 'phase-0 intake image; OWNER OVERRIDE 2026-11-03: approved for use by owner decision; source/author/licence
+    not verified (resolve before public release)'
+  alt_fa: ''
+  alt_en: ''
+
+- file_name: persepolis-11-dramatic-sky-hero.jpg
+  source_url: ''
+  author: ''
+  license: ''
+  license_version: ''
+  attribution_text: ''
+  width: 2000
+  height: 1327
+  role: hero
+  sha256: 0819ad598aa8e99fc5785bb16df2bf4e8f1bab210d0faeb41d687fab7c1cf80b
+  accessed_at: '2026-11-27'
+  status: approved
+  notes: 'owner-supplied photograph 2026-11-27; watermark and white margins removed; approved by owner decision; source/author/licence not verified (resolve before public release)'
+  alt_fa: 'تخت جمشید در میان ابرهای طوفانی'
+  alt_en: 'Persepolis under dramatic storm clouds'
+
+- file_name: persepolis-12-sunset-colonnade.jpg
+  source_url: ''
+  author: ''
+  license: ''
+  license_version: ''
+  attribution_text: ''
+  width: 2000
+  height: 1349
+  role: hero-secondary
+  sha256: 43323d2f8930783bbbe73bbafdfd3826b0c0a1c4bea6004ccd5dcb407be3fe4f
+  accessed_at: '2026-11-27'
+  status: approved
+  notes: 'owner-supplied photograph 2026-11-27; approved by owner decision; source/author/licence not verified (resolve before public release)'
+  alt_fa: 'ستونهای تخت جمشید در نور غروب'
+  alt_en: 'The columns of Persepolis at sunset'
+
+- file_name: persepolis__hero__03-columns-sunset.jpg
+  source_url: ""
+  author: ""
+  license: ""
+  license_version: ""
+  attribution_text: ""
+  width: 1080
+  height: 1341
+  role: hero
+  sha256: 6f69f52d62061c5f1a01b4306d684f1812418d6dceff2b0011fe127e2c1db630
+  accessed_at: 2026-12-02
+  status: approved
+  notes: owner-supplied photograph 2026-12-02; approved by owner decision; source/author/licence not verified (resolve before public release)
+  alt_fa: ستون‌های تخت جمشید در نور طلایی غروب
+  alt_en: The columns of Persepolis in the golden light of sunset
+
+- file_name: persepolis__detail__04-columns-sunset.jpg
+  source_url: ""
+  author: ""
+  license: ""
+  license_version: ""
+  attribution_text: ""
+  width: 1080
+  height: 725
+  role: detail
+  sha256: af5216e92765dea035bddd84d006c6cc71cd8b8490bae00f17043e125ef8f3ad
+  accessed_at: 2026-12-02
+  status: approved
+  notes: owner-supplied photograph 2026-12-02; approved by owner decision; source/author/licence not verified (resolve before public release)
+  alt_fa: ستون‌های سنگی تخت جمشید در غروب
+  alt_en: Stone columns of Persepolis at sunset
+
+- file_name: persepolis__detail__05-relief.jpg
+  source_url: ""
+  author: ""
+  license: ""
+  license_version: ""
+  attribution_text: ""
+  width: 399
+  height: 501
+  role: detail
+  sha256: 673e26232d33655113662a2704a6fc1e5e443675e2dd1ec5e7fea86b7f70d11b
+  accessed_at: 2026-12-02
+  status: approved
+  notes: owner-supplied photograph 2026-12-02; approved by owner decision; source/author/licence not verified (resolve before public release)
+  alt_fa: نقش‌برجسته سنگی نمایندگان ملت‌ها در تخت جمشید
+  alt_en: Stone relief of delegations at Persepolis
+
+- file_name: persepolis__overview__04-columns-sunset.jpg
+  source_url: ""
+  author: ""
+  license: ""
+  license_version: ""
+  attribution_text: ""
+  width: 544
+  height: 367
+  role: overview
+  sha256: 0d4f3522264901c3acf05b6db1b1a687b1ac0077035238cc3c211b12a8fff757
+  accessed_at: 2026-12-02
+  status: approved
+  notes: owner-supplied photograph 2026-12-02; approved by owner decision; source/author/licence not verified (resolve before public release)
+  alt_fa: نمای ستون‌های تخت جمشید زیر آسمان غروب
+  alt_en: A view of the columns of Persepolis under a sunset sky

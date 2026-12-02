@@ -1,0 +1,450 @@
+work_slug: persian-garden
+note: تصاویر پس از ارسال با scripts/media-intake.py وارد می‌شوند. status فقط approved | needs-review |
+  rejected.
+file_naming: '{slug}__{role}__{nn}.jpg  (role: hero|portrait|overview|detail|interior|context|component-<n>)'
+required_minimum: 5
+target: 8
+required_roles:
+- hero-landscape-2400w
+- portrait-crop
+- overview-or-aerial
+- architectural-detail
+shot_list_suggested:
+- 'هر باغ: دست‌کم ۱ تصویر نمای کلی'
+- چهارباغ/هندسه
+- آب و حوض
+- کوشک مرکزی
+- بادگیر دولت‌آباد
+images:
+- file_name: persian-garden__component-3__01.jpg
+  source_url: ''
+  author: ''
+  license: ''
+  license_version: ''
+  attribution_text: ''
+  width: 588
+  height: 417
+  role: component-3
+  sha256: e6b4da82ed16e0504ae266faa6ab1da604ba3d3f1ba6176323f5961f08a1a3a8
+  accessed_at: '2026-11-03'
+  status: approved
+  notes: 'جزء ۳؛ واترمارک سایت روی تصویر; license missing/not allowed; author missing; source_url missing;
+    shorter side <800px; OWNER OVERRIDE 2026-11-03: approved for use by owner decision; source/author/licence
+    not verified (resolve before public release)'
+  alt_fa: حوض سوراخ‌دار با فواره‌ها و عمارت در باغ فین
+  alt_en: The pool with fountain jets and the pavilion at Fin Garden
+- file_name: persian-garden__component-3__02.jpg
+  source_url: ''
+  author: ''
+  license: ''
+  license_version: ''
+  attribution_text: ''
+  width: 588
+  height: 408
+  role: component-3
+  sha256: 5bdb959037cb6fede6b73e50d482ce6119e6a9bccbfc9b87e9bd4437a361224e
+  accessed_at: '2026-11-03'
+  status: approved
+  notes: 'جزء ۳؛ منبع نامشخص; license missing/not allowed; author missing; source_url missing; shorter
+    side <800px; OWNER OVERRIDE 2026-11-03: approved for use by owner decision; source/author/licence
+    not verified (resolve before public release)'
+  alt_fa: عمارت فین با آبراهه و حوض پیش‌رو
+  alt_en: The Fin Garden pavilion with its water channel and basin
+- file_name: persian-garden__component-3__03.jpg
+  source_url: ''
+  author: ''
+  license: ''
+  license_version: ''
+  attribution_text: ''
+  width: 659
+  height: 466
+  role: component-3
+  sha256: fe1ec02555072ac9d5d519ff192fd0e300d5f6526933ab7a8f5f9ef4a8bbfa82
+  accessed_at: '2026-11-03'
+  status: approved
+  notes: 'جزء ۳؛ واترمارک سایت؛ مجاز نیست مگر با اجازه کتبی; license missing/not allowed; author missing;
+    source_url missing; shorter side <800px; OWNER OVERRIDE 2026-11-03: approved for use by owner decision;
+    source/author/licence not verified (resolve before public release)'
+  alt_fa: حوض کاشی فیروزه‌ای و فواره در باغ فین
+  alt_en: Turquoise tiled basin and fountain at Fin Garden
+- file_name: persian-garden__component-4__01.jpg
+  source_url: ''
+  author: ''
+  license: ''
+  license_version: ''
+  attribution_text: ''
+  width: 588
+  height: 390
+  role: component-4
+  sha256: 9a7cc9d099461ccc40366071e24e3caff5c2a599c0985a84954b0c3231e72214
+  accessed_at: '2026-11-03'
+  status: approved
+  notes: 'جزء ۴؛ منبع نامشخص; license missing/not allowed; author missing; source_url missing; shorter
+    side <800px; OWNER OVERRIDE 2026-11-03: approved for use by owner decision; source/author/licence
+    not verified (resolve before public release)'
+  alt_fa: آبراه میان باغچه‌های گل و کوشک باغ ارم شیراز
+  alt_en: The water channel between flower beds and the pavilion of Eram Garden, Shiraz
+- file_name: persian-garden__component-4__02.jpg
+  source_url: ''
+  author: ''
+  license: ''
+  license_version: ''
+  attribution_text: ''
+  width: 588
+  height: 393
+  role: component-4
+  sha256: 922d7e32b9196a739c5783633bafc9b08b4c9f74ada7ba3f62d1cff419bf8652
+  accessed_at: '2026-11-03'
+  status: approved
+  notes: 'جزء ۴؛ منبع نامشخص; license missing/not allowed; author missing; source_url missing; shorter
+    side <800px; OWNER OVERRIDE 2026-11-03: approved for use by owner decision; source/author/licence
+    not verified (resolve before public release)'
+  alt_fa: کوشک باغ ارم با نخل‌ها و پرچین
+  alt_en: The Eram Garden pavilion with palms and hedges
+- file_name: persian-garden__component-5__01.jpg
+  source_url: ''
+  author: ''
+  license: ''
+  license_version: ''
+  attribution_text: ''
+  width: 501
+  height: 612
+  role: component-5
+  sha256: f181228652de9abe197207dbb23f4216f4eb9589d7036687720cd0df6c429399
+  accessed_at: '2026-11-03'
+  status: approved
+  notes: 'جزء ۵؛ منبع نامشخص; license missing/not allowed; author missing; source_url missing; shorter
+    side <800px; OWNER OVERRIDE 2026-11-03: approved for use by owner decision; source/author/licence
+    not verified (resolve before public release)'
+  alt_fa: آبشارهای پلکانی باغ شاهزاده ماهان هنگام غروب
+  alt_en: The terraced cascades of Shahzadeh Garden, Mahan, lit at dusk
+- file_name: persian-garden__component-5__02.jpg
+  source_url: ''
+  author: ''
+  license: ''
+  license_version: ''
+  attribution_text: ''
+  width: 365
+  height: 547
+  role: component-5
+  sha256: dfab02c36b8acfd17e4db5e89a035cc3f299d33fb90f4f9744533f6eb1287dbf
+  accessed_at: '2026-11-03'
+  status: approved
+  notes: 'جزء ۵؛ منبع نامشخص؛ نسخه تکراری دریافتی (یکی ثبت شد); license missing/not allowed; author missing;
+    source_url missing; shorter side <800px; OWNER OVERRIDE 2026-11-03: approved for use by owner decision;
+    source/author/licence not verified (resolve before public release)'
+  alt_fa: محور آب باغ شاهزاده ماهان با کوه در پس‌زمینه
+  alt_en: The water axis of Shahzadeh Garden, Mahan, with the mountains behind
+- file_name: persian-garden__component-5__03.jpg
+  source_url: ''
+  author: ''
+  license: ''
+  license_version: ''
+  attribution_text: ''
+  width: 546
+  height: 366
+  role: component-5
+  sha256: 6834e072f1f5b85188bd2384c5df37779e9667df19ec144c41b157cffd184d77
+  accessed_at: '2026-11-03'
+  status: approved
+  notes: 'جزء ۵؛ واترمارک سایت; license missing/not allowed; author missing; source_url missing; shorter
+    side <800px; OWNER OVERRIDE 2026-11-03: approved for use by owner decision; source/author/licence
+    not verified (resolve before public release)'
+  alt_fa: آبشارهای پلکانی باغ شاهزاده میان درختان
+  alt_en: Terraced cascades of Shahzadeh Garden between rows of trees
+- file_name: persian-garden__component-5__04.jpg
+  source_url: ''
+  author: ''
+  license: ''
+  license_version: ''
+  attribution_text: ''
+  width: 554
+  height: 554
+  role: component-5
+  sha256: deeddaa2e6878e4872d18ca765514f9899fdbab9cdc6856ef7a3304ad504cea2
+  accessed_at: '2026-11-03'
+  status: approved
+  notes: 'جزء ۵؛ واترمارک persianv; license missing/not allowed; author missing; source_url missing; shorter
+    side <800px; OWNER OVERRIDE 2026-11-03: approved for use by owner decision; source/author/licence
+    not verified (resolve before public release)'
+  alt_fa: باغ شاهزاده در پاییز با درختان نارنجی و پلکان آب
+  alt_en: Shahzadeh Garden in autumn with orange trees and the stepped water
+- file_name: persian-garden__component-5__05.jpg
+  source_url: ''
+  author: ''
+  license: ''
+  license_version: ''
+  attribution_text: ''
+  width: 554
+  height: 554
+  role: component-5
+  sha256: edfb1e2d59f3630c748a826b6884f1f3c75d6b8dae20c721addaba82370153c3
+  accessed_at: '2026-11-03'
+  status: approved
+  notes: 'جزء ۵؛ نسخه بدون واترمارک؛ منبع نامشخص; license missing/not allowed; author missing; source_url
+    missing; shorter side <800px; OWNER OVERRIDE 2026-11-03: approved for use by owner decision; source/author/licence
+    not verified (resolve before public release)'
+  alt_fa: باغ شاهزاده در پاییز با درختان نارنجی و پلکان آب
+  alt_en: Shahzadeh Garden in autumn with orange trees and the stepped water
+- file_name: persian-garden__component-5__06.jpg
+  source_url: ''
+  author: ''
+  license: ''
+  license_version: ''
+  attribution_text: ''
+  width: 512
+  height: 287
+  role: component-5
+  sha256: 265f2173b88b3aa14a45118a5c871ad5d5c956dfefc6d6100be364e9b8cd13a5
+  accessed_at: '2026-11-03'
+  status: approved
+  notes: 'جزء ۵؛ واترمارک سایت; license missing/not allowed; author missing; source_url missing; shorter
+    side <800px; OWNER OVERRIDE 2026-11-03: approved for use by owner decision; source/author/licence
+    not verified (resolve before public release)'
+  alt_fa: آبشارهای پلکانی باغ شاهزاده در پاییز
+  alt_en: Terraced cascades of Shahzadeh Garden in autumn
+- file_name: persian-garden__component-6__01.jpg
+  source_url: ''
+  author: ''
+  license: ''
+  license_version: ''
+  attribution_text: ''
+  width: 588
+  height: 393
+  role: component-6
+  sha256: 3124d89a5ce8f2a9b2028b50351710a9f2a604854a31ac46c7d0540a6ffb5c96
+  accessed_at: '2026-11-03'
+  status: approved
+  notes: 'جزء ۶؛ منبع نامشخص; license missing/not allowed; author missing; source_url missing; shorter
+    side <800px; OWNER OVERRIDE 2026-11-03: approved for use by owner decision; source/author/licence
+    not verified (resolve before public release)'
+  alt_fa: بادگیر بلند و عمارت باغ دولت‌آباد یزد با فواره‌ها
+  alt_en: The tall windcatcher and pavilion of Dolat Abad Garden, Yazd, with fountains
+- file_name: persian-garden__component-6__02.jpg
+  source_url: ''
+  author: ''
+  license: ''
+  license_version: ''
+  attribution_text: ''
+  width: 225
+  height: 225
+  role: component-6
+  sha256: 47a468d3fadd65779f9e61595ad9956e9b5fcf28477c4acdeea0ac09f0134711
+  accessed_at: '2026-11-03'
+  status: approved
+  notes: 'جزء ۶؛ ابعاد 225x225; license missing/not allowed; author missing; source_url missing; shorter
+    side <800px; OWNER OVERRIDE 2026-11-03: approved for use by owner decision; source/author/licence
+    not verified (resolve before public release)'
+  alt_fa: بادگیر و آبراه باغ دولت‌آباد یزد
+  alt_en: The windcatcher and water channel of Dolat Abad Garden, Yazd
+- file_name: persian-garden__context__01.jpg
+  source_url: ''
+  author: ''
+  license: ''
+  license_version: ''
+  attribution_text: ''
+  width: 1041
+  height: 663
+  role: context
+  sha256: fdcfb3fe0f51b30dcf366b09b69d22977ed0ebf64d917dbb1c48a82e6c4975cd
+  accessed_at: '2026-11-03'
+  status: approved
+  notes: 'فقط زمینه: ظاهراً چهلستون قزوین، جزو ۹ باغ ثبت‌شده نیست؛ باید تأیید شود; license missing/not
+    allowed; author missing; source_url missing; shorter side <800px; OWNER OVERRIDE 2026-11-03: approved
+    for use by owner decision; source/author/licence not verified (resolve before public release)'
+  alt_fa: عمارت چوبی دوطبقه با ایوان در باغی با درختان کهن
+  alt_en: A two-storey pavilion with wooden balcony in a tree-filled garden
+- file_name: persian-garden__context__02.jpg
+  source_url: ''
+  author: ''
+  license: ''
+  license_version: ''
+  attribution_text: ''
+  width: 672
+  height: 457
+  role: context
+  sha256: 3e599207b138c33b34112ff758dcdf9f492c53f354d3282090a4e617dd66d4b0
+  accessed_at: '2026-11-03'
+  status: approved
+  notes: 'فقط زمینه: ظاهراً چهلستون قزوین، جزو ۹ باغ ثبت‌شده نیست؛ باید تأیید شود; license missing/not
+    allowed; author missing; source_url missing; shorter side <800px; OWNER OVERRIDE 2026-11-03: approved
+    for use by owner decision; source/author/licence not verified (resolve before public release)'
+  alt_fa: عمارت دوطبقه با ایوان چوبی و مسیر سنگ‌فرش
+  alt_en: A two-storey pavilion with wooden balcony and a paved path
+- file_name: persian-garden__detail__01.jpg
+  source_url: ''
+  author: ''
+  license: ''
+  license_version: ''
+  attribution_text: ''
+  width: 365
+  height: 547
+  role: detail
+  sha256: f8e97c6f0fc5be9c13f7439e5e4fe11227b5806f01e4301ede26b800c354ea92
+  accessed_at: '2026-11-03'
+  status: approved
+  notes: 'جزء ۳ (فین)؛ منبع نامشخص؛ ابعاد 365x547; license missing/not allowed; author missing; source_url
+    missing; shorter side <800px; OWNER OVERRIDE 2026-11-03: approved for use by owner decision; source/author/licence
+    not verified (resolve before public release)'
+  alt_fa: سقف نقش‌دار ایوان و محور آب در باغ فین کاشان
+  alt_en: The painted vaulted ceiling of a porch and the water axis at Fin Garden, Kashan
+- file_name: persian-garden__hero__01.jpg
+  source_url: ''
+  author: ''
+  license: ''
+  license_version: ''
+  attribution_text: ''
+  width: 1024
+  height: 682
+  role: hero
+  sha256: 97906df43572fa7b94ead987447fa2a1d59146aa7605426b103a4b85a2c06f88
+  accessed_at: '2026-11-03'
+  status: approved
+  notes: 'باغ تشخیص‌داده‌نشده (به نظر یکی از باغ‌های ایرانی)؛ واترمارک reiseniran؛ باید تأیید هویت شود;
+    license missing/not allowed; author missing; source_url missing; hero width 1024<2400 (low-res); shorter
+    side <800px; OWNER OVERRIDE 2026-11-03: approved for use by owner decision; source/author/licence
+    not verified (resolve before public release)'
+  alt_fa: عمارت سفید باغ با حوض، آبشار و فواره میان درختان
+  alt_en: A white garden pavilion with pool, cascade and fountain among trees
+- file_name: persian-garden__overview__01.jpg
+  source_url: ''
+  author: ''
+  license: ''
+  license_version: ''
+  attribution_text: ''
+  width: 655
+  height: 468
+  role: overview
+  sha256: 7b379cf8115db9286a266e07f80ead2c08d46034d69d1863b5e5f8b7be9d8174
+  accessed_at: '2026-11-03'
+  status: approved
+  notes: 'جزء ۵؛ واترمارک caffenet؛ مجاز نیست مگر با اجازه کتبی; license missing/not allowed; author missing;
+    source_url missing; shorter side <800px; OWNER OVERRIDE 2026-11-03: approved for use by owner decision;
+    source/author/licence not verified (resolve before public release)'
+  alt_fa: محور آب و باغچه‌ها با حوض فواره‌دار در باغ شاهزاده ماهان
+  alt_en: The water axis and garden beds with a fountain pool at Shahzadeh Garden, Mahan
+- file_name: persian-garden__portrait__01.jpg
+  source_url: ''
+  author: ''
+  license: ''
+  license_version: ''
+  attribution_text: ''
+  width: 496
+  height: 619
+  role: portrait
+  sha256: 87ef5b8e1f38f77022b20d0413a84b7f65bc56a4cdc8dfb7064dc6e8bf0507e7
+  accessed_at: '2026-11-03'
+  status: approved
+  notes: 'جزء ۳ (فین)؛ منبع و عکاس نامشخص; license missing/not allowed; author missing; source_url missing;
+    shorter side <800px; OWNER OVERRIDE 2026-11-03: approved for use by owner decision; source/author/licence
+    not verified (resolve before public release)'
+  alt_fa: حوض فیروزه‌ای بلند و عمارت در انتهای باغ فین کاشان
+  alt_en: The long turquoise pool and pavilion of Fin Garden, Kashan
+per_component_images: در صورت امکان حداقل ۱ تصویر برای هر جزء؛ جزء بدون تصویر با نشانگر «تصویر در دست
+  تهیه» نمایش داده می‌شود
+components:
+- باغ پاسارگاد (فارس)
+- باغ چهلستون (اصفهان)
+- باغ فین کاشان (اصفهان)
+- باغ ارم شیراز (فارس)
+- باغ شاهزاده ماهان (کرمان)
+- باغ دولت‌آباد یزد (یزد)
+- باغ عباس‌آباد بهشهر (مازندران)
+- باغ اکبریه بیرجند (خراسان جنوبی)
+- باغ پهلوان‌پور مهریز (یزد)
+
+- file_name: persian-garden__hero__03-fin-pool.jpg
+  source_url: ""
+  author: ""
+  license: ""
+  license_version: ""
+  attribution_text: ""
+  width: 1080
+  height: 1521
+  role: hero
+  sha256: 3118d9a65fcbb307cc18a186b776cdac832947fd259642071d654eed7939861c
+  accessed_at: 2026-12-02
+  status: approved
+  notes: owner-supplied photograph 2026-12-02; approved by owner decision; source/author/licence not verified (resolve before public release)
+  alt_fa: حوض بلند و سردر باغ فین کاشان
+  alt_en: The long pool and pavilion of the Fin Garden in Kashan
+
+- file_name: persian-garden__overview__05-eram-flowers.jpg
+  source_url: ""
+  author: ""
+  license: ""
+  license_version: ""
+  attribution_text: ""
+  width: 1080
+  height: 1356
+  role: overview
+  sha256: c26df5f3a6f286ba11ab88768a8d9ba67ccee8eaebf5b0edbad4369d614d016c
+  accessed_at: 2026-12-02
+  status: approved
+  notes: owner-supplied photograph 2026-12-02; approved by owner decision; source/author/licence not verified (resolve before public release)
+  alt_fa: باغ ارم شیراز با گل‌های بنفش
+  alt_en: Eram Garden in Shiraz with beds of purple flowers
+
+- file_name: persian-garden__detail__05-fin-pavilion.jpg
+  source_url: ""
+  author: ""
+  license: ""
+  license_version: ""
+  attribution_text: ""
+  width: 1080
+  height: 724
+  role: detail
+  sha256: e8afaec55a7bcc9fb82975fd13feaa76ef09ceb6d1b746c1db9db0c93f445da4
+  accessed_at: 2026-12-02
+  status: approved
+  notes: owner-supplied photograph 2026-12-02; approved by owner decision; source/author/licence not verified (resolve before public release)
+  alt_fa: کوشک باغ فین و بازتاب آن در آب
+  alt_en: The Fin Garden pavilion reflected in the water
+
+- file_name: persian-garden__context__03-chehel-sotoun-night.jpg
+  source_url: ""
+  author: ""
+  license: ""
+  license_version: ""
+  attribution_text: ""
+  width: 1080
+  height: 737
+  role: context
+  sha256: d406b7287492028ac2ece6cf5b3a459a71be03afe48251c79002d5c1d9f3cc29
+  accessed_at: 2026-12-02
+  status: approved
+  notes: owner-supplied photograph 2026-12-02; approved by owner decision; source/author/licence not verified (resolve before public release)
+  alt_fa: عمارت چهل‌ستون اصفهان با بازتاب شبانه در حوض
+  alt_en: Chehel Sotoun in Isfahan reflected in its pool at night
+
+- file_name: persian-garden__context__04-carpet-garden.jpg
+  source_url: ""
+  author: ""
+  license: ""
+  license_version: ""
+  attribution_text: ""
+  width: 1080
+  height: 743
+  role: context
+  sha256: 9dcc4bd83aab7290b188d22c259b854f8f5877f79b90493d54fe55480c9a2b33
+  accessed_at: 2026-12-02
+  status: approved
+  notes: owner-supplied photograph 2026-12-02; approved by owner decision; source/author/licence not verified (resolve before public release)
+  alt_fa: فرش ایرانی با نقش باغ و ترنج
+  alt_en: A Persian carpet with a garden and medallion design
+
+- file_name: persian-garden__context__05-miniature-garden.jpg
+  source_url: ""
+  author: ""
+  license: ""
+  license_version: ""
+  attribution_text: ""
+  width: 1080
+  height: 1356
+  role: context
+  sha256: e066f4a536037c01b364ae4443c0f33c2563822a1f6f6ff2f507c6a3cc539df8
+  accessed_at: 2026-12-02
+  status: approved
+  notes: owner-supplied photograph 2026-12-02; approved by owner decision; source/author/licence not verified (resolve before public release)
+  alt_fa: نگارگری ایرانی با صحنه باغ و گل
+  alt_en: A Persian miniature depicting a garden scene

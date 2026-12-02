@@ -1,0 +1,128 @@
+// Phase 2.8 — builds the nine high-fidelity page comps (fa + en) from tokens, component CSS and the SVG library.
+// Run: node design/pages/build-pages.mjs   (outputs design/pages/<page>.<lang>.html and index.html)
+import { readFileSync, writeFileSync } from 'node:fs';
+import { shell } from './lib.mjs';
+const here = (p) => new URL(p, import.meta.url);
+const W = JSON.parse(readFileSync(here('./data.json'), 'utf8'));
+const DIG = '۰۱۲۳۴۵۶۷۸۹';
+const num = (n, fa) => (fa ? String(n).replace(/\d/g, (d) => DIG[d]) : String(n));
+const THEME = { home: 'dark', listing: 'dark', explore: 'dark', gallery: 'dark', 'not-found': 'dark', details: 'editorial', architecture: 'editorial', journal: 'editorial', about: 'editorial' };
+const wk = (s) => W.find((w) => w.slug === s);
+const per = wk('persepolis');
+
+export const pages = {};
+
+pages.home = (lang) => { const fa = lang === 'fa', T = (a, b) => (fa ? a : b);
+  const card = (w) => `<article class="card"><a href="details.${lang}.html"><div class="card-img"><div class="photo"><img src="${w.imgs[0]}" alt="${T(w.fa, w.en)}" loading="lazy"></div><span class="badge badge-accent">${w.cat === 'cultural' ? T('فرهنگی', 'Cultural') : T('طبیعی', 'Natural')}</span></div><h3>${T(w.fa, w.en)}</h3><p class="meta">${T(w.period, w.en === 'Persepolis' ? 'Achaemenid' : '')}${w.prov[0] ? ' · ' + (fa ? w.prov[0] : '') : ''}</p></a></article>`;
+  return { title: T('فراتر از تاریخ', 'Beyond History'), current: 'home', body: (o) => `
+<section class="hero sec"><div class="wrap grid">
+  <div><p class="overline">${T('میراث جهانی ایران', 'Iran’s World Heritage')}</p>
+  <h1 class="t-display">${T('فراتر از تاریخ،<br>در قلب میراث پارسی', 'Beyond History,<br>Into Persian Heritage')}</h1>
+  <p class="lead" style="margin-block-start:var(--space-5)">${T('سفری سنجیده و روایت‌محور به ده اثر نخست: از تخت جمشید تا جنگل‌های هیرکانی، با متن مستند، تصویر و نقشه.', 'A measured, story-led journey through the first ten works — from Persepolis to the Hyrcanian forests — with sourced text, imagery and a map.')}</p>
+  <div class="cta"><a class="btn btn-primary btn-lg" href="listing.${lang}.html">${T('کاوش آثار', 'Explore the works')}</a><a class="btn btn-secondary btn-lg" href="explore.${lang}.html">${T('نقشهٔ ایران', 'Open the map')}</a></div></div>
+  <figure class="arch" data-sig="arch" style="margin:0"><img src="${per.imgs[0]}" alt="${T('دروازهٔ ملل در تخت جمشید، غروب', 'Gate of All Nations at Persepolis, dusk')}"><figcaption class="arch-cap">${T('تخت جمشید · عکس نمونه (مجوز در دست بررسی)', 'Persepolis · sample photo (licence pending)')}</figcaption></figure>
+</div></section>
+<div class="wrap"><img class="div c" data-sig="divider" src="${o('dividers/divider-rosette-center.svg')}" alt=""></div>
+<section class="sec"><div class="wrap"><div class="sec-head"><div><p class="overline">${T('آثار منتخب', 'Featured works')}</p><h2 class="t-h2">${T('ده اثر، ده روایت', 'Ten works, ten stories')}</h2></div><a class="btn btn-ghost" href="listing.${lang}.html">${T('همهٔ آثار', 'All works')} ${fa ? '←' : '→'}</a></div>
+<div class="cards">${['persepolis', 'naqsh-e-jahan', 'pasargadae'].map((s) => card(wk(s))).join('')}</div></div></section>
+<section class="sec"><div class="wrap split"><div><p class="overline">${T('نقشه', 'Map')}</p><h2 class="t-h2">${T('ایران را روی نقشه ببینید', 'See Iran on the map')}</h2><p class="lead">${T('هر اثر روی نقشهٔ سفارشی با فیلتر دوره و استان؛ بدون وابستگی به سرویس بیرونی.', 'Every work on a custom map with period and province filters; no third-party service.')}</p><div class="cta"><a class="btn btn-secondary" href="explore.${lang}.html">${T('باز کردن نقشه', 'Open map')}</a></div></div>
+<div class="panel2" aria-hidden="true"><svg viewBox="0 0 660 580" width="100%" role="presentation"><path d="${'M' + IRAN.map((p) => proj(p).join(' ')).join('L') + 'Z'}" fill="var(--color-state-selected)" stroke="var(--color-border-accent)" stroke-width="2" stroke-linejoin="round"/>${W.map((w) => { const [x, y] = proj([w.ll[1], w.ll[0]]); return `<circle cx="${x}" cy="${y}" r="8" fill="var(--color-accent-primary)" stroke="var(--color-bg-canvas)" stroke-width="2"/>`; }).join('')}</svg></div></div></section>
+<section class="sec"><div class="wrap"><div class="sec-head"><div><p class="overline">${T('معماری', 'Architecture')}</p><h2 class="t-h2">${T('زبان سنگ، آجر و نور', 'The language of stone, brick and light')}</h2></div></div>
+<div class="cards">${[['ستون', 'Column', 'ریتم عمودی تالارها', 'The vertical rhythm of halls'], ['ایوان', 'Iwan', 'طاق بلند رو به حیاط', 'A tall vault opening to a court'], ['کاشی', 'Tile', 'لعاب فیروزه‌ای و هندسه', 'Turquoise glaze and geometry']].map(([a, b, c, d]) => `<article class="card"><h3>${T(a, b)}</h3><p class="meta">${T(c, d)}</p><div class="card-foot"><a class="btn btn-ghost btn-sm" href="architecture.${lang}.html">${T('بیشتر', 'More')}</a></div></article>`).join('')}</div></div></section>`};
+};
+
+pages.listing = (lang) => { const fa = lang === 'fa', T = (a, b) => (fa ? a : b);
+  const card = (w) => `<article class="card"><a href="details.${lang}.html"><div class="card-img"><div class="photo"><img src="${w.imgs[0]}" alt="${T(w.fa, w.en)}" loading="lazy"></div><span class="badge badge-accent">${w.cat === 'cultural' ? T('فرهنگی', 'Cultural') : T('طبیعی', 'Natural')}</span></div><h3>${T(w.fa, w.en)}</h3><p class="meta">${w.prov.join('، ')} · ${w.year ? num(w.year, fa) : '—'}</p></a><div class="card-foot"><span class="cap">${w.serial ? T('سریالی', 'Serial') : T('تکی', 'Single')}</span><span class="badge badge-warning">${T('پیش‌نویس', 'Draft')}</span></div></article>`;
+  return { title: T('آثار میراث', 'Heritage works'), current: 'listing', body: (o) => `
+<section class="sec" style="padding-block-end:0"><div class="wrap"><p class="overline">${T('فهرست', 'Index')}</p><h1 class="t-h1">${T('آثار میراث', 'Heritage works')}</h1><p class="lead">${T('ده اثر پایلوت؛ جست‌وجو و فیلتر با نشانی (URL) پایدار.', 'The ten pilot works; search and filters with stable URLs.')}</p><img class="div" data-sig="divider" src="${o('dividers/divider-stepped.svg')}" alt=""></div></section>
+<section class="wrap"><div class="toolbar" role="search"><div class="search"><label class="ui cap" for="q">${T('جست‌وجو', 'Search')}</label><input id="q" class="input" type="search" placeholder="${T('نام اثر، استان، دوره…', 'Name, province, period…')}"></div>
+${[[T('همه', 'All'), 1], [T('فرهنگی', 'Cultural'), 0], [T('طبیعی', 'Natural'), 0], [T('هخامنشی', 'Achaemenid'), 0], [T('ساسانی', 'Sasanian'), 0], [T('صفوی', 'Safavid'), 0]].map(([l, s]) => `<button class="chip" type="button" aria-pressed="${s ? 'true' : 'false'}">${l}</button>`).join('')}</div>
+<p class="cap" aria-live="polite">${num(10, fa)} ${T('اثر', 'works')}</p>
+<div class="cards" style="margin-block-start:var(--space-4)">${W.map(card).join('')}</div></section>` };
+};
+
+pages.details = (lang) => { const fa = lang === 'fa', T = (a, b) => (fa ? a : b);
+  const secs = [['overview', T('نگاه کلی', 'Overview')], ['history', T('تاریخچه', 'History')], ['architecture', T('معماری و فضاها', 'Architecture and spaces')], ['whc', T('ثبت جهانی', 'World Heritage listing')], ['sources', T('منابع', 'Sources')]];
+  return { title: T('تخت جمشید', 'Persepolis'), current: 'listing', body: (o) => `
+<div class="wrap" style="padding-block-start:var(--space-6)"><nav class="crumbs" aria-label="${T('مسیر', 'Breadcrumb')}"><a href="home.${lang}.html">${T('خانه', 'Home')}</a><span>/</span><a href="listing.${lang}.html">${T('آثار', 'Works')}</a><span>/</span><span aria-current="page">${T('تخت جمشید', 'Persepolis')}</span></nav>
+<header class="hero-ed"><img src="${per.imgs[0]}" alt="${T('دروازهٔ ملل در غروب', 'Gate of All Nations at dusk')}"><div class="txt"><p class="overline">${T('فارس · هخامنشی', 'Fars · Achaemenid')}</p><h1 class="t-display">${T('تخت جمشید', 'Persepolis')}</h1></div></header></div>
+<div class="wrap sec"><div class="detail">
+<nav class="toc" aria-label="${T('فهرست مطالب', 'Contents')}">${secs.map(([k, l], i) => `<a href="#${k}"${i === 0 ? ' class="on"' : ''}>${l}</a>`).join('')}</nav>
+<article class="article"><p class="note">${T('نمونهٔ طراحی: متن‌ها از پیش‌نویس تأییدنشده‌اند؛ ۱۴ بخش نهایی پس از فایل F2 جایگزین می‌شود.', 'Design comp: text is unverified draft; the final 14 sections replace these after file F2.')}</p>
+<h2 id="overview" style="margin-block-start:0">${secs[0][1]}</h2><p class="lead" style="color:var(--color-text-primary)">${T('تخت جمشید مجموعه‌ای از بناهای هخامنشی در استان فارس است؛ بنا بر متن پیش‌نویس در حدود ده کیلومتری شمال‌شرقی مرودشت.', 'Persepolis is a complex of Achaemenid buildings in Fars province, about ten kilometres north-east of Marvdasht according to the draft text.')}</p>
+<img class="div" data-sig="divider" src="${o('dividers/divider-rosette.svg')}" alt="">
+<h2 id="history">${secs[1][1]}</h2><p>${T('این بخش روایت زمانی اثر را با تاریخ‌ها و منبع‌های بازشده می‌آورد. هر ادعا سطح اطمینان دارد و ادعاهای محل‌بحث با نسبت‌دهی نوشته می‌شوند.', 'This section gives the timeline with dated, sourced claims. Each claim carries a confidence level; disputed claims are written with attribution.')}</p>
+<blockquote class="pull">${T('«هر ادعا یک منبع دارد؛ هر تصویر یک مجوز.»', '“Every claim has a source; every image has a licence.”')}</blockquote>
+<h2 id="architecture">${secs[2][1]}</h2><p>${T('ستون‌ها، پلکان‌ها و نقش‌برجسته‌ها در ریتمی سنجیده کنار هم می‌نشینند. این بخش با نقشهٔ بنا و جزئیات همراه می‌شود.', 'Columns, stairways and reliefs sit in a measured rhythm. This section pairs with a site plan and details.')}</p>
+<figure><img src="${per.imgs[1] || per.imgs[0]}" alt="${T('ستون‌ها و نقش‌برجسته‌ها', 'Columns and reliefs')}" style="border-radius:var(--radius-sm);width:100%;max-height:440px;object-fit:cover"><figcaption class="cap">${T('ستون‌ها و نقش‌برجسته‌ها · عکس نمونه · منبع و مجوز: در دست تکمیل', 'Columns and reliefs · sample photo · source and licence: pending')}</figcaption></figure>
+<h2 id="whc">${secs[3][1]}</h2><p>${T('ثبت در فهرست میراث جهانی یونسکو: ۱۹۷۹ (طبق متن؛ تطبیق با صفحهٔ رسمی در مرحلهٔ C2).', 'Inscribed on the UNESCO World Heritage List: 1979 (per text; to be matched with the official page at stage C2).')}</p>
+<h2 id="sources">${secs[4][1]}</h2><ol class="src"><li>${T('منبع نمونه ۱ — بازنشده', 'Sample source 1 — not yet opened')} <span class="badge badge-warning">${T('تأییدنشده', 'Unverified')}</span></li><li>${T('منبع نمونه ۲ — بازنشده', 'Sample source 2 — not yet opened')} <span class="badge badge-warning">${T('تأییدنشده', 'Unverified')}</span></li></ol></article>
+<aside class="facts" aria-label="${T('اطلاعات کلیدی', 'Key facts')}"><h3 class="t-h4" style="margin-block-end:var(--space-4)">${T('اطلاعات کلیدی', 'Key facts')}</h3><dl><dt>${T('استان', 'Province')}</dt><dd>${T('فارس', 'Fars')}</dd><dt>${T('دوره', 'Period')}</dt><dd>${T('هخامنشی', 'Achaemenid')}</dd><dt>${T('ثبت جهانی', 'Inscribed')}</dt><dd>${num(1979, fa)}</dd><dt>${T('نوع', 'Type')}</dt><dd>${T('فرهنگی', 'Cultural')}</dd><dt>${T('اطمینان', 'Confidence')}</dt><dd><span class="badge badge-warning">${T('تأییدنشده', 'Unverified')}</span></dd></dl><div class="cta"><a class="btn btn-secondary btn-sm" href="explore.${lang}.html">${T('روی نقشه', 'On the map')}</a></div></aside>
+</div>
+<div class="sec-head" style="margin-block-start:var(--space-16)"><h2 class="t-h3">${T('آثار مرتبط', 'Related works')}</h2></div><div class="cards">${['pasargadae', 'naqsh-e-jahan', 'chogha-zanbil'].map((s) => { const w = wk(s); return `<article class="card"><a href="details.${lang}.html"><div class="card-img"><div class="photo"><img src="${w.imgs[0]}" alt="${T(w.fa, w.en)}" loading="lazy"></div></div><h3>${T(w.fa, w.en)}</h3></a></article>`; }).join('')}</div></div>` };
+};
+
+pages.architecture = (lang) => { const fa = lang === 'fa', T = (a, b) => (fa ? a : b);
+  const eras = [['هخامنشی', 'Achaemenid', 'تالارهای ستوندار و سکوها', 'Columned halls and platforms'], ['ساسانی', 'Sasanian', 'ایوان و گنبد بر چهارتاقی', 'Iwan and domes over square plans'], ['اسلامی', 'Islamic', 'کاشی، گنبد و مقرنس', 'Tile, dome and muqarnas'], ['صفوی', 'Safavid', 'میدان، باغ و آب', 'Square, garden and water']];
+  const els = [['ستون', 'Column', 'تکیه‌گاه عمودی و ریتم تالار.', 'A vertical support that sets a hall’s rhythm.'], ['ایوان', 'Iwan', 'فضای مسقف سه‌دیواره با دهانهٔ باز به حیاط.', 'A vaulted space, walled on three sides, open to a court.'], ['گنبد', 'Dome', 'پوشش نیم‌کروی یا بیضوی بر پلان مربع یا هشت‌ضلعی.', 'A rounded cover over a square or octagonal plan.'], ['مقرنس', 'Muqarnas', 'پله‌های هندسی در گذار طاق به دیوار.', 'Geometric tiers in the transition from vault to wall.'], ['کاشی', 'Tile', 'پوشش لعابدار با هندسه و نقش.', 'A glazed surface carrying geometry and pattern.'], ['باد‌گیر', 'Wind-catcher', 'برج تهویه در معماری گرم‌وخشک.', 'A ventilation tower in hot, dry-climate building.']];
+  return { title: T('معماری', 'Architecture'), current: 'architecture', body: (o) => `
+<section class="sec wrap"><p class="overline">${T('دوره‌ها و عناصر', 'Periods and elements')}</p><h1 class="t-h1">${T('معماری ایران', 'Iranian architecture')}</h1><p class="lead">${T('راهنمایی خوانشی برای شناخت دوره‌ها و عناصر؛ هر عنصر به آثار مرتبط پیوند می‌خورد.', 'A reading guide to periods and elements; each element links to related works.')}</p><img class="div" data-sig="divider" src="${o('dividers/divider-stepped.svg')}" alt="">
+<h2 class="t-h3" style="margin-block:var(--space-8) var(--space-6)">${T('دوره‌ها', 'Periods')}</h2><div class="tl">${eras.map(([a, b, c, d], i) => `<div><span class="overline">${num(i + 1, fa)}</span><h3 class="t-h4">${T(a, b)}</h3><p class="muted">${T(c, d)}</p></div>`).join('')}</div>
+<h2 class="t-h3" style="margin-block:var(--space-12) var(--space-6)">${T('عناصر', 'Elements')}</h2><div class="cards">${els.map(([a, b, c, d]) => `<article class="card"><h3>${T(a, b)}</h3><p class="meta">${T(c, d)}</p><div class="card-foot"><a class="btn btn-ghost btn-sm" href="listing.${lang}.html">${T('آثار مرتبط', 'Related works')}</a></div></article>`).join('')}</div></section>` };
+};
+
+// schematic Iran outline (lon,lat) — approximate, for layout only
+const IRAN = [[44,39.4],[44.8,39.7],[45.5,38.9],[46.5,38.9],[48,38.8],[48.9,38.4],[49.5,37.6],[50.3,37],[51.5,36.8],[53,36.9],[54,37.3],[55,37.2],[56,38],[57.2,38.2],[58.5,37.7],[60,36.6],[60.8,34.5],[60.5,33.6],[60.9,31.5],[61.7,31.4],[61.8,30],[62.5,29.4],[61.5,28],[62.4,26.6],[63.2,25.2],[61.6,25.1],[59,25.4],[57.3,25.7],[56.4,27.1],[54.5,26.6],[52.5,27.5],[51,28.8],[50.2,30.1],[48.9,30.2],[48,30],[47.7,31],[46.1,32.9],[45.4,33.9],[45.5,35],[44.8,36.5],[44.1,37.5],[44.4,38.4]];
+export const proj = ([lon, lat]) => [Math.round(30 + (lon - 43.5) * 30), Math.round(30 + (40.2 - lat) * 35)];
+pages.explore = (lang) => { const fa = lang === 'fa', T = (a, b) => (fa ? a : b);
+  const path = 'M' + IRAN.map((p) => proj(p).join(' ')).join('L') + 'Z';
+  return { title: T('کاوش ایران', 'Explore Iran'), current: 'explore', body: (o) => `
+<section class="sec wrap"><p class="overline">${T('نقشه', 'Map')}</p><h1 class="t-h1">${T('کاوش ایران', 'Explore Iran')}</h1><p class="lead">${T('نقشهٔ شماتیک؛ مرز و مختصات نهایی در فاز ۳ از دادهٔ تأییدشده می‌آید.', 'A schematic map; final outline and coordinates come from verified data in Phase 3.')}</p>
+<div class="toolbar" style="margin-block-start:var(--space-6)">${[[T('همه', 'All'), 1], [T('هخامنشی', 'Achaemenid'), 0], [T('ساسانی', 'Sasanian'), 0], [T('طبیعی', 'Natural'), 0]].map(([l, s]) => `<button class="chip" type="button" aria-pressed="${s ? 'true' : 'false'}">${l}</button>`).join('')}</div>
+<div class="map"><svg viewBox="0 0 660 580" role="img" aria-label="${T('نقشهٔ شماتیک ایران با ده اثر', 'Schematic map of Iran with ten works')}"><defs><pattern id="g" width="30" height="35" patternUnits="userSpaceOnUse"><path d="M30 0H0V35" fill="none" stroke="var(--color-border-subtle)" stroke-width="1"/></pattern></defs><rect width="660" height="580" fill="url(#g)"/><path d="${path}" fill="var(--color-state-selected)" stroke="var(--color-border-accent)" stroke-width="2" stroke-linejoin="round" data-sig="map-outline"/>
+${W.map((w, i) => { const [x, y] = proj([w.ll[1], w.ll[0]]); return `<g class="pin${i === 0 ? ' sel' : ''}" tabindex="0" role="button" aria-label="${T(w.fa, w.en)}" transform="translate(${x} ${y})"><circle r="9"/><text y="-16" text-anchor="middle" font-size="14" fill="var(--color-text-primary)" font-family="var(--font-ui)" style="paint-order:stroke;stroke:var(--color-bg-surface1);stroke-width:4px">${T(w.fa, w.en)}</text></g>`; }).join('')}</svg>
+<aside><div class="panel2" style="margin-block-end:var(--space-4)"><p class="overline">${T('انتخاب‌شده', 'Selected')}</p><h2 class="t-h3">${T(per.fa, per.en)}</h2><p class="muted">${T('فارس · هخامنشی · ۱۹۷۹', 'Fars · Achaemenid · 1979')}</p><div class="cta"><a class="btn btn-primary btn-sm" href="details.${lang}.html">${T('خواندن اثر', 'Read the work')}</a></div></div>
+<ul class="list">${W.map((w, i) => `<li><a href="details.${lang}.html"${i === 0 ? ' class="sel"' : ''}><span>${T(w.fa, w.en)}</span><span class="cap">${w.prov[0] || ''}</span></a></li>`).join('')}</ul></aside></div></section>` };
+};
+
+pages.journal = (lang) => { const fa = lang === 'fa', T = (a, b) => (fa ? a : b);
+  const posts = [['خوانش یک ایوان', 'Reading an iwan', 'معماری'], ['باغ ایرانی و آب', 'The Persian garden and water', 'باغ'], ['چگونه یک ادعا را راستی‌آزمایی می‌کنیم', 'How we verify a claim', 'روش'], ['ستون‌های پرسپولیس', 'The columns of Persepolis', 'هخامنشی']];
+  return { title: T('ژورنال', 'Journal'), current: 'journal', body: (o) => `
+<section class="sec wrap"><p class="overline">${T('ژورنال', 'Journal')}</p><h1 class="t-h1">${T('یادداشت‌ها و پژوهش‌ها', 'Notes and essays')}</h1>
+<article class="split" style="margin-block:var(--space-10)"><div class="hero-ed" style="min-height:320px"><img src="${wk('naqsh-e-jahan').imgs[0]}" alt=""></div><div><p class="overline">${T('نوشتهٔ ویژه', 'Featured')} · ${T('۸ دقیقه', '8 min')}</p><h2 class="t-h2">${T('میدانی که شهر را می‌خواند', 'The square that reads the city')}</h2><p class="lead">${T('نمونهٔ چکیدهٔ مقاله برای طراحی؛ متن نهایی پس از بازبینی منابع نوشته می‌شود.', 'Sample abstract for layout; final text follows source review.')}</p><div class="cta"><a class="btn btn-secondary" href="#">${T('ادامه', 'Read')}</a></div></div></article>
+<img class="div" data-sig="divider" src="${o('dividers/divider-rosette.svg')}" alt="">
+<div class="cards">${posts.map(([a, b, c], i) => `<article class="card"><span class="badge badge-accent">${T(c, ['Architecture', 'Garden', 'Method', 'Achaemenid'][i])}</span><h3>${T(a, b)}</h3><p class="meta">${T('۵ دقیقه · نمونه', '5 min · sample')}</p></article>`).join('')}</div></section>` };
+};
+
+pages.gallery = (lang) => { const fa = lang === 'fa', T = (a, b) => (fa ? a : b);
+  const items = W.flatMap((w) => w.imgs.slice(0, 2).map((src) => ({ src, w }))).slice(0, 16);
+  return { title: T('گالری', 'Gallery'), current: 'gallery', body: (o) => `
+<section class="sec wrap"><p class="overline">${T('گالری رسانه', 'Media gallery')}</p><h1 class="t-h1">${T('گالری', 'Gallery')}</h1><p class="note">${T('عکس‌های نمونه؛ هر تصویر پیش از انتشار منبع و مجوز کامل می‌گیرد.', 'Sample photos; each image gets full source and licence before release.')}</p>
+<div class="toolbar">${[[T('همه', 'All'), 1], [T('تخت جمشید', 'Persepolis'), 0], [T('نقش جهان', 'Naqsh-e Jahan'), 0], [T('طبیعت', 'Nature'), 0]].map(([l, s]) => `<button class="chip" type="button" aria-pressed="${s ? 'true' : 'false'}">${l}</button>`).join('')}</div>
+<div class="masonry">${items.map((it) => `<figure><img src="${it.src}" alt="${T(it.w.fa, it.w.en)}" loading="lazy"><figcaption>${T(it.w.fa, it.w.en)} · ${T('منبع: در دست تکمیل', 'source: pending')}</figcaption></figure>`).join('')}</div>
+<h2 class="t-h3" style="margin-block:var(--space-12) var(--space-4)">${T('حالت Lightbox', 'Lightbox state')}</h2>
+<div class="lb" role="dialog" aria-label="${T('نمایشگر تصویر', 'Image viewer')}"><div class="lb-top"><span class="meta">${num(3, fa)} / ${num(16, fa)}</span><button class="btn btn-ghost btn-sm" type="button">${T('بستن', 'Close')} ✕</button></div><div class="lb-body"><button class="btn btn-ghost" type="button" aria-label="${T('قبلی', 'Previous')}">${fa ? '›' : '‹'}</button><img class="lb-img" style="clip-path:none;object-fit:cover;max-height:320px" src="${items[2].src}" alt="${T(items[2].w.fa, items[2].w.en)}"><button class="btn btn-ghost" type="button" aria-label="${T('بعدی', 'Next')}">${fa ? '‹' : '›'}</button></div><p class="lb-credit">${T(items[2].w.fa, items[2].w.en)} — ${T('عکاس و مجوز: در دست تکمیل', 'photographer and licence: pending')}</p></div></section>` };
+};
+
+pages.about = (lang) => { const fa = lang === 'fa', T = (a, b) => (fa ? a : b);
+  return { title: T('درباره و تماس', 'About and contact'), current: 'about', body: (o) => `
+<section class="sec wrap"><p class="overline">${T('دربارهٔ پروژه', 'About')}</p><h1 class="t-h1">${T('روایتی سنجیده از میراث', 'A measured account of heritage')}</h1><p class="lead">${T('میراث پارسی یک وبگاه دوزبانه است که هر ادعا را به منبع و هر تصویر را به مجوز پیوند می‌دهد.', 'PERSIANA is a bilingual site that ties every claim to a source and every image to a licence.')}</p><img class="div" data-sig="divider" src="${o('dividers/divider-rosette.svg')}" alt="">
+<div class="cards">${[['منبع‌محور', 'Source-led', 'هیچ عدد بی‌منبعی در متن اصلی نیست.', 'No unsourced figure in the main text.'], ['دوزبانه', 'Bilingual', 'فارسی نخست، انگلیسی پس از بازبینی.', 'Persian first, English after review.'], ['در دسترس', 'Accessible', 'خوانا، کیبورد‌پذیر، سازگار با Reduced Motion.', 'Readable, keyboard-friendly, Reduced-Motion aware.']].map(([a, b, c, d]) => `<article class="card"><h3>${T(a, b)}</h3><p class="meta">${T(c, d)}</p></article>`).join('')}</div>
+<div id="contact" class="split" style="margin-block-start:var(--space-16);align-items:start"><div><p class="overline">${T('تماس', 'Contact')}</p><h2 class="t-h2">${T('با ما در میان بگذارید', 'Get in touch')}</h2><p class="lead">${T('اصلاح‌ها و منابع پیشنهادی شما به بهتر شدن متن‌ها کمک می‌کند.', 'Corrections and suggested sources help improve the texts.')}</p></div>
+<form class="panel2" novalidate style="display:grid;gap:var(--space-4)" onsubmit="return false"><div class="field"><label for="n">${T('نام', 'Name')}</label><input id="n" class="input" autocomplete="name"></div><div class="field"><label for="e">${T('ایمیل', 'Email')}</label><input id="e" class="input" type="email" dir="ltr" aria-invalid="true" aria-describedby="ee" value="name@"><span id="ee" class="err">${T('نشانی ایمیل کامل نیست.', 'The email address is incomplete.')}</span></div><div class="field"><label for="m">${T('پیام', 'Message')}</label><textarea id="m" class="input"></textarea></div><button class="btn btn-primary" type="submit">${T('ارسال', 'Send')}</button></form></div></section>` };
+};
+
+pages['not-found'] = (lang) => { const fa = lang === 'fa', T = (a, b) => (fa ? a : b);
+  return { title: '404', current: '', body: (o) => `
+<section class="nf wrap"><div class="bgpat" style="background-image:url('${o('patterns/rosette-field.svg')}');background-size:240px" aria-hidden="true"></div><div style="position:relative"><div class="num" aria-hidden="true">${num(404, fa)}</div><h1 class="t-h2">${T('این صفحه پیدا نشد', 'This page could not be found')}</h1><p class="lead" style="margin-inline:auto">${T('ممکن است نشانی تغییر کرده باشد. از این مسیرها ادامه دهید.', 'The address may have changed. Continue from here.')}</p><img class="div c" data-sig="divider" src="${o('dividers/divider-rosette-center.svg')}" alt=""><div class="cta" style="justify-content:center"><a class="btn btn-primary" href="home.${lang}.html">${T('بازگشت به خانه', 'Back home')}</a><a class="btn btn-secondary" href="listing.${lang}.html">${T('آثار میراث', 'Heritage works')}</a></div></div></section>` };
+};
+
+const LANGS = ['fa', 'en'];
+const names = { home: ['Home', 'خانه'], listing: ['Heritage Listing', 'فهرست آثار'], details: ['Heritage Details', 'جزئیات اثر'], architecture: ['Architecture', 'معماری'], explore: ['Explore Iran', 'کاوش ایران'], journal: ['Journal', 'ژورنال'], gallery: ['Gallery', 'گالری'], about: ['About / Contact', 'درباره و تماس'], 'not-found': ['404', '۴۰۴'] };
+for (const [k, fn] of Object.entries(pages)) for (const lang of LANGS) {
+  const p = fn(lang); const theme = THEME[k];
+  writeFileSync(here(`./${k}.${lang}.html`), shell({ page: k, lang, theme, title: p.title, body: p.body, current: p.current }));
+}
+const idx = `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PERSIANA — page comps (Phase 2.8)</title><link rel="stylesheet" href="../../packages/fonts/fonts.css"><style>body{margin:0;background:#111;color:#eee;font:16px/1.5 Inter,system-ui,sans-serif;padding:32px}h1{font-weight:600}table{border-collapse:collapse;width:100%;max-width:900px}td,th{border-bottom:1px solid #333;padding:10px;text-align:start}a{color:#C5A15B}.fa{font-family:Amiri,serif}</style><h1>PERSIANA — high-fidelity page comps (2.8)</h1><p>One fixed theme per page (roadmap §4.4). Screens: <code>screens/</code>. Prototype: <a href="../prototype/index.html">design/prototype</a>.</p><table><tr><th>Page</th><th>Theme</th><th>FA</th><th>EN</th></tr>${Object.keys(pages).map((k) => `<tr><td>${names[k][0]} <span class="fa">· ${names[k][1]}</span></td><td>${THEME[k] === 'dark' ? 'Dark Luxury' : 'Editorial'}</td><td><a href="${k}.fa.html">fa</a></td><td><a href="${k}.en.html">en</a></td></tr>`).join('')}</table></html>`;
+writeFileSync(here('./index.html'), idx);
+console.log('pages built:', Object.keys(pages).length * LANGS.length);

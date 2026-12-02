@@ -1,0 +1,73 @@
+import type { ReactNode } from 'react';
+import { NextIntlClientProvider } from 'next-intl';
+import { getMessages, getTranslations, setRequestLocale } from 'next-intl/server';
+import { dirOf, type Locale } from '@persiana/shared-utils';
+import { defaultMaqamForTheme, PwaRegister, SeasonalMaqam, type MaqamName, type Theme } from '@persiana/ui';
+import { getWorks, heroImage, workName } from '@/lib/content';
+import { getManifestEntry } from '@/lib/media-manifest';
+import { pictureData } from '@/lib/media';
+import { MswBoot } from './MswBoot';
+import { PageTransition } from './PageTransition';
+import { SiteFooter } from './SiteFooter';
+import { SiteHeader } from './SiteHeader';
+
+export const CLIENT_NAMESPACES = ['Nav', 'Common', 'Works', 'Explore', 'Favorites', 'Gallery', 'Lightbox', 'Search', 'Video', 'NotFound', 'ErrorPage'] as const;
+
+/**
+ * The <html> element for one page: lang, dir and the page's FIXED theme (ADR-0003) are rendered on the server,
+ * so there is no flash and no client-side theme switching. Each route group (dark / editorial) is its own root layout.
+ * `maqam` is the Haft-Eghlim lighting temperature; it never changes the theme, only re-points colour tokens.
+ */
+export type ThemeFamilyMode = 'cinematic' | 'editorial';
+
+export async function LocaleShell({ locale, theme, maqam, mode, children }: { locale: Locale; theme: Theme; maqam?: MaqamName; mode?: ThemeFamilyMode; children: ReactNode }) {
+  setRequestLocale(locale);
+  const [messages, t] = await Promise.all([getMessages(), getTranslations({ locale, namespace: 'Common' })]);
+  // Namespaces used by client components. (Phase 3 passed only Nav+Common, so WorksBrowser/ExploreMap would have hit MISSING_MESSAGE at runtime.)
+  const clientMessages = Object.fromEntries(CLIENT_NAMESPACES.map((ns) => [ns, (messages as Record<string, unknown>)[ns]]));
+  const navWorks = getWorks().map((work) => {
+    const image = heroImage(work);
+    return {
+      slug: work.slug,
+      name: workName(work, locale),
+      image: image ? pictureData(getManifestEntry(work.slug, image.file_name), `/media/${work.slug}`).fallback : undefined,
+    };
+  });
+  const initialMaqam = maqam ?? defaultMaqamForTheme(theme);
+  const initialMode = mode ?? (theme === 'dark' ? 'cinematic' : 'editorial');
+  // Restore a visitor's saved family before first paint; the server already renders the defaults.
+  const themeBoot = `try{var t=localStorage.getItem('persiana-theme');var p=t?JSON.parse(t):{};var m=p.maqam||${JSON.stringify(initialMaqam)};var d=p.mode||${JSON.stringify(initialMode)};document.documentElement.setAttribute('data-maqam',m);document.documentElement.setAttribute('data-mode',d)}catch(e){document.documentElement.setAttribute('data-maqam',${JSON.stringify(initialMaqam)});document.documentElement.setAttribute('data-mode',${JSON.stringify(initialMode)})}`;
+  return (
+    <html
+      lang={locale}
+      dir={dirOf(locale)}
+      data-theme={theme}
+      data-maqam={initialMaqam}
+      data-mode={initialMode}
+      data-scroll-behavior="smooth"
+      suppressHydrationWarning
+    >
+      <head>
+        <link rel="stylesheet" href="/fonts/fonts.css" />
+        <link rel="stylesheet" href="/fonts/nastaliq.css" />
+        {/* Apply the visitor's locally saved theme before first paint (static export, no flash). */}
+        <script dangerouslySetInnerHTML={{ __html: themeBoot }} suppressHydrationWarning />
+        <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+        <link rel="manifest" href="/manifest.json" />
+      </head>
+      <body>
+        <SeasonalMaqam />
+        {/* In dev, no service worker: unregister any stale worker/cache from earlier runs. */}
+        <PwaRegister enabled={process.env.NODE_ENV === 'production'} />
+        <NextIntlClientProvider locale={locale} messages={clientMessages}>
+          <MswBoot />
+          <a className="skip" href="#main">{t('skip')}</a>
+          <SiteHeader locale={locale} theme={theme} works={navWorks} />
+          <main id="main"><PageTransition>{children}</PageTransition></main>
+          <SiteFooter locale={locale} theme={theme} />
+        </NextIntlClientProvider>
+      </body>
+    </html>
+  );
+}

@@ -1,0 +1,173 @@
+work_slug: hyrcanian-forests
+note: تصاویر پس از ارسال با scripts/media-intake.py وارد می‌شوند. status فقط approved | needs-review |
+  rejected.
+file_naming: '{slug}__{role}__{nn}.jpg  (role: hero|portrait|overview|detail|interior|context|component-<n>)'
+required_minimum: 5
+target: 8
+required_roles:
+- hero-landscape-2400w
+- portrait-crop
+- overview-or-aerial
+- architectural-detail
+shot_list_suggested:
+- نمای کلی جنگل
+- راش/انجیلی (پارتیا)
+- مه و ارتفاعات البرز
+- حیات‌وحش (پلنگ ایرانی/پرنده)
+- دره یا چشمه
+images:
+- file_name: hyrcanian-forests__context__01.jpg
+  source_url: ''
+  author: ''
+  license: ''
+  license_version: ''
+  attribution_text: ''
+  width: 750
+  height: 500
+  role: context
+  sha256: 585663f3f9f258ebcfff249526a7b96b21e29561978a73ad11efa314f28d3be0
+  accessed_at: '2026-11-03'
+  status: approved
+  notes: 'واترمارک «پته»؛ مجاز نیست مگر با اجازه کتبی؛ محل مشخص نیست; license missing/not allowed; author
+    missing; source_url missing; shorter side <800px; OWNER OVERRIDE 2026-11-03: approved for use by owner
+    decision; source/author/licence not verified (resolve before public release)'
+  alt_fa: جنگل پاییزی با رنگ‌های زرد و نارنجی و قرمز
+  alt_en: Autumn forest in yellow, orange and red
+- file_name: hyrcanian-forests__context__02.jpg
+  source_url: ''
+  author: ''
+  license: ''
+  license_version: ''
+  attribution_text: ''
+  width: 750
+  height: 500
+  role: context
+  sha256: c32e277912d7f3bac920eb87e690438446909a3bdcdd731eccc187fd21698bae
+  accessed_at: '2026-11-03'
+  status: approved
+  notes: 'واترمارک «پته»؛ مجاز نیست مگر با اجازه کتبی؛ محل مشخص نیست; license missing/not allowed; author
+    missing; source_url missing; shorter side <800px; OWNER OVERRIDE 2026-11-03: approved for use by owner
+    decision; source/author/licence not verified (resolve before public release)'
+  alt_fa: دره جنگلی مه‌آلود با رودی کم‌عمق
+  alt_en: A misty forested valley with a shallow river
+- file_name: hyrcanian-forests__context__03.jpg
+  source_url: ''
+  author: ''
+  license: ''
+  license_version: ''
+  attribution_text: ''
+  width: 678
+  height: 452
+  role: context
+  sha256: 92afb2404506509b0b254270aecd0d7bdf4f97221057dac7675c767b6b8f079a
+  accessed_at: '2026-11-03'
+  status: approved
+  notes: 'واترمارک «پته»؛ مجاز نیست مگر با اجازه کتبی؛ محل مشخص نیست; license missing/not allowed; author
+    missing; source_url missing; shorter side <800px; OWNER OVERRIDE 2026-11-03: approved for use by owner
+    decision; source/author/licence not verified (resolve before public release)'
+  alt_fa: دامنه‌های سبز کوه با درختان و علفزار
+  alt_en: Green mountain slopes with trees and meadow
+- file_name: hyrcanian-forests__detail__01.jpg
+  source_url: ''
+  author: ''
+  license: ''
+  license_version: ''
+  attribution_text: ''
+  width: 269
+  height: 187
+  role: detail
+  sha256: 392129cfceb0d1445017e946062b526339dc312aa57e8b199b12f2c6378e7dad
+  accessed_at: '2026-11-03'
+  status: approved
+  notes: 'منبع نامشخص؛ ابعاد خیلی کوچک (269x187); license missing/not allowed; author missing; source_url
+    missing; shorter side <800px; OWNER OVERRIDE 2026-11-03: approved for use by owner decision; source/author/licence
+    not verified (resolve before public release)'
+  alt_fa: تنه‌های روشن درختان در کف جنگل پوشیده از سبزه
+  alt_en: Pale tree trunks above a green forest floor
+- file_name: hyrcanian-forests__hero__01.jpg
+  source_url: ''
+  author: ''
+  license: ''
+  license_version: ''
+  attribution_text: ''
+  width: 696
+  height: 441
+  role: context
+  sha256: a54e2416b4639fc6705eb89bae4f0e00f23ec9bcda0ae5522d2cc8a511090625
+  accessed_at: '2026-11-03'
+  status: approved
+  notes: 'منبع و عکاس نامشخص؛ عرض 696; license missing/not allowed; author missing; source_url missing;
+    hero width 696<2400 (low-res); shorter side <800px; OWNER OVERRIDE 2026-11-03: approved for use by
+    owner decision; source/author/licence not verified (resolve before public release)'
+  alt_fa: مه میان دره و پوشش انبوه جنگل هیرکانی در دامنه کوه‌ها
+  alt_en: Mist in the valley and dense Hyrcanian forest cover on the mountain slopes
+- file_name: hyrcanian-forests__overview__01.jpg
+  source_url: ''
+  author: ''
+  license: ''
+  license_version: ''
+  attribution_text: ''
+  width: 423
+  height: 300
+  role: overview
+  sha256: a65358cea05443c2e2636fa7d31560d24419aeba4ae78ad4ffd42ecfa5377384
+  accessed_at: '2026-11-03'
+  status: approved
+  notes: 'منبع و عکاس نامشخص؛ ضلع کوتاه 300; license missing/not allowed; author missing; source_url missing;
+    shorter side <800px; OWNER OVERRIDE 2026-11-03: approved for use by owner decision; source/author/licence
+    not verified (resolve before public release)'
+  alt_fa: جنگل و مه بامدادی در دامنه‌های شمال ایران
+  alt_en: Forest and morning mist on northern Iranian slopes
+- file_name: hyrcanian-forests__overview__02.jpg
+  source_url: ''
+  author: ''
+  license: ''
+  license_version: ''
+  attribution_text: ''
+  width: 400
+  height: 400
+  role: overview
+  sha256: 655ee6e8f967e301ad5b3225157dc371b6c2850ff11c10c914f2c35dcd4a8972
+  accessed_at: '2026-11-03'
+  status: approved
+  notes: 'منبع و عکاس نامشخص؛ دو نسخه یکسان دریافت شد (یکی ثبت شد); license missing/not allowed; author
+    missing; source_url missing; shorter side <800px; OWNER OVERRIDE 2026-11-03: approved for use by owner
+    decision; source/author/licence not verified (resolve before public release)'
+  alt_fa: نمای هوایی جاده‌ای که از میان جنگل انبوه می‌گذرد
+  alt_en: Aerial view of a road passing through dense forest
+- file_name: hyrcanian-forests__hero__02-misty-valley.jpg
+  source_url: ''
+  author: ''
+  license: ''
+  license_version: ''
+  attribution_text: ''
+  width: 1600
+  height: 855
+  role: hero
+  sha256: afba5b716dd25ec17e23602308ad205851a8b078c28213cc4f3248a177ede185
+  accessed_at: '2026-11-28'
+  status: approved
+  notes: 'owner-supplied photograph 2026-11-28; black border removed; approved by owner decision; source/author/licence not verified (resolve before public release)'
+  alt_fa: 'درهٔ جنگل هیرکانی پوشیده از مه در هنگام طلوع آفتاب'
+  alt_en: 'A misty valley in the Hyrcanian forests at sunrise'
+per_component_images: در صورت امکان حداقل ۱ تصویر برای هر جزء؛ جزء بدون تصویر با نشانگر «تصویر در دست
+  تهیه» نمایش داده می‌شود
+components:
+- (اجزا طبق پرونده یونسکو؛ شمار ۱۵ در ۲۰۱۹ و ۱۷ پس از ۲۰۲۳ طبق متن؛ فهرست نام‌ها باید از صفحه رسمی گرفته
+  شود)
+
+- file_name: hyrcanian-forests__overview__05-green-mountains.jpg
+  source_url: ""
+  author: ""
+  license: ""
+  license_version: ""
+  attribution_text: ""
+  width: 1080
+  height: 579
+  role: overview
+  sha256: 500cc9685c7ba652bab1d2344621394699ff1bc7ade4fa1e568fe76e7d061ca0
+  accessed_at: 2026-12-02
+  status: approved
+  notes: owner-supplied photograph 2026-12-02; approved by owner decision; source/author/licence not verified (resolve before public release)
+  alt_fa: کوهستان‌های سبز و جنگل‌های هیرکانی
+  alt_en: Green mountains and the Hyrcanian forests

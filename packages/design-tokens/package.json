@@ -1,0 +1,15 @@
+{
+  "name": "@persiana/design-tokens",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "files": ["dist"],
+  "exports": {
+    "./tokens.css": "./dist/tokens.css",
+    "./maqams.css": "./src/maqams.css",
+    "./theme-families.css": "./src/theme-families.css",
+    "./tailwind.preset.cjs": "./dist/tailwind.preset.cjs",
+    "./tokens": "./dist/tokens.ts"
+  },
+  "scripts": { "build": "node scripts/build.mjs", "check": "node scripts/contrast.mjs" }
+}

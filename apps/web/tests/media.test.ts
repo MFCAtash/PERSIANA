@@ -1,0 +1,20 @@
+import { describe, expect, it } from 'vitest';
+import { pictureData, type ManifestEntry } from '@/lib/media';
+
+const v = (w: number, ext: string) => ({ w, src: `p-${w}.${ext}`, bytes: w * 10 });
+const entry: ManifestEntry = { width: 1700, height: 1000, blur: 'data:image/webp;base64,AAA', variants: { avif: [v(960, 'avif'), v(480, 'avif')], webp: [v(480, 'webp'), v(960, 'webp')], jpeg: [v(960, 'jpg'), v(480, 'jpg'), v(1600, 'jpg')] } };
+
+describe('pictureData', () => {
+  const p = pictureData(entry, '/media/persepolis');
+  it('builds ascending srcsets per format', () => {
+    expect(p.avif).toBe('/media/persepolis/p-480.avif 480w, /media/persepolis/p-960.avif 960w');
+    expect(p.jpeg.split(', ')).toHaveLength(3);
+  });
+  it('falls back to the largest JPEG and keeps intrinsic size for CLS', () => {
+    expect(p.fallback).toBe('/media/persepolis/p-1600.jpg');
+    expect([p.width, p.height]).toEqual([1700, 1000]);
+  });
+  it('needs at least one jpeg', () => {
+    expect(() => pictureData({ ...entry, variants: { ...entry.variants, jpeg: [] } }, '/x')).toThrow('no JPEG');
+  });
+});

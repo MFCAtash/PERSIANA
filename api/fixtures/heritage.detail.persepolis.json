@@ -1,0 +1,22 @@
+{
+ "slug": "persepolis",
+ "unesco_id": 114,
+ "name": {
+  "fa": "تخت جمشید",
+  "en": "Persepolis"
+ },
+ "category": "cultural",
+ "serial": false,
+ "verified": false,
+ "confidence": "unverified",
+ "unesco_year": 1979,
+ "point": {
+  "lng": 52.89,
+  "lat": 29.93
+ },
+ "criteria": [
+  "i",
+  "iii",
+  "vi"
+ ]
+}

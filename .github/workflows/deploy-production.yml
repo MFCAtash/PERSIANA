@@ -1,0 +1,52 @@
+name: deploy-production
+# Roadmap 7.5 — v1.0.0. Runs ONLY for a version tag (v1.2.3), after the owner has ticked docs/release/RELEASE-CHECKLIST.md.
+# Indexing is ON here (the only workflow that sets it). Preview/staging keep their X-Robots-Tag: noindex line; this one must not add it.
+on: { push: { tags: ['v*.*.*'] } }
+concurrency: { group: production, cancel-in-progress: false }
+permissions: { contents: read }
+jobs:
+  gate:
+    name: Release gate (content + licences + export audits)
+    if: vars.DEPLOY_TARGET == 'cloudflare'
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install -r requirements.txt && npm ci
+      - name: Content gate (>= 3 works READY, licences verified, English text rules)
+        run: python3 scripts/content-queue.py --mvp && npm run content:release
+      - name: Build with indexing ON
+        run: npm run build
+        env:
+          NEXT_PUBLIC_ALLOW_INDEXING: 'true'
+          NEXT_PUBLIC_SITE_URL: ${{ vars.PRODUCTION_SITE_URL }}
+          NEXT_PUBLIC_CONTACT_EMAIL: ${{ vars.CONTACT_EMAIL }}
+      - name: Export audits (links, hreflang, sitemap, network, design system)
+        run: node scripts/links-audit.mjs --indexing && node scripts/net-audit.mjs && node scripts/ds-audit.mjs && node scripts/smoke-routes.mjs
+        env: { NEXT_PUBLIC_ALLOW_INDEXING: 'true' }
+      - name: Headers (CSP enforce) — no noindex line
+        run: |
+          cp deploy/cloudflare-pages/_redirects apps/web/out/_redirects
+          node scripts/csp.mjs --write --mode=enforce
+          if grep -q 'X-Robots-Tag' apps/web/out/_headers; then echo 'production must not send X-Robots-Tag'; exit 1; fi
+      - run: node scripts/sbom.mjs --out=apps/web/out/sbom.cdx.json
+      - uses: actions/upload-artifact@v4
+        with: { name: production-site, path: apps/web/out, retention-days: 30 }
+  publish:
+    name: Publish to Cloudflare Pages (production branch)
+    needs: gate
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { name: production-site, path: out }
+      - uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy out --project-name=${{ vars.CF_PAGES_PROJECT }} --branch=main --commit-message="${{ github.ref_name }}"
+      # Rollback: Cloudflare Pages keeps every deployment; promote the previous one in the dashboard, or re-run this workflow on the previous tag.

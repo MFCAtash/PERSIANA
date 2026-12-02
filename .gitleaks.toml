@@ -1,0 +1,13 @@
+# Secret scan configuration. Default rules apply; only known-safe paths are allow-listed.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "content hashes and lock files are not secrets"
+paths = [
+  '''package-lock\.json''',
+  '''content/heritage/.*/media\.yaml''',
+  '''content/media-manifest/.*''',
+  '''api/fixtures/.*''',
+  '''coverage-baseline\.json''',
+]

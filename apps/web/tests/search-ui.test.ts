@@ -1,0 +1,20 @@
+import { describe, expect, it } from 'vitest';
+import type { Hit } from '@persiana/search';
+import { hasPage, hitHref, linkable, moveIndex } from '../src/lib/search-ui';
+
+const hit = (slug: string, kind: Hit['kind']): Hit => ({ slug, kind, title: slug, score: 1 });
+
+describe('search dialog helpers', () => {
+  it('only heritage works are linkable (other kinds have no page yet)', () => {
+    expect(hasPage(hit('a', 'heritage'))).toBe(true);
+    expect(linkable([hit('a', 'heritage'), hit('b', 'article'), hit('c', 'architecture')]).map((h) => h.slug)).toEqual(['a']);
+  });
+  it('builds locale-less hrefs (the i18n Link adds the locale)', () => expect(hitHref({ slug: 'persepolis' })).toBe('/works/persepolis'));
+  it('arrow navigation stays inside the list and returns to the input', () => {
+    expect(moveIndex(-1, 1, 3)).toBe(0);
+    expect(moveIndex(0, 1, 3)).toBe(1);
+    expect(moveIndex(2, 1, 3)).toBe(2);
+    expect(moveIndex(0, -1, 3)).toBe(-1);
+    expect(moveIndex(-1, 1, 0)).toBe(-1);
+  });
+});

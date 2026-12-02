@@ -1,0 +1,40 @@
+# pasargadae — داده ساختاریافته (مشتق از متن دریافتی؛ تأییدنشده)
+slug: pasargadae
+intake_order: 5
+pilot: true
+audience: visitors
+name_fa: "پاسارگاد"
+name_en: "Pasargadae"
+category: cultural
+unesco_year: 2004
+province: "فارس"
+serial: false
+status: draft
+verified: false
+confidence: unverified
+card_summary_fa: "نخستین پایتخت هخامنشیان در دشت مرغاب، با آرامگاه سنگی کوروش بزرگ بر سکویی پلکانی."   # از متن دریافتی خلاصه شده؛ بازبینی شود
+highlights_fa:
+  - "آرامگاه کوروش با سکوی شش‌پله"
+  - "تل تخت و کاخ‌های دروازه، بارعام و اختصاصی"
+  - "باغ سلطنتی"
+identity_table_fa:   # عین جدول مشخصات متن دریافتی
+  - {key: "نام", value: "پاسارگاد"}
+  - {key: "نام بین‌المللی", value: "Pasargadae"}
+  - {key: "استان", value: "فارس"}
+  - {key: "موقعیت", value: "دشت مرغاب، شهرستان پاسارگاد"}
+  - {key: "بنیان‌گذار", value: "کوروش دوم، کوروش بزرگ"}
+  - {key: "دوره ساخت", value: "قرن ششم پیش از میلاد"}
+  - {key: "حکومت", value: "هخامنشیان"}
+  - {key: "کاربری", value: "پایتخت سلطنتی"}
+  - {key: "سال ثبت جهانی", value: "۲۰۰۴"}
+  - {key: "معیارهای ثبت", value: "(i)، (ii)، (iii)، (iv)"}
+sections_fa:   # عنوان بخش‌های متن دریافتی
+  - "شناسنامه"
+  - "تاریخچه و بنیان‌گذاری"
+  - "آرامگاه کوروش بزرگ"
+  - "سایر بخش‌های مهم پاسارگاد"
+  - "اهمیت تمدنی و تاریخی"
+body_file: fa.draft.md
+media_file: media.yaml
+facts_file: facts.md
+todo: [unesco_id, coordinates, sources, voice, 14-section structure, alt_text_fa, alt_text_en]

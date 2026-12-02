@@ -1,0 +1,154 @@
+work_slug: takht-e-soleyman
+note: تصاویر پس از ارسال با scripts/media-intake.py وارد می‌شوند. status فقط approved | needs-review |
+  rejected.
+file_naming: '{slug}__{role}__{nn}.jpg  (role: hero|portrait|overview|detail|interior|context|component-<n>)'
+required_minimum: 5
+target: 8
+required_roles:
+- hero-landscape-2400w
+- portrait-crop
+- overview-or-aerial
+- architectural-detail
+shot_list_suggested:
+- دریاچه و محوطه (نمای کلی)
+- آتشکده آذرگشنسب
+- حصار و برج‌ها
+- بقایای دوره ایلخانی
+- نمای هوایی
+images:
+- file_name: takht-e-soleyman__context__01.jpg
+  source_url: ''
+  author: ''
+  license: ''
+  license_version: ''
+  attribution_text: ''
+  width: 640
+  height: 480
+  role: context
+  sha256: 7e61a94cce36e4d9bc560a130ffbcd7c016ba23d6abb8ac85e743e596d9ff2ce
+  accessed_at: '2026-11-03'
+  status: approved
+  notes: 'منبع و عکاس نامشخص; license missing/not allowed; author missing; source_url missing; shorter
+    side <800px; OWNER OVERRIDE 2026-11-03: approved for use by owner decision; source/author/licence
+    not verified (resolve before public release)'
+  alt_fa: دریاچه فیروزه‌ای و بقایای حصار و بناها در کنار آن
+  alt_en: The turquoise lake with the remains of walls and buildings beside it
+- file_name: takht-e-soleyman__detail__01.jpg
+  source_url: ''
+  author: ''
+  license: ''
+  license_version: ''
+  attribution_text: ''
+  width: 800
+  height: 557
+  role: detail
+  sha256: 2b9f5961bc4a022fbb2b98f24147d03a5616e869ae0194b9e03da486cb47b4dd
+  accessed_at: '2026-11-03'
+  status: approved
+  notes: 'نوشته «تالار ستوندار» روی تصویر؛ نسخه بدون نوشته لازم است; license missing/not allowed; author
+    missing; source_url missing; shorter side <800px; OWNER OVERRIDE 2026-11-03: approved for use by owner
+    decision; source/author/licence not verified (resolve before public release)'
+  alt_fa: پایه‌های گرد آجری تالار ستوندار و داربست مرمت پشت آن
+  alt_en: Round brick column bases of the columned hall with restoration scaffolding behind
+- file_name: takht-e-soleyman__detail__02.jpg
+  source_url: ''
+  author: ''
+  license: ''
+  license_version: ''
+  attribution_text: ''
+  width: 1000
+  height: 707
+  role: detail
+  sha256: 5fb041868312c0d4b742b701243d45138bc46e75c143161cb67f53002cb21018
+  accessed_at: '2026-11-03'
+  status: approved
+  notes: 'واترمارک سایت؛ مجاز نیست مگر با اجازه کتبی; license missing/not allowed; author missing; source_url
+    missing; shorter side <800px; OWNER OVERRIDE 2026-11-03: approved for use by owner decision; source/author/licence
+    not verified (resolve before public release)'
+  alt_fa: پایه‌های گرد آجری، داربست مرمت و بقایای طاق در تخت سلیمان
+  alt_en: Round brick bases, restoration scaffolding and a vaulted remnant at Takht-e Soleyman
+- file_name: takht-e-soleyman__hero__01.jpg
+  source_url: ''
+  author: ''
+  license: ''
+  license_version: ''
+  attribution_text: ''
+  width: 740
+  height: 411
+  role: hero
+  sha256: 30ce6bfcc5619ebe2ff0491a0df29e09dd49df2a1c89bfd1b8c30a2631f81633
+  accessed_at: '2026-11-03'
+  status: approved
+  notes: 'منبع و عکاس نامشخص؛ عرض 740; license missing/not allowed; author missing; source_url missing;
+    hero width 740<2400 (low-res); shorter side <800px; OWNER OVERRIDE 2026-11-03: approved for use by
+    owner decision; source/author/licence not verified (resolve before public release)'
+  alt_fa: بقایای خشتی و آجری تخت سلیمان با دریاچه و کوه‌های سبز در پس‌زمینه
+  alt_en: Mud-brick and brick ruins of Takht-e Soleyman with the lake and green hills behind
+- file_name: takht-e-soleyman__overview__01.jpg
+  source_url: ''
+  author: ''
+  license: ''
+  license_version: ''
+  attribution_text: ''
+  width: 800
+  height: 600
+  role: overview
+  sha256: 142cd6f85c09920911f5dbbe0733c78e0fe8268b828c2b37af208f1f4b55019e
+  accessed_at: '2026-11-03'
+  status: approved
+  notes: 'لوگو روی تصویر؛ منبع نامشخص; license missing/not allowed; author missing; source_url missing;
+    shorter side <800px; OWNER OVERRIDE 2026-11-03: approved for use by owner decision; source/author/licence
+    not verified (resolve before public release)'
+  alt_fa: نمای هوایی محوطه با دریاچه، حصار و بقایای بناها
+  alt_en: Aerial view of the site with the lake, enclosure wall and building remains
+- file_name: takht-e-soleyman__overview__02.jpg
+  source_url: ''
+  author: ''
+  license: ''
+  license_version: ''
+  attribution_text: ''
+  width: 659
+  height: 466
+  role: overview
+  sha256: 2a787bcb2671b4b309f34b2434c3be5c01fc46d47c9548e4529978f71ea610f5
+  accessed_at: '2026-11-03'
+  status: approved
+  notes: 'واترمارک سایت؛ مجاز نیست مگر با اجازه کتبی; license missing/not allowed; author missing; source_url
+    missing; shorter side <800px; OWNER OVERRIDE 2026-11-03: approved for use by owner decision; source/author/licence
+    not verified (resolve before public release)'
+  alt_fa: 'نمای هوایی از دور: محوطه با دریاچه در میان دشت و کوه‌ها'
+  alt_en: 'Distant aerial view: the site and lake amid fields and mountains'
+- file_name: takht-e-soleyman__overview__03.jpg
+  source_url: ''
+  author: ''
+  license: ''
+  license_version: ''
+  attribution_text: ''
+  width: 516
+  height: 387
+  role: overview
+  sha256: da4529e07172fcbc634cb0628cb3c09585853e360e87a14b90443f51ce1f959c
+  accessed_at: '2026-11-03'
+  status: approved
+  notes: 'لوگو روی تصویر؛ شبیه نسخه کم‌کیفیت overview__01; license missing/not allowed; author missing;
+    source_url missing; shorter side <800px; OWNER OVERRIDE 2026-11-03: approved for use by owner decision;
+    source/author/licence not verified (resolve before public release)'
+  alt_fa: نمای هوایی محوطه و دریاچه (نسخه کوچک‌تر)
+  alt_en: Aerial view of the site and lake (smaller version)
+- file_name: takht-e-soleyman__overview__04.jpg
+  source_url: ''
+  author: ''
+  license: ''
+  license_version: ''
+  attribution_text: ''
+  width: 678
+  height: 452
+  role: overview
+  sha256: 21bd32c6d2afd620e295bec73e318c2ca1dc1729a8e5cbaf3685d392af2152e4
+  accessed_at: '2026-11-03'
+  status: approved
+  notes: 'منبع و عکاس نامشخص; license missing/not allowed; author missing; source_url missing; shorter
+    side <800px; OWNER OVERRIDE 2026-11-03: approved for use by owner decision; source/author/licence
+    not verified (resolve before public release)'
+  alt_fa: 'نمای هوایی مستقیم از بالا: دریاچه و حصار بیضی‌شکل محوطه'
+  alt_en: 'Top-down aerial view: the lake and the oval enclosure of the site'

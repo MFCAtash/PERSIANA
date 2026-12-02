@@ -1,0 +1,757 @@
+{
+  "name": "persiana-svg-library",
+  "version": "1.0.0",
+  "phase": "2.4",
+  "themeColours": {
+    "dark": "#C5A15B",
+    "editorial": "#A9874E"
+  },
+  "strokeWidths": {
+    "hairline": 1,
+    "fine": 1.5,
+    "regular": 2
+  },
+  "elements": [
+    {
+      "id": "girih-star-8",
+      "file": "patterns/girih-star-8.svg",
+      "category": "patterns",
+      "kind": "tile",
+      "viewBox": [
+        64,
+        64
+      ],
+      "repeat": null,
+      "bytes": 1714,
+      "themed": [
+        "themed/dark/patterns/girih-star-8.svg",
+        "themed/editorial/patterns/girih-star-8.svg"
+      ],
+      "animated": false,
+      "description": "Eight-pointed khatam star ({8/2}) on a centred lattice; diagonal tips touch. Primary pattern.",
+      "params": {
+        "vertices": 8,
+        "step": 2,
+        "tile": 64,
+        "strokeWidth": 1.5
+      }
+    },
+    {
+      "id": "girih-star-12",
+      "file": "patterns/girih-star-12.svg",
+      "category": "patterns",
+      "kind": "tile",
+      "viewBox": [
+        72,
+        72
+      ],
+      "repeat": null,
+      "bytes": 1515,
+      "themed": [
+        "themed/dark/patterns/girih-star-12.svg",
+        "themed/editorial/patterns/girih-star-12.svg"
+      ],
+      "animated": false,
+      "description": "Twelve-pointed star ({12/5}) on a centred lattice with plain gaps. Lower density; for large surfaces.",
+      "params": {
+        "vertices": 12,
+        "step": 5,
+        "tile": 72,
+        "strokeWidth": 1.5
+      }
+    },
+    {
+      "id": "rosette-field",
+      "file": "patterns/rosette-field.svg",
+      "category": "patterns",
+      "kind": "tile",
+      "viewBox": [
+        48,
+        48
+      ],
+      "repeat": null,
+      "bytes": 2246,
+      "themed": [
+        "themed/dark/patterns/rosette-field.svg",
+        "themed/editorial/patterns/rosette-field.svg"
+      ],
+      "animated": false,
+      "description": "Offset field of eight-petal rosettes with diamond studs. Quiet texture for Editorial backgrounds.",
+      "params": {
+        "petals": 8,
+        "tile": 48
+      }
+    },
+    {
+      "id": "stepped-lattice",
+      "file": "patterns/stepped-lattice.svg",
+      "category": "patterns",
+      "kind": "tile",
+      "viewBox": [
+        32,
+        32
+      ],
+      "repeat": null,
+      "bytes": 424,
+      "themed": [
+        "themed/dark/patterns/stepped-lattice.svg",
+        "themed/editorial/patterns/stepped-lattice.svg"
+      ],
+      "animated": false,
+      "description": "Concentric stepped diamonds (ziggurat / Persepolis stair rhythm). Diamonds touch at tile edges; seamless on both axes.",
+      "params": {
+        "step": 4,
+        "tile": 32
+      }
+    },
+    {
+      "id": "pearl-roundel",
+      "file": "patterns/pearl-roundel.svg",
+      "category": "patterns",
+      "kind": "tile",
+      "viewBox": [
+        56,
+        56
+      ],
+      "repeat": null,
+      "bytes": 3751,
+      "themed": [
+        "themed/dark/patterns/pearl-roundel.svg",
+        "themed/editorial/patterns/pearl-roundel.svg"
+      ],
+      "animated": false,
+      "description": "Sasanian medallion: ring of pearls around a plain disc, offset lattice. For badges, cards and section grounds.",
+      "params": {
+        "beads": 12,
+        "tile": 56
+      }
+    },
+    {
+      "id": "frieze-stepped-tile",
+      "file": "friezes/frieze-stepped-tile.svg",
+      "category": "friezes",
+      "kind": "tile",
+      "viewBox": [
+        32,
+        24
+      ],
+      "repeat": "x",
+      "bytes": 424,
+      "themed": [
+        "themed/dark/friezes/frieze-stepped-tile.svg",
+        "themed/editorial/friezes/frieze-stepped-tile.svg"
+      ],
+      "animated": false,
+      "description": "Stepped crenellation (Persepolis). Primary frieze; use as Section Divider ground. Seamless horizontally (repeat-x).",
+      "params": {
+        "tile": [
+          32,
+          24
+        ]
+      }
+    },
+    {
+      "id": "frieze-stepped-strip",
+      "file": "friezes/frieze-stepped-strip.svg",
+      "category": "friezes",
+      "kind": "strip",
+      "viewBox": [
+        1200,
+        24
+      ],
+      "repeat": null,
+      "bytes": 613,
+      "themed": [
+        "themed/dark/friezes/frieze-stepped-strip.svg",
+        "themed/editorial/friezes/frieze-stepped-strip.svg"
+      ],
+      "animated": false,
+      "description": "Stepped crenellation (Persepolis). Primary frieze; use as Section Divider ground. Wide strip (1200 wide) built from the tile; scales or crops with preserveAspectRatio.",
+      "params": {
+        "tile": [
+          32,
+          24
+        ]
+      }
+    },
+    {
+      "id": "frieze-rosette-chain-tile",
+      "file": "friezes/frieze-rosette-chain-tile.svg",
+      "category": "friezes",
+      "kind": "tile",
+      "viewBox": [
+        40,
+        32
+      ],
+      "repeat": "x",
+      "bytes": 783,
+      "themed": [
+        "themed/dark/friezes/frieze-rosette-chain-tile.svg",
+        "themed/editorial/friezes/frieze-rosette-chain-tile.svg"
+      ],
+      "animated": false,
+      "description": "Chain of eight-petal rosettes joined by diamond studs. Seamless horizontally (repeat-x).",
+      "params": {
+        "tile": [
+          40,
+          32
+        ]
+      }
+    },
+    {
+      "id": "frieze-rosette-chain-strip",
+      "file": "friezes/frieze-rosette-chain-strip.svg",
+      "category": "friezes",
+      "kind": "strip",
+      "viewBox": [
+        1200,
+        32
+      ],
+      "repeat": null,
+      "bytes": 984,
+      "themed": [
+        "themed/dark/friezes/frieze-rosette-chain-strip.svg",
+        "themed/editorial/friezes/frieze-rosette-chain-strip.svg"
+      ],
+      "animated": false,
+      "description": "Chain of eight-petal rosettes joined by diamond studs. Wide strip (1200 wide) built from the tile; scales or crops with preserveAspectRatio.",
+      "params": {
+        "tile": [
+          40,
+          32
+        ]
+      }
+    },
+    {
+      "id": "frieze-colonnade-tile",
+      "file": "friezes/frieze-colonnade-tile.svg",
+      "category": "friezes",
+      "kind": "tile",
+      "viewBox": [
+        24,
+        40
+      ],
+      "repeat": "x",
+      "bytes": 301,
+      "themed": [
+        "themed/dark/friezes/frieze-colonnade-tile.svg",
+        "themed/editorial/friezes/frieze-colonnade-tile.svg"
+      ],
+      "animated": false,
+      "description": "Abstract fluted columns: vertical rhythm of Apadana colonnades. Seamless horizontally (repeat-x).",
+      "params": {
+        "tile": [
+          24,
+          40
+        ]
+      }
+    },
+    {
+      "id": "frieze-colonnade-strip",
+      "file": "friezes/frieze-colonnade-strip.svg",
+      "category": "friezes",
+      "kind": "strip",
+      "viewBox": [
+        1200,
+        40
+      ],
+      "repeat": null,
+      "bytes": 494,
+      "themed": [
+        "themed/dark/friezes/frieze-colonnade-strip.svg",
+        "themed/editorial/friezes/frieze-colonnade-strip.svg"
+      ],
+      "animated": false,
+      "description": "Abstract fluted columns: vertical rhythm of Apadana colonnades. Wide strip (1200 wide) built from the tile; scales or crops with preserveAspectRatio.",
+      "params": {
+        "tile": [
+          24,
+          40
+        ]
+      }
+    },
+    {
+      "id": "frieze-pearl-tile",
+      "file": "friezes/frieze-pearl-tile.svg",
+      "category": "friezes",
+      "kind": "tile",
+      "viewBox": [
+        32,
+        16
+      ],
+      "repeat": "x",
+      "bytes": 563,
+      "themed": [
+        "themed/dark/friezes/frieze-pearl-tile.svg",
+        "themed/editorial/friezes/frieze-pearl-tile.svg"
+      ],
+      "animated": false,
+      "description": "Bead-and-reel pearl border. Lightest frieze; for card edges and captions. Seamless horizontally (repeat-x).",
+      "params": {
+        "tile": [
+          32,
+          16
+        ]
+      }
+    },
+    {
+      "id": "frieze-pearl-strip",
+      "file": "friezes/frieze-pearl-strip.svg",
+      "category": "friezes",
+      "kind": "strip",
+      "viewBox": [
+        1200,
+        16
+      ],
+      "repeat": null,
+      "bytes": 748,
+      "themed": [
+        "themed/dark/friezes/frieze-pearl-strip.svg",
+        "themed/editorial/friezes/frieze-pearl-strip.svg"
+      ],
+      "animated": false,
+      "description": "Bead-and-reel pearl border. Lightest frieze; for card edges and captions. Wide strip (1200 wide) built from the tile; scales or crops with preserveAspectRatio.",
+      "params": {
+        "tile": [
+          32,
+          16
+        ]
+      }
+    },
+    {
+      "id": "frieze-arcade-tile",
+      "file": "friezes/frieze-arcade-tile.svg",
+      "category": "friezes",
+      "kind": "tile",
+      "viewBox": [
+        32,
+        36
+      ],
+      "repeat": "x",
+      "bytes": 302,
+      "themed": [
+        "themed/dark/friezes/frieze-arcade-tile.svg",
+        "themed/editorial/friezes/frieze-arcade-tile.svg"
+      ],
+      "animated": false,
+      "description": "Arcade of ivan arches. Ties friezes to ArchitecturalFrame. Seamless horizontally (repeat-x).",
+      "params": {
+        "tile": [
+          32,
+          36
+        ]
+      }
+    },
+    {
+      "id": "frieze-arcade-strip",
+      "file": "friezes/frieze-arcade-strip.svg",
+      "category": "friezes",
+      "kind": "strip",
+      "viewBox": [
+        1200,
+        36
+      ],
+      "repeat": null,
+      "bytes": 489,
+      "themed": [
+        "themed/dark/friezes/frieze-arcade-strip.svg",
+        "themed/editorial/friezes/frieze-arcade-strip.svg"
+      ],
+      "animated": false,
+      "description": "Arcade of ivan arches. Ties friezes to ArchitecturalFrame. Wide strip (1200 wide) built from the tile; scales or crops with preserveAspectRatio.",
+      "params": {
+        "tile": [
+          32,
+          36
+        ]
+      }
+    },
+    {
+      "id": "rosette-8",
+      "file": "rosettes/rosette-8.svg",
+      "category": "rosettes",
+      "kind": "single",
+      "viewBox": [
+        64,
+        64
+      ],
+      "repeat": null,
+      "bytes": 686,
+      "themed": [
+        "themed/dark/rosettes/rosette-8.svg",
+        "themed/editorial/rosettes/rosette-8.svg"
+      ],
+      "animated": false,
+      "description": "Eight-petal rosette. Default ornament, section marker, loader base.",
+      "params": {
+        "petals": 8
+      }
+    },
+    {
+      "id": "rosette-12",
+      "file": "rosettes/rosette-12.svg",
+      "category": "rosettes",
+      "kind": "single",
+      "viewBox": [
+        64,
+        64
+      ],
+      "repeat": null,
+      "bytes": 954,
+      "themed": [
+        "themed/dark/rosettes/rosette-12.svg",
+        "themed/editorial/rosettes/rosette-12.svg"
+      ],
+      "animated": false,
+      "description": "Twelve-petal rosette around a plain ring; ceremonial / hero scale.",
+      "params": {
+        "petals": 12
+      }
+    },
+    {
+      "id": "rosette-16",
+      "file": "rosettes/rosette-16.svg",
+      "category": "rosettes",
+      "kind": "single",
+      "viewBox": [
+        64,
+        64
+      ],
+      "repeat": null,
+      "bytes": 1214,
+      "themed": [
+        "themed/dark/rosettes/rosette-16.svg",
+        "themed/editorial/rosettes/rosette-16.svg"
+      ],
+      "animated": false,
+      "description": "Sixteen-petal rosette around a ring; the most formal variant.",
+      "params": {
+        "petals": 16
+      }
+    },
+    {
+      "id": "rosette-mark",
+      "file": "rosettes/rosette-mark.svg",
+      "category": "rosettes",
+      "kind": "single",
+      "viewBox": [
+        24,
+        24
+      ],
+      "repeat": null,
+      "bytes": 668,
+      "themed": [
+        "themed/dark/rosettes/rosette-mark.svg",
+        "themed/editorial/rosettes/rosette-mark.svg"
+      ],
+      "animated": false,
+      "description": "Six-petal micro rosette (24px): list bullet, badge glyph, Section Numbering ornament.",
+      "params": {
+        "petals": 6
+      }
+    },
+    {
+      "id": "rosette-loader",
+      "file": "rosettes/rosette-loader.svg",
+      "category": "rosettes",
+      "kind": "single",
+      "viewBox": [
+        64,
+        64
+      ],
+      "repeat": null,
+      "bytes": 902,
+      "themed": [
+        "themed/dark/rosettes/rosette-loader.svg",
+        "themed/editorial/rosettes/rosette-loader.svg"
+      ],
+      "animated": true,
+      "description": "Rosette Loader: eight-petal rosette turning once per 6.4s (very slow). Rotation is disabled under prefers-reduced-motion (static rosette remains).",
+      "params": {
+        "period": "6.4s",
+        "reducedMotion": "static"
+      }
+    },
+    {
+      "id": "divider-stepped",
+      "file": "dividers/divider-stepped.svg",
+      "category": "dividers",
+      "kind": "single",
+      "viewBox": [
+        800,
+        24
+      ],
+      "repeat": null,
+      "bytes": 1017,
+      "themed": [
+        "themed/dark/dividers/divider-stepped.svg",
+        "themed/editorial/dividers/divider-stepped.svg"
+      ],
+      "animated": false,
+      "description": "Stepped divider: fading hairlines around a stepped pyramid. Section Divider (default).",
+      "params": {
+        "width": 800
+      }
+    },
+    {
+      "id": "divider-rosette",
+      "file": "dividers/divider-rosette.svg",
+      "category": "dividers",
+      "kind": "single",
+      "viewBox": [
+        800,
+        24
+      ],
+      "repeat": null,
+      "bytes": 1373,
+      "themed": [
+        "themed/dark/dividers/divider-rosette.svg",
+        "themed/editorial/dividers/divider-rosette.svg"
+      ],
+      "animated": false,
+      "description": "Rosette divider: hairlines around a central eight-petal rosette. Major section breaks.",
+      "params": {
+        "width": 800
+      }
+    },
+    {
+      "id": "divider-gold-line",
+      "file": "dividers/divider-gold-line.svg",
+      "category": "dividers",
+      "kind": "single",
+      "viewBox": [
+        800,
+        24
+      ],
+      "repeat": null,
+      "bytes": 653,
+      "themed": [
+        "themed/dark/dividers/divider-gold-line.svg",
+        "themed/editorial/dividers/divider-gold-line.svg"
+      ],
+      "animated": false,
+      "description": "Fine line: one hairline that fades at both ends with a single diamond. Quietest divider.",
+      "params": {
+        "width": 800
+      }
+    },
+    {
+      "id": "divider-stepped-center",
+      "file": "dividers/divider-stepped-center.svg",
+      "category": "dividers",
+      "kind": "single",
+      "viewBox": [
+        80,
+        24
+      ],
+      "repeat": null,
+      "bytes": 435,
+      "themed": [
+        "themed/dark/dividers/divider-stepped-center.svg",
+        "themed/editorial/dividers/divider-stepped-center.svg"
+      ],
+      "animated": false,
+      "description": "Centre ornament only (80x24) for CSS-flex dividers with real <hr> lines.",
+      "params": {
+        "width": 80
+      }
+    },
+    {
+      "id": "divider-rosette-center",
+      "file": "dividers/divider-rosette-center.svg",
+      "category": "dividers",
+      "kind": "single",
+      "viewBox": [
+        80,
+        24
+      ],
+      "repeat": null,
+      "bytes": 771,
+      "themed": [
+        "themed/dark/dividers/divider-rosette-center.svg",
+        "themed/editorial/dividers/divider-rosette-center.svg"
+      ],
+      "animated": false,
+      "description": "Centre rosette only (80x24) for CSS-flex dividers.",
+      "params": {
+        "width": 80
+      }
+    },
+    {
+      "id": "frame-ivan.clip",
+      "file": "frames/frame-ivan.clip.svg",
+      "category": "frames",
+      "kind": "clip",
+      "viewBox": [
+        1,
+        1
+      ],
+      "repeat": null,
+      "bytes": 278,
+      "themed": [
+        "themed/dark/frames/frame-ivan.clip.svg",
+        "themed/editorial/frames/frame-ivan.clip.svg"
+      ],
+      "animated": false,
+      "description": "Clip mask: tall Sasanian ivan (design ratio 3:5). Elliptical arch springing at 38% height.",
+      "params": {
+        "clipPathUnits": "objectBoundingBox",
+        "id": "persiana-clip-ivan"
+      }
+    },
+    {
+      "id": "frame-arch.clip",
+      "file": "frames/frame-arch.clip.svg",
+      "category": "frames",
+      "kind": "clip",
+      "viewBox": [
+        1,
+        1
+      ],
+      "repeat": null,
+      "bytes": 275,
+      "themed": [
+        "themed/dark/frames/frame-arch.clip.svg",
+        "themed/editorial/frames/frame-arch.clip.svg"
+      ],
+      "animated": false,
+      "description": "Clip mask: simple round arch (design ratio 4:5).",
+      "params": {
+        "clipPathUnits": "objectBoundingBox",
+        "id": "persiana-clip-arch"
+      }
+    },
+    {
+      "id": "frame-stepped.clip",
+      "file": "frames/frame-stepped.clip.svg",
+      "category": "frames",
+      "kind": "clip",
+      "viewBox": [
+        1,
+        1
+      ],
+      "repeat": null,
+      "bytes": 328,
+      "themed": [
+        "themed/dark/frames/frame-stepped.clip.svg",
+        "themed/editorial/frames/frame-stepped.clip.svg"
+      ],
+      "animated": false,
+      "description": "Clip mask: square with stepped corners (design ratio 1:1).",
+      "params": {
+        "clipPathUnits": "objectBoundingBox",
+        "id": "persiana-clip-stepped"
+      }
+    },
+    {
+      "id": "frame-roundel.clip",
+      "file": "frames/frame-roundel.clip.svg",
+      "category": "frames",
+      "kind": "clip",
+      "viewBox": [
+        1,
+        1
+      ],
+      "repeat": null,
+      "bytes": 290,
+      "themed": [
+        "themed/dark/frames/frame-roundel.clip.svg",
+        "themed/editorial/frames/frame-roundel.clip.svg"
+      ],
+      "animated": false,
+      "description": "Clip mask: circle for pearl-roundel frames (ratio 1:1).",
+      "params": {
+        "clipPathUnits": "objectBoundingBox",
+        "id": "persiana-clip-roundel"
+      }
+    },
+    {
+      "id": "frame-ivan.outline",
+      "file": "frames/frame-ivan.outline.svg",
+      "category": "frames",
+      "kind": "single",
+      "viewBox": [
+        300,
+        500
+      ],
+      "repeat": null,
+      "bytes": 486,
+      "themed": [
+        "themed/dark/frames/frame-ivan.outline.svg",
+        "themed/editorial/frames/frame-ivan.outline.svg"
+      ],
+      "animated": false,
+      "description": "Outline overlay for the ivan frame: double arch line with imposts. Stretches with the frame (non-scaling stroke).",
+      "params": {
+        "preserveAspectRatio": "none",
+        "nonScalingStroke": true
+      }
+    },
+    {
+      "id": "frame-arch.outline",
+      "file": "frames/frame-arch.outline.svg",
+      "category": "frames",
+      "kind": "single",
+      "viewBox": [
+        400,
+        500
+      ],
+      "repeat": null,
+      "bytes": 418,
+      "themed": [
+        "themed/dark/frames/frame-arch.outline.svg",
+        "themed/editorial/frames/frame-arch.outline.svg"
+      ],
+      "animated": false,
+      "description": "Outline overlay for the round-arch frame.",
+      "params": {
+        "preserveAspectRatio": "none",
+        "nonScalingStroke": true
+      }
+    },
+    {
+      "id": "frame-stepped.outline",
+      "file": "frames/frame-stepped.outline.svg",
+      "category": "frames",
+      "kind": "single",
+      "viewBox": [
+        400,
+        400
+      ],
+      "repeat": null,
+      "bytes": 490,
+      "themed": [
+        "themed/dark/frames/frame-stepped.outline.svg",
+        "themed/editorial/frames/frame-stepped.outline.svg"
+      ],
+      "animated": false,
+      "description": "Outline overlay for the stepped-corner square frame.",
+      "params": {
+        "preserveAspectRatio": "none",
+        "nonScalingStroke": true
+      }
+    },
+    {
+      "id": "frame-roundel.outline",
+      "file": "frames/frame-roundel.outline.svg",
+      "category": "frames",
+      "kind": "single",
+      "viewBox": [
+        400,
+        400
+      ],
+      "repeat": null,
+      "bytes": 3046,
+      "themed": [
+        "themed/dark/frames/frame-roundel.outline.svg",
+        "themed/editorial/frames/frame-roundel.outline.svg"
+      ],
+      "animated": false,
+      "description": "Outline overlay for the pearl roundel: two rings with a ring of 48 pearls.",
+      "params": {
+        "preserveAspectRatio": "none",
+        "nonScalingStroke": true
+      }
+    }
+  ]
+}

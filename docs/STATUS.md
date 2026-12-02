@@ -1,0 +1,91 @@
+# PERSIANA project status (2026-11-02, roadmap v6)
+
+| Phase | Name | Status |
+|---|---|---|
+| 0 | Prerequisites (front-end focused) | Partly done: **D1 closed (ten works)**, ten texts received. Open: photos and licences, Persian display font, static host, tool access test, F1/F2 files |
+| 1 | PRD, IA, data model, API contract | Draft pack delivered; PRD and sitemap updated for the ten works; exit criteria not yet approved |
+| 2 | Visual identity and UI/UX | **In progress**: 2.1-2.4 delivered, 2.5 half (spec + state sheet; Figma file pending), 2.6-2.11 remaining |
+| 3-9 | Front-end build to DevOps | Not started |
+| Content line | 10 pilot works | C0 (raw text) and C1 (facts skeleton, 84 unverified claims) done for all ten; C2 (UNESCO identity match) onward open; nothing verified or published |
+
+Tools: `python3 scripts/pilot-status.py` (status table), `python3 scripts/media-intake.py` (photo intake; dry run by default).
+
+Next best step: send photos with credits, send F1/F2, then Figma + Home design (Hero: Persepolis), then Phase 3 with the Persepolis slice and the Persian Garden as second slice.
+
+## Update 2026-11-03 (v0.4.2)
+Photos received: Bisotun 7, Takht-e Soleyman 8 (all `needs-review`: no source/author/licence, below size minimums, several watermarked or with overlay text; no portrait crop for Takht-e Soleyman). Earlier intake: Persepolis 10 files, Chogha Zanbil 5 files (licences unknown). Four Taq-e Bostan photos kept separately in `content/media-extra/taq-e-bostan/` (not a pilot work). Works 1-5 have photos; 6-10 have none. Next: fill `credits.csv` (source, author, licence) and replace low-res/watermarked images; send photos for Naqsh-e Jahan (6).
+
+
+## Update 2026-11-03 (v0.4.3)
+Naqsh-e Jahan: 8 photos ingested, all needs-review (no source/author/licence; hero watermarked, 1400w). Works 1-6 now have photos; 7-10 none. Next: Armenian ensembles (7).
+
+## Photo intake summary (2026-11-03, v0.4.9)
+| # | Work | Files logged | Status |
+|---|---|---|---|
+| 1 | persepolis | 10 (phase-0 pack, content/heritage/persepolis/images) | licences unknown |
+| 2 | pasargadae | 7 | needs-review |
+| 3 | chogha-zanbil | 5 (phase-0 pack) | licences unknown |
+| 4 | bisotun | 7 | needs-review |
+| 5 | takht-e-soleyman | 8 | needs-review |
+| 6 | naqsh-e-jahan | 8 | approved by owner override (licence unverified) |
+| 7 | armenian-monastic-ensembles | 6 (component 3 Zorzor: none) | needs-review |
+| 8 | shushtar-hydraulic-system | 4 | needs-review |
+| 9 | persian-garden | 19 (components 1, 2, 7, 8, 9: none) | needs-review |
+| 10 | hyrcanian-forests | 7 | needs-review |
+Side folders: content/media-extra/taq-e-bostan (4 photos, not a pilot work), content/media-extra/khor-virap-armenia (1 photo, Armenia). Texts and facts.md unchanged: no source added, nothing verified or published.
+
+## Update 2026-11-03 (v0.5.0)
+All 81 photos of the ten works are `approved` by owner decision (licence/source unverified; resolve before public release). Counts per work: 10, 7, 5, 7, 8, 8, 6, 4, 19, 7.
+
+
+## Phase 0 update (v0.6.0)
+Fonts decided (Amiri + Lateef), tooling and register built. Remaining items are owner-side: see `docs/phase-0/phase0-exit-check.md` (run `npm run phase0:check`).
+
+
+## Phase 2 update (v0.7.0)
+2.1-2.5 accepted/extended; 2.7 wireframes, 2.8 page comps (18), 2.9 prototype, 2.10 kit, 2.11 gate delivered. Remaining owner work: build the Figma file (docs/design/06), run user test (docs/design/10), tick judgement items in docs/design/11-design-review-gate.md, then first slice (Phase 3) may start.
+
+
+## Phase 3 update (v0.8.0)
+Steps 3.1-3.4 written (monorepo, tokens/fonts wiring, next-intl fa/en, content layer) + slice pages. Offline-verified: content validator, fixtures, shared-utils tests, message parity, map tests, TS syntax. First real step for you: `npm install` then `npm run dev` / `npm run build` (see docs/phase-3/README.md); send me any error output and it will be fixed. Still open from before: F1/F2, photo licences, env:check, host/domain, Figma file, user test.
+
+
+## Phase 3 completion (v0.9.0)
+3.5-3.11 written. Next for you: `npm install`, the first-run list in docs/phase-3/README.md, then send errors. After a green build: commit package-lock.json, baselines (coverage, visual), set DEPLOY_TARGET/secrets once ADR-0009 is accepted. Open from before: F1/F2, photo licences (and larger photos), env:check, host/domain, Figma file, user test.
+
+## Update (v0.10.0): design system code
+Phase 4 components and signature elements written (see docs/phase-4/README.md). Not yet executed with Vitest/Storybook/tsc; behaviour verified in Chromium via an esbuild bundle (28/28). Next: run `npm run first-run:b` on a networked machine and send `docs/phase-3/first-run-report.md`.
+
+
+## Update 2026-11-05 (v0.11.0) - Phase 5
+Phase 5 pages written (see `docs/phase-5/README.md`): all roadmap pages exist in fa/en. NOT verified: nothing was installed, type-checked, built or run in a browser. Blocked on owner: first-run report, approval of draft About/Privacy texts, contact address, fact-checked content for >= 3 works, image licences.
+
+## Update 2026-11-05 (v0.11.1)
+Phase 5.15/5.16 kit added (`docs/phase-5/VERIFY.md`). Offline static cross-check passes (77 files); everything that needs install/build/browser is still unrun. Next: run `npm run verify:phase5 -- --keep-going` and `npm run review:shots`, send both reports.
+
+## Update 2026-11-05 (v0.12.0)
+Phase 6 code + content/release tooling added (`docs/phase-6/README.md`, `docs/release/RELEASE-CHECKLIST.md`). Still nothing installed/built/run. Content: 0 of 10 works READY (`npm run content:queue`); exit criterion needs >= 3.
+
+## Update 2026-11-05 (v0.13.0)
+Phase 6b written (search dialog, scroll-spy ToC, reading progress, print). Status table: `docs/FRONTEND-ROADMAP.md`. Still nothing installed/built/run.
+
+## Update 2026-11-05 (v0.14.0)
+First real rendering: 156 page views reviewed offline, 4 defects fixed (`docs/phase-5/ssr-review/`). Section numbers wired in. `next build`/e2e/axe still not run.
+
+## Update 2026-11-07 (v0.15.0) - Phase 7 tooling
+Real status (the table at the top of this file is historical): phases 0-4 complete in code, 5-6b written, phase 7 tooling written and self-tested offline (`docs/phase-7/README.md`). Still nothing installed/built/browser-run. Blockers: step 7.0 (owner machine), 0/10 works READY, 0/81 licences verified, domain/host, Figma file. One command: `npm run phase7:check`.
+
+## Update 2026-11-07 (v0.16.0) - one-command verification
+`npm run phase7:run` runs the whole 7.0-7.3 + 7.6 chain on the owner machine and produces `docs/phase-7/phase7-return-pack.zip`; `npm run case-study:fill` writes only measured numbers into the case study. Still nothing installed/built/browser-run here (no network). Blockers unchanged: step 7.0 real run (owner machine), 0/10 works READY, 0/81 licences verified, domain/host, Figma file, staging testers.
+
+## Update 2026-11-07 (v0.17.0) - measurable progress and content work orders
+`npm run progress` writes `docs/PROGRESS.md` (written vs verified; model in `docs/progress-model.json`, content line computed from the repo). `npm run content:brief` writes a research checklist per work (`docs/content-work/`) for the first three works; it lists what must be checked and invents no source. `docs/phase-7/NEXT-STEPS.fa.md` is the ordered list of the six remaining front-end steps with owner and command. Roadmap updated to v6.5 (sections 31-32 cover phases 4-7). Still nothing installed/built/browser-run here; step 7.0 on the owner machine remains the first real step.
+
+## Update 2026-11-15 - unified roadmap
+`docs/UNIFIED-ROADMAP.fa.md` merges the remaining phases (A-K) into one path from v0.17.0 to v2.0.0. Independent offline re-run of 11 gates (static-check, ds-audit, net-audit, csp tests, links-audit tests, content/fixture validators, API contract, token contrast, SVG verify) all pass; still nothing installed/built/browser-run. No code changed.
+
+## Update 2026-11-15 - citations, editorial components, security headers (unreleased, unverified build)
+Sources now render on work pages (`SourcesList` was only used on architecture/journal); `<Cite n={k} />`, `PullQuote`, `Accordion` added to `@persiana/ui` and to .mdx; dangling citations fail content validation; draft badge in the work header. Security headers now come from one source (ADR-0017): HSTS/COOP/CORP added, nginx fixed so HTML pages really get the headers, `npm run headers:audit` in CI. CSP is still Report-Only; HSTS has no preload. Verified here: React 19 SSR render of the new components, header audit + 12 unit tests, ds-audit, static-check and the earlier offline gates. Not verified: tsc, ESLint, Vitest, next build, Storybook, a browser.
+
+## Update 2026-11-15 (b) - backend and database started (apps/api, ADR-0018)
+Backend was 0 lines; now: query core + contract validator + 56 passing tests, FastAPI layer (compiled, never run), PostgreSQL/PostGIS schema, Alembic migration, seed with parity check, Dockerfile, CI workflow (all of the last group never run against FastAPI/PostgreSQL). The API exposes only published+verified works: 0 of 10 today. Next: first real run of `api.yml`, then a `PostgresRepository`.

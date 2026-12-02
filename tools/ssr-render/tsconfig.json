@@ -1,0 +1,71 @@
+{
+  "compilerOptions": {
+    "jsx": "react-jsx",
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "target": "es2022",
+    "resolveJsonModule": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "strict": false,
+    "baseUrl": ".",
+    "paths": {
+      "@persiana/ui": [
+        "../../packages/ui/src/index.ts"
+      ],
+      "@persiana/shared-utils": [
+        "../../packages/shared-utils/src/index.ts"
+      ],
+      "@persiana/search": [
+        "../../packages/search/src/index.ts"
+      ],
+      "@persiana/api-client": [
+        "../../packages/api-client/src/index.ts"
+      ],
+      "@/*": [
+        "../../apps/web/src/*"
+      ],
+      "next-intl/server": [
+        "./stubs/next-intl-server.ts"
+      ],
+      "next-intl/navigation": [
+        "./stubs/next-intl-navigation.tsx"
+      ],
+      "next-intl/routing": [
+        "./stubs/next-intl-routing.ts"
+      ],
+      "next-intl": [
+        "./stubs/next-intl.tsx"
+      ],
+      "next/navigation": [
+        "./stubs/next-navigation.ts"
+      ],
+      "next/image": [
+        "./stubs/next-image.tsx"
+      ],
+      "next": [
+        "./stubs/next.ts"
+      ],
+      "server-only": [
+        "./stubs/empty.ts"
+      ],
+      "github-slugger": [
+        "./stubs/github-slugger.ts"
+      ],
+      "remark-gfm": [
+        "./stubs/empty.ts"
+      ],
+      "rehype-slug": [
+        "./stubs/empty.ts"
+      ],
+      "next-mdx-remote/rsc": [
+        "./stubs/mdx-remote.tsx"
+      ]
+    }
+  },
+  "include": [
+    "../../apps",
+    "../../packages",
+    "."
+  ]
+}

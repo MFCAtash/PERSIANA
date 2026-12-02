@@ -1,0 +1,10 @@
+{
+  "name": "@persiana/fonts",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Amiri (display + reading) and Lateef (UI) for PERSIANA, self-hosted, SIL OFL 1.1",
+  "license": "OFL-1.1",
+  "files": ["fonts.css", "nastaliq.css", "web", "src", "font-manifest.json", "LICENSES.md"],
+  "exports": { "./fonts.css": "./fonts.css", "./nastaliq.css": "./nastaliq.css" },
+  "scripts": { "build": "python3 scripts/build-fonts.py", "sync": "node scripts/sync-to-web.mjs" }
+}

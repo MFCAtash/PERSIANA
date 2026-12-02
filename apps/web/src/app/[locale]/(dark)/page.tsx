@@ -1,0 +1,155 @@
+import { notFound } from 'next/navigation';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { isLocale, localizeDigits } from '@persiana/shared-utils';
+import { buttonClass, Container, Overline, Section } from '@persiana/ui';
+import { FaravaharDivider } from '@/components/FaravaharDivider';
+import { HeroTriptych } from '@/components/HeroTriptych';
+import { HeritageImageMap } from '@/components/HeritageImageMap';
+import { HomeGallery } from '@/components/HomeGallery';
+import { WorkCard } from '@/components/WorkCard';
+import { Link } from '@/i18n/navigation';
+import { routing } from '@/i18n/routing';
+import { lightboxItem } from '@/lib/gallery';
+import { getWorks, heroImage, workName } from '@/lib/content';
+import { pageMetadata } from '@/lib/seo';
+import type { Metadata } from 'next';
+
+export function generateStaticParams() {
+  return routing.locales.map((locale) => ({ locale }));
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  if (!isLocale(locale)) return {};
+  const t = await getTranslations({ locale, namespace: 'Meta' });
+  return pageMetadata({ locale, path: '/', title: t('siteName'), description: t('description') });
+}
+
+export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  if (!isLocale(locale)) notFound();
+  setRequestLocale(locale);
+  const t = await getTranslations({ locale, namespace: 'Home' });
+  const tv = await getTranslations({ locale, namespace: 'Video' });
+  const works = getWorks();
+  // The section promises ten works — show every one of them, each with its own cover.
+  const featured = works;
+  // Ten frames for the ten heritage sites — each work's best approved image.
+  const strip = works.flatMap((work) => {
+    const image = heroImage(work);
+    return image ? [{ id: `${work.slug}/${image.file_name}`, work, image }] : [];
+  }).slice(0, 10);
+  const galleryItems = strip.map((ref) => lightboxItem(ref, locale));
+  const gallerySlugs = strip.map((ref) => ref.work.slug);
+  const pins = works.flatMap((w) => (w.coordinates ? [{ slug: w.slug, name: workName(w, locale), lng: w.coordinates[0], lat: w.coordinates[1], category: w.meta.category }] : []));
+  return (
+    <>
+      <section className="hero sec">
+        <Container className="grid">
+          <div>
+            <Overline>{t('overline')}</Overline>
+            <h1 className="t-display">
+              {t('titleLine1')}
+              <br />
+              {t('titleLine2')}
+            </h1>
+            <p className="lead" style={{ marginBlockStart: 'var(--space-5)' }}>{t('lead')}</p>
+            <div className="cta">
+              <Link className={buttonClass({ variant: 'primary', size: 'lg' })} href="/works">{t('ctaWorks')}</Link>
+              <Link className={buttonClass({ variant: 'secondary', size: 'lg' })} href="/explore">{t('ctaMap')}</Link>
+            </div>
+          </div>
+          <HeroTriptych locale={locale} />
+        </Container>
+      </section>
+      <FaravaharDivider />
+      <Section>
+        <Container>
+          <div className="sec-head">
+            <div>
+              <Overline>{t('featured')}</Overline>
+              <h2 className="t-h2">{t('featuredTitle')}</h2>
+            </div>
+            <Link className={buttonClass({ variant: 'ghost' })} href="/works">{t('all')}</Link>
+          </div>
+          <div className="cards cards-featured">
+            {featured.map((w) => <WorkCard key={w.slug} work={w} locale={locale} />)}
+          </div>
+        </Container>
+      </Section>
+      <Section>
+        <Container className="split">
+          <div>
+            <Overline>{t('mapOverline')}</Overline>
+            <h2 className="t-h2">{t('mapTitle')}</h2>
+            <p className="lead">{t('mapLead')}</p>
+            <div className="cta"><Link className={buttonClass({ variant: 'secondary' })} href="/explore">{t('mapOpen')}</Link></div>
+          </div>
+          <div>
+            <HeritageImageMap pins={pins} label={t('mapTitle')} locale={locale} stackAside />
+          </div>
+        </Container>
+      </Section>
+      <Section>
+        <Container className="split">
+          <div>
+            <Overline>{t('introOverline')}</Overline>
+            <h2 className="t-h2">{t('introTitle')}</h2>
+            <p className="lead">{t('introLead', { count: localizeDigits(works.length, locale) })}</p>
+            <div className="cta"><Link className={buttonClass({ variant: 'secondary' })} href="/about">{t('introCta')}</Link></div>
+          </div>
+          <div>
+            <Overline>{t('archOverline')}</Overline>
+            <h2 className="t-h2">{t('archTitle')}</h2>
+            <p className="lead">{t('archLead')}</p>
+            <div className="cta"><Link className={buttonClass({ variant: 'secondary' })} href="/architecture">{t('archCta')}</Link></div>
+          </div>
+        </Container>
+      </Section>
+      {strip.length > 0 ? (
+        <Section>
+          <Container>
+            <div className="sec-head">
+              <div>
+                <Overline>{t('galleryOverline')}</Overline>
+                <h2 className="t-h2">{t('galleryTitle')}</h2>
+              </div>
+              <Link className={buttonClass({ variant: 'ghost' })} href="/gallery">{t('galleryAll')}</Link>
+            </div>
+            <HomeGallery items={galleryItems} slugs={gallerySlugs} locale={locale} />
+          </Container>
+        </Section>
+      ) : null}
+      {galleryItems[0] ? (
+        <Section>
+          <Container>
+            <Link className="he-video-banner" href="/video">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={galleryItems[0].src} alt="" loading="lazy" decoding="async" />
+              <span className="he-video-banner-body">
+                <span className="he-video-banner-play" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="24" height="24" focusable="false">
+                    <path d="M8 5v14l11-7Z" fill="currentColor" />
+                  </svg>
+                </span>
+                <span>
+                  <Overline>{tv('overline')}</Overline>
+                  <span className="he-video-banner-title">{tv('title')}</span>
+                  <span className="he-video-banner-lead">{tv('lead')}</span>
+                </span>
+              </span>
+            </Link>
+          </Container>
+        </Section>
+      ) : null}
+      <Section>
+        <Container>
+          <Overline>{t('journalOverline')}</Overline>
+          <h2 className="t-h2">{t('journalTitle')}</h2>
+          <p className="lead">{t('journalLead')}</p>
+          <div className="cta"><Link className={buttonClass({ variant: 'ghost' })} href="/journal">{t('journalCta')}</Link></div>
+        </Container>
+      </Section>
+    </>
+  );
+}

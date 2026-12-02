@@ -1,0 +1,40 @@
+# persian-garden — داده ساختاریافته (مشتق از متن دریافتی؛ تأییدنشده)
+slug: persian-garden
+intake_order: 9
+pilot: true
+audience: visitors
+name_fa: "باغ ایرانی"
+name_en: "The Persian Garden"
+category: cultural
+unesco_year: 2011
+province: "فارس، اصفهان، کرمان، یزد، مازندران و خراسان جنوبی"
+serial: true
+status: draft
+verified: false
+confidence: unverified
+card_summary_fa: "نُه باغ تاریخی در شش استان که هندسه چهارباغ، آب و معماری اقلیمی را از دوره هخامنشی تا قاجار نشان می‌دهند."   # از متن دریافتی خلاصه شده؛ بازبینی شود
+highlights_fa:
+  - "نُه باغ: پاسارگاد، چهلستون، فین، ارم، شاهزاده ماهان، دولت‌آباد، عباس‌آباد، اکبریه، پهلوان‌پور"
+  - "چهارباغ، آب، کوشک و پوشش گیاهی"
+  - "باغ‌هایی از هخامنشی تا قاجار"
+identity_table_fa:   # عین جدول مشخصات متن دریافتی
+  - {key: "نام", value: "باغ ایرانی"}
+  - {key: "نام بین‌المللی", value: "The Persian Garden"}
+  - {key: "کشور", value: "ایران"}
+  - {key: "تعداد باغ‌ها", value: "۹ باغ تاریخی"}
+  - {key: "استان‌ها", value: "فارس، اصفهان، کرمان، یزد، مازندران و خراسان جنوبی"}
+  - {key: "ریشه تاریخی", value: "باغ‌سازی ایران باستان"}
+  - {key: "دوره‌های مهم", value: "هخامنشی، ساسانی، اسلامی، صفوی، زندیه و قاجار"}
+  - {key: "کاربری", value: "تفریحی، حکومتی، کشاورزی و فرهنگی"}
+  - {key: "سال ثبت جهانی", value: "۲۰۱۱"}
+  - {key: "معیارهای ثبت", value: "(i)، (ii)، (iii)، (iv)، (vi)"}
+sections_fa:   # عنوان بخش‌های متن دریافتی
+  - "شناسنامه"
+  - "تاریخچه و فلسفه شکل‌گیری باغ ایرانی"
+  - "ویژگی‌های معماری و اصول طراحی"
+  - "باغ‌های ثبت‌شده (۹ باغ)"
+  - "اهمیت جهانی"
+body_file: fa.draft.md
+media_file: media.yaml
+facts_file: facts.md
+todo: [unesco_id, coordinates, sources, voice, 14-section structure, alt_text_fa, alt_text_en]

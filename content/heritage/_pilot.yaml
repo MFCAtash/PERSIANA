@@ -1,0 +1,294 @@
+pilot_version: v6
+decision: 'D1 closed 2026-11-02 (owner): the 10 supplied works are the final pilot list'
+note: unesco_id_candidate values come from assistant memory and are NOT verified; confirm each on whc.unesco.org/en/list/<id>
+  before moving to unesco_id. Year/criteria/provinces come from the supplied texts. slug_fa/slug_en are
+  proposals.
+works:
+- order: 1
+  slug: persepolis
+  slug_fa: takht-e-jamshid
+  slug_en: persepolis
+  name_fa: تخت جمشید
+  name_en: Persepolis
+  category: cultural
+  unesco_year_per_text: 1979
+  criteria_per_text:
+  - i
+  - iii
+  - vi
+  serial: false
+  provinces:
+  - فارس
+  period: هخامنشی
+  civilization: هخامنشیان
+  nearest_city_per_text: 'مرودشت (طبق متن: حدود ۱۰ کیلومتری شمال‌شرقی)'
+  components: null
+  role: Hero صفحه اصلی و Vertical Slice
+  unesco_id_candidate: 114
+  unesco_id_verified: false
+  status: draft
+  verified: false
+  confidence: unverified
+- order: 2
+  slug: pasargadae
+  slug_fa: pasargad
+  slug_en: pasargadae
+  name_fa: پاسارگاد
+  name_en: Pasargadae
+  category: cultural
+  unesco_year_per_text: 2004
+  criteria_per_text:
+  - i
+  - ii
+  - iii
+  - iv
+  serial: false
+  provinces:
+  - فارس
+  period: هخامنشی
+  civilization: هخامنشیان
+  nearest_city_per_text: دشت مرغاب، شهرستان پاسارگاد (طبق متن)
+  components:
+  - تل تخت
+  - کاخ دروازه
+  - کاخ بارعام
+  - کاخ اختصاصی
+  - باغ سلطنتی
+  role: اثر دوم؛ Voice «آغازگر، ساده و متین»
+  unesco_id_candidate: 1106
+  unesco_id_verified: false
+  status: draft
+  verified: false
+  confidence: unverified
+- order: 3
+  slug: chogha-zanbil
+  slug_fa: choghazanbil
+  slug_en: chogha-zanbil
+  name_fa: چغازنبیل
+  name_en: Chogha Zanbil
+  category: cultural
+  unesco_year_per_text: 1979
+  criteria_per_text:
+  - iii
+  - iv
+  serial: false
+  provinces:
+  - خوزستان
+  period: ایلامی
+  civilization: ایلام
+  nearest_city_per_text: 'شوش (طبق متن: نزدیک شهر باستانی شوش)'
+  components: null
+  role: ایران باستان؛ عنصر «زیگورات»
+  unesco_id_candidate: 113
+  unesco_id_verified: false
+  status: draft
+  verified: false
+  confidence: unverified
+- order: 4
+  slug: bisotun
+  slug_fa: bistoon
+  slug_en: bisotun
+  name_fa: بیستون
+  name_en: Bisotun
+  category: cultural
+  unesco_year_per_text: 2006
+  criteria_per_text:
+  - ii
+  - iii
+  serial: false
+  provinces:
+  - کرمانشاه
+  period: هخامنشی (با لایه‌های ماد، اشکانی، ساسانی، ایلخانی)
+  civilization: هخامنشیان
+  nearest_city_per_text: 'کرمانشاه (طبق متن: مسیر کرمانشاه به همدان)'
+  components: null
+  role: کتیبه و زبان‌شناسی
+  unesco_id_candidate: 1222
+  unesco_id_verified: false
+  status: draft
+  verified: false
+  confidence: unverified
+- order: 5
+  slug: takht-e-soleyman
+  slug_fa: takht-e-soleyman
+  slug_en: takht-e-soleyman
+  name_fa: تخت سلیمان
+  name_en: Takht-e Soleyman
+  category: cultural
+  unesco_year_per_text: 2003
+  criteria_per_text:
+  - i
+  - ii
+  - iii
+  - iv
+  - vi
+  serial: false
+  provinces:
+  - آذربایجان غربی
+  period: ساسانی (با لایه‌های ماد، هخامنشی، اشکانی، ایلخانی)
+  civilization: ساسانیان
+  nearest_city_per_text: 'تکاب (طبق متن: نزدیکی شهر تکاب)'
+  components: null
+  role: ساسانی؛ آب و آتش
+  unesco_id_candidate: 1077
+  unesco_id_verified: false
+  status: draft
+  verified: false
+  confidence: unverified
+- order: 6
+  slug: naqsh-e-jahan
+  slug_fa: naghsh-e-jahan
+  slug_en: naqsh-e-jahan
+  name_fa: میدان نقش جهان
+  name_en: Meidan Emam, Esfahan
+  category: cultural
+  unesco_year_per_text: 1979
+  criteria_per_text:
+  - i
+  - v
+  - vi
+  serial: false
+  provinces:
+  - اصفهان
+  period: صفوی
+  civilization: صفویان
+  nearest_city_per_text: اصفهان
+  components:
+  - مسجد شاه (امام)
+  - مسجد شیخ لطف‌الله
+  - عالی‌قاپو
+  - سردر قیصریه
+  role: اثر اسلامی/صفوی؛ شهرسازی؛ تم تیره-طلایی
+  unesco_id_candidate: 115
+  unesco_id_verified: false
+  status: draft
+  verified: false
+  confidence: unverified
+- order: 7
+  slug: armenian-monastic-ensembles
+  slug_fa: armenian-churches
+  slug_en: armenian-monastic-ensembles
+  name_fa: کلیساهای ارامنه ایران
+  name_en: Armenian Monastic Ensembles of Iran
+  category: cultural
+  unesco_year_per_text: 2008
+  criteria_per_text:
+  - ii
+  - iii
+  - vi
+  serial: true
+  provinces:
+  - آذربایجان غربی
+  - آذربایجان شرقی
+  period: از قرن هفتم میلادی به بعد
+  civilization: ارمنی
+  nearest_city_per_text: null
+  components:
+  - قره‌کلیسا (کلیسای تادئوس مقدس) — چالدران، آذربایجان غربی
+  - کلیسای سنت استپانوس — جلفا، آذربایجان شرقی
+  - نمازخانه زورزور — ماکو، آذربایجان غربی
+  role: سریالی (۳ جزء)
+  unesco_id_candidate: 1262
+  unesco_id_verified: false
+  status: draft
+  verified: false
+  confidence: unverified
+- order: 8
+  slug: shushtar-hydraulic-system
+  slug_fa: shushtar-abi
+  slug_en: shushtar-hydraulic-system
+  name_fa: سازه‌های آبی تاریخی شوشتر
+  name_en: Shushtar Historical Hydraulic System
+  category: cultural
+  unesco_year_per_text: 2009
+  criteria_per_text:
+  - i
+  - ii
+  - v
+  serial: false
+  provinces:
+  - خوزستان
+  period: ساسانی (قرن سوم میلادی) با ریشه پیش‌تر
+  civilization: ایرانی
+  nearest_city_per_text: شوشتر
+  components:
+  - رودخانه‌بر گرگر
+  - بند میزان
+  - آبشارها و آسیاب‌های آبی
+  - پل‌بند شادروان
+  - قلعه سلاسل
+  - تونل‌ها و کانال‌ها
+  role: مهندسی آب؛ عنصر «سازه آبی»
+  unesco_id_candidate: 1315
+  unesco_id_verified: false
+  status: draft
+  verified: false
+  confidence: unverified
+- order: 9
+  slug: persian-garden
+  slug_fa: bagh-irani
+  slug_en: persian-garden
+  name_fa: باغ ایرانی
+  name_en: The Persian Garden
+  category: cultural
+  unesco_year_per_text: 2011
+  criteria_per_text:
+  - i
+  - ii
+  - iii
+  - iv
+  - vi
+  serial: true
+  provinces:
+  - فارس
+  - اصفهان
+  - کرمان
+  - یزد
+  - مازندران
+  - خراسان جنوبی
+  period: هخامنشی تا قاجار
+  civilization: ایرانی
+  nearest_city_per_text: null
+  components:
+  - باغ پاسارگاد (فارس)
+  - باغ چهلستون (اصفهان)
+  - باغ فین کاشان (اصفهان)
+  - باغ ارم شیراز (فارس)
+  - باغ شاهزاده ماهان (کرمان)
+  - باغ دولت‌آباد یزد (یزد)
+  - باغ عباس‌آباد بهشهر (مازندران)
+  - باغ اکبریه بیرجند (خراسان جنوبی)
+  - باغ پهلوان‌پور مهریز (یزد)
+  role: سریالی (۹ جزء)؛ Slice دوم (الگوی سریالی)
+  unesco_id_candidate: 1372
+  unesco_id_verified: false
+  status: draft
+  verified: false
+  confidence: unverified
+- order: 10
+  slug: hyrcanian-forests
+  slug_fa: jangalha-ye-hyrkani
+  slug_en: hyrcanian-forests
+  name_fa: جنگل‌های هیرکانی
+  name_en: Hyrcanian Forests
+  category: natural
+  unesco_year_per_text: 2019
+  criteria_per_text:
+  - ix
+  serial: true
+  provinces:
+  - گیلان
+  - مازندران
+  - گلستان
+  period: زیست‌بوم کهن (حدود ۲۵ تا ۵۰ میلیون سال، طبق متن)
+  civilization: null
+  nearest_city_per_text: null
+  components:
+  - (اجزا طبق پرونده یونسکو؛ شمار ۱۵ در ۲۰۱۹ و ۱۷ پس از ۲۰۲۳ طبق متن؛ فهرست نام‌ها باید از صفحه رسمی گرفته
+    شود)
+  role: تنها اثر طبیعی؛ فرامرزی (ایران و جمهوری آذربایجان)
+  unesco_id_candidate: 1584
+  unesco_id_verified: false
+  status: draft
+  verified: false
+  confidence: unverified

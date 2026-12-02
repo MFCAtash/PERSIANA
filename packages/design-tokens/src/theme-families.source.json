@@ -1,0 +1,96 @@
+{
+  "$meta": {
+    "name": "persiana-theme-families",
+    "version": "1.0.0",
+    "adr": "ADR-0019",
+    "description": "12 art-and-architecture theme families. A family re-points semantic colour tokens via data-maqam; data-theme stays dark/editorial (ADR-0003). Each family has two modes: cinematic (dark) and editorial (light). Build with `node scripts/build-theme-families.mjs`.",
+    "modes": ["cinematic", "editorial"],
+    "fields": ["canvas", "surface", "ink", "accent", "secondary", "tertiary"]
+  },
+  "families": [
+    {
+      "id": "persepolis-stone", "fa": "سنگ و زر", "en": "Stone and Gold", "slug": "persepolis",
+      "modes": {
+        "cinematic": { "canvas": "#101010", "surface": "#222120", "ink": "#F5F1E8", "accent": "#C5A15B", "secondary": "#3DB4BA", "tertiary": "#6F9BCB" },
+        "editorial": { "canvas": "#F6F2E9", "surface": "#EFE8D9", "ink": "#25221D", "accent": "#7A5F2E", "secondary": "#1B6E73", "tertiary": "#234B73" }
+      }
+    },
+    {
+      "id": "naqsh-tile", "fa": "فیروزه و کاشی", "en": "Turquoise and Tile", "slug": "naqsh-e-jahan",
+      "modes": {
+        "cinematic": { "canvas": "#0B2533", "surface": "#103A40", "ink": "#F6F2E9", "accent": "#E0A526", "secondary": "#35C2C6", "tertiary": "#6F9BCB" },
+        "editorial": { "canvas": "#F6F2E9", "surface": "#E7EEF0", "ink": "#1F3F66", "accent": "#1F3F66", "secondary": "#1B6E73", "tertiary": "#234B73" }
+      }
+    },
+    {
+      "id": "chogha-adobe", "fa": "گل و آفتاب", "en": "Adobe and Sun", "slug": "chogha-zanbil",
+      "modes": {
+        "cinematic": { "canvas": "#3B2A1E", "surface": "#4A3728", "ink": "#E3CBA3", "accent": "#E8B163", "secondary": "#6FA3C7", "tertiary": "#9CBF6B" },
+        "editorial": { "canvas": "#E3CBA3", "surface": "#F4EBDD", "ink": "#3B2A1E", "accent": "#6B4D1A", "secondary": "#155E63", "tertiary": "#234B73" }
+      }
+    },
+    {
+      "id": "pasargadae-green", "fa": "آرامش سبز و سنگ", "en": "Green Calm and Stone", "slug": "pasargadae",
+      "modes": {
+        "cinematic": { "canvas": "#16251B", "surface": "#1E3324", "ink": "#E8EFE2", "accent": "#9CBF6B", "secondary": "#5B8FA8", "tertiary": "#8FB3D0" },
+        "editorial": { "canvas": "#EEF1E6", "surface": "#FBFDF7", "ink": "#2B3A2B", "accent": "#3F5A3F", "secondary": "#1B6E73", "tertiary": "#234B73" }
+      }
+    },
+    {
+      "id": "bisotun-stone", "fa": "سنگنگاره و ابر", "en": "Relief and Cloud", "slug": "bisotun",
+      "modes": {
+        "cinematic": { "canvas": "#1C2024", "surface": "#262C31", "ink": "#EAF0F2", "accent": "#C98B5B", "secondary": "#86BEEA", "tertiary": "#A5673F" },
+        "editorial": { "canvas": "#EAF0F2", "surface": "#FAFCFD", "ink": "#20262B", "accent": "#8A5331", "secondary": "#234B73", "tertiary": "#1B6E73" }
+      }
+    },
+    {
+      "id": "takht-fire", "fa": "آتش و آیینه", "en": "Fire and Mirror", "slug": "takht-e-soleyman",
+      "modes": {
+        "cinematic": { "canvas": "#171412", "surface": "#221C18", "ink": "#F6EEE4", "accent": "#E8763F", "secondary": "#5BA6C7", "tertiary": "#D9A531" },
+        "editorial": { "canvas": "#F7F0E8", "surface": "#FFFBF6", "ink": "#2A1A12", "accent": "#9E3B18", "secondary": "#1B6E73", "tertiary": "#234B73" }
+      }
+    },
+    {
+      "id": "armenian-basalt", "fa": "سنگ سیاه و سرخ آجری", "en": "Basalt and Brick", "slug": "armenian-monastic-ensembles",
+      "modes": {
+        "cinematic": { "canvas": "#1D1D20", "surface": "#2A2A2E", "ink": "#EFE3D0", "accent": "#D9826B", "secondary": "#6F9BCB", "tertiary": "#C46A55" },
+        "editorial": { "canvas": "#EFE3D0", "surface": "#FBF6ED", "ink": "#2E2E31", "accent": "#8A3325", "secondary": "#1B6E73", "tertiary": "#234B73" }
+      }
+    },
+    {
+      "id": "shushtar-water", "fa": "آب و آسیاب", "en": "Water and Mill", "slug": "shushtar-hydraulic-system",
+      "modes": {
+        "cinematic": { "canvas": "#0E2236", "surface": "#14304A", "ink": "#EAF2F6", "accent": "#7FB8D8", "secondary": "#6DBF93", "tertiary": "#E0AE4B" },
+        "editorial": { "canvas": "#EDF3F6", "surface": "#FBFDFF", "ink": "#1C4E7C", "accent": "#1C4E7C", "secondary": "#3F7A5F", "tertiary": "#234B73" }
+      }
+    },
+    {
+      "id": "persian-garden", "fa": "چهارباغ", "en": "Chahar Bagh", "slug": "persian-garden",
+      "modes": {
+        "cinematic": { "canvas": "#14261B", "surface": "#1B3325", "ink": "#F1EBDD", "accent": "#D9B36A", "secondary": "#9CBF6B", "tertiary": "#4FA3A0" },
+        "editorial": { "canvas": "#F1F4E8", "surface": "#FBFDF7", "ink": "#1F3525", "accent": "#3F7A5F", "secondary": "#C0442F", "tertiary": "#234B73" }
+      }
+    },
+    {
+      "id": "hyrcanian-mist", "fa": "مه و سبز", "en": "Mist and Green", "slug": "hyrcanian-forests",
+      "modes": {
+        "cinematic": { "canvas": "#142018", "surface": "#1C2C22", "ink": "#E4EDE6", "accent": "#A8CDB6", "secondary": "#7FA6D9", "tertiary": "#D9A531" },
+        "editorial": { "canvas": "#DCE6DF", "surface": "#F5F9F6", "ink": "#1E3B2C", "accent": "#2F5A40", "secondary": "#1B6E73", "tertiary": "#234B73" }
+      }
+    },
+    {
+      "id": "safavid-isfahani", "fa": "اصفهانی", "en": "Safavid Isfahani", "slug": "safavid",
+      "modes": {
+        "cinematic": { "canvas": "#1A1520", "surface": "#251E2B", "ink": "#F4EAD8", "accent": "#E2B867", "secondary": "#35C2C6", "tertiary": "#D96B5E" },
+        "editorial": { "canvas": "#F6F1E6", "surface": "#FFFBF2", "ink": "#2B2419", "accent": "#7A5F2E", "secondary": "#1B6E73", "tertiary": "#B23A2E" }
+      }
+    },
+    {
+      "id": "sasanian-silver", "fa": "نقره و مروارید", "en": "Silver and Pearl", "slug": "sasanian",
+      "modes": {
+        "cinematic": { "canvas": "#14213A", "surface": "#1C2C4A", "ink": "#E8EDF3", "accent": "#C9CED3", "secondary": "#6F9BCB", "tertiary": "#D9B36A" },
+        "editorial": { "canvas": "#EFF1F3", "surface": "#FAFBFC", "ink": "#1E2733", "accent": "#4A5563", "secondary": "#234B73", "tertiary": "#1B6E73" }
+      }
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "generator": "build-fonts.py",
+  "woff2": false,
+  "families": {
+    "Amiri": [
+      {
+        "file": "Amiri-Bold",
+        "source_sha256": "0cf3c9c5b967adb281a46f17293fe03b1fc05e0538ab4db4a4c2252f45098692",
+        "ttf_bytes": 403996,
+        "weight": 700,
+        "italic": false,
+        "version": "Version 1.002",
+        "subset": true,
+        "woff_bytes": 146948
+      },
+      {
+        "file": "Amiri-BoldItalic",
+        "source_sha256": "85c8bb77099f4236fa9540be2dcb0e61bc881dd1d667075f2b2b9df8f7d85799",
+        "ttf_bytes": 400176,
+        "weight": 700,
+        "italic": true,
+        "version": "Version 1.002",
+        "subset": true,
+        "woff_bytes": 149776
+      },
+      {
+        "file": "Amiri-Italic",
+        "source_sha256": "86b6bffb68674818a8ddbaad4ba6607d4ccb5acbbdf2e79b68a47bfb83a2e5c8",
+        "ttf_bytes": 418528,
+        "weight": 400,
+        "italic": true,
+        "version": "Version 1.002",
+        "subset": true,
+        "woff_bytes": 148488
+      },
+      {
+        "file": "Amiri-Regular",
+        "source_sha256": "d26cd95609ed51b6419e3c7d4a066cb9fac7b73117868622f5b7f03998c68568",
+        "ttf_bytes": 421196,
+        "weight": 400,
+        "italic": false,
+        "version": "Version 1.002",
+        "subset": true,
+        "woff_bytes": 145764
+      }
+    ],
+    "Lateef": [
+      {
+        "file": "Lateef-Bold",
+        "source_sha256": "f10e13ed2650eb5e9a034b067f498092d34787e633cdd88cef59811e8afa8276",
+        "ttf_bytes": 239660,
+        "weight": 700,
+        "italic": false,
+        "version": "Version 4.400",
+        "subset": false,
+        "woff_bytes": 120508
+      },
+      {
+        "file": "Lateef-Medium",
+        "source_sha256": "c0bbed1f4ebc8f177fe0649a6ac5107b7e2bb2602b55072b0a609d1fee84e964",
+        "ttf_bytes": 238452,
+        "weight": 500,
+        "italic": false,
+        "version": "Version 4.400",
+        "subset": false,
+        "woff_bytes": 119652
+      },
+      {
+        "file": "Lateef-Regular",
+        "source_sha256": "24e3f78cbc0bcf7d8e63552712fdcc165ccad30771c4fd6842cb4089a70e74f7",
+        "ttf_bytes": 237496,
+        "weight": 400,
+        "italic": false,
+        "version": "Version 4.400",
+        "subset": false,
+        "woff_bytes": 113748
+      },
+      {
+        "file": "Lateef-SemiBold",
+        "source_sha256": "5bdca83dede335fbcfcadf2ecd17a39447529441328ca81153da8155eac9889a",
+        "ttf_bytes": 238656,
+        "weight": 600,
+        "italic": false,
+        "version": "Version 4.400",
+        "subset": false,
+        "woff_bytes": 118316
+      }
+    ],
+    "Gulzar": [
+      {
+        "file": "Gulzar-Regular",
+        "source_sha256": "246337973ac64e8b70fe611405dcf32a395a8885c4497dc45dbc4975d3ac0831",
+        "ttf_bytes": 963496,
+        "weight": 400,
+        "italic": false,
+        "version": "Version 1.000",
+        "subset": false,
+        "woff_bytes": 0
+      }
+    ]
+  }
+}

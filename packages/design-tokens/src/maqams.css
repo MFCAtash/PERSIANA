@@ -1,0 +1,429 @@
+/* ============================================================================
+   PERSIANA · Haft-Eghlim Design Language v2 — MAQAM LAYER (additive)
+   ----------------------------------------------------------------------------
+   Six "maqams" (مقام) = one fixed theme per page stays intact (ADR-0003);
+   a maqam is a lighting temperature, not a theme switch. Nothing here replaces
+   tokens.css: it only overrides semantic --color-* / adds --he-* variables
+   AFTER tokens.css is loaded.
+
+   Import order (both root layouts):
+     tokens.css → ui.css → components.css → maqams.css → haft-eghlim.css
+
+   Usage:
+     <html data-theme="dark" data-maqam="isfahan-turquoise">   (page level)
+     <div class="ui-maqam" data-maqam="garden-pomegranate">    (section level)
+
+   Contrast: every accent / ink-soft pair below is chosen ≥ 4.5:1 on its canvas,
+   accents on surfaces ≥ 3:1 for large text and graphics. Verify with
+   `npm run tokens:contrast` (core tokens) and `npm run design:gate:v2`.
+   ========================================================================== */
+
+:root {
+  /* ---- Material palette: designers and code speak the same language ---- */
+  --material-lapis: #1d3f8a;
+  --material-lapis-light: #6f9bcb;
+  --material-turquoise: #2fa3a6;
+  --material-turquoise-light: #35c2c6;
+  --material-turquoise-deep: #1b6e73;
+  --material-gold-leaf: #c9a24b;
+  --material-gold-pale: #e9d5a3;
+  --material-gold-ink: #7a5f2e;
+  --material-adobe: #b4552f;
+  --material-plaster: #e8dcc6;
+  --material-paper: #f6f1e6;
+  --material-pomegranate: #9e2b2b;
+  --material-saffron: #d9a531;
+  --material-pistachio: #9cbf6b;
+  --material-indigo: #234b73;
+  --material-henna: #8a4b2a;
+
+  /* ---- Nastaliq typography layer (OFL only; never body copy) ---- */
+  --font-nastaliq: Gulzar, 'Noto Nastaliq Urdu', 'IranNastaliq', Amiri, serif;
+  --he-nastaliq-size: clamp(1.35rem, 1.1rem + 1.1vw, 2rem);
+  --he-nastaliq-lh: 2.15;
+
+  /* ---- Haft-Eghlim geometry + motion tokens ---- */
+  --he-girih-cell: 48px;
+  --he-girih-gap: 16px;
+  --he-iwan-arch: 48% 20%;
+  --he-iwan-arch-outer: 48% 24%;
+  --he-ornament-stroke: 1.5;
+  --he-calligraphy-duration: 1200ms;
+  --he-glaze-duration: 320ms;
+  --he-ripple-duration: 520ms;
+  --he-morph-duration: 400ms;
+  --he-hashti-duration: 480ms;
+  --he-tazhib-gold: var(--material-gold-leaf);
+  --he-reading-max-scale: 1.3;
+}
+
+/* ----------------------------------------------------------------------------
+   1 · MAQAM PALETTES
+   Each block defines the raw ingredients; the mapping block below derives the
+   full semantic token set. `--he-border-base` = ink on light maqams, gold on dark.
+   -------------------------------------------------------------------------- */
+
+/* شب لاجوردی — lapis night · dark · home / hero */
+[data-maqam='lapis-night'] {
+  color-scheme: dark;
+  --he-canvas: #0e1420;
+  --he-surface1: #141c2b;
+  --he-surface2: #1a2436;
+  --he-surface3: #202c42;
+  --he-ink: #f2ead8;
+  --he-ink-soft: #b9b3a4;
+  --he-accent: #c9a24b;
+  --he-accent-strong: #e9d5a3;
+  --he-accent-hover: #d8b76a;
+  --he-accent-active: #b08a38;
+  --he-accent-2: #2fa3a6;
+  --he-accent-3: #6f9bcb;
+  --he-on-accent: #0b1220;
+  --he-border-base: #c9a24b;
+  --he-border-alpha: 22%;
+  --he-border-strong: #7d6d47;
+  --he-focus: #3db4ba;
+  --he-shade: #060a12;
+  --he-on-shade: #f5efe2;
+  --he-success: #7ed0a4;
+  --he-error: #f08c82;
+  --he-warning: #e8bd63;
+  --he-info: #86beea;
+  --he-ornament-2: #2fa3a6;
+}
+
+/* فیروزهٔ اصفهان — isfahan turquoise · dark · explore / map */
+[data-maqam='isfahan-turquoise'] {
+  color-scheme: dark;
+  --he-canvas: #0b2e33;
+  --he-surface1: #103a40;
+  --he-surface2: #14454c;
+  --he-surface3: #19525a;
+  --he-ink: #eaf3f1;
+  --he-ink-soft: #a9c4c1;
+  --he-accent: #d4af61;
+  --he-accent-strong: #ead09a;
+  --he-accent-hover: #e3c584;
+  --he-accent-active: #be9750;
+  --he-accent-2: #35c2c6;
+  --he-accent-3: #7fa6d9;
+  --he-on-accent: #08262a;
+  --he-border-base: #d4af61;
+  --he-border-alpha: 22%;
+  --he-border-strong: #5e9296;
+  --he-focus: #35c2c6;
+  --he-shade: #04191c;
+  --he-on-shade: #f0f7f6;
+  --he-success: #7ed0a4;
+  --he-error: #f08c82;
+  --he-warning: #e8bd63;
+  --he-info: #86beea;
+  --he-ornament-2: #35c2c6;
+}
+
+/* خشت و آفتاب — adobe sun · light · architecture / history */
+[data-maqam='adobe-sun'] {
+  color-scheme: light;
+  --he-canvas: #e8dcc6;
+  --he-surface1: #f4ebdd;
+  --he-surface2: #efe4d0;
+  --he-surface3: #e2d2b8;
+  --he-ink: #3a2e22;
+  --he-ink-soft: #5c4a36;
+  --he-accent: #7a5a22;
+  --he-accent-strong: #5f4519;
+  --he-accent-hover: #664a1b;
+  --he-accent-active: #523b14;
+  --he-accent-2: #155e63;
+  --he-accent-3: #234b73;
+  --he-on-accent: #fdf6e7;
+  --he-border-base: #3a2e22;
+  --he-border-alpha: 16%;
+  --he-border-strong: #7a6c50;
+  --he-focus: #155e63;
+  --he-shade: #1e1a14;
+  --he-on-shade: #fffbf2;
+  --he-success: #2e6b4d;
+  --he-error: #a3302a;
+  --he-warning: #7f5200;
+  --he-info: #234b73;
+  --he-ornament-2: #b4552f;
+}
+
+/* باغ و انار — garden pomegranate · dark · gallery / journal */
+[data-maqam='garden-pomegranate'] {
+  color-scheme: dark;
+  --he-canvas: #14261b;
+  --he-surface1: #1b3325;
+  --he-surface2: #213d2c;
+  --he-surface3: #284a35;
+  --he-ink: #f1ebdd;
+  --he-ink-soft: #b7c2af;
+  --he-accent: #d9b36a;
+  --he-accent-strong: #eed8a6;
+  --he-accent-hover: #e8c98a;
+  --he-accent-active: #c39c52;
+  --he-accent-2: #9cbf6b;
+  --he-accent-3: #4fa3a0;
+  --he-on-accent: #10201a;
+  --he-border-base: #d9b36a;
+  --he-border-alpha: 22%;
+  --he-border-strong: #6e8a5e;
+  --he-focus: #4fa3a0;
+  --he-shade: #081209;
+  --he-on-shade: #f6f1e4;
+  --he-success: #7ed0a4;
+  --he-error: #f08c82;
+  --he-warning: #e8bd63;
+  --he-info: #86beea;
+  --he-ornament-2: #9e2b2b;
+}
+
+/* عاج و طلا — ivory gold · light · work details (editorial default) */
+[data-maqam='ivory-gold'] {
+  color-scheme: light;
+  --he-canvas: #f6f1e6;
+  --he-surface1: #fffbf2;
+  --he-surface2: #f2eada;
+  --he-surface3: #e9dec8;
+  --he-ink: #2b2419;
+  --he-ink-soft: #5a4e3c;
+  --he-accent: #7a5f2e;
+  --he-accent-strong: #5c4520;
+  --he-accent-hover: #6b5226;
+  --he-accent-active: #5a4420;
+  --he-accent-2: #1b6e73;
+  --he-accent-3: #274b8f;
+  --he-on-accent: #fffbf2;
+  --he-border-base: #2b2419;
+  --he-border-alpha: 14%;
+  --he-border-strong: #867c66;
+  --he-focus: #1b6e73;
+  --he-shade: #1e1a14;
+  --he-on-shade: #fffbf2;
+  --he-success: #2e6b4d;
+  --he-error: #a3302a;
+  --he-warning: #7f5200;
+  --he-info: #274b8f;
+  --he-ornament-2: #1b6e73;
+}
+
+/* مرمر و شنگرف — marble cinnabar · light · special / print pages */
+[data-maqam='marble-cinnabar'] {
+  color-scheme: light;
+  --he-canvas: #f2efea;
+  --he-surface1: #faf8f4;
+  --he-surface2: #ede8e0;
+  --he-surface3: #e2dbd0;
+  --he-ink: #26221c;
+  --he-ink-soft: #57503f;
+  --he-accent: #7c5a24;
+  --he-accent-strong: #5e4218;
+  --he-accent-hover: #684a1c;
+  --he-accent-active: #553c15;
+  --he-accent-2: #9a3226;
+  --he-accent-3: #26457f;
+  --he-on-accent: #fff9f2;
+  --he-border-base: #26221c;
+  --he-border-alpha: 14%;
+  --he-border-strong: #7e7466;
+  --he-focus: #26457f;
+  --he-shade: #1a1712;
+  --he-on-shade: #fff9f2;
+  --he-success: #2e6b4d;
+  --he-error: #a3302a;
+  --he-warning: #7f5200;
+  --he-info: #26457f;
+  --he-ornament-2: #b23a2e;
+}
+
+/* ----------------------------------------------------------------------------
+   1b · THREE NEW MAQAMS (selected by the owner): carpet / tile / carpet-print.
+   Each also carries a low-opacity, self-hosted SVG background pattern.
+   -------------------------------------------------------------------------- */
+
+/* قالیِ لاجورد — Carpet of Lapis · dark · toranj + girih + gold leaf */
+[data-maqam='carpet-lapis'] {
+  color-scheme: dark;
+  --he-canvas: #0d1322;
+  --he-surface1: #121b2b;
+  --he-surface2: #18243a;
+  --he-surface3: #1f304c;
+  --he-ink: #f3ead9;
+  --he-ink-soft: #c2b8a6;
+  --he-accent: #d0a94f;
+  --he-accent-strong: #ead7a4;
+  --he-accent-hover: #dfbf70;
+  --he-accent-active: #b9903d;
+  --he-accent-2: #3aa7ad;
+  --he-accent-3: #7598cc;
+  --he-on-accent: #0b1220;
+  --he-border-base: #d0a94f;
+  --he-border-alpha: 22%;
+  --he-border-strong: #846f46;
+  --he-focus: #44b8bd;
+  --he-shade: #060a12;
+  --he-on-shade: #f5efe2;
+  --he-success: #7ed0a4;
+  --he-error: #f08c82;
+  --he-warning: #e8bd63;
+  --he-info: #86beea;
+  --he-ornament-2: #2fa3a6;
+  --he-bg-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 100 100'%3E%3Cpath d='M50 4 62 38 96 50 62 62 50 96 38 62 4 50 38 38Z' fill='none' stroke='%23c9a24b' stroke-opacity='.22'/%3E%3Ccircle cx='50' cy='50' r='30' fill='none' stroke='%232fa3a6' stroke-opacity='.16'/%3E%3C/svg%3E");
+  --he-bg-size: 140px 140px;
+}
+
+/* کاشیِ فیروزه — Tile of Isfahan · dark · mosaic lattice + gold */
+[data-maqam='kashi-turquoise'] {
+  color-scheme: dark;
+  --he-canvas: #08272c;
+  --he-surface1: #0e343a;
+  --he-surface2: #13434a;
+  --he-surface3: #19525a;
+  --he-ink: #eef6f3;
+  --he-ink-soft: #a9c7c3;
+  --he-accent: #d4af61;
+  --he-accent-strong: #ebd39b;
+  --he-accent-hover: #e3c584;
+  --he-accent-active: #be9750;
+  --he-accent-2: #35c2c6;
+  --he-accent-3: #86a9d6;
+  --he-on-accent: #062126;
+  --he-border-base: #d4af61;
+  --he-border-alpha: 20%;
+  --he-border-strong: #5e9296;
+  --he-focus: #35c2c6;
+  --he-shade: #04191c;
+  --he-on-shade: #f0f7f6;
+  --he-success: #7ed0a4;
+  --he-error: #f08c82;
+  --he-warning: #e8bd63;
+  --he-info: #86beea;
+  --he-ornament-2: #35c2c6;
+  --he-bg-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cpath d='M0 60 60 0 120 60 60 120Z' fill='none' stroke='%2335c2c6' stroke-opacity='.18'/%3E%3Cpath d='M60 0V120M0 60H120' stroke='%23d4af61' stroke-opacity='.12'/%3E%3C/svg%3E");
+  --he-bg-size: 120px 120px;
+}
+
+/* قالیِ شنگرف — Carpet of Cinnabar · light · red diamond carpet + ivory */
+[data-maqam='carpet-cinnabar'] {
+  color-scheme: light;
+  --he-canvas: #f2efea;
+  --he-surface1: #fffaf3;
+  --he-surface2: #f6efe4;
+  --he-surface3: #eae0d2;
+  --he-ink: #2b2419;
+  --he-ink-soft: #5d5243;
+  --he-accent: #8a3326;
+  --he-accent-strong: #6b241b;
+  --he-accent-hover: #76281e;
+  --he-accent-active: #5f2018;
+  --he-accent-2: #7c5a24;
+  --he-accent-3: #26457f;
+  --he-on-accent: #fff9f2;
+  --he-border-base: #2b2419;
+  --he-border-alpha: 14%;
+  --he-border-strong: #7e7466;
+  --he-focus: #8a3326;
+  --he-shade: #1a1712;
+  --he-on-shade: #fff9f2;
+  --he-success: #2e6b4d;
+  --he-error: #a3302a;
+  --he-warning: #7f5200;
+  --he-info: #26457f;
+  --he-ornament-2: #b23a2e;
+  --he-bg-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='110' height='110' viewBox='0 0 100 100'%3E%3Cpath d='M50 12 88 50 50 88 12 50Z' fill='none' stroke='%23b23a2e' stroke-opacity='.18'/%3E%3Cpath d='M50 30 70 50 50 70 30 50Z' fill='none' stroke='%23a9843f' stroke-opacity='.22'/%3E%3C/svg%3E");
+  --he-bg-size: 110px 110px;
+}
+
+/* ----------------------------------------------------------------------------
+   2 · MAPPING — maqam ingredients → semantic tokens
+   Applies at page level (html[data-maqam]) and inside <Maqam> sections
+   (.ui-maqam[data-maqam]). No semantic token is invented; only re-pointed.
+   -------------------------------------------------------------------------- */
+html[data-maqam],
+.ui-maqam[data-maqam] {
+  --color-bg-canvas: var(--he-canvas);
+  --color-bg-surface1: var(--he-surface1);
+  --color-bg-surface2: var(--he-surface2);
+  --color-bg-surface3: var(--he-surface3);
+  --color-bg-overlay: color-mix(in srgb, var(--he-shade) 72%, transparent);
+  --color-bg-scrim: color-mix(in srgb, var(--he-shade) 88%, transparent);
+
+  --color-text-primary: var(--he-ink);
+  --color-text-secondary: var(--he-ink-soft);
+  --color-text-accent: var(--he-accent);
+  --color-text-accent-strong: var(--he-accent-strong);
+  --color-text-on-accent: var(--he-on-accent);
+  --color-text-on-overlay: var(--he-on-shade);
+  --color-text-disabled: color-mix(in srgb, var(--he-ink) 45%, var(--he-canvas));
+  --color-text-link: var(--he-accent);
+  --color-text-link-hover: var(--he-accent-strong);
+
+  --color-border-subtle: color-mix(in srgb, var(--he-border-base) var(--he-border-alpha), transparent);
+  --color-border-strong: var(--he-border-strong);
+  --color-border-accent: var(--he-accent);
+
+  --color-accent-primary: var(--he-accent);
+  --color-accent-primary-hover: var(--he-accent-hover);
+  --color-accent-primary-active: var(--he-accent-active);
+  --color-accent-secondary: var(--he-accent-2);
+  --color-accent-tertiary: var(--he-accent-3);
+
+  --color-state-hover: color-mix(in srgb, var(--he-accent) 10%, transparent);
+  --color-state-active: color-mix(in srgb, var(--he-accent) 18%, transparent);
+  --color-state-selected: color-mix(in srgb, var(--he-accent) 14%, transparent);
+  --color-state-disabled-bg: color-mix(in srgb, var(--he-ink) 6%, transparent);
+
+  --color-focus-ring: var(--he-focus);
+  --color-focus-offset: var(--he-canvas);
+
+  --color-status-success-fg: var(--he-success);
+  --color-status-success-bg: color-mix(in srgb, var(--he-success) 12%, transparent);
+  --color-status-error-fg: var(--he-error);
+  --color-status-error-bg: color-mix(in srgb, var(--he-error) 12%, transparent);
+  --color-status-warning-fg: var(--he-warning);
+  --color-status-warning-bg: color-mix(in srgb, var(--he-warning) 12%, transparent);
+  --color-status-info-fg: var(--he-info);
+  --color-status-info-bg: color-mix(in srgb, var(--he-info) 12%, transparent);
+
+  --color-ornament-primary: var(--he-accent);
+  --color-ornament-secondary: var(--he-ornament-2);
+  --color-ornament-subtle: color-mix(in srgb, var(--he-accent) 14%, transparent);
+  --color-ornament-relief: color-mix(in srgb, var(--he-ink) 2%, transparent);
+
+  background-color: var(--he-canvas);
+  background-image: var(--he-bg-pattern, none);
+  background-size: var(--he-bg-size, auto);
+  color: var(--he-ink);
+}
+
+/* Page-level maqam also paints the body so overscroll never shows the old canvas. */
+html[data-maqam] body {
+  background-color: var(--color-bg-canvas);
+  background-image: var(--he-bg-pattern, none);
+  background-size: var(--he-bg-size, auto);
+  background-repeat: repeat;
+  color: var(--color-text-primary);
+}
+
+/* Section-level maqam: never reset inherited typography. */
+.ui-maqam[data-maqam] {
+  position: relative;
+  isolation: isolate;
+}
+
+/* ----------------------------------------------------------------------------
+   3 · UTILITY — maqam-aware surfaces, no literals in component CSS
+   -------------------------------------------------------------------------- */
+.he-surface {
+  background-color: var(--color-bg-surface1);
+  border: var(--border-hairline) solid var(--color-border-subtle);
+}
+
+.he-girih-grid {
+  background-image:
+    linear-gradient(var(--color-border-subtle) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-border-subtle) 1px, transparent 1px);
+  background-size: var(--he-girih-cell) var(--he-girih-cell);
+  background-position: center;
+}

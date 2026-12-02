@@ -1,0 +1,29 @@
+---
+# Copy this folder to content/journal/<slug>/ (slug = a-z, 0-9, "-"; must equal the folder name) and rename to fa.mdx / en.mdx.
+# Folders starting with "_" are ignored. The article is LISTED only when status = published AND verified = true AND sources has >= 1 entry.
+# Then run: npm run journal:enable && npm run build   (docs/phase-7/JOURNAL.md)
+slug: my-first-article
+locale: fa
+title: "عنوان روایت"
+summary: "یک یا دو جمله برای کارت فهرست و متای صفحه."
+status: draft            # draft | reviewed | published
+verified: false          # true only after every claim is checked against its source
+published_at: "2026-11-07"   # YYYY-MM-DD (Gregorian), optional
+related_works: []        # work slugs, e.g. [persepolis]
+sources:
+  - title: "عنوان منبع"
+    author: "نام نویسنده"
+    year: 1400
+    url: "https://example.org/..."
+    tier: 1
+    accessed_at: "2026-11-07"
+---
+# جملهٔ آغازین (lead) که زیر عنوان نمایش داده می‌شود
+
+## نخستین بخش
+
+متن.
+
+## بخش دوم
+
+متن.

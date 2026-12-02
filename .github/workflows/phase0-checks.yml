@@ -1,0 +1,18 @@
+name: phase0-checks
+on: [push, pull_request]
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install -r requirements.txt
+      - run: npm run tokens:build && npm run tokens:contrast
+      - run: npm run svg:build && npm run svg:verify
+      - run: python3 scripts/pilot-status.py
+      - run: python3 scripts/phase0-check.py   # informational: owner items stay pending
+      - run: python3 scripts/license-register.py gate
+        continue-on-error: true               # becomes blocking before public release

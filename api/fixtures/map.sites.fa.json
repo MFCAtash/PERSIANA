@@ -1,0 +1,155 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     52.89,
+     29.93
+    ]
+   },
+   "properties": {
+    "slug": "persepolis",
+    "name": "تخت جمشید",
+    "category": "cultural"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     53.17,
+     30.2
+    ]
+   },
+   "properties": {
+    "slug": "pasargadae",
+    "name": "پاسارگاد",
+    "category": "cultural"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     48.52,
+     32.01
+    ]
+   },
+   "properties": {
+    "slug": "chogha-zanbil",
+    "name": "چغازنبیل",
+    "category": "cultural"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     47.44,
+     34.39
+    ]
+   },
+   "properties": {
+    "slug": "bisotun",
+    "name": "بیستون",
+    "category": "cultural"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     47.23,
+     36.6
+    ]
+   },
+   "properties": {
+    "slug": "takht-e-soleyman",
+    "name": "تخت سلیمان",
+    "category": "cultural"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     51.68,
+     32.66
+    ]
+   },
+   "properties": {
+    "slug": "naqsh-e-jahan",
+    "name": "میدان نقش جهان",
+    "category": "cultural"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     45.06,
+     38.97
+    ]
+   },
+   "properties": {
+    "slug": "armenian-monastic-ensembles",
+    "name": "کلیساهای ارامنه ایران",
+    "category": "cultural"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     48.85,
+     32.05
+    ]
+   },
+   "properties": {
+    "slug": "shushtar-hydraulic-system",
+    "name": "سازه‌های آبی تاریخی شوشتر",
+    "category": "cultural"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     53.0,
+     30.9
+    ]
+   },
+   "properties": {
+    "slug": "persian-garden",
+    "name": "باغ ایرانی",
+    "category": "cultural"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     53.6,
+     36.7
+    ]
+   },
+   "properties": {
+    "slug": "hyrcanian-forests",
+    "name": "جنگل‌های هیرکانی",
+    "category": "natural"
+   }
+  }
+ ]
+}

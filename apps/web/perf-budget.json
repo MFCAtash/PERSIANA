@@ -1,0 +1,5 @@
+{
+  "_note": "Roadmap §8 / docs/performance-budget.md. Sizes are gzip KB unless stated. Hero = smallest AVIF (else WebP/JPEG) of the first <picture> on the page (mobile LCP candidate).",
+  "pages": ["/fa/", "/en/", "/fa/works/", "/fa/works/persepolis/", "/en/works/persepolis/", "/fa/explore/"],
+  "budgets": { "js_gz_kb": 170, "css_gz_kb": 45, "hero_mobile_kb": 150, "font_preload_kb": 175, "html_gz_kb": 60 }
+}

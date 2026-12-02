@@ -1,0 +1,389 @@
+{
+  "Meta": {
+    "siteName": "PERSIANA",
+    "description": "A bilingual site on Iran’s cultural and natural heritage"
+  },
+  "Common": {
+    "skip": "Skip to content",
+    "menu": "Menu",
+    "closeMenu": "Close menu",
+    "language": "Language",
+    "switchTo": "فارسی",
+    "draftNote": "This is a draft text and has not been fact-checked yet.",
+    "enPending": "The English text of this work will be published after review.",
+    "sourcePending": "Source and licence: pending",
+    "unverified": "Unverified",
+    "draft": "Draft",
+    "cultural": "Cultural",
+    "natural": "Natural",
+    "intangible": "Intangible",
+    "tentative": "Tentative list",
+    "serial": "Serial",
+    "single": "Single",
+    "textDraft": "This text is a draft and will be finalised with the project owner’s approval before publication.",
+    "loading": "Loading",
+    "close": "Close"
+  },
+  "Nav": {
+    "label": "Main",
+    "home": "Home",
+    "works": "Heritage",
+    "explore": "Explore Iran",
+    "architecture": "Architecture",
+    "gallery": "Gallery",
+    "video": "Video",
+    "journal": "Journal",
+    "about": "About",
+    "contact": "Contact",
+    "privacy": "Privacy",
+    "favorites": "Favourites"
+  },
+  "Footer": {
+    "tagline": "A bilingual site on Iran’s cultural and natural heritage. Pre-release; content unverified.",
+    "imagesNote": "Image sources and licences are completed before release.",
+    "explore": "Explore",
+    "map": "Map",
+    "about": "About the site",
+    "designPreview": "Design preview"
+  },
+  "Home": {
+    "overline": "Iran’s World Heritage",
+    "titleLine1": "Beyond History,",
+    "titleLine2": "Into Persian Heritage",
+    "lead": "A measured, story-led journey through the first ten works, with sourced text, imagery and a map.",
+    "ctaWorks": "Explore the works",
+    "ctaMap": "Open the map",
+    "featured": "Featured works",
+    "featuredTitle": "Ten works, ten stories",
+    "all": "All works",
+    "mapOverline": "Map",
+    "mapTitle": "See Iran on the map",
+    "mapLead": "Every work on a custom map, with no third-party service.",
+    "mapOpen": "Open map",
+    "heroAlt": "{name}",
+    "introOverline": "About the project",
+    "introTitle": "Heritage told with care",
+    "introLead": "The first release focuses on {count} sites inscribed on the World Heritage List; every text is fact-checked before it is published.",
+    "introCta": "About the site",
+    "archOverline": "Architecture",
+    "archTitle": "Periods and elements",
+    "archLead": "Browse the works by historical period and meet the architectural elements.",
+    "archCta": "Architecture",
+    "galleryOverline": "Gallery",
+    "galleryTitle": "A look at the images",
+    "galleryAll": "All images",
+    "journalOverline": "Journal",
+    "journalTitle": "Notes on the works",
+    "journalLead": "Journal pieces are published once the texts of the works have been fact-checked.",
+    "journalCta": "Journal"
+  },
+  "Works": {
+    "overline": "Index",
+    "title": "Heritage works",
+    "lead": "The ten pilot works.",
+    "count": "{count} works",
+    "searchLabel": "Search the works",
+    "searchPlaceholder": "Name, province, period…",
+    "noResults": "No works found. Try another phrase.",
+    "all": "All",
+    "clear": "Clear",
+    "degraded": "Online search is unavailable; using the offline index.",
+    "province": "Province",
+    "period": "Period",
+    "sort": "Sort",
+    "any": "All",
+    "allTypes": "All types",
+    "sort_relevance": "Most relevant",
+    "sort_name": "Name",
+    "sort_year": "Year inscribed",
+    "pagination": "Works pagination",
+    "prev": "Previous page",
+    "next": "Next page",
+    "pageN": "Page {n}",
+    "carpetIndex": "Carpet index of works",
+    "eraLabel": "Historical era",
+    "eraAll": "All",
+    "eraAncient": "Pre-Islamic",
+    "eraIslamic": "Islamic",
+    "unesco": "UNESCO",
+    "nearMe": "Near me",
+    "saveSearch": "Save search",
+    "savedSearches": "Saved searches",
+    "sort_distance": "Nearest"
+  },
+  "Work": {
+    "home": "Home",
+    "works": "Works",
+    "breadcrumb": "Breadcrumb",
+    "toc": "Contents",
+    "keyFacts": "Key facts",
+    "type": "Type",
+    "inscribed": "Inscribed",
+    "criteria": "Criteria",
+    "confidence": "Confidence",
+    "onMap": "On the map",
+    "gallery": "Images",
+    "approxMap": "Location on the map (approximate)",
+    "related": "More works",
+    "tocMobile": "On this page",
+    "copyLink": "Copy link",
+    "copied": "Link copied",
+    "copyFailed": "Could not copy; copy the address manually",
+    "print": "Print",
+    "timeline": "Timeline",
+    "video": "Video",
+    "playVideo": "Play video",
+    "captionsMissing": "Captions are not ready yet",
+    "videoCreditMissing": "Source and licence: pending",
+    "citeLabel": "Source {n}",
+    "poeticMargin": "Verse in the margin",
+    "readingComfort": "Reading comfort",
+    "compareTitle": "Before and today",
+    "audioTitle": "Audio narration"
+  },
+  "Explore": {
+    "overline": "Map",
+    "title": "Explore Iran",
+    "lead": "A schematic map; the final outline and coordinates will come from verified data.",
+    "mapLabel": "Schematic map of Iran with the works",
+    "selected": "Selected",
+    "read": "Read the work",
+    "list": "Works",
+    "approx": "Positions are approximate.",
+    "clusterLabel": "{count} works in this area; open to show each one"
+  },
+  "NotFound": {
+    "title": "This page could not be found",
+    "lead": "The address may have changed. Continue from here.",
+    "home": "Back home",
+    "works": "Heritage works"
+  },
+  "Favorites": {
+    "overline": "Saved",
+    "title": "Favourites",
+    "lead": "The works you marked with the heart button.",
+    "label": "Save to favourites: {name}",
+    "nav": "Favourites",
+    "navCount": "Favourites ({count} works)",
+    "empty": "You have not saved any work yet.",
+    "count": "{count} saved works",
+    "browse": "Browse works",
+    "clear": "Clear list",
+    "privacy": "Only the work’s identifier is stored in this browser; nothing is sent anywhere."
+  },
+  "Gallery": {
+    "overline": "Images",
+    "title": "Gallery",
+    "lead": "Images of the pilot works, with source and licence beside each one.",
+    "filter": "Filter by work",
+    "all": "All",
+    "open": "Enlarge: {name}",
+    "licenceNote": "The source and licence of many images are not yet verified and read “pending”."
+  },
+  "Lightbox": {
+    "close": "Close",
+    "next": "Next image",
+    "prev": "Previous image",
+    "dialog": "Image viewer",
+    "creditMissing": "Source and licence: pending",
+    "creditPrefix": "Source",
+    "licensePrefix": "Licence",
+    "source": "Source link",
+    "zoom": "Zoom",
+    "compare": "Compare",
+    "exit": "Exit zoom"
+  },
+  "Architecture": {
+    "overline": "Architecture",
+    "title": "Architecture",
+    "lead": "The works by period and architectural element.",
+    "periodsTitle": "Periods",
+    "periodsNote": "Periods are extracted from the works’ own texts and are not yet fact-checked.",
+    "elementsTitle": "Architectural elements",
+    "elementsNote": "Each element’s description will be added once a sourced, verified text exists.",
+    "inPreparation": "In preparation",
+    "timelineTitle": "Year of World Heritage inscription",
+    "timelineNote": "Years come from the project’s metadata and have not been fact-checked yet.",
+    "unverifiedTag": "Unverified",
+    "elementOverline": "Architectural element",
+    "elementPending": "This element’s description will be added once a sourced, verified text exists. Until then nothing is claimed about it.",
+    "mentionedIn": "Works whose text uses this term",
+    "mentionedNote": "This list is built only from the term appearing in the works’ draft texts and has not been fact-checked.",
+    "noMentions": "No work’s text uses this term yet.",
+    "allElements": "All architectural elements",
+    "elementsAria": "Other elements"
+  },
+  "Journal": {
+    "overline": "Journal",
+    "title": "Journal",
+    "lead": "Notes and narratives related to the works.",
+    "sections": [
+      {
+        "heading": "Coming soon",
+        "paragraphs": [
+          "The first pieces will be published after the texts of the works have been fact-checked."
+        ]
+      }
+    ],
+    "publishedOn": "Published {date}",
+    "relatedWorks": "Related works",
+    "readArticle": "Read the story",
+    "listAria": "List of stories"
+  },
+  "About": {
+    "overline": "About",
+    "title": "About Persiana",
+    "lead": "A bilingual website on Iran’s cultural and natural heritage.",
+    "sections": [
+      {
+        "heading": "The project",
+        "paragraphs": [
+          "Persiana is a Persian-first website with an English edition about Iran’s cultural and natural heritage. The first release focuses on ten sites inscribed on the World Heritage List."
+        ]
+      },
+      {
+        "heading": "Our approach to content",
+        "paragraphs": [
+          "Every text is fact-checked before publication. Until then pages are marked “draft” and “unverified”."
+        ]
+      },
+      {
+        "heading": "Images",
+        "paragraphs": [
+          "The source and licence of each image are shown next to it. An image whose licence is not yet verified is marked “pending”."
+        ]
+      }
+    ]
+  },
+  "Contact": {
+    "overline": "Contact",
+    "title": "Contact",
+    "lead": "Write to us with suggestions, corrections or to collaborate.",
+    "mailSubject": "Persiana — message",
+    "write": "Write an email",
+    "noEmail": "The contact address will be announced once the domain is set.",
+    "sections": [
+      {
+        "heading": "How to reach us",
+        "paragraphs": [
+          "This site has no contact form. The email link only opens your own mail app; nothing is sent through the site."
+        ]
+      }
+    ]
+  },
+  "Privacy": {
+    "overline": "Privacy",
+    "title": "Privacy",
+    "lead": "Short and honest: no cookies, no analytics, only your favourites saved in your browser.",
+    "sections": [
+      {
+        "heading": "What is not collected",
+        "paragraphs": [
+          "This site sets no cookies and has no analytics or tracking. Fonts and the map are served from the site itself; no request is sent to an external service."
+        ]
+      },
+      {
+        "heading": "Favourites",
+        "paragraphs": [
+          "If you press the heart button, only the work’s identifier is saved in your browser’s storage (localStorage). It is never sent to a server and is removed when you clear the list or your browser data."
+        ]
+      },
+      {
+        "heading": "Hosting",
+        "paragraphs": [
+          "The hosting provider may keep standard technical logs (such as IP addresses) for security. This paragraph will be reviewed once the host is chosen."
+        ]
+      }
+    ]
+  },
+  "Video": {
+    "overline": "Video",
+    "title": "Introductory films",
+    "lead": "A short cinematic journey through Iran’s ten World Heritage works, built from the site’s own archive images and hosted locally.",
+    "frame": "Frame {n} of {total}",
+    "play": "Play",
+    "pause": "Pause",
+    "prev": "Previous frame",
+    "next": "Next frame",
+    "progress": "Playback progress",
+    "reduced": "Reduced motion is on, so autoplay is paused. Move through the frames with the controls.",
+    "open": "Open the work",
+    "allWorks": "All works",
+    "worksTitle": "Short films for each work",
+    "worksLead": "A short film is in production for every work. Until then, each work has a visual preview and its documented text.",
+    "coming": "In production",
+    "note": "This preview is assembled from archive images; the final films will ship with narration and captions."
+  },
+  "ErrorPage": {
+    "overline": "Error",
+    "title": "Something went wrong",
+    "lead": "The page could not be loaded. Try again or go home.",
+    "retry": "Try again",
+    "home": "Back to home",
+    "code": "Error code: {code}"
+  },
+  "Search": {
+    "open": "Search",
+    "title": "Search the works",
+    "label": "Search term",
+    "placeholder": "Work name, province or period",
+    "hint": "Type to see results. Press / to open search.",
+    "noResults": "No results found.",
+    "count": "{count} results",
+    "error": "The search index could not be loaded."
+  },
+  "Sources": {
+    "title": "Sources",
+    "tier": "Source tier {tier}",
+    "accessed": "accessed {date}"
+  },
+  "Design": {
+    "overline": "Design studio",
+    "title": "Three marks, four type pairings, three headers",
+    "lead": "A review-only page: the mark, type and header options sit side by side so you can choose the final direction.",
+    "logoTitle": "Marks",
+    "logoLead": "All three come from Iranian art: the Faravahar, a tazhib roundel, and an eslimi star. They are shown at header and hero-seal size.",
+    "optionA": "Option A",
+    "optionB": "Option B",
+    "optionC": "Option C",
+    "logoA": "Golden Faravahar",
+    "logoANote": "The current mark: Faravahar wings in gold with a quiet bloom. The most recognisable option and the safest for the header.",
+    "logoB": "P monogram in tazhib",
+    "logoBNote": "The letter peh inside a tazhib roundel; warmer and more Persian, suited to a seal, cover or print edition.",
+    "logoC": "Eslimi star",
+    "logoCNote": "An eight-point star with arabesque rotation; geometric and modern, suited to an icon and favicon.",
+    "typeTitle": "Type pairings",
+    "typeLead": "Each card sets the same title, body and Latin line in one pairing. Every face is self-hosted and openly licensed.",
+    "typeALabel": "Proposal 1",
+    "typeBLabel": "Proposal 2",
+    "typeCLabel": "Proposal 3",
+    "typeDLabel": "Proposal 4",
+    "typeA": "Amiri + Lateef (current)",
+    "typeANote": "A bookish title and a readable body; classic and everyday. The safe, tested choice.",
+    "typeB": "Gulzar + Amiri",
+    "typeBNote": "A nastaliq title with a naskh body; more poetic and ceremonial, best for short titles.",
+    "typeC": "Lateef + Amiri",
+    "typeCNote": "A light, modern title with a bookish body; more compact and UI-friendly.",
+    "typeD": "Amiri + Amiri",
+    "typeDNote": "Uniform and bookish; less contrast, but calm and museum-like.",
+    "sampleTitle": "Persian heritage",
+    "sampleBody": "A measured journey through history, from the reliefs of Persepolis to the turquoise tiles of Isfahan.",
+    "sampleLatin": "PERSIANA · Heritage of Iran",
+    "navTitle": "Header studies",
+    "navLead": "Three arrangements of the same parts: mark, navigation and tools. Option A is the current Golden Gateway.",
+    "navA": "Golden Gateway (current)",
+    "navANote": "Mark at the start, navigation in the centre, search, language and theme at the end; a gold rule below.",
+    "navB": "Museum bar",
+    "navBNote": "Everything on one line with a hairline rule; quieter and suited to editorial pages.",
+    "navC": "Centred inscription",
+    "navCNote": "Mark in the centre with navigation below; ceremonial, for the home page and occasions.",
+    "navHome": "Home",
+    "navWorks": "Works",
+    "navGallery": "Gallery",
+    "navVideo": "Video",
+    "paletteTitle": "Twelve colour families",
+    "paletteLead": "Each family comes from an Iranian material or monument: stone, tile, adobe, water, garden and carpet.",
+    "paletteHint": "To try a family live, use the day/night key in the header; the choice is saved in this browser.",
+    "choose": "Your choice: mark A/B/C, type 1/2/3/4 and header 1/2/3. Tell me and I will close the final version on that basis."
+  }
+}

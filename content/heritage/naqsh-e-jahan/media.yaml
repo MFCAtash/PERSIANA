@@ -1,0 +1,250 @@
+work_slug: naqsh-e-jahan
+note: تصاویر پس از ارسال با scripts/media-intake.py وارد می‌شوند. status فقط approved | needs-review |
+  rejected.
+file_naming: '{slug}__{role}__{nn}.jpg  (role: hero|portrait|overview|detail|interior|context|component-<n>)'
+required_minimum: 5
+target: 8
+required_roles:
+- hero-landscape-2400w
+- portrait-crop
+- overview-or-aerial
+- architectural-detail
+shot_list_suggested:
+- نمای کلی میدان
+- گنبد و ایوان مسجد شاه
+- کاشی‌کاری هفت‌رنگ
+- گنبد شیخ لطف‌الله
+- عالی‌قاپو و تالار موسیقی
+- سردر قیصریه
+images:
+- file_name: naqsh-e-jahan__context__01.jpg
+  source_url: ''
+  author: ''
+  license: ''
+  license_version: ''
+  attribution_text: ''
+  width: 1080
+  height: 1080
+  role: context
+  sha256: 28b8e8d9d696ce83c1fedf72c135383abd52008a4ddea1ba09aa8d9de8f303a9
+  accessed_at: '2026-11-03'
+  status: approved
+  notes: 'منبع و عکاس نامشخص (ظاهر انتشار در شبکه اجتماعی); license missing/not allowed; author missing;
+    source_url missing; OWNER OVERRIDE 2026-11-03: approved for use by owner decision; source/author/licence
+    not verified (resolve before public release)'
+  alt_fa: عالی‌قاپو در غروب با بازتاب آسمان و بنا در حوض میدان
+  alt_en: Ali Qapu at sunset, its reflection and the sky mirrored in the square's pool
+- file_name: naqsh-e-jahan__detail__01.jpg
+  source_url: ''
+  author: ''
+  license: ''
+  license_version: ''
+  attribution_text: ''
+  width: 588
+  height: 393
+  role: detail
+  sha256: 8a5ce1054a8006799ca9ad5de12d07872d8064bfe022f4a95427ddfeb5eec6ef
+  accessed_at: '2026-11-03'
+  status: approved
+  notes: 'منبع و عکاس نامشخص; license missing/not allowed; author missing; source_url missing; shorter
+    side <800px; OWNER OVERRIDE 2026-11-03: approved for use by owner decision; source/author/licence
+    not verified (resolve before public release)'
+  alt_fa: گنبد مسجد شیخ لطف‌الله با کاشی‌کاری و بازتابش در حوض
+  alt_en: The dome of the Sheikh Lotfollah Mosque with its tilework, reflected in the pool
+- file_name: naqsh-e-jahan__detail__02.jpg
+  source_url: ''
+  author: ''
+  license: ''
+  license_version: ''
+  attribution_text: ''
+  width: 588
+  height: 330
+  role: detail
+  sha256: 3b2d5a028f2036e4df08bb310fb926ed8e444736d68ed733fd87c1d5562ed96a
+  accessed_at: '2026-11-03'
+  status: approved
+  notes: 'منبع و عکاس نامشخص; license missing/not allowed; author missing; source_url missing; shorter
+    side <800px; OWNER OVERRIDE 2026-11-03: approved for use by owner decision; source/author/licence
+    not verified (resolve before public release)'
+  alt_fa: نمای عالی‌قاپو با ایوان ستون‌دار و باغچه گل جلوی آن
+  alt_en: Ali Qapu with its columned porch and a flower bed in front
+- file_name: naqsh-e-jahan__hero__01.jpg
+  source_url: ''
+  author: ''
+  license: ''
+  license_version: ''
+  attribution_text: ''
+  width: 1400
+  height: 800
+  role: context
+  sha256: 50c6aae2695951c371ce2bb7180114e7efae6651754c3eb8a2e14999cc4b9a0d
+  accessed_at: '2026-11-03'
+  status: approved
+  notes: 'لوگو و واترمارک respina24.ir؛ مجاز نیست مگر با اجازه کتبی؛ عرض 1400; license missing/not allowed;
+    author missing; source_url missing; hero width 1400<2400 (low-res); OWNER OVERRIDE 2026-11-03: approved
+    for use by owner decision; source/author/licence not verified (resolve before public release)'
+  alt_fa: میدان نقش جهان با مسجد شاه، عالی‌قاپو و باغچه‌ها زیر آسمان آفتابی
+  alt_en: Naqsh-e Jahan Square with the Shah Mosque, Ali Qapu and gardens under a sunny sky
+- file_name: naqsh-e-jahan__overview__01.jpg
+  source_url: ''
+  author: ''
+  license: ''
+  license_version: ''
+  attribution_text: ''
+  width: 500
+  height: 500
+  role: overview
+  sha256: 9c9397ab2b4387f9b207be39d79f4d1a3c9df80c425c36c9933956944727b6ce
+  accessed_at: '2026-11-03'
+  status: approved
+  notes: 'منبع و عکاس نامشخص; license missing/not allowed; author missing; source_url missing; shorter
+    side <800px; OWNER OVERRIDE 2026-11-03: approved for use by owner decision; source/author/licence
+    not verified (resolve before public release)'
+  alt_fa: نمای میدان با حوض و فواره، کالسکه‌ها و مسجد شیخ لطف‌الله در انتها
+  alt_en: View of the square with pool, fountains, carriages and a mosque dome at the far end
+- file_name: naqsh-e-jahan__overview__02.jpg
+  source_url: ''
+  author: ''
+  license: ''
+  license_version: ''
+  attribution_text: ''
+  width: 588
+  height: 441
+  role: overview
+  sha256: a7ab0cf6206e974d93e84b088a3eb94e51cc0a1e36d075d97512b915d50013d2
+  accessed_at: '2026-11-03'
+  status: approved
+  notes: 'منبع و عکاس نامشخص; license missing/not allowed; author missing; source_url missing; shorter
+    side <800px; OWNER OVERRIDE 2026-11-03: approved for use by owner decision; source/author/licence
+    not verified (resolve before public release)'
+  alt_fa: نمای میدان با مسجد شاه، مسجد شیخ لطف‌الله و بازار؛ گنبد مسجد شاه در داربست
+  alt_en: View of the square with the Shah Mosque and bazaar arcades; the mosque dome under scaffolding
+- file_name: naqsh-e-jahan__overview__03.jpg
+  source_url: ''
+  author: ''
+  license: ''
+  license_version: ''
+  attribution_text: ''
+  width: 495
+  height: 619
+  role: overview
+  sha256: 1c2de5b70caf8431af4127c9533d58d1360014a38b820d3f3a757357b1a46f13
+  accessed_at: '2026-11-03'
+  status: approved
+  notes: 'نام «teamparvaz» روی تصویر درج شده؛ این فقط انتساب است نه مجوز; license missing/not allowed;
+    author missing; source_url missing; shorter side <800px; OWNER OVERRIDE 2026-11-03: approved for use
+    by owner decision; source/author/licence not verified (resolve before public release)'
+  alt_fa: نمای هوایی میدان نقش جهان با باغچه‌ها و حوض مرکزی
+  alt_en: Aerial view of Naqsh-e Jahan Square with garden beds and the central pool
+- file_name: naqsh-e-jahan__portrait__01.jpg
+  source_url: ''
+  author: ''
+  license: ''
+  license_version: ''
+  attribution_text: ''
+  width: 335
+  height: 597
+  role: portrait
+  sha256: 21857603877ce1c102f8d03fd88837bee99b0c738f4a2bf349e372f2a20015c8
+  accessed_at: '2026-11-03'
+  status: approved
+  notes: 'لوگوی روی تصویر؛ منبع نامشخص; license missing/not allowed; author missing; source_url missing;
+    shorter side <800px; OWNER OVERRIDE 2026-11-03: approved for use by owner decision; source/author/licence
+    not verified (resolve before public release)'
+  alt_fa: نمای هوایی عمودی میدان با باغچه‌ها و بنای عالی‌قاپو
+  alt_en: Vertical aerial view of the square with garden beds and Ali Qapu
+
+- file_name: naqsh-e-jahan__hero__02-square.jpg
+  source_url: ''
+  author: ''
+  license: ''
+  license_version: ''
+  attribution_text: ''
+  width: 1600
+  height: 2000
+  role: hero
+  sha256: dcee5b1fddab709e4f5d60d43c9be84cf11f2fd88a83b26d7d4fe40077c5310f
+  accessed_at: '2026-11-28'
+  status: approved
+  notes: 'owner-supplied photograph 2026-11-28; approved by owner decision; source/author/licence not verified (resolve before public release)'
+  alt_fa: 'میدان نقش جهان اصفهان و مسجد شیخ لطفالله'
+  alt_en: 'Naqsh-e Jahan Square in Isfahan with the Sheikh Lotfollah Mosque'
+- file_name: naqsh-e-jahan__hero-secondary__01-night-pavilion.jpg
+  source_url: ''
+  author: ''
+  license: ''
+  license_version: ''
+  attribution_text: ''
+  width: 1400
+  height: 1758
+  role: hero-secondary
+  sha256: 8e888e4b97d833b8cc3b517511b609d447963cdd3f0d0ae3fc5a37211ec6b9ac
+  accessed_at: '2026-11-28'
+  status: approved
+  notes: 'owner-supplied photograph 2026-11-28; watermark removed; approved by owner decision; source/author/licence not verified (resolve before public release)'
+  alt_fa: 'کوشکی در اصفهان در نور شب'
+  alt_en: 'An illuminated pavilion in Isfahan at night'
+
+- file_name: naqsh-e-jahan__hero__03-shah-mosque.jpg
+  source_url: ""
+  author: ""
+  license: ""
+  license_version: ""
+  attribution_text: ""
+  width: 1024
+  height: 1280
+  role: hero
+  sha256: e98c00a98a027532b399528ff45aa2473b9ef7d7093797c572f49e544fe73afc
+  accessed_at: 2026-12-02
+  status: approved
+  notes: owner-supplied photograph 2026-12-02; approved by owner decision; source/author/licence not verified (resolve before public release)
+  alt_fa: نمای مسجد شاه و ایوان اصلی میدان نقش جهان در نور روز
+  alt_en: The Shah Mosque and the main iwan of Naqsh-e Jahan Square in daylight
+
+- file_name: naqsh-e-jahan__interior__01-lotfollah-glass.jpg
+  source_url: ""
+  author: ""
+  license: ""
+  license_version: ""
+  attribution_text: ""
+  width: 1080
+  height: 1526
+  role: interior
+  sha256: 4f9b241621c929251101de6844afd67a19504f45245e279db57319e0729d9a37
+  accessed_at: 2026-12-02
+  status: approved
+  notes: owner-supplied photograph 2026-12-02; approved by owner decision; source/author/licence not verified (resolve before public release)
+  alt_fa: نور رنگی پنجره‌های شیشه‌ای و کاشی‌های مسجد شیخ لطف‌الله
+  alt_en: Coloured light through the stained glass and tiles of the Sheikh Lotfollah Mosque
+
+- file_name: naqsh-e-jahan__detail__03-lotfollah-dome.jpg
+  source_url: ""
+  author: ""
+  license: ""
+  license_version: ""
+  attribution_text: ""
+  width: 1080
+  height: 1080
+  role: detail
+  sha256: 53757057f7784571fc9dde17c658919412a548719c5a38e16f221ebfd603fb13
+  accessed_at: 2026-12-02
+  status: approved
+  notes: owner-supplied photograph 2026-12-02; approved by owner decision; source/author/licence not verified (resolve before public release)
+  alt_fa: گنبد فیروزه‌ای مسجد شیخ لطف‌الله از درون
+  alt_en: The turquoise dome of the Sheikh Lotfollah Mosque seen from inside
+
+- file_name: naqsh-e-jahan__interior__02-glass-corridor.jpg
+  source_url: ""
+  author: ""
+  license: ""
+  license_version: ""
+  attribution_text: ""
+  width: 1080
+  height: 716
+  role: interior
+  sha256: 098e5b74ffdd4e427b9b595496efec2936b2ce84b411d046f774e5abc9fbcef5
+  accessed_at: 2026-12-02
+  status: approved
+  notes: owner-supplied photograph 2026-12-02; approved by owner decision; source/author/licence not verified (resolve before public release)
+  alt_fa: راهروی مسجد با پنجره‌های شیشه‌ای رنگی
+  alt_en: A mosque corridor lined with stained-glass windows

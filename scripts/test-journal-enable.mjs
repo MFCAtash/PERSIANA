@@ -1,0 +1,12 @@
+import { frontmatterListable } from './journal-enable.mjs';
+let failed = 0;
+const ok = (n, c) => { console.log(`${c ? 'ok' : 'FAIL'} ${n}`); if (!c) failed++; };
+const doc = (o = {}) => `---\nslug: a\nlocale: fa\ntitle: T\nstatus: ${o.status ?? 'published'}\nverified: ${o.verified ?? true}\n${o.sources === null ? '' : `sources:\n${o.sources ?? '  - title: s\n    tier: 1\n'}`}---\nbody`;
+ok('published + verified + 1 source is listable', frontmatterListable(doc()));
+ok('draft is not', !frontmatterListable(doc({ status: 'draft' })));
+ok('unverified is not', !frontmatterListable(doc({ verified: false })));
+ok('no sources key is not', !frontmatterListable(doc({ sources: null })));
+ok('empty sources is not', !frontmatterListable(doc({ sources: '  []\n' })));
+ok('no frontmatter is not', !frontmatterListable('just text'));
+ok('commented-out values are ignored', !frontmatterListable('---\n# status: published\nstatus: draft\nverified: true\nsources:\n  - title: s\n---\n'));
+process.exit(failed ? 1 : 0);

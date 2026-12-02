@@ -1,0 +1,37 @@
+{
+  "keywords": [
+    { "en": "Monumental", "fa": "شکوهمند", "means": "Scale, symmetry and weight. Few large moves rather than many small ones.", "translates": "Ivan/arch frames, symmetrical Hero, tall vertical rhythm, generous empty space.", "avoid": "Heavy ornament, bombast, gold everywhere." },
+    { "en": "Measured", "fa": "سنجیده", "means": "Geometry, proportion and restraint; every ornament has a job.", "translates": "Grid and column rhythm, 8-fold geometry, hairline strokes, max 2-3 signature elements per page.", "avoid": "Decorative filler, tourist cliches, dense repeated motifs, shallow religious/national symbolism." },
+    { "en": "Luminous", "fa": "درخشان", "means": "Light as material: gold on black, turquoise glaze, sunlit stone.", "translates": "Gold ink on near-black, turquoise as the single cool accent, soft glows only on key focal points.", "avoid": "Neon, gradients that muddy text, low-contrast gold on light grounds." }
+  ],
+  "references": [
+    { "n": 1, "name": "Apadana stairway reliefs, Persepolis", "period": "Achaemenid", "extract": "Processional rhythm: equal intervals, repeated figures read as pattern", "rule": "Abstract to equal-interval vertical/horizontal beats; never reproduce figures", "use": "frieze-colonnade-tile" },
+    { "n": 2, "name": "Stepped merlons, Persepolis", "period": "Achaemenid", "extract": "Stepped pyramid crenellation along walls", "rule": "Reduce to 3 steps up / 3 down, flat fill", "use": "frieze-stepped-tile" },
+    { "n": 3, "name": "Gate of All Nations, Persepolis", "period": "Achaemenid", "extract": "Monumental portal, strict symmetry", "rule": "Symmetry and portal proportion for Hero framing", "use": "frame-stepped.outline" },
+    { "n": 4, "name": "Hundred-Column Hall and Apadana columns", "period": "Achaemenid", "extract": "Tall fluted shafts, regular spacing", "rule": "Three flutes, capital, base: nothing more", "use": "frieze-colonnade-tile" },
+    { "n": 5, "name": "Rosette ornament, Persepolis", "period": "Achaemenid", "extract": "Eight-petal rosette as border and accent", "rule": "Lens petals, one centre dot, hairline stroke", "use": "rosette-8" },
+    { "n": 6, "name": "Tomb of Cyrus, Pasargadae", "period": "Achaemenid", "extract": "Stepped plinth under a simple chamber", "rule": "Use the steps, drop the chamber", "use": "stepped-lattice" },
+    { "n": 7, "name": "Royal tombs, Naqsh-e Rostam", "period": "Achaemenid", "extract": "Cruciform facade cut into rock", "rule": "Stepped-corner square frame hints at the cross footprint", "use": "frame-stepped.outline" },
+    { "n": 8, "name": "Taq-e Kasra (Ctesiphon, Iraq)", "period": "Sasanian", "extract": "Giant elliptical vault (iwan) as a single gesture", "rule": "Tall ellipse, springing at about 38% height", "use": "frame-ivan.outline", "note": "Located in Iraq; cited for Sasanian form only, not as an Iranian heritage page." },
+    { "n": 9, "name": "Taq-e Bostan grottoes", "period": "Sasanian", "extract": "Arched openings carved in a cliff face", "rule": "Round arch frame for images and cards", "use": "frame-arch.outline" },
+    { "n": 10, "name": "Palace of Ardashir, Firuzabad", "period": "Sasanian", "extract": "Iwan plus dome-on-squinch composition", "rule": "Iwan proportion; dome stays out of MVP", "use": "frame-ivan.outline" },
+    { "n": 11, "name": "Bishapur", "period": "Sasanian", "extract": "Planned geometry, cross-axial city and halls", "rule": "Axial symmetry in layouts", "use": "girih-star-8" },
+    { "n": 12, "name": "Sasanian stucco roundels", "period": "Sasanian", "extract": "Medallions framed by bead borders", "rule": "Ring of pearls around a plain disc", "use": "pearl-roundel" },
+    { "n": 13, "name": "Sasanian silverware borders", "period": "Sasanian", "extract": "Bead-and-reel edges", "rule": "One big bead per four small; hairlines above and below", "use": "frieze-pearl-tile" },
+    { "n": 14, "name": "Sasanian textile medallions", "period": "Sasanian", "extract": "Circular frames holding a single motif", "rule": "Roundel frame for avatar/badge/featured image", "use": "frame-roundel.outline" },
+    { "n": 15, "name": "Shah Mosque, Isfahan", "period": "Safavid", "extract": "Tilework and muqarnas geometry", "rule": "Girih star lattice, hairline only", "use": "girih-star-8" },
+    { "n": 16, "name": "Sheikh Lotfollah Mosque dome", "period": "Safavid", "extract": "Radial dome ornament in warm light", "rule": "Radial rosette, 12 petals around a ring", "use": "rosette-12" },
+    { "n": 17, "name": "Nasir al-Mulk Mosque, Shiraz", "period": "Qajar", "extract": "Coloured light through glass: the Luminous keyword", "rule": "Colour is used as light, not as filling", "use": "rosette-field" },
+    { "n": 18, "name": "Ali Qapu portico", "period": "Safavid", "extract": "Slender columns holding a deep porch", "rule": "Column rhythm in Editorial layouts", "use": "frieze-colonnade-tile" },
+    { "n": 19, "name": "Naqsh-e Jahan Square arcades", "period": "Safavid", "extract": "Continuous arcade enclosing a square", "rule": "Repeating arches along section edges", "use": "frieze-arcade-tile" },
+    { "n": 20, "name": "Gonbad-e Qabus tower", "period": "Ziyarid", "extract": "A single pure vertical form", "rule": "Restraint: one strong form, nothing added", "use": "frame-arch.outline" },
+    { "n": 21, "name": "Soltaniyeh dome", "period": "Ilkhanid", "extract": "Scale of the dome and its calm silhouette", "rule": "Large radial form, extremely quiet detail", "use": "rosette-16" },
+    { "n": 22, "name": "Jameh Mosque of Isfahan, brick domes", "period": "Seljuk", "extract": "Structural geometry without glaze", "rule": "Geometry shown as line, not surface", "use": "girih-star-8" },
+    { "n": 23, "name": "Topkapi Scroll (girih method)", "period": "Timurid/Ottoman-era scroll", "extract": "How star patterns are constructed from few tiles", "rule": "Generate patterns with code from vertex count and step", "use": "girih-star-12" },
+    { "n": 24, "name": "Jameh Mosque of Yazd portal", "period": "Ilkhanid-Timurid", "extract": "Tall portal with turquoise-blue glazing", "rule": "Turquoise appears only as the single cool accent", "use": "frame-ivan.outline" },
+    { "n": 25, "name": "Vakil Mosque, Shiraz", "period": "Zand", "extract": "Columns as a forest; spiral flutes", "rule": "Use as texture reference for Editorial pages only", "use": "frieze-colonnade-tile" },
+    { "n": 26, "name": "Golestan Palace tilework", "period": "Qajar", "extract": "Floral field with dense colour", "rule": "Keep the rosette-field, drop the colour density", "use": "rosette-field" },
+    { "n": 27, "name": "Chogha Zanbil ziggurat", "period": "Elamite", "extract": "Receding stepped mass", "rule": "Concentric steps as lattice", "use": "stepped-lattice" },
+    { "n": 28, "name": "Persepolis terrace and stairs", "period": "Achaemenid", "extract": "Wide shallow stairs: rhythm of tread and riser", "rule": "Step width/height ratio kept constant across stepped elements", "use": "divider-stepped-center" }
+  ]
+}

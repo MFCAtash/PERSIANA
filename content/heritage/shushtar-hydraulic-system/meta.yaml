@@ -1,0 +1,39 @@
+# shushtar-hydraulic-system — داده ساختاریافته (مشتق از متن دریافتی؛ تأییدنشده)
+slug: shushtar-hydraulic-system
+intake_order: 8
+pilot: true
+audience: visitors
+name_fa: "سازه‌های آبی تاریخی شوشتر"
+name_en: "Shushtar Historical Hydraulic System"
+category: cultural
+unesco_year: 2009
+province: "خوزستان"
+serial: false
+status: draft
+verified: false
+confidence: unverified
+card_summary_fa: "سامانه یکپارچه مهار و تقسیم آب کارون در شوشتر با ریشه‌هایی تا دوران داریوش و شکل عمده ساسانی؛ آسیاب‌ها، بند، پل‌بند و تونل‌ها در یک شبکه کار می‌کنند."   # از متن دریافتی خلاصه شده؛ بازبینی شود
+highlights_fa:
+  - "آبشارها و آسیاب‌های آبی"
+  - "بند میزان و پل‌بند شادروان"
+  - "قلعه سلاسل و تونل‌ها"
+identity_table_fa:   # عین جدول مشخصات متن دریافتی
+  - {key: "نام", value: "سازه‌های آبی تاریخی شوشتر"}
+  - {key: "نام بین‌المللی", value: "Shushtar Historical Hydraulic System"}
+  - {key: "استان", value: "خوزستان"}
+  - {key: "موقعیت", value: "شهر شوشتر، رودخانه کارون"}
+  - {key: "پیشینه", value: "دارای ریشه‌های پیشاهخامنشی و هخامنشی"}
+  - {key: "دوره شکل‌گیری عمده سامانه کنونی", value: "ساسانی، به‌ویژه قرن سوم میلادی"}
+  - {key: "کاربری", value: "مدیریت آب، کشاورزی، آسیاب، انتقال آب و دفاع شهری"}
+  - {key: "سال ثبت جهانی", value: "۲۰۰۹"}
+  - {key: "معیارهای ثبت", value: "(i)، (ii)، (v)"}
+sections_fa:   # عنوان بخش‌های متن دریافتی
+  - "شناسنامه تاریخی و جغرافیایی"
+  - "تاریخچه و شکل‌گیری"
+  - "بخش‌های اصلی سامانه"
+  - "اهمیت مهندسی و فناوری"
+  - "اهمیت تمدنی و جهانی"
+body_file: fa.draft.md
+media_file: media.yaml
+facts_file: facts.md
+todo: [unesco_id, coordinates, sources, voice, 14-section structure, alt_text_fa, alt_text_en]

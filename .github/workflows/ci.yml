@@ -1,0 +1,107 @@
+name: ci
+on:
+  push: { branches: [main] }
+  pull_request:
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+permissions: { contents: read }
+env:
+  NODE_VERSION: 22
+  PLAYWRIGHT_TAG: v1.56.0-noble   # keep equal to the @playwright/test version in apps/web/package.json
+
+jobs:
+  quality:
+    name: Lint · types · unit · coverage · contracts
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '${{ env.NODE_VERSION }}', cache: npm }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12', cache: pip }
+      - run: pip install -r requirements.txt
+      - run: npm ci                                  # package-lock.json must be committed (first `npm install` creates it)
+      - name: Design tokens + contrast
+        run: npm run tokens:build && npm run tokens:contrast && git diff --exit-code -- packages/design-tokens/dist
+      - name: UI css is in sync with the design comps
+        run: npm run ui:css && git diff --exit-code -- packages/ui/src/styles/ui.css
+      - name: Content + API contracts (no npm deps needed)
+        run: |
+          npm run content:validate
+          python3 scripts/check-api-contract.py
+          python3 scripts/build-api-fixtures.py && git diff --exit-code -- api/fixtures
+      - name: Offline cross-check (imports, message keys, CSS classes)
+        run: node scripts/static-check.mjs
+      - name: Self-tests of the release tooling (links audit, SBOM, journal switch, CSP)
+        run: npm run selftest:tools
+      - name: Journal route matches the published articles
+        run: node scripts/journal-enable.mjs status
+      - run: npm run lint
+      - run: npm run typecheck
+      - name: Unit tests with coverage thresholds
+        run: npm test
+      - name: Coverage ratchet (no drop > 2 points)
+        run: node scripts/coverage-ratchet.mjs
+      - name: Design review gate (comps)
+        run: node design/review/gate.mjs
+
+  build:
+    name: Build static site + performance budget
+    runs-on: ubuntu-latest
+    needs: quality
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '${{ env.NODE_VERSION }}', cache: npm }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install -r requirements.txt && npm ci
+      - run: npm run build        # prebuild = Zod content validation + assets + images + search index
+      - name: Smoke audit of the static export (lang/dir/theme/h1/title/broken local links)
+        run: node scripts/smoke-routes.mjs && node scripts/ds-audit.mjs && node scripts/net-audit.mjs && node scripts/headers-audit.mjs
+        env: { NEXT_PUBLIC_ALLOW_INDEXING: 'false' }
+      - name: Links, hreflang, canonical and sitemap audit of the export
+        run: node scripts/links-audit.mjs
+        env: { NEXT_PUBLIC_ALLOW_INDEXING: 'false' }
+      - name: SBOM (CycloneDX) from the lock file
+        run: node scripts/sbom.mjs --out=sbom.cdx.json
+      - uses: actions/upload-artifact@v4
+        with: { name: sbom, path: sbom.cdx.json, retention-days: 30 }
+      - name: Performance budget (bytes per page)
+        run: npm run perf:budget -w @persiana/web -- --write
+      - uses: actions/upload-artifact@v4
+        with: { name: site, path: apps/web/out, retention-days: 7 }
+      - uses: actions/upload-artifact@v4
+        with: { name: perf-report, path: docs/phase-3/perf-report.md }
+
+  e2e:
+    name: E2E + accessibility (Playwright, pinned image)
+    runs-on: ubuntu-latest
+    needs: build
+    container: { image: 'mcr.microsoft.com/playwright:v1.56.0-noble', options: --ipc=host }
+    env: { CI: '1' }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: site, path: apps/web/out }
+      - run: npm ci
+      - name: Visual baselines only if they were committed (create them with scripts/e2e-docker.sh --update)
+        run: if [ -d apps/web/e2e/__screenshots__ ]; then echo VISUAL=1 >> "$GITHUB_ENV"; fi
+      - run: npm run test:e2e -w @persiana/web
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with: { name: playwright-report, path: apps/web/playwright-report }
+
+  lighthouse:
+    name: Lighthouse CI
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '${{ env.NODE_VERSION }}' }
+      - uses: actions/download-artifact@v4
+        with: { name: site, path: apps/web/out }
+      - name: PR = warn at 0.85, main = fail at 0.90
+        run: npx --yes @lhci/cli@0.15.x autorun --config=${{ github.event_name == 'pull_request' && 'lighthouserc.pr.json' || 'lighthouserc.main.json' }}

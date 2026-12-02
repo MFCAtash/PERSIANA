@@ -1,0 +1,324 @@
+/* Design studio — a review-only page that shows the brand, type and
+   navigation options side by side. Token-only; no hex, no physical sides. */
+
+.block {
+  margin-block-start: var(--space-16);
+}
+
+.blockHead {
+  max-inline-size: 62ch;
+}
+
+.blockLead {
+  margin-block-start: var(--space-2);
+  color: var(--color-text-secondary);
+  font: var(--text-body-size) / 1.7 var(--font-body);
+}
+
+.grid {
+  display: grid;
+  gap: var(--space-4);
+  margin-block-start: var(--space-6);
+  padding: 0;
+  list-style: none;
+}
+
+.logoGrid {
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  border: var(--border-hairline) solid var(--color-border-subtle);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-surface1);
+}
+
+.card h3 {
+  margin: 0;
+  font: var(--weight-semibold) var(--text-h4-size) / 1.3 var(--font-display);
+}
+
+.card p {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font: var(--text-body-sm-size) / 1.65 var(--font-body);
+}
+
+.tag {
+  align-self: flex-start;
+  padding-block: 0.2em;
+  padding-inline: 0.7em;
+  border: var(--border-hairline) solid var(--color-border-accent);
+  border-radius: var(--radius-pill);
+  color: var(--color-text-accent);
+  font: var(--weight-medium) var(--text-caption-size) / 1 var(--font-ui);
+  letter-spacing: var(--text-overline-tracking);
+}
+
+.stage {
+  display: grid;
+  place-items: center;
+  min-block-size: 12rem;
+  border-radius: var(--radius-md);
+  background:
+    radial-gradient(circle at 50% 42%, color-mix(in srgb, var(--color-accent-primary) 14%, transparent), transparent 62%),
+    var(--color-bg-canvas);
+  overflow: hidden;
+}
+
+.faravahar {
+  inline-size: 12rem;
+}
+
+.monogram {
+  position: relative;
+  display: grid;
+  place-items: center;
+  inline-size: 8.5rem;
+  aspect-ratio: 1;
+  border: 2px solid var(--color-accent-primary);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 50% 35%, color-mix(in srgb, var(--color-accent-primary) 26%, transparent), transparent 58%),
+    var(--color-bg-surface2);
+  box-shadow: var(--shadow-glow), var(--shadow-inset);
+}
+
+.monogram::before,
+.monogram::after {
+  content: '';
+  position: absolute;
+  inset: 0.5rem;
+  border: var(--border-hairline) solid color-mix(in srgb, var(--color-accent-primary) 55%, transparent);
+  border-radius: 50%;
+}
+
+.monogram::after {
+  inset: 1.05rem;
+  border-style: dashed;
+  opacity: 0.6;
+}
+
+.monogramLetter {
+  position: relative;
+  z-index: 1;
+  color: var(--color-text-accent-strong);
+  font-family: Gulzar, 'Noto Nastaliq Urdu', Amiri, serif;
+  font-size: 5.2rem;
+  line-height: 1;
+  padding-block-start: 0.4rem;
+  text-shadow: 0 0 18px color-mix(in srgb, var(--color-accent-primary) 55%, transparent);
+}
+
+.star {
+  inline-size: 8.5rem;
+  color: var(--color-accent-primary);
+  filter: drop-shadow(0 0 10px color-mix(in srgb, var(--color-accent-primary) 45%, transparent));
+}
+
+.star .starFill {
+  fill: color-mix(in srgb, var(--color-accent-primary) 18%, transparent);
+}
+
+/* Type pairings */
+.typeGrid {
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+}
+
+.typeCard {
+  gap: var(--space-3);
+}
+
+.typeSample {
+  display: block;
+  color: var(--color-text-primary);
+  font-size: clamp(1.9rem, 4vw, 2.8rem);
+  line-height: 1.25;
+}
+
+.typeBody {
+  display: block;
+  color: var(--color-text-secondary);
+  font-size: var(--text-body-sm-size);
+  line-height: 1.9;
+}
+
+.typeLatin {
+  display: block;
+  color: var(--color-text-accent);
+  font: var(--weight-medium) var(--text-caption-size) / 1.5 var(--font-ui);
+  letter-spacing: var(--text-overline-tracking);
+  text-transform: uppercase;
+}
+
+.pairAmiriLateef .typeSample { font-family: Amiri, 'Noto Naskh Arabic', serif; font-weight: 700; }
+.pairAmiriLateef .typeBody { font-family: 'Lateef Persiana', Lateef, Amiri, serif; }
+
+.pairGulzarAmiri .typeSample { font-family: Gulzar, 'Noto Nastaliq Urdu', Amiri, serif; font-weight: 400; }
+.pairGulzarAmiri .typeBody { font-family: Amiri, 'Noto Naskh Arabic', serif; }
+
+.pairLateefAmiri .typeSample { font-family: 'Lateef Persiana', Lateef, Amiri, serif; font-weight: 700; }
+.pairLateefAmiri .typeBody { font-family: Amiri, 'Noto Naskh Arabic', serif; }
+
+.pairAmiriAmiri .typeSample { font-family: Amiri, 'Noto Naskh Arabic', serif; font-weight: 700; }
+.pairAmiriAmiri .typeBody { font-family: Amiri, 'Noto Naskh Arabic', serif; }
+
+/* Static header studies */
+.headerGrid {
+  grid-template-columns: 1fr;
+}
+
+.headerStudy {
+  padding: var(--space-3);
+  border: var(--border-hairline) solid var(--color-border-subtle);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-surface1);
+}
+
+.mock {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-block-size: 4rem;
+  padding-inline: var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-canvas);
+  color: var(--color-text-primary);
+  font: var(--weight-medium) var(--text-body-sm-size) / 1 var(--font-ui);
+}
+
+.mockBrand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-text-accent-strong);
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  white-space: nowrap;
+}
+
+.mockBrand::before {
+  content: '';
+  inline-size: 1.7rem;
+  block-size: 0.9rem;
+  background: var(--color-accent-primary);
+  clip-path: polygon(0 50%, 26% 24%, 50% 42%, 74% 24%, 100% 50%, 74% 76%, 50% 58%, 26% 76%);
+}
+
+.mockLinks {
+  display: flex;
+  flex: 1;
+  justify-content: center;
+  gap: var(--space-3);
+  color: var(--color-text-secondary);
+  font-size: var(--text-caption-size);
+}
+
+.mockActions {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.mockDot {
+  inline-size: 1.4rem;
+  block-size: 1.4rem;
+  border: var(--border-hairline) solid var(--color-border-subtle);
+  border-radius: 50%;
+}
+
+.mockA {
+  border-block-end: 2px solid var(--color-accent-primary);
+}
+
+.mockB {
+  border-block-end: var(--border-hairline) solid var(--color-border-subtle);
+  background: var(--color-bg-surface2);
+}
+
+.mockB .mockLinks {
+  justify-content: flex-start;
+  gap: var(--space-4);
+}
+
+.mockC {
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-2);
+  padding-block: var(--space-3);
+  text-align: center;
+}
+
+.mockC .mockLinks {
+  flex: 0;
+}
+
+/* Palette */
+.paletteGrid {
+  grid-template-columns: repeat(auto-fit, minmax(10.5rem, 1fr));
+}
+
+.swatch {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border: var(--border-hairline) solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-surface1);
+}
+
+.swatchChip {
+  display: flex;
+  block-size: 4.5rem;
+  border: var(--border-hairline) solid var(--color-border-subtle);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: var(--color-bg-canvas);
+}
+
+.swatchChip span {
+  flex: 1;
+}
+
+.swatchChip span:nth-child(2) {
+  background: var(--color-accent-primary);
+}
+
+.swatchChip span:nth-child(3) {
+  background: var(--color-accent-secondary);
+}
+
+.swatchName {
+  color: var(--color-text-primary);
+  font: var(--weight-medium) var(--text-body-sm-size) / 1.4 var(--font-ui);
+}
+
+.swatchUse {
+  color: var(--color-text-secondary);
+  font: var(--text-caption-size) / 1.5 var(--font-body);
+}
+
+.choose {
+  margin-block-start: var(--space-12);
+  padding: var(--space-4);
+  border: var(--border-hairline) solid var(--color-border-accent);
+  border-radius: var(--radius-lg);
+  background: color-mix(in srgb, var(--color-accent-primary) 8%, var(--color-bg-surface1));
+  color: var(--color-text-primary);
+  font: var(--weight-medium) var(--text-body-size) / 1.8 var(--font-body);
+}
+
+@media (min-width: 900px) {
+  .headerGrid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .monogramLetter { text-shadow: none; }
+  .star { filter: none; }
+}

@@ -1,0 +1,25 @@
+name: deploy-storybook
+# Roadmap 7.6 — public Storybook (design system documentation). Separate Pages project: vars.CF_STORYBOOK_PROJECT.
+on:
+  push: { tags: ['v*.*.*'] }
+  workflow_dispatch:
+permissions: { contents: read }
+jobs:
+  storybook:
+    if: vars.DEPLOY_TARGET == 'cloudflare' && vars.CF_STORYBOOK_PROJECT != ''
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run build-storybook
+      - name: Locate the build output
+        run: |
+          dir=$(find packages/ui -maxdepth 2 -type d -name storybook-static | head -1)
+          test -n "$dir" && echo "SB_DIR=$dir" >> "$GITHUB_ENV"
+      - uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy ${{ env.SB_DIR }} --project-name=${{ vars.CF_STORYBOOK_PROJECT }} --branch=main

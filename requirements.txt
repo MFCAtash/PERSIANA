@@ -1,0 +1,5 @@
+Pillow>=10
+PyYAML>=6
+fonttools>=4.40
+brotli>=1.1   # optional: enables .woff2
+# playwright>=1.40   # optional: screenshots / rasters (then: playwright install chromium)
