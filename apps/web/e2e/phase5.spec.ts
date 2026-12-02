@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import routes from '../src/lib/routes.json';
+import routes from '../src/lib/routes.json' with { type: 'json' };
 
 const LOCALES = ['fa', 'en'] as const;
 const WIDTHS = [360, 390, 768, 1024, 1440, 1920] as const; // roadmap 5.11 matrix

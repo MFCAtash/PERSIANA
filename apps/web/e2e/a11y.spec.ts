@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
-import routes from '../src/lib/routes.json';
+import routes from '../src/lib/routes.json' with { type: 'json' };
 
 // every static route + one work page
 const PAGES = [...routes.map((r) => r.path), '/works/persepolis/'];

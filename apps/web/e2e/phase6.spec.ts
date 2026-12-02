@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import routes from '../src/lib/routes.json';
+import routes from '../src/lib/routes.json' with { type: 'json' };
 
 /** Phase 6 gates: no layout shift, reduced motion respected, related works, timeline, page transition, no client errors. */
 const CLS_BUDGET = 0.1; // roadmap exit criterion for phase 6: no CLS beyond "good"

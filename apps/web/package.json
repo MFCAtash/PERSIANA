@@ -18,7 +18,7 @@
                     "typecheck":  "tsc --noEmit",
                     "test":  "vitest run --coverage",
                     "format":  "prettier --write .",
-                    "test:e2e":  "playwright test",
+                    "test:e2e":  "npx playwright test",
                     "test:visual:docker":  "sh ../../scripts/e2e-docker.sh",
                     "perf:budget":  "node scripts/perf-budget.mjs",
                     "images":  "node scripts/build-images.mjs",

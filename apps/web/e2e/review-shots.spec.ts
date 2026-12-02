@@ -1,7 +1,8 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { test } from '@playwright/test';
-import routes from '../src/lib/routes.json';
+import routes from '../src/lib/routes.json' with { type: 'json' };
 
 /**
  * Roadmap 5.16 visual review kit. NOT part of the normal e2e run: only with  npm run review:shots  (REVIEW_SHOTS=1).
@@ -9,7 +10,8 @@ import routes from '../src/lib/routes.json';
  * Zip the folder and send it back: the layout report alone already tells where things break.
  */
 const ENABLED = process.env.REVIEW_SHOTS === '1';
-const OUT = path.resolve(__dirname, '../../../docs/phase-5/review-shots');
+const here = path.dirname(fileURLToPath(import.meta.url));
+const OUT = path.resolve(here, '../../../docs/phase-5/review-shots');
 const WIDTHS = [360, 390, 768, 1024, 1440, 1920];
 const PAGES = [...routes.map((r) => ({ name: r.path === '/' ? 'home' : r.path.replaceAll('/', ''), path: r.path })), { name: 'work-persepolis', path: '/works/persepolis/' }, { name: 'work-hyrcanian', path: '/works/hyrcanian-forests/' }];
 
