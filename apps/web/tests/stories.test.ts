@@ -59,8 +59,8 @@ afterAll(() => {
 });
 
 describe('Stories catalogue', () => {
-  it('contains the sixteen supplied films with unique slugs and complete media', () => {
-    expect(STORIES).toHaveLength(16);
+  it('contains the thirteen supplied films with unique slugs and complete media', () => {
+    expect(STORIES).toHaveLength(13);
     expect(new Set(STORIES.map((story) => story.slug)).size).toBe(STORIES.length);
     for (const story of STORIES) {
       expect(story.src).toMatch(/^\/media\/stories\/videos\/.+\.mp4$/);
@@ -96,7 +96,7 @@ describe('Stories catalogue', () => {
 
   it('exposes series with ordered episodes', () => {
     const series = getSeriesWithEpisodes();
-    expect(series.length).toBe(7);
+    expect(series.length).toBe(5);
     for (const entry of series) {
       expect(entry.episodes.length).toBeGreaterThan(0);
       expect(entry.episodes.every((episode) => episode.seriesId === entry.series.id)).toBe(true);

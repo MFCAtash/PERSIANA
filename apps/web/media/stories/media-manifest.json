@@ -49,20 +49,6 @@
     "height": 1280
   },
   {
-    "slug": "hyrcanian-forest-sign",
-    "source": "VID_20261202_154958_889.mp4",
-    "duration": 23.32,
-    "width": 720,
-    "height": 1280
-  },
-  {
-    "slug": "hyrcanian-forest-path",
-    "source": "VID_20261202_155002_968.mp4",
-    "duration": 81.45,
-    "width": 720,
-    "height": 1280
-  },
-  {
     "slug": "bisotun-inscription",
     "source": "VID_20261202_155007_955.mp4",
     "duration": 28.7,
@@ -87,13 +73,6 @@
     "slug": "takht-e-soleyman-guide",
     "source": "VID_20261202_155034_137.mp4",
     "duration": 43.16,
-    "width": 720,
-    "height": 1280
-  },
-  {
-    "slug": "behind-the-scenes-editing",
-    "source": "VID_20261202_155303_601.mp4",
-    "duration": 19.46,
     "width": 720,
     "height": 1280
   },

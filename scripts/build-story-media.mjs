@@ -39,13 +39,10 @@ const map = [
   ['VID_20261202_154939_905.mp4', 'shushtar-water', 0.3],
   ['VID_20261202_154945_060.mp4', 'naqsh-e-jahan-imam-mosque', 0.5],
   ['VID_20261202_154953_404.mp4', 'naqsh-e-jahan-dome', 0.5],
-  ['VID_20261202_154958_889.mp4', 'hyrcanian-forest-sign', 0.5],
-  ['VID_20261202_155002_968.mp4', 'hyrcanian-forest-path', 0.55],
   ['VID_20261202_155007_955.mp4', 'bisotun-inscription', 0.3],
   ['VID_20261202_155020_586.mp4', 'bisotun-relief', 0.4],
   ['VID_20261202_155028_923.mp4', 'takht-e-soleyman-aerial', 0.85],
   ['VID_20261202_155034_137.mp4', 'takht-e-soleyman-guide', 0.06],
-  ['VID_20261202_155303_601.mp4', 'behind-the-scenes-editing', 0.15],
   ['VID_20261202_155315_707.mp4', 'light-in-architecture', 0.25],
   ['VID_20261202_155322_103.mp4', 'persian-garden-pavilion', 0.2],
 ];

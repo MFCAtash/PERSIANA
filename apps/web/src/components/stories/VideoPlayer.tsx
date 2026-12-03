@@ -6,6 +6,7 @@ import type { Locale } from '@persiana/shared-utils';
 import { useRouter } from '@/i18n/navigation';
 import { formatPlaybackTime } from '@/lib/stories/format';
 import { readStoryState, useStoryState } from '@/lib/stories/store';
+import { useStoryVariants } from '@/lib/stories/variant';
 import type { Story } from '@/lib/stories/types';
 import {
   IconBack10,
@@ -46,6 +47,7 @@ export function VideoPlayer({
   const t = useTranslations('Stories');
   const router = useRouter();
   const { setProgress, recordView, setSettings } = useStoryState();
+  const variants = useStoryVariants();
 
   const shellRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -350,6 +352,7 @@ export function VideoPlayer({
       dir="ltr"
       className={`st-player${cinema ? ' is-cinema' : ''}${fullscreen ? ' is-fullscreen' : ''}${ui ? ' ui-on' : ' ui-off'}${playing ? ' is-playing' : ' is-paused'}${className ? ` ${className}` : ''}`}
       data-skin={skin}
+      data-layout={variants.layout}
       data-orientation={story.orientation ?? 'landscape'}
       onKeyDown={onKeyDown}
       onPointerMove={wake}
@@ -490,15 +493,6 @@ export function VideoPlayer({
           </div>
         ) : null}
 
-        <div className="st-topbar">
-          <span className="st-badge">{story.heritageSlug ? t('heritageFilm') : t('studioFilm')}</span>
-          {cinema ? (
-            <button type="button" className="st-round" onClick={toggleCinema} aria-label={t('exitCinema')}>
-              <IconClose width={18} height={18} />
-            </button>
-          ) : null}
-        </div>
-
         <div className="st-controls" aria-hidden={!ui}>
           <div
             className="st-timeline"
@@ -518,15 +512,19 @@ export function VideoPlayer({
             onKeyDown={(event) => {
               if (event.key === 'ArrowRight') {
                 event.preventDefault();
+                event.stopPropagation();
                 seekBy(5);
               } else if (event.key === 'ArrowLeft') {
                 event.preventDefault();
+                event.stopPropagation();
                 seekBy(-5);
               } else if (event.key === 'Home') {
                 event.preventDefault();
+                event.stopPropagation();
                 seekBy(-duration);
               } else if (event.key === 'End') {
                 event.preventDefault();
+                event.stopPropagation();
                 seekBy(duration);
               }
             }}
@@ -634,7 +632,7 @@ export function VideoPlayer({
                 <IconPip width={20} height={20} />
               </button>
             ) : null}
-            <button type="button" className="st-round st-desktop" onClick={toggleCinema} aria-pressed={cinema} aria-label={cinema ? t('exitCinema') : t('cinema')}>
+            <button type="button" className="st-round" onClick={toggleCinema} aria-pressed={cinema} aria-label={cinema ? t('exitCinema') : t('cinema')}>
               <IconCinema width={20} height={20} />
             </button>
             <button type="button" className="st-round" onClick={toggleFullscreen} aria-label={fullscreen ? t('exitFullscreen') : t('fullscreen')}>
@@ -684,6 +682,8 @@ export function VideoPlayer({
             <span>{formatPlaybackTime(story.duration, locale)}</span>
             <span>{story.creator[locale]}</span>
           </p>
+          {/* One-line intro, always shown beside the player, never on top of the video. */}
+          <p className="st-player-oneline">{story.description[locale]}</p>
         </div>
         <p className="st-keyhint">
           <kbd>Space</kbd> {t('shortcutPlay')} · <kbd>←</kbd><kbd>→</kbd> {t('shortcutSeek')} · <kbd>M</kbd> {t('shortcutMute')} · <kbd>F</kbd> {t('shortcutFullscreen')} · <kbd>C</kbd> {t('shortcutCinema')}

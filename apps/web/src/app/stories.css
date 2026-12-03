@@ -346,6 +346,7 @@
 }
 
 .st-hero-inner {
+  margin-block-start: var(--space-6);
   position: relative;
   z-index: 1;
   display: grid;
@@ -449,12 +450,12 @@
 
 .st-hero-side {
   display: grid;
-  gap: var(--space-3);
-  padding: var(--space-5);
-  border: var(--border-hairline) solid rgb(var(--color-text-on-overlay-rgb) / 0.16);
+  gap: var(--space-2);
+  max-inline-size: 520px;
+  padding: var(--space-4);
+  border: var(--border-hairline) solid var(--color-border-subtle);
   border-radius: var(--radius-md);
-  background: rgb(var(--color-bg-canvas-rgb) / 0.62);
-  backdrop-filter: blur(10px);
+  background: var(--color-bg-surface1);
 }
 
 .st-hero-side-title {
@@ -545,6 +546,7 @@
 }
 
 :is(html[data-story-hero='b'], .st-variant-host[data-hero='b']) .st-hero-inner {
+  margin-block-start: var(--space-6);
   grid-template-columns: minmax(0, 1fr) minmax(0, 0.55fr);
   align-items: center;
 }
@@ -576,6 +578,7 @@
 }
 
 :is(html[data-story-hero='c'], .st-variant-host[data-hero='c']) .st-hero-inner {
+  margin-block-start: var(--space-6);
   grid-template-columns: minmax(0, 1fr);
   padding: clamp(var(--space-6), 3vw, var(--space-10));
 }
@@ -1702,6 +1705,14 @@
   color: var(--color-text-secondary);
 }
 
+.st-player-oneline {
+  max-inline-size: 72ch;
+  margin: var(--space-2) 0 0;
+  font-size: var(--text-caption-size);
+  line-height: var(--text-caption-lh);
+  color: var(--color-text-secondary);
+}
+
 .st-keyhint {
   margin: 0;
   font-size: var(--text-caption-size);
@@ -1740,6 +1751,85 @@
 
 .st-player[data-skin='noir'] .st-stage-shade {
   background: none;
+}
+
+/* Player layout variants — the video itself never carries text. */
+.st-player[data-layout='b'][data-orientation='portrait'] .st-player-stage {
+  inline-size: min(100%, 520px);
+  margin-inline: auto;
+  aspect-ratio: 9 / 16;
+}
+
+.st-player[data-layout='c'] .st-player-stage {
+  aspect-ratio: 21 / 9;
+}
+
+.st-player[data-layout='d'] .st-player-stage {
+  inline-size: min(100%, 760px);
+  margin-inline: auto;
+  aspect-ratio: 4 / 3;
+}
+
+.st-lab-layouts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: var(--space-4);
+}
+
+.st-lab-layout-item {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: var(--border-hairline) solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-surface1);
+}
+
+.st-layout-preview {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg-canvas);
+}
+
+.st-lp-frame {
+  display: block;
+  inline-size: 100%;
+  block-size: 90px;
+  border-radius: var(--radius-xs);
+  background:
+    linear-gradient(120deg, var(--color-accent-primary), transparent 45%),
+    var(--color-bg-surface2);
+}
+
+.st-lp-meta {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-1);
+}
+
+.st-lp-meta i {
+  display: block;
+  block-size: 7px;
+  border-radius: var(--radius-pill);
+  background: var(--color-border-subtle);
+}
+
+.st-layout-preview-b .st-lp-frame {
+  inline-size: 56%;
+  margin-inline: auto;
+  aspect-ratio: 9 / 16;
+  block-size: auto;
+}
+
+.st-layout-preview-c .st-lp-frame {
+  block-size: 56px;
+}
+
+.st-layout-preview-d .st-lp-frame {
+  inline-size: 72%;
+  margin-inline: auto;
 }
 
 /* Vertical films deserve a portrait stage on small screens. */
@@ -2389,6 +2479,10 @@ body.st-cinema-open {
   grid-column: 2;
 }
 
+.st-proposals {
+  margin-block-start: var(--space-3);
+}
+
 .st-feature-check {
   grid-row: span 2;
   display: inline-flex;
@@ -2461,6 +2555,7 @@ body.st-cinema-open {
 
 @media (max-width: 1023px) {
   .st-hero-inner {
+  margin-block-start: var(--space-6);
     grid-template-columns: minmax(0, 1fr);
     gap: var(--space-6);
   }
@@ -2470,6 +2565,7 @@ body.st-cinema-open {
   }
 
   :is(html[data-story-hero='b'], .st-variant-host[data-hero='b']) .st-hero-inner {
+  margin-block-start: var(--space-6);
     grid-template-columns: minmax(0, 1fr);
   }
 
@@ -2488,11 +2584,12 @@ body.st-cinema-open {
   }
 
   .st-hero-inner {
+  margin-block-start: var(--space-6);
     padding: var(--space-5);
   }
 
   .st-hero-side {
-    display: none;
+    max-inline-size: none;
   }
 
   .st-hero-title {

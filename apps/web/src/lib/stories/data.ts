@@ -18,7 +18,7 @@ export const STORY_SERIES: StorySeries[] = [
   {
     id: 'pars-bastan',
     slug: 'pars-bastan',
-    title: { fa: 'پارس باستان', en: 'Ancient Pars' },
+    title: { fa: 'مجموعه آثار هخامنشی', en: 'Achaemenid Archaeological Site' },
     description: {
       fa: 'از دروازهٔ ملل تا آرامگاه کوروش؛ چهار نگاه کوتاه به سنگ، خط و شاهکارهای هخامنشی.',
       en: 'From the Gate of All Nations to the tomb of Cyrus: four short looks at Achaemenid stone, script and space.',
@@ -30,7 +30,7 @@ export const STORY_SERIES: StorySeries[] = [
   {
     id: 'khat-va-sang',
     slug: 'khat-va-sang',
-    title: { fa: 'خط و سنگ', en: 'Script & Stone' },
+    title: { fa: 'کتیبه بیستون', en: 'Bisotun Inscription' },
     description: {
       fa: 'دو نگاه نزدیک به کتیبه و نقش‌برجستهٔ بیستون؛ جایی که سنگ سخن می‌گوید.',
       en: 'Two close readings of the Bisotun inscription and relief, where stone learns to speak.',
@@ -54,7 +54,7 @@ export const STORY_SERIES: StorySeries[] = [
   {
     id: 'meydan',
     slug: 'meydan',
-    title: { fa: 'شهر و میدان', en: 'City & Square' },
+    title: { fa: 'میدان نقش جهان', en: 'Naqsh-e Jahan Square' },
     description: {
       fa: 'نقش جهان در غروب و گنبدی رو به آسمان؛ دو قاب از قلب اصفهان.',
       en: 'Naqsh-e Jahan at dusk and a dome open to the sky: two frames from the heart of Isfahan.',
@@ -62,18 +62,6 @@ export const STORY_SERIES: StorySeries[] = [
     poster: '/media/stories/posters/naqsh-e-jahan-imam-mosque.jpg',
     order: 4,
     tags: ['isfahan', 'naqsh-e-jahan', 'architecture'],
-  },
-  {
-    id: 'jangal-e-hirkani',
-    slug: 'jangal-e-hirkani',
-    title: { fa: 'جنگل هیرکانی', en: 'Hyrcanian Forest' },
-    description: {
-      fa: 'مه، تابلو و مسیر؛ دو قدم آرام در جنگل‌های شمال ایران.',
-      en: 'Mist, a sign and a path: two quiet steps through the forests of northern Iran.',
-    },
-    poster: '/media/stories/posters/hyrcanian-forest-path.jpg',
-    order: 5,
-    tags: ['hyrcanian', 'forest', 'nature'],
   },
   {
     id: 'takht-e-soleyman',
@@ -84,20 +72,8 @@ export const STORY_SERIES: StorySeries[] = [
       en: 'The hill landscape and a local guide’s account of one of Iran’s great archaeological sites.',
     },
     poster: '/media/stories/posters/takht-e-soleyman-aerial.jpg',
-    order: 6,
+    order: 5,
     tags: ['takht-e-soleyman', 'landscape', 'guide'],
-  },
-  {
-    id: 'posht-e-sahne',
-    slug: 'posht-e-sahne',
-    title: { fa: 'پشت صحنه', en: 'Behind the Scenes' },
-    description: {
-      fa: 'تولید روایت‌ها؛ از دوربین تا میز تدوین. مجموعه‌ای که با انتشار روایت‌های تازه گسترش می‌یابد.',
-      en: 'How the stories are made, from camera to edit desk. A collection that grows with each release.',
-    },
-    poster: '/media/stories/posters/behind-the-scenes-editing.jpg',
-    order: 7,
-    tags: ['studio', 'editing', 'production'],
   },
 ];
 
@@ -105,7 +81,7 @@ const STORIES_RAW: Story[] = [
   {
     id: 'st-01',
     slug: 'persepolis-lamassu',
-    title: { fa: 'لماسوی پارسه', en: 'The Lamassu of Persepolis' },
+    title: { fa: 'لماسوی تخت جمشید', en: 'The Lamassu of Persepolis' },
     description: {
       fa: 'جزئیاتی از سنگ‌نگاره‌های تخت جمشید: نگهبانان سنگی و سرستون‌های دروازهٔ ملل، در نور روز.',
       en: 'Details from Persepolis: the stone guardians and column capitals of the Gate of All Nations in daylight.',
@@ -127,7 +103,7 @@ const STORIES_RAW: Story[] = [
   {
     id: 'st-02',
     slug: 'persepolis-relief',
-    title: { fa: 'نقش‌برجسته‌های آپادانا', en: 'Reliefs of the Apadana' },
+    title: { fa: 'نقش‌برجسته‌های تخت جمشید', en: 'Reliefs of Persepolis' },
     description: {
       fa: 'حرکت نور بر نقش‌برجسته‌های پلکان آپادانا؛ نمایی نزدیک از حجاران و صف‌های نمایندگان.',
       en: 'Light moving across the Apadana stairway reliefs: a close view of masons and delegations.',
@@ -148,7 +124,7 @@ const STORIES_RAW: Story[] = [
   {
     id: 'st-03',
     slug: 'persepolis-inscription',
-    title: { fa: 'خط میخی پارسه', en: 'Cuneiform at Persepolis' },
+    title: { fa: 'پاسارگارد', en: 'Pasargadae' },
     description: {
       fa: 'نگاهی نزدیک به کتیبه‌های میخی و بافت سنگ در تخت جمشید.',
       en: 'A close look at the cuneiform inscriptions and stone surface at Persepolis.',
@@ -233,7 +209,7 @@ const STORIES_RAW: Story[] = [
   {
     id: 'st-07',
     slug: 'naqsh-e-jahan-dome',
-    title: { fa: 'گنبد و آسمان', en: 'Dome & Sky' },
+    title: { fa: 'نقش جهان اصفهان', en: 'Naqsh-e Jahan Isfahan' },
     description: {
       fa: 'نمایی از گنبد و ایوان‌های میدان نقش جهان، رو به آسمان آبی اصفهان.',
       en: 'A view of the dome and portals of Naqsh-e Jahan Square against the blue sky of Isfahan.',
@@ -250,49 +226,6 @@ const STORIES_RAW: Story[] = [
     tags: ['isfahan', 'naqsh-e-jahan', 'architecture', 'dome'],
     creator,
     location: { fa: 'اصفهان', en: 'Isfahan' },
-  },
-  {
-    id: 'st-08',
-    slug: 'hyrcanian-forest-sign',
-    title: { fa: 'جنگل هیرکانی؛ تابلو', en: 'Hyrcanian Forest: The Sign' },
-    description: {
-      fa: 'تابلوی جنگل هیرکانی در مه؛ آغاز یک قدم‌زدن در جنگل‌های شمال ایران.',
-      en: 'The Hyrcanian forest sign in the mist: the start of a walk in northern Iran.',
-    },
-    poster: '/media/stories/posters/hyrcanian-forest-sign.jpg',
-    sprite: '/media/stories/sprites/hyrcanian-forest-sign.jpg',
-    src: '/media/stories/videos/hyrcanian-forest-sign.mp4',
-    duration: 23.32,
-    publishedAt: '2026-11-25',
-    order: 8,
-    seriesId: 'jangal-e-hirkani',
-    episodeNumber: 1,
-    heritageSlug: 'hyrcanian-forests',
-    tags: ['hyrcanian', 'forest', 'nature', 'mazandaran'],
-    creator,
-    location: { fa: 'جنگل‌های هیرکانی', en: 'Hyrcanian Forests' },
-  },
-  {
-    id: 'st-09',
-    slug: 'hyrcanian-forest-path',
-    title: { fa: 'مسیر جنگل', en: 'The Forest Path' },
-    description: {
-      fa: 'یک دقیقه سکوت در مسیر جنگل‌های هیرکانی؛ خزه، مه و سایه.',
-      en: 'A minute of quiet on a Hyrcanian forest path: moss, mist and shade.',
-    },
-    poster: '/media/stories/posters/hyrcanian-forest-path.jpg',
-    sprite: '/media/stories/sprites/hyrcanian-forest-path.jpg',
-    src: '/media/stories/videos/hyrcanian-forest-path.mp4',
-    duration: 81.45,
-    publishedAt: '2026-11-24',
-    featured: true,
-    order: 9,
-    seriesId: 'jangal-e-hirkani',
-    episodeNumber: 2,
-    heritageSlug: 'hyrcanian-forests',
-    tags: ['hyrcanian', 'forest', 'nature', 'mazandaran'],
-    creator,
-    location: { fa: 'جنگل‌های هیرکانی', en: 'Hyrcanian Forests' },
   },
   {
     id: 'st-10',
@@ -377,26 +310,6 @@ const STORIES_RAW: Story[] = [
     tags: ['takht-e-soleyman', 'guide', 'west-azerbaijan', 'sasanian'],
     creator,
     location: { fa: 'تخت سلیمان، آذربایجان غربی', en: 'Takht-e Soleyman, West Azerbaijan' },
-  },
-  {
-    id: 'st-14',
-    slug: 'behind-the-scenes-editing',
-    title: { fa: 'پشت صحنه: تدوین', en: 'Behind the Scenes: The Edit' },
-    description: {
-      fa: 'نگاهی به روند تولید دیجیتال روایت‌ها؛ از فایل خام تا قاب نهایی.',
-      en: 'A look at how the stories are produced digitally: from raw file to final frame.',
-    },
-    poster: '/media/stories/posters/behind-the-scenes-editing.jpg',
-    sprite: '/media/stories/sprites/behind-the-scenes-editing.jpg',
-    src: '/media/stories/videos/behind-the-scenes-editing.mp4',
-    duration: 19.46,
-    publishedAt: '2026-12-03',
-    order: 14,
-    seriesId: 'posht-e-sahne',
-    episodeNumber: 1,
-    tags: ['studio', 'editing', 'production'],
-    creator,
-    location: { fa: 'استودیو پرشیانا', en: 'PERSIANA Studio' },
   },
   {
     id: 'st-15',

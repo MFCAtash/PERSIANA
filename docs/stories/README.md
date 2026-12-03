@@ -33,7 +33,7 @@
 | `src` | `string` | منبع اصلی پخش (`/media/stories/videos/<slug>.mp4`) |
 | `qualities?` | `StoryQuality[]` | rendition اضافه فقط وقتی فایل واقعی وجود دارد؛ در پخش‌کننده فقط گزینه‌های موجود نمایش داده می‌شود |
 | `duration` | `number` | ثانیه؛ از خود فایل اندازه‌گیری شده |
-| `orientation?` | `'portrait' \| 'landscape'` | شکل ذاتی؛ همه ۱۶ فیلم عمودی `portrait` هستند و stage پخش‌کننده تطبیق می‌یابد |
+| `orientation?` | `'portrait' \| 'landscape'` | شکل ذاتی؛ همه ۱۳ فیلم عمودی `portrait` هستند و stage پخش‌کننده تطبیق می‌یابد |
 | `publishedAt` | `string` ISO | تاریخ انتشار |
 | `featured?` | `boolean` | عضو گزیده/قهرمان |
 | `order` | `number` | ترتیب نمایش دستی |
@@ -74,7 +74,7 @@
 
 ## رسانه (Media pipeline)
 
-ورودی: ۱۶ فیلم `.mp4` عمودی 720×1280 (H.264/AAC نزدیک ۴.۹MB تا ۳۷MB؛ مجموع ~130MB). تمام ۱۶ فیلم کاربر به نام‌های slug نام‌گذاری شده.
+ورودی: ۱۳ فیلم `.mp4` عمودی 720×1280 (H.264/AAC نزدیک ۴.۹MB تا ۳۷MB؛ مجموع ~130MB). تمام ۱۳ فیلم کاربر به نام‌های slug نام‌گذاری شده.
 
 - منبع committed (source): `apps/web/media/stories/videos/*.mp4`, `posters/*.jpg`, `sprites/*.jpg`, `media-manifest.json`
 - خروجی استاتیک (gitignore): `apps/web/public/media/stories/...`
@@ -123,7 +123,7 @@ npm run links:audit
 npm run static:check
 ```
 
-تست‌های واحد `apps/web/tests/stories.test.ts`: ۱۶ فیلم/۷ مجموعه، helperها، فرمت تاریخ/زمان فارسی/انگلیسی، local store normalization/roundtrip/views/settings/clear، انتخاب طرح. `scripts/static-check.mjs` `apps/web/src/app/stories.css` را در registry کلاس می‌گنجاند.
+تست‌های واحد `apps/web/tests/stories.test.ts`: ۱۳ فیلم/۷ مجموعه، helperها، فرمت تاریخ/زمان فارسی/انگلیسی، local store normalization/roundtrip/views/settings/clear، انتخاب طرح. `scripts/static-check.mjs` `apps/web/src/app/stories.css` را در registry کلاس می‌گنجاند.
 
 ## Phase-5 route guards
 

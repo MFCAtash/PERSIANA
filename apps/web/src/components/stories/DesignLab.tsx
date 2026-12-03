@@ -5,7 +5,7 @@ import { useTranslations } from 'next-intl';
 import type { Locale } from '@persiana/shared-utils';
 import { Link } from '@/i18n/navigation';
 import { getFeaturedStory, STORIES } from '@/lib/stories/data';
-import { setStoryVariant, useStoryVariants, type CardVariant, type HeroVariant } from '@/lib/stories/variant';
+import { setStoryVariant, useStoryVariants, type CardVariant, type HeroVariant, type LayoutVariant } from '@/lib/stories/variant';
 import { FeaturedHero } from './FeaturedHero';
 import { VideoPlayer } from './VideoPlayer';
 import { StoryCard } from './StoryCard';
@@ -13,6 +13,7 @@ import { IconCheck, IconSparkle } from './icons';
 
 const HEROES: HeroVariant[] = ['a', 'b', 'c'];
 const CARDS: CardVariant[] = ['a', 'b', 'c', 'd'];
+const LAYOUTS: LayoutVariant[] = ['a', 'b', 'c', 'd'];
 const SKINS = ['cinematic', 'gold', 'noir'] as const;
 
 const FEATURES: ReadonlyArray<readonly [string, string]> = [
@@ -28,6 +29,15 @@ const FEATURES: ReadonlyArray<readonly [string, string]> = [
   ['featureSearch', 'featureSearchDesc'],
   ['featureA11y', 'featureA11yDesc'],
   ['featureLocal', 'featureLocalDesc'],
+];
+
+const PROPOSALS: ReadonlyArray<readonly [string, string]> = [
+  ['proposalLightPalette', 'proposalLightPaletteDesc'],
+  ['proposalSplit', 'proposalSplitDesc'],
+  ['proposalCaptions', 'proposalCaptionsDesc'],
+  ['proposalChapters', 'proposalChaptersDesc'],
+  ['proposalCms', 'proposalCmsDesc'],
+  ['proposal1080', 'proposal1080Desc'],
 ];
 
 export function DesignLab({ locale }: { locale: Locale }) {
@@ -50,6 +60,7 @@ export function DesignLab({ locale }: { locale: Locale }) {
 
   const hero = variants.hero;
   const card = variants.card;
+  const layout = variants.layout;
 
   const chooseHero = (value: HeroVariant) => {
     setStoryVariant('hero', value);
@@ -58,6 +69,12 @@ export function DesignLab({ locale }: { locale: Locale }) {
   const chooseCard = (value: CardVariant) => {
     setStoryVariant('card', value);
     setToast(t('variantApplied', { name: cardName(value) }));
+  };
+
+  const layoutName = (value: LayoutVariant) => ({ a: t('layoutA'), b: t('layoutB'), c: t('layoutC'), d: t('layoutD') })[value];
+  const chooseLayout = (value: LayoutVariant) => {
+    setStoryVariant('layout', value);
+    setToast(t('layoutApplied', { name: layoutName(value) }));
   };
 
   return (
@@ -119,6 +136,33 @@ export function DesignLab({ locale }: { locale: Locale }) {
         </div>
       </section>
 
+      <section className="st-lab-block" aria-labelledby="st-lab-layout">
+        <div className="st-lab-head">
+          <div>
+            <p className="st-kicker">{t('labExplore')}</p>
+            <h2 className="st-lab-title" id="st-lab-layout">{t('layoutVariants')}</h2>
+            <p className="st-lab-lead">{t('layoutVariantsLead')}</p>
+          </div>
+          <span className="st-lab-current">{t('currentChoice')}: <strong>{layoutName(layout)}</strong></span>
+        </div>
+        <div className="st-lab-layouts">
+          {LAYOUTS.map((value) => (
+            <div key={value} className="st-lab-layout-item">
+              <div className="st-lab-item-head">
+                <p className="st-lab-item-title">{layoutName(value)}</p>
+                <button type="button" className={`st-btn ${layout === value ? 'st-btn-gold' : 'st-btn-line'}`} onClick={() => chooseLayout(value)} aria-pressed={layout === value}>
+                  {layout === value ? <><IconCheck width={16} height={16} />{t('selected')}</> : t('selectVariant')}
+                </button>
+              </div>
+              <div className={`st-layout-preview st-layout-preview-${value}`} aria-hidden="true">
+                <span className="st-lp-frame" />
+                <span className="st-lp-meta"><i /><i /><i /></span>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
       <section className="st-lab-block" aria-labelledby="st-lab-player">
         <div className="st-lab-head">
           <div>
@@ -152,6 +196,25 @@ export function DesignLab({ locale }: { locale: Locale }) {
           {FEATURES.map(([title, body]) => (
             <li key={title}>
               <span className="st-feature-check" aria-hidden="true"><IconCheck width={15} height={15} /></span>
+              <strong>{t(title)}</strong>
+              <span>{t(body)}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="st-lab-block" aria-labelledby="st-lab-proposals">
+        <div className="st-lab-head">
+          <div>
+            <p className="st-kicker">{t('labExplore')}</p>
+            <h2 className="st-lab-title" id="st-lab-proposals">{t('proposalsTitle')}</h2>
+            <p className="st-lab-lead">{t('proposalsLead')}</p>
+          </div>
+        </div>
+        <ul className="st-feature-grid st-proposals" role="list">
+          {PROPOSALS.map(([title, body]) => (
+            <li key={title}>
+              <span className="st-feature-check" aria-hidden="true"><IconSparkle width={15} height={15} /></span>
               <strong>{t(title)}</strong>
               <span>{t(body)}</span>
             </li>

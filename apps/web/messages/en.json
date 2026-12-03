@@ -608,6 +608,27 @@
     "featureLocal": "Privacy",
     "featureLocalDesc": "No account, no tracking and no outbound data.",
     "labPersistNote": "The chosen design is stored in this browser. Return to this page to compare all options again.",
-    "legacyNote": "The Video section has moved into Stories. Redirecting…"
+    "legacyNote": "The Video section has moved into Stories. Redirecting…",
+    "layoutVariants": "Video layouts",
+    "layoutVariantsLead": "Professional layouts for film and copy; no text sits on the video itself.",
+    "layoutA": "Documentary 16:9",
+    "layoutB": "Portrait 9:16",
+    "layoutC": "Cinematic 21:9",
+    "layoutD": "Catalog 4:3",
+    "layoutApplied": "{name} layout applied",
+    "proposalsTitle": "Upgrade proposals & ideas",
+    "proposalsLead": "Selectable directions for Stories; no text on the video itself.",
+    "proposalLightPalette": "Light palette",
+    "proposalLightPaletteDesc": "A light variant of the same tokens for long reading.",
+    "proposalSplit": "Split layout",
+    "proposalSplitDesc": "Video in one column, copy/episodes in another.",
+    "proposalCaptions": "Separate captions",
+    "proposalCaptionsDesc": "Separate caption tracks without any text on the video (not in current scope).",
+    "proposalChapters": "Chapters",
+    "proposalChaptersDesc": "Real time markers and chapters on the timeline.",
+    "proposalCms": "CMS & API",
+    "proposalCmsDesc": "Replace the file array with the same typed interface.",
+    "proposal1080": "1080 Full HD",
+    "proposal1080Desc": "Add a real 1080 rendition once a higher-quality source and ffmpeg exist."
   }
 }

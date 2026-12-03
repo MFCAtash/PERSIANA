@@ -37,7 +37,7 @@ export async function LocaleShell({ locale, theme, maqam, mode, children }: { lo
   const initialMode = mode ?? (theme === 'dark' ? 'cinematic' : 'editorial');
   // Restore a visitor's saved family before first paint; the server already renders the defaults.
   const themeBoot = `try{var t=localStorage.getItem('persiana-theme');var p=t?JSON.parse(t):{};var m=p.maqam||${JSON.stringify(initialMaqam)};var d=p.mode||${JSON.stringify(initialMode)};document.documentElement.setAttribute('data-maqam',m);document.documentElement.setAttribute('data-mode',d)}catch(e){document.documentElement.setAttribute('data-maqam',${JSON.stringify(initialMaqam)});document.documentElement.setAttribute('data-mode',${JSON.stringify(initialMode)})}`;
-  const storyBoot = `try{var s=JSON.parse(localStorage.getItem('persiana.story.variant')||'{}');document.documentElement.setAttribute('data-story-hero',s.hero||'a');document.documentElement.setAttribute('data-story-card',s.card||'a')}catch(e){document.documentElement.setAttribute('data-story-hero','a');document.documentElement.setAttribute('data-story-card','a')}`;
+  const storyBoot = `try{var s=JSON.parse(localStorage.getItem('persiana.story.variant')||'{}');document.documentElement.setAttribute('data-story-hero',s.hero||'a');document.documentElement.setAttribute('data-story-card',s.card||'a');document.documentElement.setAttribute('data-story-layout',s.layout||'a')}catch(e){document.documentElement.setAttribute('data-story-hero','a');document.documentElement.setAttribute('data-story-card','a');document.documentElement.setAttribute('data-story-layout','a')}`;
   return (
     <html
       lang={locale}
