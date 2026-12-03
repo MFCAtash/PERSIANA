@@ -108,6 +108,7 @@ const css = [
   'packages/design-tokens/src/maqams.css',
   'packages/design-tokens/src/theme-families.css',
   'apps/web/src/app/globals.css',
+  'apps/web/src/app/stories.css',
 ].map((f) => readFileSync(join(root, f), 'utf8')).join('\n');
 const known = new Set([...css.matchAll(/\.([a-zA-Z_][\w-]*)/g)].map((m) => m[1]));
 const IGNORE = /^(ui|is-|btn-|badge-|t-|ui-)$/; // prefixes are checked below

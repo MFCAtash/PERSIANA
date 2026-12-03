@@ -38,6 +38,9 @@ cpSync(join(repo, 'packages/ui/src/styles/ui.css'), join(pub, 'assets/ui.css'));
 
 // images (approved only) + GeoJSON
 fresh(join(pub, 'media'));
+// Stories media is source material (not generated): copy it back after the wipe.
+const storiesMedia = join(web, 'media', 'stories');
+if (existsSync(storiesMedia)) cpSync(storiesMedia, join(pub, 'media', 'stories'), { recursive: true });
 mkdirSync(join(pub, 'data'), { recursive: true });
 const pilot = yml(join(content, 'heritage/_pilot.yaml')).works;
 const geoFile = join(content, 'heritage/_geo.yaml');

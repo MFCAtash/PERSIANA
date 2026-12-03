@@ -64,7 +64,7 @@ export default async function DesignPage({ params }: { params: Promise<{ locale:
   if (!isLocale(locale)) notFound();
   setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: 'Design' });
-  const navLabels = [t('navHome'), t('navWorks'), t('navGallery'), t('navVideo')];
+  const navLabels = [t('navHome'), t('navWorks'), t('navGallery'), t('navStories')];
 
   return (
     <Section className="sec">

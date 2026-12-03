@@ -11,7 +11,7 @@ import { PageTransition } from './PageTransition';
 import { SiteFooter } from './SiteFooter';
 import { SiteHeader } from './SiteHeader';
 
-export const CLIENT_NAMESPACES = ['Nav', 'Common', 'Works', 'Explore', 'Favorites', 'Gallery', 'Lightbox', 'Search', 'Video', 'NotFound', 'ErrorPage'] as const;
+export const CLIENT_NAMESPACES = ['Nav', 'Common', 'Works', 'Explore', 'Favorites', 'Gallery', 'Lightbox', 'Search', 'Video', 'Stories', 'NotFound', 'ErrorPage'] as const;
 
 /**
  * The <html> element for one page: lang, dir and the page's FIXED theme (ADR-0003) are rendered on the server,
@@ -37,6 +37,7 @@ export async function LocaleShell({ locale, theme, maqam, mode, children }: { lo
   const initialMode = mode ?? (theme === 'dark' ? 'cinematic' : 'editorial');
   // Restore a visitor's saved family before first paint; the server already renders the defaults.
   const themeBoot = `try{var t=localStorage.getItem('persiana-theme');var p=t?JSON.parse(t):{};var m=p.maqam||${JSON.stringify(initialMaqam)};var d=p.mode||${JSON.stringify(initialMode)};document.documentElement.setAttribute('data-maqam',m);document.documentElement.setAttribute('data-mode',d)}catch(e){document.documentElement.setAttribute('data-maqam',${JSON.stringify(initialMaqam)});document.documentElement.setAttribute('data-mode',${JSON.stringify(initialMode)})}`;
+  const storyBoot = `try{var s=JSON.parse(localStorage.getItem('persiana.story.variant')||'{}');document.documentElement.setAttribute('data-story-hero',s.hero||'a');document.documentElement.setAttribute('data-story-card',s.card||'a')}catch(e){document.documentElement.setAttribute('data-story-hero','a');document.documentElement.setAttribute('data-story-card','a')}`;
   return (
     <html
       lang={locale}
@@ -52,6 +53,7 @@ export async function LocaleShell({ locale, theme, maqam, mode, children }: { lo
         <link rel="stylesheet" href="/fonts/nastaliq.css" />
         {/* Apply the visitor's locally saved theme before first paint (static export, no flash). */}
         <script dangerouslySetInnerHTML={{ __html: themeBoot }} suppressHydrationWarning />
+        <script dangerouslySetInnerHTML={{ __html: storyBoot }} suppressHydrationWarning />
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
         <link rel="manifest" href="/manifest.json" />

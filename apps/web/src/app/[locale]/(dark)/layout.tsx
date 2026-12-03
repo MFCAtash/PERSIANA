@@ -10,6 +10,7 @@ import '@persiana/design-tokens/maqams.css';
 import '@persiana/design-tokens/theme-families.css';
 import '@persiana/ui/haft-eghlim.css';
 import '../../globals.css';
+import '../../stories.css';
 import { LocaleShell } from '@/components/LocaleShell';
 import { routing } from '@/i18n/routing';
 import { robotsFor, SITE_URL } from '@/lib/seo';

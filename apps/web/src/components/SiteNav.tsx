@@ -10,7 +10,7 @@ export const NAV_ITEMS = [
   { key: 'architecture', href: '/architecture' },
   { key: 'explore', href: '/explore' },
   { key: 'gallery', href: '/gallery' },
-  { key: 'video', href: '/video' },
+  { key: 'stories', href: '/stories' },
   { key: 'journal', href: '/journal' },
 ] as const;
 

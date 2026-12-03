@@ -30,7 +30,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   if (!isLocale(locale)) notFound();
   setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: 'Home' });
-  const tv = await getTranslations({ locale, namespace: 'Video' });
+  const ts = await getTranslations({ locale, namespace: 'Stories' });
   const works = getWorks();
   // The section promises ten works — show every one of them, each with its own cover.
   const featured = works;
@@ -123,7 +123,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       {galleryItems[0] ? (
         <Section>
           <Container>
-            <Link className="he-video-banner" href="/video">
+            <Link className="he-video-banner" href="/stories">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={galleryItems[0].src} alt="" loading="lazy" decoding="async" />
               <span className="he-video-banner-body">
@@ -133,9 +133,9 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                   </svg>
                 </span>
                 <span>
-                  <Overline>{tv('overline')}</Overline>
-                  <span className="he-video-banner-title">{tv('title')}</span>
-                  <span className="he-video-banner-lead">{tv('lead')}</span>
+                  <Overline>{ts('homeOverline')}</Overline>
+                  <span className="he-video-banner-title">{ts('homeTitle')}</span>
+                  <span className="he-video-banner-lead">{ts('homeLead')}</span>
                 </span>
               </span>
             </Link>
