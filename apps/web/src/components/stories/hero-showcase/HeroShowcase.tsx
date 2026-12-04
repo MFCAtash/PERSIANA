@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type TouchEvent } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type TouchEvent } from 'react';
 import { useTranslations } from 'next-intl';
 import { localizeDigits, type Locale } from '@persiana/shared-utils';
 import type { ShowcaseImage } from '@/lib/stories/showcase';
@@ -103,6 +103,7 @@ export function HeroShowcase({
   const autoplay = autoPlay && (!reducedMotion || startedByUser);
 
   const stageRef = useRef<HTMLDivElement>(null);
+  const thumbsRef = useRef<HTMLDivElement>(null);
   const engine = useShowcaseEngine({ count, durationMs: intervalMs, autoplay, ref: stageRef });
   useShowcasePause(stageRef, engine.pause, engine.resume);
   useShowcasePreloader(usable, engine.index);
@@ -121,7 +122,29 @@ export function HeroShowcase({
     return [...indices];
   }, [count, index, previous, nextIndex]);
 
+  // Keep the active thumbnail inside the strip without ever scrolling the page.
+  // Rect deltas behave the same in LTR and RTL, unlike raw scrollLeft maths.
+  useEffect(() => {
+    const container = thumbsRef.current;
+    if (!container) return;
+    const active = container.querySelector<HTMLElement>('.st-hs-thumb.is-active');
+    if (!active) return;
+    const box = container.getBoundingClientRect();
+    const item = active.getBoundingClientRect();
+    if (item.left < box.left) container.scrollLeft -= box.left - item.left + 6;
+    else if (item.right > box.right) container.scrollLeft += item.right - box.right + 6;
+  }, [index, thumbnails]);
+
   const current = usable[index];
+  const chapterLabel = current
+    ? {
+        stone: t('hsChapterStone'),
+        tile: t('hsChapterTile'),
+        water: t('hsChapterWater'),
+        night: t('hsChapterNight'),
+        forest: t('hsChapterForest'),
+      }[current.chapter]
+    : null;
   const manualPaused = engine.reasons.includes('manual');
   const visualPaused = manualPaused || (reducedMotion && !startedByUser);
   const playing = engine.isPlaying;
@@ -203,7 +226,10 @@ export function HeroShowcase({
       className={`st-hs-caption${caption === 'below' ? ' st-hs-caption-below' : ''}`}
       aria-live={playing ? 'off' : 'polite'}
     >
-      <p className="st-hs-kicker">{t('hsFeaturedFrame')}</p>
+      <p className="st-hs-kicker">
+        <span className="st-hs-chapter">{chapterLabel}</span>
+        <span className="st-hs-kicker-label">{t('hsFeaturedFrame')}</span>
+      </p>
       <p className="st-hs-caption-title">{current.title[locale]}</p>
       <p className="st-hs-caption-desc">{current.description[locale]}</p>
     </div>
@@ -223,6 +249,7 @@ export function HeroShowcase({
       data-tier={resolvedTier}
       data-transition={transition}
       data-caption={caption}
+      data-chapter={current?.chapter ?? 'stone'}
       data-thumbs={thumbnails ? 'on' : 'off'}
       data-ready={engine.ready ? 'true' : 'false'}
       onKeyDown={onKeyDown}
@@ -300,7 +327,7 @@ export function HeroShowcase({
             </div>
 
             <div className="st-hs-top">
-              <span className="st-hs-counter" dir="ltr" aria-hidden="true">
+              <span key={index} className="st-hs-counter" dir="ltr" aria-hidden="true">
                 {localizeDigits(pad(index + 1), locale)} / {localizeDigits(pad(count), locale)}
               </span>
 
@@ -344,7 +371,7 @@ export function HeroShowcase({
             {caption === 'overlay' ? captionNode : null}
 
             {thumbnails && count > 1 ? (
-              <div className="st-hs-thumbs" role="group" aria-label={t('hsThumbs')}>
+              <div ref={thumbsRef} className="st-hs-thumbs" role="group" aria-label={t('hsThumbs')}>
                 {usable.map((image, thumbIndex) => (
                   <button
                     key={image.id}

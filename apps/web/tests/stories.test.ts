@@ -254,6 +254,7 @@ describe('HeroShowcase data layer', () => {
       expect(image.height).toBeGreaterThan(0);
       expect(image.alt.fa.length).toBeGreaterThan(0);
       expect(image.alt.en.length).toBeGreaterThan(0);
+      expect(['stone', 'tile', 'water', 'night', 'forest']).toContain(image.chapter);
     }
   });
 

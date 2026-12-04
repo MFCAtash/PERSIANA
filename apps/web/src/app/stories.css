@@ -3092,6 +3092,7 @@ body.st-cinema-open {
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.04em;
   backdrop-filter: blur(10px);
+  animation: st-hs-count-in var(--duration-fast) var(--ease-standard) both;
 }
 
 .st-hs-dots {
@@ -3233,6 +3234,23 @@ body.st-cinema-open {
   opacity: 0.72;
 }
 
+.st-hs-kicker-label {
+  opacity: 0.8;
+}
+
+.st-hs-chapter {
+  padding: 2px 9px;
+  border: 1px solid rgb(var(--color-accent-primary-rgb) / 0.42);
+  border-radius: var(--radius-pill);
+  background: rgb(var(--color-accent-primary-rgb) / 0.14);
+  color: var(--color-text-on-overlay);
+  font-size: var(--text-overline-size);
+  letter-spacing: 0.02em;
+  line-height: 1.7;
+  text-transform: none;
+  white-space: nowrap;
+}
+
 .st-hs-caption-title {
   margin: 0;
   font-family: var(--font-display);
@@ -3299,6 +3317,7 @@ body.st-cinema-open {
   border-radius: var(--radius-sm);
   background: rgb(var(--color-bg-canvas-rgb) / 0.36);
   scrollbar-width: none;
+  scroll-behavior: smooth;
   backdrop-filter: blur(9px);
 }
 
@@ -3307,6 +3326,7 @@ body.st-cinema-open {
 }
 
 .st-hs-thumb {
+  position: relative;
   flex: 0 0 auto;
   inline-size: 48px;
   block-size: 34px;
@@ -3320,6 +3340,24 @@ body.st-cinema-open {
   transition:
     opacity var(--duration-fast) var(--ease-standard),
     border-color var(--duration-fast) var(--ease-standard);
+}
+
+/* The hold progress lives inside the active thumbnail as well as the bottom
+   rail, so the strip itself tells you how long the frame has left. */
+.st-hs-thumb.is-active::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+  block-size: 2px;
+  background: var(--color-accent-primary);
+  transform: scaleX(var(--st-hs-progress, 0));
+  transform-origin: left center;
+  pointer-events: none;
+}
+
+[dir='rtl'] .st-hs-thumb.is-active::after {
+  transform-origin: right center;
 }
 
 .st-hs-thumb img {
@@ -3577,6 +3615,17 @@ body.st-cinema-open {
   }
 }
 
+@keyframes st-hs-count-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 @keyframes st-hs-float {
   0%,
   100% {
@@ -3668,6 +3717,10 @@ body.st-cinema-open {
     display: none;
   }
 
+  .st-hs-kicker-label {
+    display: none;
+  }
+
   .st-hs-thumbs {
     display: none;
   }
@@ -3706,6 +3759,14 @@ body.st-cinema-open {
   .st-hs-caption {
     transition: none !important;
     animation: none !important;
+  }
+
+  .st-hs-counter {
+    animation: none !important;
+  }
+
+  .st-hs-thumbs {
+    scroll-behavior: auto;
   }
 
   .st-hs-rays,

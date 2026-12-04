@@ -22,9 +22,13 @@ export type ShowcaseCategory =
   | 'chogha-zanbil'
   | 'hyrcanian-forests';
 
+/** Editorial grouping shown as a small chip above each frame title. */
+export type ShowcaseChapter = 'stone' | 'tile' | 'water' | 'night' | 'forest';
+
 export interface ShowcaseImage {
   id: string;
   category: ShowcaseCategory;
+  chapter: ShowcaseChapter;
   /** Largest JPEG rendition; also the <img> fallback. */
   src: string;
   /** Small JPEG used by the thumbnail strip and the gallery picker. */
@@ -44,6 +48,8 @@ export interface ShowcaseImage {
 interface ImageInput {
   id: string;
   category: ShowcaseCategory;
+  /** Optional override; otherwise derived from the category and night frames. */
+  chapter?: ShowcaseChapter;
   /** Public path without the -<width>.<ext> suffix. */
   base: string;
   width: number;
@@ -60,11 +66,33 @@ const url = (base: string, width: number, ext: 'avif' | 'webp' | 'jpg') => `${ba
 const srcSet = (base: string, widths: number[], ext: 'avif' | 'webp' | 'jpg') =>
   widths.map((width) => `${url(base, width, ext)} ${width}w`).join(', ');
 
+const CHAPTER_BY_CATEGORY: Record<ShowcaseCategory, ShowcaseChapter> = {
+  persepolis: 'stone',
+  pasargadae: 'stone',
+  'naqsh-e-jahan': 'tile',
+  bisotun: 'stone',
+  'takht-e-soleyman': 'stone',
+  shushtar: 'water',
+  'persian-garden': 'water',
+  'chogha-zanbil': 'stone',
+  'hyrcanian-forests': 'forest',
+};
+
+/** Night frames get their own chapter regardless of the site they belong to. */
+const NIGHT_FRAME_IDS = new Set(['persepolis-night', 'pasargadae-night']);
+
+function chapterFor(input: ImageInput): ShowcaseChapter {
+  if (input.chapter) return input.chapter;
+  if (NIGHT_FRAME_IDS.has(input.id)) return 'night';
+  return CHAPTER_BY_CATEGORY[input.category];
+}
+
 function image(input: ImageInput): ShowcaseImage {
   const widest = input.widths[input.widths.length - 1] ?? input.width;
   return {
     id: input.id,
     category: input.category,
+    chapter: chapterFor(input),
     src: url(input.base, widest, 'jpg'),
     thumb: url(input.base, input.widths[0] ?? input.width, 'jpg'),
     avifSet: srcSet(input.base, input.widths, 'avif'),
