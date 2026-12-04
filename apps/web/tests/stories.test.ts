@@ -27,6 +27,14 @@ import {
   type StoryState,
 } from '@/lib/stories/store';
 import { DEFAULT_VARIANTS, readVariants, setStoryVariant } from '@/lib/stories/variant';
+import {
+  HERO_SHOWCASE_DEFAULTS,
+  HERO_SHOWCASE_DEFAULT_IDS,
+  HERO_SHOWCASE_IMAGES,
+  resolveShowcaseImages,
+  SHOWCASE_CANDIDATES,
+} from '@/lib/stories/showcase';
+import { showcaseReducer, type ShowcaseEngineState } from '@/components/stories/hero-showcase/useShowcaseEngine';
 
 const storage = new Map<string, string>();
 const events: Event[] = [];
@@ -229,5 +237,71 @@ describe('Stories design variants', () => {
     storage.set('persiana.story.variant', JSON.stringify({ hero: 'z', card: 'z' }));
     // The cache is per-module; invalid JSON and validation both fall back to defaults.
     expect(['a', 'b', 'c']).toContain(readVariants().hero);
+  });
+});
+
+describe('HeroShowcase data layer', () => {
+  it('keeps every candidate id unique and fully addressable', () => {
+    const ids = SHOWCASE_CANDIDATES.map((image) => image.id);
+    expect(new Set(ids).size).toBe(ids.length);
+    for (const image of SHOWCASE_CANDIDATES) {
+      expect(image.src).toMatch(/^\/media\/.+\/.+-\d+\.jpg$/);
+      expect(image.thumb).toMatch(/^\/media\/.+\/.+-\d+\.jpg$/);
+      expect(image.avifSet).toContain('480w');
+      expect(image.webpSet).toContain('480w');
+      expect(image.jpegSet).toContain('480w');
+      expect(image.width).toBeGreaterThan(0);
+      expect(image.height).toBeGreaterThan(0);
+      expect(image.alt.fa.length).toBeGreaterThan(0);
+      expect(image.alt.en.length).toBeGreaterThan(0);
+    }
+  });
+
+  it('resolves the default twelve-frame set in order', () => {
+    expect(HERO_SHOWCASE_IMAGES).toHaveLength(12);
+    expect(HERO_SHOWCASE_IMAGES.map((image) => image.id)).toEqual([...HERO_SHOWCASE_DEFAULT_IDS]);
+    expect(HERO_SHOWCASE_DEFAULTS.intervalMs).toBeGreaterThanOrEqual(4000);
+    expect(HERO_SHOWCASE_DEFAULTS.tier).toBe('high');
+  });
+
+  it('drops unknown and duplicate ids without reordering', () => {
+    const resolved = resolveShowcaseImages([
+      'persepolis-sky',
+      'missing-frame',
+      'persepolis-sky',
+      'naqsh-glass',
+    ]);
+    expect(resolved.map((image) => image.id)).toEqual(['persepolis-sky', 'naqsh-glass']);
+    expect(resolveShowcaseImages([])).toEqual([]);
+  });
+});
+
+describe('HeroShowcase engine reducer', () => {
+  const base: ShowcaseEngineState = { index: 0, previous: null, ready: false, reasons: [] };
+
+  it('advances and wraps around', () => {
+    const once = showcaseReducer(
+      { ...base, index: 2 },
+      { type: 'next', count: 3 },
+    );
+    expect(once.index).toBe(0);
+    expect(once.previous).toBe(2);
+  });
+
+  it('normalises negative and overflowing targets', () => {
+    expect(showcaseReducer(base, { type: 'go', index: -1, count: 4 }).index).toBe(3);
+    expect(showcaseReducer(base, { type: 'go', index: 9, count: 4 }).index).toBe(1);
+    expect(showcaseReducer(base, { type: 'go', index: 0, count: 4 }).previous).toBeNull();
+  });
+
+  it('tracks pause reasons as an independent set', () => {
+    let state = showcaseReducer(base, { type: 'pause', reason: 'hover' });
+    state = showcaseReducer(state, { type: 'pause', reason: 'manual' });
+    state = showcaseReducer(state, { type: 'pause', reason: 'hover' });
+    expect(state.reasons).toEqual(['hover', 'manual']);
+    state = showcaseReducer(state, { type: 'resume', reason: 'hover' });
+    expect(state.reasons).toEqual(['manual']);
+    expect(showcaseReducer(state, { type: 'ready' }).ready).toBe(true);
+    expect(showcaseReducer(state, { type: 'next', count: 0 })).toBe(state);
   });
 });

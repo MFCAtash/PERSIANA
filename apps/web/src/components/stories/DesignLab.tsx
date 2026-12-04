@@ -9,6 +9,7 @@ import { setStoryVariant, useStoryVariants, type CardVariant, type HeroVariant, 
 import { FeaturedHero } from './FeaturedHero';
 import { VideoPlayer } from './VideoPlayer';
 import { StoryCard } from './StoryCard';
+import { ShowcaseLab } from './hero-showcase/ShowcaseLab';
 import { IconCheck, IconSparkle } from './icons';
 
 const HEROES: HeroVariant[] = ['a', 'b', 'c'];
@@ -80,6 +81,8 @@ export function DesignLab({ locale }: { locale: Locale }) {
   return (
     <div className="st-lab">
       <p className="st-lab-intro">{t('labIntro')}</p>
+
+      <ShowcaseLab locale={locale} />
 
       <section className="st-lab-block" aria-labelledby="st-lab-hero">
         <div className="st-lab-head">

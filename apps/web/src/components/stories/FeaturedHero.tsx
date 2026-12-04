@@ -5,8 +5,10 @@ import { localizeDigits, type Locale } from '@persiana/shared-utils';
 import { Link } from '@/i18n/navigation';
 import { episodesOf, getSeriesBySlug, SERIES_BY_ID } from '@/lib/stories/data';
 import { formatPlaybackTime } from '@/lib/stories/format';
+import { HERO_SHOWCASE_DEFAULTS, HERO_SHOWCASE_IMAGES } from '@/lib/stories/showcase';
 import { progressRatio, useStoryState } from '@/lib/stories/store';
 import type { Story } from '@/lib/stories/types';
+import { HeroShowcase } from './hero-showcase/HeroShowcase';
 import { IconInfo, IconPlay, IconSparkle } from './icons';
 
 export function FeaturedHero({ story, locale, headingId = 'st-hero-title' }: { story: Story; locale: Locale; headingId?: string }) {
@@ -20,25 +22,19 @@ export function FeaturedHero({ story, locale, headingId = 'st-hero-title' }: { s
 
   return (
     <section className="st-hero" aria-labelledby={headingId}>
-      {/* Video itself stays clean: no text, badges or controls over the frame. */}
+      {/* The old auto-playing films are replaced by a curated image showcase.
+          No film plays above the page and no editorial text sits on a video. */}
       <div className="st-hero-frame">
-        <div className="st-hero-media">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={story.poster} alt="" width={1280} height={720} fetchPriority="high" decoding="async" />
-          <video
-            className="st-hero-preview"
-            muted
-            loop
-            autoPlay
-            playsInline
-            preload="auto"
-            aria-hidden="true"
-          >
-            <source src={story.src} type="video/mp4" />
-          </video>
-        </div>
-        <div className="st-hero-shade" aria-hidden="true" />
-        <div className="st-hero-ornament" aria-hidden="true" />
+        <HeroShowcase
+          images={HERO_SHOWCASE_IMAGES}
+          locale={locale}
+          intervalMs={HERO_SHOWCASE_DEFAULTS.intervalMs}
+          fadeMs={HERO_SHOWCASE_DEFAULTS.fadeMs}
+          transition={HERO_SHOWCASE_DEFAULTS.transition}
+          caption={HERO_SHOWCASE_DEFAULTS.caption}
+          thumbnails={HERO_SHOWCASE_DEFAULTS.thumbnails}
+          tier={HERO_SHOWCASE_DEFAULTS.tier}
+        />
       </div>
 
       <div className="st-hero-inner">
