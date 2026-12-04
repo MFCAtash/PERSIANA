@@ -1,5 +1,5 @@
-/* ==========================================================================
-   Stories / روایت‌ها — cinematic documentary section
+﻿/* ==========================================================================
+   Stories / ط±ظˆط§غŒطھâ€Œظ‡ط§ â€” cinematic documentary section
    Tokens only. No external assets, no hard-coded brand colours.
    Layout uses logical properties so the whole section mirrors in RTL.
    ========================================================================== */
@@ -1753,7 +1753,7 @@
   background: none;
 }
 
-/* Player layout variants — the video itself never carries text. */
+/* Player layout variants â€” the video itself never carries text. */
 .st-player[data-layout='b'][data-orientation='portrait'] .st-player-stage {
   inline-size: min(100%, 520px);
   margin-inline: auto;
@@ -2807,7 +2807,7 @@ body.st-cinema-open {
 }
 
 /* ==========================================================================
-   HeroShowcase / نمایش سینمایی تصویر
+   HeroShowcase / ظ†ظ…ط§غŒط´ ط³غŒظ†ظ…ط§غŒغŒ طھطµظˆغŒط±
    A single-clock image carousel for the top of /stories. No text, badges or
    controls sit on top of a film; every overlay below belongs to the image
    showcase and can be switched off with a data attribute.
@@ -2880,7 +2880,7 @@ body.st-cinema-open {
   -webkit-user-drag: none;
 }
 
-/* Ken Burns — the movement lasts exactly as long as hold + fade. */
+/* Ken Burns â€” the movement lasts exactly as long as hold + fade. */
 .st-hs[data-transition='kenburns'] .st-hs-slide.is-active img {
   animation: st-hs-kb-a calc(var(--st-hs-hold, 5600ms) + var(--st-hs-fade, 1000ms)) linear both;
 }
@@ -2897,7 +2897,7 @@ body.st-cinema-open {
   animation-name: st-hs-kb-a;
 }
 
-/* Mask reveal — directional, but expressed against the inline axis. */
+/* Mask reveal â€” directional, but expressed against the inline axis. */
 .st-hs[data-transition='mask'] .st-hs-slide.is-active {
   animation: st-hs-mask-in var(--st-hs-fade, 1000ms) var(--ease-standard) both;
 }
@@ -2910,7 +2910,7 @@ body.st-cinema-open {
   animation-name: st-hs-mask-in-rtl;
 }
 
-/* Blur — short, never permanent. */
+/* Blur â€” short, never permanent. */
 .st-hs[data-transition='blur'] .st-hs-slide.is-active img {
   animation: st-hs-blur-in var(--st-hs-fade, 1000ms) var(--ease-standard) both;
 }
@@ -3065,7 +3065,7 @@ body.st-cinema-open {
   animation: none;
 }
 
-/* Top meta bar — counter, direct indicators and the always-available pause. */
+/* Top meta bar â€” counter, direct indicators and the always-available pause. */
 .st-hs-top {
   position: absolute;
   inset-block-start: var(--space-3);
@@ -3274,7 +3274,7 @@ body.st-cinema-open {
   -webkit-box-orient: vertical;
 }
 
-/* Optional caption below the stage — no text over the image at all. */
+/* Optional caption below the stage â€” no text over the image at all. */
 .st-hs-caption-below {
   position: static;
   max-inline-size: 74ch;
@@ -3775,4 +3775,52 @@ body.st-cinema-open {
   .st-hs-leak {
     display: none;
   }
+}
+/* ============================================================
+   Cinematic player extensions (advanced controls, mini, info)
+   ============================================================ */
+
+/* Control bar: three parts. */
+.st-controls-row { display: flex; align-items: center; gap: var(--space-2); }
+.st-controls-primary { display: flex; align-items: center; gap: var(--space-2); min-inline-size: 0; }
+.st-controls-secondary { display: flex; align-items: center; gap: var(--space-1); }
+.st-time-remaining { margin-inline-start: var(--space-2); opacity: 0.6; font-variant-numeric: tabular-nums; }
+
+/* Chapter markers on the timeline. */
+.st-tl-chapter { position: absolute; inset-block: 0; inline-size: 2px; margin-inline-start: -1px; background: rgb(var(--color-text-on-overlay-rgb) / 0.7); pointer-events: none; }
+
+/* Information overlay â€” glass, top-inline-start, never covers the core picture. */
+.st-player-info {
+  position: absolute; inset-block-start: var(--space-3); inset-inline-start: var(--space-3); z-index: 5;
+  display: flex; gap: var(--space-2); align-items: flex-start; max-inline-size: min(46ch, 70%);
+  padding: var(--space-2) var(--space-3); border: var(--border-hairline) solid rgb(var(--color-text-on-overlay-rgb) / 0.14);
+  border-radius: var(--radius-md); background: rgb(var(--color-bg-canvas-rgb) / 0.5); backdrop-filter: blur(10px);
+  transition: opacity var(--duration-fast) var(--ease-standard);
+}
+.st-player-info-body { min-inline-size: 0; }
+.st-player-info-title { margin: 0; font-family: var(--font-display); font-weight: var(--text-h4-weight); color: var(--color-text-on-overlay); }
+.st-player-info-desc { margin: 2px 0 0; font-size: var(--text-body-sm-size); color: rgb(var(--color-text-on-overlay-rgb) / 0.82); overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.st-player-info-meta { margin: 4px 0 0; font-size: var(--text-caption-size); color: rgb(var(--color-text-on-overlay-rgb) / 0.7); display: flex; flex-wrap: wrap; gap: var(--space-1); }
+.st-player-info-chapter { margin: 2px 0 0; font-size: var(--text-caption-size); color: var(--color-text-accent); }
+
+/* Mini player (in-page sticky shrink). */
+.st-player.is-mini { position: fixed; inset-block-end: var(--space-4); inset-inline-end: var(--space-4); inset-inline-start: auto; inset-block-start: auto; z-index: 50; inline-size: min(360px, 92vw); border-radius: var(--radius-md); box-shadow: 0 24px 60px rgb(0 0 0 / 0.5); }
+.st-player.is-mini .st-player-caption { display: none; }
+.st-player.is-mini .st-player-info { display: none; }
+.st-player.is-mini .st-controls-secondary { display: none; }
+.st-player.is-mini .st-keyhint { display: none; }
+
+/* Reduced motion. */
+.st-player.is-reduced-motion *, .st-player.is-reduced-motion { scroll-behavior: auto !important; }
+.st-player.is-reduced-motion .st-spinner, .st-player.is-reduced-motion .st-ambient, .st-player.is-reduced-motion .st-tl-thumb { animation: none !important; transition: none !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  .st-player * { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
+}
+
+/* Mobile/tablet adjustments for the richer control bar. */
+@media (max-width: 767px) {
+  .st-time-remaining { display: none; }
+  .st-controls-secondary .st-desktop { display: none; }
+  .st-player-info { max-inline-size: 78%; }
 }

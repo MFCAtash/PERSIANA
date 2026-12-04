@@ -27,7 +27,18 @@ export interface StoryState {
   settings: StorySettings;
 }
 
-export const DEFAULT_SETTINGS: StorySettings = { autoNext: true, volume: 1, muted: false, rate: 1 };
+export const DEFAULT_SETTINGS: StorySettings = {
+  autoNext: true,
+  volume: 1,
+  muted: false,
+  rate: 1,
+  seekStep: 10,
+  autoQuality: true,
+  infoHidden: false,
+};
+
+export const PLAYBACK_RATES = [0.25, 0.5, 0.75, 1, 1.25, 1.5, 1.75, 2] as const;
+export const SEEK_STEPS = [5, 10, 15] as const;
 export const EMPTY_STATE: StoryState = { favorites: [], progress: {}, views: {}, settings: DEFAULT_SETTINGS };
 
 let memory: StoryState | null = null;
@@ -47,7 +58,10 @@ function normalise(value: unknown): StoryState {
       autoNext: Boolean(settings.autoNext),
       volume: Math.min(1, Math.max(0, Number(settings.volume) || 0)),
       muted: Boolean(settings.muted),
-      rate: [0.5, 0.75, 1, 1.25, 1.5, 1.75, 2].includes(Number(settings.rate)) ? Number(settings.rate) : 1,
+      rate: (PLAYBACK_RATES as readonly number[]).includes(Number(settings.rate)) ? Number(settings.rate) : 1,
+      seekStep: (SEEK_STEPS as readonly number[]).includes(Number(settings.seekStep)) ? Number(settings.seekStep) : 10,
+      autoQuality: Boolean(settings.autoQuality ?? true),
+      infoHidden: Boolean(settings.infoHidden),
     },
   };
 }

@@ -15,6 +15,15 @@ export interface StoryQuality {
   height: number;
 }
 
+/** A chapter/segment marker on the timeline. Optional; absent = no markers. */
+export interface StoryChapter {
+  /** Start time in seconds. */
+  start: number;
+  /** End time in seconds; defaults to the next chapter's start or duration. */
+  end?: number;
+  title: Bilingual;
+}
+
 export interface Story {
   id: string;
   slug: string;
@@ -28,6 +37,8 @@ export interface Story {
   src: string;
   /** Optional extra renditions; only rendered when present. */
   qualities?: StoryQuality[];
+  /** Optional chapter markers; only rendered when present. */
+  chapters?: StoryChapter[];
   /** Duration in seconds, measured from the file. */
   duration: number;
   /** Intrinsic shape of the source film; drives the player stage. */
@@ -63,4 +74,15 @@ export interface StoryProgress {
 }
 
 export type StoryProgressMap = Record<string, StoryProgress>;
-export type StorySettings = { autoNext: boolean; volume: number; muted: boolean; rate: number };
+export type StorySettings = {
+  autoNext: boolean;
+  volume: number;
+  muted: boolean;
+  rate: number;
+  /** Seek step in seconds (5/10/15). */
+  seekStep: number;
+  /** Quality auto-selection. */
+  autoQuality: boolean;
+  /** Hide the information overlay. */
+  infoHidden: boolean;
+};
