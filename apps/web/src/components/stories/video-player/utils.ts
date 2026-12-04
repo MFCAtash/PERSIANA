@@ -58,6 +58,15 @@ export function remainingSeconds(current: number, duration: number): number {
   return Math.max(0, duration - current);
 }
 
+/**
+ * Playback progress as a 0..1 ratio, derived from the real media clock.
+ * Returns 0 for missing/NaN/zero/negative duration and clamps the result.
+ */
+export function playbackRatio(current: number, duration: number): number {
+  if (!Number.isFinite(current) || !Number.isFinite(duration) || duration <= 0) return 0;
+  return clamp01(current / duration);
+}
+
 /** Sprite preview index for a 0..1 ratio. */
 export function spriteIndexForRatio(ratio: number, frames = SPRITE_FRAMES): number {
   return clamp(Math.floor(clamp01(ratio) * frames), 0, frames - 1);

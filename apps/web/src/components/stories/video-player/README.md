@@ -38,6 +38,32 @@ ended`, `fullscreenchange`, `enterpictureinpicture`, `leavepictureinpicture`, `v
 countdown, and source-switch listeners are cleared. Per-story state (`viewed`, saved/event markers, `ended`, `countdown`,
 `resumed`, `error`, `isSeeking`, `pendingRestore`, source tokens) resets on `story.slug`/source change.
 
+## Timeline direction & progress (fixed)
+
+The timeline is a **time axis**, not a UI flow, so it always runs **left → right** — even on the Persian `dir="rtl"`
+pages. Two independent mechanisms guarantee this:
+
+1. **CSS coordinate system.** `.st-timeline` (and `.st-tl-track`) declare `direction: ltr`. The fill layers use
+   `inset-inline-start: 0` + `transform-origin: left center`; the knob/chapters are positioned with logical
+   `inset-inline-start` percentages. A historical global rule (`[dir='rtl'] .st-tl-played { transform-origin: right }`)
+   matched the RTL `<html>` ancestor even though the player sets `dir="ltr"`, so `scaleX` grew from the **right** edge.
+   That selector has been removed for the timeline; no RTL rule may mirror it.
+2. **One paint path from the real media clock.** `playedRef`/`knobRef` are painted imperatively by `paintProgress(ratio)`,
+   clamped to `0..1` and derived from `video.currentTime / video.duration` (guarded for `NaN`/`0`). While `playing`, a
+   single `requestAnimationFrame` loop follows the media clock and updates only the two DOM nodes (no React render per
+   frame); it is cancelled on pause/ended/unmount. When not playing, an effect paints the committed `current/duration`
+   once (pause, seek, replay, ended, source change). React state is never used as the visual source of truth, so the
+   4 Hz `timeupdate` cadence can no longer make the bar jump backwards.
+3. **Three independent layers:** track (background), `st-tl-buffer` (`buffered` seconds), `st-tl-played` (playback time).
+   They are stacked with `z-index` 0/1/2 (chapters 3) and never share a width or animation.
+4. **Seeking:** pointer ratio is always measured from the **left** edge (`clientX - rect.left`), painted immediately on
+   `pointerdown`/drag before the media round-trip, then reconciled on `seeked`. `timeupdate` values are ignored while
+   `video.seeking` is true, preventing backward jumps. Drag and touch use pointer capture; keyboard Home/End/arrows stay
+   correct. Source changes (`emptied`) drop stale buffered ranges and reset the timeline to the restored position.
+
+Acceptance verified in-browser (`fa` RTL and `en` LTR, 376 px and 899 px timelines): 0% → left edge, 25/50/75% exact
+fill with `startGap = 0`, 100% → right edge, knob centered on the fill edge, buffer independent, replay resets to 0.
+
 ## Race conditions
 
 `sourceToken` ref + `loadedmetadata` guard ignores events from superseded sources. On story change we reset, clear old

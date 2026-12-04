@@ -35,6 +35,7 @@ import {
   SHOWCASE_CANDIDATES,
 } from '@/lib/stories/showcase';
 import { showcaseReducer, type ShowcaseEngineState } from '@/components/stories/hero-showcase/useShowcaseEngine';
+import { playbackRatio } from '@/components/stories/video-player/utils';
 
 const storage = new Map<string, string>();
 const events: Event[] = [];
@@ -304,5 +305,35 @@ describe('HeroShowcase engine reducer', () => {
     expect(state.reasons).toEqual(['manual']);
     expect(showcaseReducer(state, { type: 'ready' }).ready).toBe(true);
     expect(showcaseReducer(state, { type: 'next', count: 0 })).toBe(state);
+  });
+});
+
+describe('Player timeline math', () => {
+  it('maps real media time to a 0..1 left→right ratio', () => {
+    expect(playbackRatio(0, 100)).toBe(0);
+    expect(playbackRatio(25, 100)).toBe(0.25);
+    expect(playbackRatio(50, 100)).toBe(0.5);
+    expect(playbackRatio(75, 100)).toBe(0.75);
+    expect(playbackRatio(100, 100)).toBe(1);
+  });
+
+  it('guards missing, zero, negative and non-finite durations', () => {
+    expect(playbackRatio(10, 0)).toBe(0);
+    expect(playbackRatio(10, Number.NaN)).toBe(0);
+    expect(playbackRatio(10, Number.POSITIVE_INFINITY)).toBe(0);
+    expect(playbackRatio(Number.NaN, 100)).toBe(0);
+    expect(playbackRatio(Number.POSITIVE_INFINITY, 100)).toBe(0);
+  });
+
+  it('clamps out-of-range times instead of overflowing the track', () => {
+    expect(playbackRatio(-5, 100)).toBe(0);
+    expect(playbackRatio(150, 100)).toBe(1);
+  });
+
+  it('is monotonic in time (progress only moves one way)', () => {
+    const samples = [0, 10, 30, 60, 99, 100].map((time) => playbackRatio(time, 100));
+    for (let i = 1; i < samples.length; i += 1) {
+      expect(samples[i]!).toBeGreaterThanOrEqual(samples[i - 1]!);
+    }
   });
 });

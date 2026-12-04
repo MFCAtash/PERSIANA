@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from 'react';
 import { useTranslations } from 'next-intl';
@@ -45,6 +45,7 @@ import {
   isAutoSelection,
   isValidSavedPosition,
   pickAutoQuality,
+  playbackRatio,
   readNetworkEnv,
   remainingSeconds,
   safeTime,
@@ -94,6 +95,9 @@ export function VideoPlayer({
   const isSeekingRef = useRef(false);
   const menuRef = useRef<Menu>(null);
   const hoverRef = useRef<{ ratio: number; time: number } | null>(null);
+  const playedRef = useRef<HTMLSpanElement | null>(null);
+  const knobRef = useRef<HTMLSpanElement | null>(null);
+  const rafRef = useRef<number | null>(null);
   const sourceToken = useRef(0);
   const lastSrcRef = useRef<string | null>(null);
   const lastStoryRef = useRef<string | null>(null);
@@ -176,6 +180,45 @@ export function VideoPlayer({
     [setProgress, story.slug],
   );
 
+  // ---------------- timeline painting (single source of truth) ----------------
+  // The timeline is a left?right time axis. The fill and knob are painted imperatively
+  // from the real media clock, so React state updates (~4×/s) can never make the bar
+  // jump backwards or grow from the wrong edge.
+  const paintProgress = useCallback((ratio: number) => {
+    const r = clamp01(Number.isFinite(ratio) ? ratio : 0);
+    if (playedRef.current) playedRef.current.style.transform = `scaleX(${r})`;
+    if (knobRef.current) knobRef.current.style.insetInlineStart = `${r * 100}%`;
+  }, []);
+
+  // While playing, follow the media clock every frame (no React re-render per frame).
+  useEffect(() => {
+    if (!playing) return;
+    const tick = () => {
+      const v = videoRef.current;
+      if (v) {
+        const total = v.duration;
+        if (Number.isFinite(total) && total > 0) paintProgress(playbackRatio(v.currentTime, total));
+      }
+      rafRef.current = window.requestAnimationFrame(tick);
+    };
+    rafRef.current = window.requestAnimationFrame(tick);
+    return () => {
+      if (rafRef.current !== null) {
+        window.cancelAnimationFrame(rafRef.current);
+        rafRef.current = null;
+      }
+    };
+  }, [playing, paintProgress]);
+
+  // Paint the committed position once whenever playback is not running (pause, seek,
+  // replay, ended, source/story change). This is the only React-driven paint path.
+  useEffect(() => {
+    if (playing) return;
+    const v = videoRef.current;
+    const total = v && Number.isFinite(v.duration) && v.duration > 0 ? v.duration : duration;
+    paintProgress(playbackRatio(current, total));
+  }, [current, duration, playing, paintProgress]);
+
   // ---------------- auto-hide ----------------
   const wake = useCallback(() => {
     setUi(true);
@@ -209,10 +252,15 @@ export function VideoPlayer({
       const v = videoRef.current;
       if (!v) return;
       const total = v.duration || duration;
-      try { v.currentTime = seekTarget(v.currentTime, delta, total); } catch { /* seek can fail during source switch */ }
+      try {
+        v.currentTime = seekTarget(v.currentTime, delta, total);
+        const next = v.currentTime;
+        setCurrent(next);
+        paintProgress(playbackRatio(next, total));
+      } catch { /* seek can fail during source switch */ }
       wake();
     },
-    [duration, wake],
+    [duration, paintProgress, wake],
   );
 
   const seekToRatio = useCallback(
@@ -220,10 +268,17 @@ export function VideoPlayer({
       const v = videoRef.current;
       if (!v) return;
       const total = v.duration || duration;
-      try { v.currentTime = seekRatioTarget(ratio, total); } catch { /* ignore */ }
+      const r = clamp01(ratio);
+      // Paint before touching the media element so the indicator tracks the pointer
+      // immediately, without waiting for `seeking`/`seeked` to round-trip.
+      paintProgress(r);
+      try {
+        v.currentTime = seekRatioTarget(r, total);
+        setCurrent(v.currentTime);
+      } catch { /* ignore */ }
       wake();
     },
-    [duration, wake],
+    [duration, paintProgress, wake],
   );
 
   // ---------------- volume ----------------
@@ -345,11 +400,9 @@ export function VideoPlayer({
     (event: ReactPointerEvent<HTMLDivElement>, commit: boolean) => {
       const rect = event.currentTarget.getBoundingClientRect();
       if (!rect.width) return;
-      // RTL-aware: measure from inline start. Player is dir=ltr, so left. Keep robust for rtl.
-      const styles = window.getComputedStyle(event.currentTarget);
-      const rtl = styles.direction === 'rtl';
-      const x = rtl ? rect.right - event.clientX : event.clientX - rect.left;
-      const ratio = clamp01(x / rect.width);
+      // The timeline is a left?right time axis (`.st-timeline { direction: ltr }`),
+      // so the ratio is always measured from the left edge — including on RTL pages.
+      const ratio = clamp01((event.clientX - rect.left) / rect.width);
       if (commit) seekToRatio(ratio);
       const total = videoRef.current?.duration || duration;
       const hv = { ratio, time: ratio * (total || 0) };
@@ -500,7 +553,6 @@ export function VideoPlayer({
   }, [countdown, next, router]);
 
   // ---------------- derived ----------------
-  const cursorRatio = duration > 0 ? clamp01(current / duration) : 0;
   const spriteIndex = spriteIndexForRatio(hover?.ratio ?? 0, SPRITE_FRAMES);
   const spriteStyle: CSSProperties = { backgroundImage: `url(${story.sprite})`, backgroundPosition: spriteBackgroundPosition(spriteIndex, SPRITE_W), backgroundSize: `${SPRITE_FRAMES * SPRITE_W}px ${SPRITE_H}px` };
   const remaining = remainingSeconds(current, duration);
@@ -561,6 +613,10 @@ export function VideoPlayer({
               }
             }
             skipResumeRef.current = false;
+            // Commit the resolved start position (0, resume point or restored quality position)
+            // so the timeline reflects the real media clock from the first frame.
+            setCurrent(v.currentTime);
+            paintProgress(playbackRatio(v.currentTime, total));
           }}
           onLoadedData={() => setIsLoading(false)}
           onDurationChange={(event) => { const d = event.currentTarget.duration; if (Number.isFinite(d)) setDuration(d); }}
@@ -577,13 +633,23 @@ export function VideoPlayer({
             const v = event.currentTarget;
             activePlayers.delete(v);
             setPlaying(false); setUi(true); setWaiting(false);
+            setCurrent(v.currentTime);
+            if (Number.isFinite(v.duration) && v.duration > 0) paintProgress(playbackRatio(v.currentTime, v.duration));
             if (v.duration) save(v.currentTime, v.duration);
           }}
           onSeeking={() => setIsSeeking(true)}
-          onSeeked={(event) => { setIsSeeking(false); const v = event.currentTarget; if (v.duration) save(v.currentTime, v.duration); }}
-          onTimeUpdate={(event) => {
+          onSeeked={(event) => {
+            setIsSeeking(false);
             const v = event.currentTarget;
             setCurrent(v.currentTime);
+            if (Number.isFinite(v.duration) && v.duration > 0) paintProgress(playbackRatio(v.currentTime, v.duration));
+            if (v.duration) save(v.currentTime, v.duration);
+          }}
+          onTimeUpdate={(event) => {
+            const v = event.currentTarget;
+            // While the media element is seeking, its `currentTime` can still report the
+            // pre-seek position; ignore it so the indicator never jumps backwards.
+            if (!v.seeking) setCurrent(v.currentTime);
             if (Number.isFinite(v.duration)) setDuration(v.duration || story.duration);
             try { if (v.buffered.length) setBuffered(v.buffered.end(v.buffered.length - 1)); } catch { /* buffered ranges may be unavailable */ }
             if (Math.abs(v.currentTime - lastSaved.current) > SAVE_THROTTLE_SECONDS) { lastSaved.current = v.currentTime; save(v.currentTime, v.duration || story.duration); }
@@ -598,6 +664,8 @@ export function VideoPlayer({
             const v = event.currentTarget;
             activePlayers.delete(v);
             setPlaying(false); setEnded(true); setWaiting(false);
+            setCurrent(Number.isFinite(v.duration) ? v.duration : duration);
+            paintProgress(1);
             setCountdown(next && autoNext ? AUTO_NEXT_SECONDS : null);
             if (v.duration) save(v.duration, v.duration, true);
           }}
@@ -612,12 +680,12 @@ export function VideoPlayer({
               applySource(story.src, { restore: true, preservePlaying: true });
             }
           }}
-          onEmptied={() => { /* source switching */ }}
+          onEmptied={() => { /* source switching: drop stale buffered ranges */ setBuffered(0); }}
         />
 
         <div className="st-stage-shade" aria-hidden="true" />
 
-        {/* Information overlay â€” never covers the core picture; hideable. */}
+        {/* Information overlay — never covers the core picture; hideable. */}
         {!infoHidden ? (
           <div className="st-player-info" data-hidden={infoHidden ? 'true' : 'false'}>
             <div className="st-player-info-body">
@@ -625,8 +693,8 @@ export function VideoPlayer({
               {story.description ? <p className="st-player-info-desc">{story.description[locale]}</p> : null}
               <p className="st-player-info-meta">
                 <span>{formatPlaybackTime(duration || story.duration, locale)}</span>
-                {story.location ? <span>آ· {story.location[locale]}</span> : null}
-                {story.creator ? <span>آ· {story.creator[locale]}</span> : null}
+                {story.location ? <span>· {story.location[locale]}</span> : null}
+                {story.creator ? <span>· {story.creator[locale]}</span> : null}
               </p>
               {currentChapter ? <p className="st-player-info-chapter"><span>{t('chapter')}:</span> {currentChapter.title[locale]}</p> : null}
             </div>
@@ -699,8 +767,8 @@ export function VideoPlayer({
           >
             <span className="st-tl-track" aria-hidden="true">
               <span className="st-tl-buffer" style={{ transform: `scaleX(${bufferedScale})` }} />
-              <span className="st-tl-played" style={{ transform: `scaleX(${cursorRatio})` }} />
-              <span className="st-tl-knob" style={{ insetInlineStart: `${cursorRatio * 100}%` }} />
+              <span ref={playedRef} className="st-tl-played" />
+              <span ref={knobRef} className="st-tl-knob" />
               {chapters.map((ch, i) => (
                 <span key={`${ch.start}-${i}`} className="st-tl-chapter" style={{ insetInlineStart: `${duration > 0 ? clamp01(ch.start / duration) * 100 : 0}%` }} aria-hidden="true" />
               ))}
@@ -737,7 +805,7 @@ export function VideoPlayer({
                 <span>{formatPlaybackTime(current, locale)}</span>
                 <span className="st-time-sep">/</span>
                 <span>{formatPlaybackTime(duration, locale)}</span>
-                <span className="st-time-remaining">âˆ’{formatPlaybackTime(remaining, locale)}</span>
+                <span className="st-time-remaining">−{formatPlaybackTime(remaining, locale)}</span>
               </span>
             </div>
 
@@ -745,7 +813,7 @@ export function VideoPlayer({
 
             <div className="st-controls-secondary">
               <button type="button" className="st-round st-desktop" onClick={() => changeRate(rate === 1 ? 1.25 : 1)} aria-label={t('speed')}>
-                <span className="st-rate">{rate === 1 ? '1أ—' : `${rate}أ—`}</span>
+                <span className="st-rate">{rate === 1 ? '1×' : `${rate}×`}</span>
               </button>
 
               <div className="st-menu-wrap">
@@ -760,7 +828,7 @@ export function VideoPlayer({
                       <span>{t('speed')}</span>
                       <div className="st-chips">
                         {PLAYBACK_RATES.map((value) => (
-                          <button key={value} type="button" className={`st-chip${rate === value ? ' is-on' : ''}`} onClick={() => changeRate(value)} role="menuitemradio" aria-checked={rate === value}>{value}أ—</button>
+                          <button key={value} type="button" className={`st-chip${rate === value ? ' is-on' : ''}`} onClick={() => changeRate(value)} role="menuitemradio" aria-checked={rate === value}>{value}×</button>
                         ))}
                       </div>
                     </div>
@@ -802,7 +870,7 @@ export function VideoPlayer({
               {canPip ? (
                 <button type="button" className="st-round st-desktop" onClick={togglePip} aria-pressed={pip} aria-label={t('pip')}><IconPip width={20} height={20} /></button>
               ) : null}
-              <button type="button" className="st-round" onClick={toggleMini} aria-pressed={miniActive} aria-label={miniActive ? t('exitMiniPlayer') : t('miniPlayer')}><span className="st-rate">â–£</span></button>
+              <button type="button" className="st-round" onClick={toggleMini} aria-pressed={miniActive} aria-label={miniActive ? t('exitMiniPlayer') : t('miniPlayer')}><span className="st-rate">▣</span></button>
               <button type="button" className="st-round" onClick={toggleCinema} aria-pressed={cinema} aria-label={cinema ? t('exitCinema') : t('cinema')}><IconCinema width={20} height={20} /></button>
               <button type="button" className="st-round" onClick={toggleFullscreen} aria-label={fullscreen ? t('exitFullscreen') : t('fullscreen')}>{fullscreen ? <IconExitFullscreen width={20} height={20} /> : <IconFullscreen width={20} height={20} />}</button>
             </div>
@@ -843,7 +911,7 @@ export function VideoPlayer({
           <p className="st-player-oneline">{story.description[locale]}</p>
         </div>
         <p className="st-keyhint">
-          <kbd>Space</kbd> {t('shortcutPlay')} آ· <kbd>â†گ</kbd><kbd>â†’</kbd> {t('shortcutSeek')} آ· <kbd>â‡§</kbd>+{t('shortcutSeekFast')} آ· <kbd>M</kbd> {t('shortcutMute')} آ· <kbd>F</kbd> {t('shortcutFullscreen')} آ· <kbd>P</kbd> {t('shortcutPip')} آ· <kbd>C</kbd> {t('shortcutCinema')} آ· <kbd>0-9</kbd> {t('shortcutJumpPercent')} آ· <kbd>0</kbd> {t('shortcutStart')}
+          <kbd>Space</kbd> {t('shortcutPlay')} · <kbd>←</kbd><kbd>→</kbd> {t('shortcutSeek')} · <kbd>⇧</kbd>+{t('shortcutSeekFast')} · <kbd>M</kbd> {t('shortcutMute')} · <kbd>F</kbd> {t('shortcutFullscreen')} · <kbd>P</kbd> {t('shortcutPip')} · <kbd>C</kbd> {t('shortcutCinema')} · <kbd>0-9</kbd> {t('shortcutJumpPercent')} · <kbd>0</kbd> {t('shortcutStart')}
         </p>
       </div>
     </div>

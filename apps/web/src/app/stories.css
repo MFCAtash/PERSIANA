@@ -798,9 +798,9 @@
   transform-origin: left center;
 }
 
+/* NOTE: `.st-tl-buffer` / `.st-tl-played` are intentionally NOT mirrored here.
+   The player timeline is a time axis and always flows left→right, even on RTL pages. */
 [dir='rtl'] .st-card-progress span,
-[dir='rtl'] .st-tl-buffer,
-[dir='rtl'] .st-tl-played,
 [dir='rtl'] .st-ep-bar,
 [dir='rtl'] .st-history-progress span {
   transform-origin: right center;
@@ -1420,6 +1420,9 @@
   block-size: 22px;
   cursor: pointer;
   touch-action: none;
+  /* Time always flows left→right, even when the surrounding page is RTL.
+     This isolates the timeline's coordinate system from the document dir. */
+  direction: ltr;
 }
 
 .st-tl-track {
@@ -1430,6 +1433,8 @@
   border-radius: var(--radius-pill);
   background: rgb(255 255 255 / 0.24);
   overflow: visible;
+  direction: ltr;
+  isolation: isolate;
 }
 
 .st-tl-buffer,
@@ -1437,28 +1442,38 @@
   position: absolute;
   inset-block: 0;
   inset-inline-start: 0;
+  inset-inline-end: auto;
   inline-size: 100%;
   border-radius: var(--radius-pill);
+  /* Single source of truth for the fill direction. No RTL override, no transition:
+     the value is painted from real playback time (rAF) so it never animates backwards. */
   transform-origin: left center;
+  transition: none;
 }
 
 .st-tl-buffer {
+  z-index: 0;
   background: rgb(255 255 255 / 0.34);
 }
 
 .st-tl-played {
+  z-index: 1;
   background: var(--color-accent-primary);
+  transform: scaleX(0);
 }
 
 .st-tl-knob {
   position: absolute;
+  z-index: 2;
   inset-block-start: 50%;
+  inset-inline-start: 0;
   inline-size: 12px;
   block-size: 12px;
   border-radius: var(--radius-round);
   background: var(--color-accent-primary);
   box-shadow: 0 0 0 3px rgb(0 0 0 / 0.35);
   transform: translate(-50%, -50%);
+  transition: none;
 }
 
 .st-tl-hover {
@@ -3787,7 +3802,7 @@ body.st-cinema-open {
 .st-time-remaining { margin-inline-start: var(--space-2); opacity: 0.6; font-variant-numeric: tabular-nums; }
 
 /* Chapter markers on the timeline. */
-.st-tl-chapter { position: absolute; inset-block: 0; inline-size: 2px; margin-inline-start: -1px; background: rgb(var(--color-text-on-overlay-rgb) / 0.7); pointer-events: none; }
+.st-tl-chapter { position: absolute; z-index: 3; inset-block: 0; inline-size: 2px; margin-inline-start: -1px; background: rgb(var(--color-text-on-overlay-rgb) / 0.7); pointer-events: none; }
 
 /* Information overlay â€” glass, top-inline-start, never covers the core picture. */
 .st-player-info {
