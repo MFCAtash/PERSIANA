@@ -273,3 +273,19 @@ images:
   notes: owner-supplied photograph 2026-12-02; approved by owner decision; source/author/licence not verified (resolve before public release)
   alt_fa: نمای ستون‌های تخت جمشید زیر آسمان غروب
   alt_en: A view of the columns of Persepolis under a sunset sky
+
+- file_name: persepolis__context__04-naqsh-e-rostam.jpg
+  source_url: ""
+  author: ""
+  license: ""
+  license_version: ""
+  attribution_text: ""
+  width: 1080
+  height: 1072
+  role: context
+  sha256: 807a0584b82fa527f9d4ed436cc559b4e78138f9bbd3ceb1ae9d35153b372a99
+  accessed_at: 2026-12-04
+  status: approved
+  notes: owner-supplied photograph 2026-12-04; approved by owner decision; bottom letterbox strip cropped; source/author/licence not verified (resolve before public release)
+  alt_fa: آرامگاه‌های صخره‌ای شاهان هخامنشی در نقش رستم
+  alt_en: The rock-cut tombs of Achaemenid kings at Naqsh-e Rostam

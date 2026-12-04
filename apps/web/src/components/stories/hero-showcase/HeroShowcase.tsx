@@ -198,7 +198,11 @@ export function HeroShowcase({
   };
 
   const captionNode = current ? (
-    <div className={`st-hs-caption${caption === 'below' ? ' st-hs-caption-below' : ''}`} aria-live={playing ? 'off' : 'polite'}>
+    <div
+      key={current.id}
+      className={`st-hs-caption${caption === 'below' ? ' st-hs-caption-below' : ''}`}
+      aria-live={playing ? 'off' : 'polite'}
+    >
       <p className="st-hs-kicker">{t('hsFeaturedFrame')}</p>
       <p className="st-hs-caption-title">{current.title[locale]}</p>
       <p className="st-hs-caption-desc">{current.description[locale]}</p>

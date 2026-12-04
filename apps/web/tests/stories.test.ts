@@ -257,8 +257,8 @@ describe('HeroShowcase data layer', () => {
     }
   });
 
-  it('resolves the default twelve-frame set in order', () => {
-    expect(HERO_SHOWCASE_IMAGES).toHaveLength(12);
+  it('resolves the default fourteen-frame set in order', () => {
+    expect(HERO_SHOWCASE_IMAGES).toHaveLength(14);
     expect(HERO_SHOWCASE_IMAGES.map((image) => image.id)).toEqual([...HERO_SHOWCASE_DEFAULT_IDS]);
     expect(HERO_SHOWCASE_DEFAULTS.intervalMs).toBeGreaterThanOrEqual(4000);
     expect(HERO_SHOWCASE_DEFAULTS.tier).toBe('high');

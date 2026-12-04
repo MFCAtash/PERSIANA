@@ -3193,24 +3193,44 @@ body.st-cinema-open {
 }
 
 /* Animated caption. The text is rendered by the component, so translations
-   and lang/dir come from the page rather than hard-coded strings. */
+   and lang/dir come from the page rather than hard-coded strings. The caption
+   sits on a restrained glass panel so it stays legible over bright frames. */
 .st-hs-caption {
   position: absolute;
   inset-inline-start: clamp(var(--space-4), 4vw, var(--space-10));
   inset-block-end: clamp(var(--space-10), 8vw, var(--space-16));
   z-index: 6;
   display: grid;
-  gap: var(--space-1);
-  max-inline-size: min(58ch, 64%);
+  gap: 6px;
+  max-inline-size: min(52ch, 62%);
+  padding: var(--space-3) var(--space-4);
+  border: var(--border-hairline) solid rgb(var(--color-text-on-overlay-rgb) / 0.14);
+  border-radius: var(--radius-md);
+  background: linear-gradient(125deg, rgb(var(--color-bg-canvas-rgb) / 0.62), rgb(var(--color-bg-canvas-rgb) / 0.26));
+  box-shadow:
+    0 22px 60px rgb(var(--color-bg-canvas-rgb) / 0.32),
+    inset 0 1px 0 rgb(var(--color-text-on-overlay-rgb) / 0.08);
+  backdrop-filter: blur(13px) saturate(1.08);
   animation: st-hs-caption-in var(--duration-slow) var(--ease-standard) both;
 }
 
 .st-hs-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
   margin: 0;
   font-size: var(--text-overline-size);
   letter-spacing: var(--text-overline-tracking);
   text-transform: uppercase;
   color: var(--color-text-accent);
+}
+
+.st-hs-kicker::before {
+  content: '';
+  inline-size: 26px;
+  block-size: 1px;
+  background: currentColor;
+  opacity: 0.72;
 }
 
 .st-hs-caption-title {
@@ -3245,7 +3265,14 @@ body.st-cinema-open {
   border: var(--border-hairline) solid var(--color-border-subtle);
   border-radius: var(--radius-md);
   background: var(--color-bg-surface1);
+  box-shadow: none;
+  backdrop-filter: none;
   animation: none;
+}
+
+.st-hs[data-tier='low'] .st-hs-caption {
+  background: rgb(var(--color-bg-canvas-rgb) / 0.66);
+  backdrop-filter: none;
 }
 
 .st-hs-caption-below .st-hs-caption-title {
@@ -3305,6 +3332,19 @@ body.st-cinema-open {
 .st-hs-thumb:hover {
   opacity: 1;
   border-color: var(--color-border-accent);
+}
+
+.st-hs-icon-btn:focus-visible,
+.st-hs-nav:focus-visible,
+.st-hs-dot:focus-visible,
+.st-hs-thumb:focus-visible {
+  outline: 2px solid var(--color-border-accent);
+  outline-offset: 3px;
+}
+
+.st-hs-dot:focus-visible,
+.st-hs-thumb:focus-visible {
+  opacity: 1;
 }
 
 .st-hs-progress {
@@ -3615,6 +3655,8 @@ body.st-cinema-open {
     inset-inline: var(--space-4);
     inset-block-end: var(--space-8);
     max-inline-size: none;
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius-sm);
   }
 
   .st-hs-caption-title {

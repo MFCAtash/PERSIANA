@@ -80,7 +80,7 @@ function image(input: ImageInput): ShowcaseImage {
 }
 
 /**
- * Thirty-two candidate frames, one or two per heritage site. These are the
+ * Nineteen candidate frames across the nine heritage sites. These are the
  * images the visitor can pick from in /stories/showcase.
  */
 export const SHOWCASE_CANDIDATES: ShowcaseImage[] = [
@@ -153,6 +153,24 @@ export const SHOWCASE_CANDIDATES: ShowcaseImage[] = [
     },
   }),
   image({
+    id: 'persepolis-rostam',
+    category: 'persepolis',
+    base: '/media/persepolis/persepolis__context__04-naqsh-e-rostam',
+    width: 1080,
+    height: 1072,
+    widths: [480, 960],
+    title: { fa: 'نقش رستم', en: 'Naqsh-e Rostam' },
+    alt: {
+      fa: 'آرامگاه‌های صخر‌ه‌ای شاهان هخامنشی در دل کوه نقش رستم',
+      en: 'The rock-cut tombs of Achaemenid kings carved into the Naqsh-e Rostam cliff',
+    },
+    description: {
+      fa: 'آرامگاه‌های صخره‌ای شاهان هخامنشی؛ تاریخ در دل کوه کنده شده است.',
+      en: 'The rock-cut tombs of Achaemenid kings: history carved into the cliff itself.',
+    },
+    objectPosition: 'center 45%',
+  }),
+  image({
     id: 'naqsh-square',
     category: 'naqsh-e-jahan',
     base: '/media/naqsh-e-jahan/naqsh-e-jahan__hero__01',
@@ -205,6 +223,24 @@ export const SHOWCASE_CANDIDATES: ShowcaseImage[] = [
     objectPosition: 'center 42%',
   }),
   image({
+    id: 'naqsh-dome-gold',
+    category: 'naqsh-e-jahan',
+    base: '/media/naqsh-e-jahan/naqsh-e-jahan__interior__03-lotfollah-dome-gold',
+    width: 1080,
+    height: 1615,
+    widths: [480, 960],
+    title: { fa: 'گنبد طلایی', en: 'The Golden Dome' },
+    alt: {
+      fa: 'گنبد و کاشی‌کاری طلایی و لاجوردی مسجد شیخ لطف‌الله از درون',
+      en: 'The gold and lapis dome interior of the Sheikh Lotfollah Mosque',
+    },
+    description: {
+      fa: 'کاشی طلایی و لاجوردی گنبد از درون؛ هندسه‌ای که به آسمان می‌رسد.',
+      en: 'Gold and lapis tilework inside the dome: geometry that reaches for the sky.',
+    },
+    objectPosition: 'center 35%',
+  }),
+  image({
     id: 'pasargadae-cyrus',
     category: 'pasargadae',
     base: '/media/pasargadae/pasargadae__detail__04-cyrus-golden',
@@ -238,6 +274,23 @@ export const SHOWCASE_CANDIDATES: ShowcaseImage[] = [
       en: 'The tomb at night with the Milky Way overhead: just stone and sky.',
     },
     objectPosition: 'center 38%',
+  }),
+  image({
+    id: 'pasargadae-sunset',
+    category: 'pasargadae',
+    base: '/media/pasargadae/pasargadae__detail__05-cyrus-sunset',
+    width: 1080,
+    height: 730,
+    widths: [480, 960],
+    title: { fa: 'غروب پاسارگاد', en: 'Sunset at Pasargadae' },
+    alt: {
+      fa: 'آرامگاه کوروش در پاسارگاد زیر آسمان سرخ غروب',
+      en: 'The tomb of Cyrus at Pasargadae beneath a red sunset sky',
+    },
+    description: {
+      fa: 'آرامگاه کوروش زیر آسمان سرخ؛ سنگ سفید و آتش غروب.',
+      en: 'The tomb of Cyrus under a red sky: white stone and a burning sunset.',
+    },
   }),
   image({
     id: 'bisotun-relief',
@@ -362,19 +415,22 @@ export const SHOWCASE_CANDIDATES: ShowcaseImage[] = [
 ];
 
 /**
- * The twelve frames chosen for the Stories hero. The order is an editorial arc:
- * day, square, gold, rock, fire, water, garden, glass, dusk, night, cosmos,
- * mist. It alternates sites so two Persepolis frames never sit back to back.
+ * The fourteen frames chosen for the Stories hero. The order is an editorial
+ * arc: day, square, gold, rock, gilded interior, water, garden, glass, sunset,
+ * tombs, columns, night, cosmos, mist. It alternates sites so two frames of the
+ * same site rarely sit back to back.
  */
 export const HERO_SHOWCASE_DEFAULT_IDS = [
   'persepolis-sky',
   'naqsh-square',
   'pasargadae-cyrus',
   'bisotun-darius',
-  'takht-soleyman',
+  'naqsh-dome-gold',
   'shushtar-sunset',
   'persian-garden',
   'naqsh-glass',
+  'pasargadae-sunset',
+  'persepolis-rostam',
   'persepolis-sunset',
   'persepolis-night',
   'pasargadae-night',

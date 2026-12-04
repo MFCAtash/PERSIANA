@@ -248,3 +248,19 @@ images:
   notes: owner-supplied photograph 2026-12-02; approved by owner decision; source/author/licence not verified (resolve before public release)
   alt_fa: راهروی مسجد با پنجره‌های شیشه‌ای رنگی
   alt_en: A mosque corridor lined with stained-glass windows
+
+- file_name: naqsh-e-jahan__interior__03-lotfollah-dome-gold.jpg
+  source_url: ""
+  author: ""
+  license: ""
+  license_version: ""
+  attribution_text: ""
+  width: 1080
+  height: 1615
+  role: interior
+  sha256: a55adc9942966c6378d0415ab810129c8513d90dfa83b651dbf8a3d929145482
+  accessed_at: 2026-12-04
+  status: approved
+  notes: owner-supplied photograph 2026-12-04; approved by owner decision; source/author/licence not verified (resolve before public release)
+  alt_fa: گنبد و کاشی‌کاری طلایی و لاجوردی مسجد شیخ لطف‌الله از درون
+  alt_en: The gold and lapis dome interior of the Sheikh Lotfollah Mosque
