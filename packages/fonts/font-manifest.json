@@ -1,6 +1,6 @@
 {
   "generator": "build-fonts.py",
-  "woff2": false,
+  "woff2": true,
   "families": {
     "Amiri": [
       {
@@ -11,6 +11,7 @@
         "italic": false,
         "version": "Version 1.002",
         "subset": true,
+        "woff2_bytes": 106464,
         "woff_bytes": 146948
       },
       {
@@ -21,6 +22,7 @@
         "italic": true,
         "version": "Version 1.002",
         "subset": true,
+        "woff2_bytes": 108452,
         "woff_bytes": 149776
       },
       {
@@ -31,6 +33,7 @@
         "italic": true,
         "version": "Version 1.002",
         "subset": true,
+        "woff2_bytes": 107544,
         "woff_bytes": 148488
       },
       {
@@ -41,6 +44,7 @@
         "italic": false,
         "version": "Version 1.002",
         "subset": true,
+        "woff2_bytes": 105748,
         "woff_bytes": 145764
       }
     ],
@@ -53,6 +57,7 @@
         "italic": false,
         "version": "Version 4.400",
         "subset": false,
+        "woff2_bytes": 91032,
         "woff_bytes": 120508
       },
       {
@@ -63,6 +68,7 @@
         "italic": false,
         "version": "Version 4.400",
         "subset": false,
+        "woff2_bytes": 90200,
         "woff_bytes": 119652
       },
       {
@@ -73,6 +79,7 @@
         "italic": false,
         "version": "Version 4.400",
         "subset": false,
+        "woff2_bytes": 84376,
         "woff_bytes": 113748
       },
       {
@@ -83,6 +90,7 @@
         "italic": false,
         "version": "Version 4.400",
         "subset": false,
+        "woff2_bytes": 88852,
         "woff_bytes": 118316
       }
     ],
@@ -93,9 +101,70 @@
         "ttf_bytes": 963496,
         "weight": 400,
         "italic": false,
-        "version": "Version 1.000",
-        "subset": false,
-        "woff_bytes": 0
+        "version": "Version 1.000;[7b34f74]; ttfautohint (v1.8.4)",
+        "subset": true,
+        "woff2_bytes": 174804,
+        "woff_bytes": 309828
+      }
+    ],
+    "EB Garamond": [
+      {
+        "file": "EBGaramond-Italic-VF",
+        "source_sha256": "bba2c4499c93c9612b90b9825d32b07da52fce2fe57562a1eb6b833553f93c4e",
+        "ttf_bytes": 754468,
+        "weight": "variable",
+        "italic": true,
+        "axes": [
+          "wght"
+        ],
+        "version": "Version 1.003",
+        "subset": true,
+        "woff2_bytes": 54444,
+        "woff_bytes": 65532
+      },
+      {
+        "file": "EBGaramond-VF",
+        "source_sha256": "ef9512f92f6d579e5dc75af59a5a4b1b8b47d2eda89e00b954d44520e5369027",
+        "ttf_bytes": 851176,
+        "weight": "variable",
+        "italic": false,
+        "axes": [
+          "wght"
+        ],
+        "version": "Version 1.003",
+        "subset": true,
+        "woff2_bytes": 51188,
+        "woff_bytes": 61320
+      }
+    ],
+    "Cormorant Garamond": [
+      {
+        "file": "CormorantGaramond-Italic-VF",
+        "source_sha256": "0f48ea6abb2084537854f7174c470991a463b13036309e3b50a81511611c530d",
+        "ttf_bytes": 715644,
+        "weight": "variable",
+        "italic": true,
+        "axes": [
+          "wght"
+        ],
+        "version": "Version 4.001",
+        "subset": true,
+        "woff2_bytes": 41764,
+        "woff_bytes": 53452
+      },
+      {
+        "file": "CormorantGaramond-VF",
+        "source_sha256": "b20b7d9626dd956b2c5e558692ad328b1f19e3275e2782db4fa07670d83f35e0",
+        "ttf_bytes": 1195560,
+        "weight": "variable",
+        "italic": false,
+        "axes": [
+          "wght"
+        ],
+        "version": "Version 4.001",
+        "subset": true,
+        "woff2_bytes": 39500,
+        "woff_bytes": 49984
       }
     ]
   }

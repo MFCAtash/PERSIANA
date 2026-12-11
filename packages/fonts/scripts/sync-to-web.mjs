@@ -8,7 +8,7 @@ mkdirSync(resolve(dest, 'web'), { recursive: true });
 cpSync(resolve(root, 'fonts.css'), resolve(dest, 'fonts.css'));
 cpSync(resolve(root, 'nastaliq.css'), resolve(dest, 'nastaliq.css'));
 cpSync(resolve(root, 'web'), resolve(dest, 'web'), { recursive: true });
-const used = { Amiri: ['Regular', 'Bold', 'Italic', 'BoldItalic'], Lateef: ['Regular', 'Medium', 'SemiBold', 'Bold'], Gulzar: ['Regular'] };
+const used = { Amiri: ['Regular', 'Bold', 'Italic', 'BoldItalic'], Lateef: ['Regular', 'Medium', 'SemiBold', 'Bold'], Gulzar: ['Regular'], EBGaramond: ['VF', 'Italic-VF'], CormorantGaramond: ['VF', 'Italic-VF'] };
 for (const [fam, styles] of Object.entries(used)) {
   mkdirSync(resolve(dest, 'src', fam), { recursive: true });
   cpSync(resolve(root, 'src', fam, 'OFL.txt'), resolve(dest, 'src', fam, 'OFL.txt'));

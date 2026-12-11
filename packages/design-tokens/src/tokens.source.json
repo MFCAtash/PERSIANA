@@ -86,33 +86,33 @@
 
   "typography": {
     "family": {
-      "faBody":    "Amiri, 'Noto Naskh Arabic', Tahoma, 'Times New Roman', serif",
-      "faDisplay": "Amiri, 'Noto Naskh Arabic', Tahoma, 'Times New Roman', serif",
-      "faUi":      "'Lateef Persiana', Lateef, Amiri, 'Noto Naskh Arabic', Tahoma, sans-serif",
-      "enBody":    "Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif",
-      "enDisplay": "'Playfair Display', Georgia, 'Times New Roman', serif",
+      "faBody":    "Gulzar, 'Noto Nastaliq Urdu', 'IranNastaliq', Amiri, 'Noto Naskh Arabic', Tahoma, serif",
+      "faDisplay": "Gulzar, 'Noto Nastaliq Urdu', 'IranNastaliq', Amiri, 'Noto Naskh Arabic', Tahoma, serif",
+      "faUi":      "Gulzar, 'Noto Nastaliq Urdu', 'IranNastaliq', 'Lateef Persiana', Lateef, Amiri, 'Noto Naskh Arabic', Tahoma, sans-serif",
+      "enBody":    "'EB Garamond', 'Iowan Old Style', 'Palatino Linotype', Georgia, 'Times New Roman', serif",
+      "enDisplay": "'Cormorant Garamond', 'EB Garamond', Georgia, 'Times New Roman', serif",
       "mono":      "ui-monospace, 'SF Mono', Menlo, Consolas, monospace"
     },
     "weight": { "regular": 400, "medium": 500, "semibold": 600, "bold": 700 },
     "scale": {
-      "display": { "size": "clamp(2.75rem, 1.6rem + 4.8vw, 5rem)",    "lhEn": 1.05, "lhFa": 1.35, "weight": 600, "trackingEn": "-0.01em", "role": "display" },
-      "h1":      { "size": "clamp(2.25rem, 1.6rem + 2.8vw, 3.5rem)",  "lhEn": 1.10, "lhFa": 1.40, "weight": 600, "trackingEn": "-0.005em", "role": "display" },
-      "h2":      { "size": "clamp(1.75rem, 1.4rem + 1.5vw, 2.5rem)",  "lhEn": 1.20, "lhFa": 1.50, "weight": 600, "trackingEn": "0em", "role": "display" },
-      "h3":      { "size": "clamp(1.375rem, 1.2rem + 0.8vw, 1.75rem)","lhEn": 1.25, "lhFa": 1.55, "weight": 600, "trackingEn": "0em", "role": "display" },
-      "h4":      { "size": "1.25rem",  "lhEn": 1.30, "lhFa": 1.60, "weight": 600, "trackingEn": "0em", "role": "body" },
-      "bodyLg":  { "size": "1.125rem", "lhEn": 1.60, "lhFa": 2.00, "weight": 400, "trackingEn": "0em", "role": "body" },
-      "body":    { "size": "1rem",     "lhEn": 1.60, "lhFa": 1.90, "weight": 400, "trackingEn": "0em", "role": "body" },
-      "bodySm":  { "size": "0.875rem", "lhEn": 1.50, "lhFa": 1.80, "weight": 400, "trackingEn": "0em", "role": "body" },
-      "caption": { "size": "0.8125rem","lhEn": 1.45, "lhFa": 1.75, "weight": 400, "trackingEn": "0.01em", "role": "body" },
-      "overline":{ "size": "0.75rem",  "lhEn": 1.30, "lhFa": 1.60, "weight": 600, "trackingEn": "0.14em", "role": "body" }
+      "display": { "size": "clamp(2.75rem, 1.6rem + 4.8vw, 5rem)",    "lhEn": 1.05, "lhFa": 1.95, "weight": 600, "trackingEn": "-0.01em", "role": "display" },
+      "h1":      { "size": "clamp(2.25rem, 1.6rem + 2.8vw, 3.5rem)",  "lhEn": 1.10, "lhFa": 2.00, "weight": 600, "trackingEn": "-0.005em", "role": "display" },
+      "h2":      { "size": "clamp(1.75rem, 1.4rem + 1.5vw, 2.5rem)",  "lhEn": 1.20, "lhFa": 2.05, "weight": 600, "trackingEn": "0em", "role": "display" },
+      "h3":      { "size": "clamp(1.375rem, 1.2rem + 0.8vw, 1.75rem)","lhEn": 1.25, "lhFa": 2.10, "weight": 600, "trackingEn": "0em", "role": "display" },
+      "h4":      { "size": "1.25rem",  "lhEn": 1.30, "lhFa": 2.15, "weight": 600, "trackingEn": "0em", "role": "body" },
+      "bodyLg":  { "size": "1.125rem", "lhEn": 1.60, "lhFa": 2.45, "weight": 400, "trackingEn": "0em", "role": "body" },
+      "body":    { "size": "1rem",     "lhEn": 1.60, "lhFa": 2.40, "weight": 400, "trackingEn": "0em", "role": "body" },
+      "bodySm":  { "size": "0.875rem", "lhEn": 1.50, "lhFa": 2.35, "weight": 400, "trackingEn": "0em", "role": "body" },
+      "caption": { "size": "0.8125rem","lhEn": 1.45, "lhFa": 2.30, "weight": 400, "trackingEn": "0.01em", "role": "body" },
+      "overline":{ "size": "0.75rem",  "lhEn": 1.30, "lhFa": 2.20, "weight": 600, "trackingEn": "0.14em", "role": "body" }
     },
     "rules": [
       "Letter-spacing is 0 for Persian text at every size (tracking breaks Arabic-script joining). trackingEn applies to Latin only.",
       "Persian uses the larger line-height (lhFa) token; apply via :lang(fa) / [dir=rtl].",
       "Persian numerals in running Persian text; Latin numerals in en. Use tabular-nums for tables and year ranges.",
       "Minimum body size 16px (1rem) on mobile; caption never below 13px.",
-      "Persian fonts (ADR-0008, decided in Phase 0): Amiri = display + reading text; Lateef = UI (navigation, buttons, labels, captions, overline). Both SIL OFL 1.1, self-hosted from packages/fonts. 'Lateef Persiana' is a @font-face alias of Lateef with size-adjust so its glyphs match Amiri's visual size; never use plain Lateef next to Amiri without it.",
-      "Latin text keeps Inter (body) and Playfair Display (display); Persian text that contains Latin falls back to Amiri's own Latin glyphs."
+      "Persian fonts (ADR-0008, revised): Gulzar = nastaliq display + reading text (the project's Persian face); Amiri = naskh fallback; Lateef Persiana = UI fallback. All SIL OFL 1.1, self-hosted from packages/fonts. Nastaliq needs the larger lhFa line-heights below — letter-spacing stays 0 so joining is never broken.",
+      "Latin text uses EB Garamond (body) and Cormorant Garamond (display) — both variable-weight, self-hosted, OFL. Persian text that contains Latin falls back to the Persian face's own Latin glyphs, then to EB Garamond."
     ]
   },
 

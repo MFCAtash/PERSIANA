@@ -1,13 +1,16 @@
-/* PERSIANA · Nastaliq accent layer (additive, self-hosted, SIL OFL 1.1).
-   Generated fonts.css stays untouched. Load this AFTER fonts.css.
-   Gulzar is used only for poetry, epigraphs and illuminated pull quotes — never body copy.
+/* PERSIANA · Nastaliq layer (self-hosted, SIL OFL 1.1).
+   Gulzar is the project's Persian face: display, reading text and UI (the --font-fa-* stacks
+   in tokens.css prefer it; Amiri/Lateef are fallbacks). Load this AFTER fonts.css.
+   Prefers the small woff2/woff subsets; the original TTF is the last fallback.
    Source: google/fonts ofl/gulzar · OFL.txt in src/Gulzar. */
 @font-face {
   font-family: 'Gulzar';
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url('./src/Gulzar/Gulzar-Regular.ttf') format('truetype');
+  src: url('./web/Gulzar-Regular.woff2') format('woff2'),
+       url('./web/Gulzar-Regular.woff') format('woff'),
+       url('./src/Gulzar/Gulzar-Regular.ttf') format('truetype');
 }
 
-/* --font-nastaliq already prefers Gulzar → Noto Nastaliq Urdu → Amiri (maqams.css). */
+/* --font-nastaliq prefers Gulzar → Noto Nastaliq Urdu → IranNastaliq → Amiri (maqams.css). */
