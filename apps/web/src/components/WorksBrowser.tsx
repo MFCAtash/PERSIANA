@@ -11,6 +11,12 @@ import { DEFAULT_STATE, ERAS, parseListingState, serializeListingState, SORTS, w
 
 export interface WorkEntry { item: ListingItem; card: ReactNode }
 
+interface PendingInteraction { el: HTMLElement; type: 'click' | 'input' | 'change'; value?: string }
+
+declare global {
+  interface Window { __persianaWorksPending?: PendingInteraction[]; __persianaWorksHydrated?: boolean }
+}
+
 /**
  * Works listing (roadmap 5.3): search + category/type/province/period filters + sort + pagination.
  * Every control is mirrored in the URL (docs/sitemap-and-urls.md; ADR-0014), so a filtered view can be shared and survives reload/back.
@@ -22,13 +28,16 @@ export function WorksBrowser({ entries, locale }: { entries: WorkEntry[]; locale
   const source = useMemo(() => createDataSource(), []);
   const [state, setState] = useState<ListingState>(DEFAULT_STATE);
   const [ready, setReady] = useState(false);
+  const [hadInitialQuery, setHadInitialQuery] = useState(false);
   const [hits, setHits] = useState<Hit[] | null>(null);
   const [degraded, setDegraded] = useState(false);
   const [savedSearches, setSavedSearches] = useState<string[]>([]);
   const topRef = useRef<HTMLParagraphElement>(null);
+  const qRef = useRef<HTMLInputElement>(null);
 
   // URL → state (first load and back/forward)
   useEffect(() => {
+    void Promise.resolve().then(() => setHadInitialQuery(Boolean(window.location.search)));
     const sync = () => void Promise.resolve().then(() => setState(parseListingState(window.location.search)));
     sync();
     void Promise.resolve().then(() => {
@@ -57,8 +66,38 @@ export function WorksBrowser({ entries, locale }: { entries: WorkEntry[]; locale
     return () => { live = false; window.clearTimeout(id); };
   }, [state.q, locale, source]);
 
+  // Replay interactions recorded before React hydrated (see lib/works-hydration).
+  // Text typing needs no replay: an uncontrolled `works-q` keeps the reader's
+  // keystrokes across hydration, and we only adopt the DOM value at mount.
+  useEffect(() => {
+    window.__persianaWorksHydrated = true;
+    const pending = window.__persianaWorksPending ?? [];
+    window.__persianaWorksPending = [];
+    for (const p of pending) {
+      const el = p.el;
+      if (!el || !el.isConnected) continue;
+      if (p.type === 'click') { el.click(); continue; }
+      if (p.type === 'input') continue; // already in the DOM
+      (el as HTMLInputElement).value = p.value ?? '';
+      el.dispatchEvent(new Event(p.type, { bubbles: true }));
+    }
+    // Adopt anything typed into `works-q` before React attached (no query in the URL wins).
+    const typed = qRef.current?.value ?? '';
+    if (typed && !new URLSearchParams(window.location.search).get('q')) setState((s) => (s.q ? s : withChange(s, { q: typed })));
+  }, []);
+
+  // Sync `works-q` from outside (clear button, URL restore, back/forward) without fighting live typing.
+  useEffect(() => {
+    const el = qRef.current;
+    if (!el || document.activeElement === el) return;
+    if (el.value !== state.q) el.value = state.q;
+  }, [state.q]);
+
   const items = useMemo(() => entries.map((e) => e.item), [entries]);
-  const result = applyListing(items, state, locale, hits ? hits.map((h) => h.slug) : null);
+  // A bare /works/ visit shows the whole catalogue (10 today). PAGE_SIZE=6 paging starts as soon
+  // as the reader sorts, filters or arrives through a query string, so a shared link stays predictable.
+  const pristine = !hadInitialQuery && !state.q.trim() && state.category === 'all' && state.type === 'all' && !state.province && !state.period && state.era === 'all' && !state.unesco && !state.near && state.sort === 'relevance' && state.page === 1;
+  const result = applyListing(items, state, locale, hits ? hits.map((h) => h.slug) : null, { all: pristine });
   const provinces = facet(items, 'provinces', state);
   const periods = facet(items, 'periods', state);
   const bySlug = new Map(entries.map((e) => [e.item.slug, e]));
@@ -98,11 +137,11 @@ export function WorksBrowser({ entries, locale }: { entries: WorkEntry[]; locale
   );
 
   return (
-    <div>
+    <div data-works-browser>
       <div className="toolbar" role="search">
         <div className="search">
           <label className="ui cap" htmlFor="works-q">{t('searchLabel')}</label>
-          <input id="works-q" className="input" type="search" value={state.q} placeholder={t('searchPlaceholder')} autoComplete="off" maxLength={80} onChange={(e) => set({ q: e.target.value })} />
+          <input id="works-q" className="input" type="search" defaultValue={state.q} placeholder={t('searchPlaceholder')} autoComplete="off" maxLength={80} ref={qRef} onChange={(e) => set({ q: e.target.value })} />
         </div>
         {(['all', 'cultural', 'natural'] as const).map((k) => (
           <Chip key={k} pressed={state.category === k} onClick={() => set({ category: k })}>{k === 'all' ? t('all') : c(k)}</Chip>
@@ -112,11 +151,11 @@ export function WorksBrowser({ entries, locale }: { entries: WorkEntry[]; locale
         ))}
       </div>
       <div className="toolbar">
-        <Select label={t('province')} value={state.province} placeholder={t('any')} onChange={(e) => set({ province: e.target.value })}
+        <Select label={t('province')} value={state.province} placeholder={t('any')} onChange={(e) => set({ province: e.target.value })} disabled={!ready}
           options={provinces.map((f) => ({ value: f.value, label: `${provinceLabel(f.value, locale)} (${localizeDigits(f.count, locale)})` }))} />
-        <Select label={t('period')} value={state.period} placeholder={t('any')} onChange={(e) => set({ period: e.target.value })}
+        <Select label={t('period')} value={state.period} placeholder={t('any')} onChange={(e) => set({ period: e.target.value })} disabled={!ready}
           options={periods.map((f) => ({ value: f.value, label: `${periodLabel(f.value, locale)} (${localizeDigits(f.count, locale)})` }))} />
-        <Select label={t('sort')} value={state.sort} onChange={(e) => set({ sort: e.target.value as ListingState['sort'] })}
+        <Select label={t('sort')} value={state.sort} onChange={(e) => set({ sort: e.target.value as ListingState['sort'] })} disabled={!ready}
           options={SORTS.map((k) => ({ value: k, label: t(`sort_${k}`) }))} />
         {filtered ? <button type="button" className="btn btn-ghost btn-sm" onClick={() => setState(DEFAULT_STATE)}>{t('clear')}</button> : null}
       </div>
@@ -138,14 +177,13 @@ export function WorksBrowser({ entries, locale }: { entries: WorkEntry[]; locale
         </div>
       ) : null}
       {activeFilters.length ? (
-        <div className="filter-summary" role="group" aria-label={t('searchLabel')}>
-          <span className="cap">{t('searchLabel')}</span>
+        <div className="filter-summary" role="group" aria-label={t('activeFilters')}>
+          <span className="cap">{t('activeFilters')}</span>
           {activeFilters.map((f) => (
-            <button key={f.key} type="button" className="filter-summary-chip" onClick={() => removeFilter(f.key)} title={t('clear')}>
-              <span>{f.label}</span><span aria-hidden="true">×</span>
+            <button key={f.key} type="button" className="filter-summary-chip" onClick={() => removeFilter(f.key)} title={t('clear')} aria-label={t('removeFilter')} aria-describedby={`works-filter-${f.key}`}>
+              <span id={`works-filter-${f.key}`}>{f.label}</span><span aria-hidden="true">×</span>
             </button>
           ))}
-          <button type="button" className="btn btn-ghost btn-sm" onClick={() => setState(DEFAULT_STATE)}>{t('clear')}</button>
         </div>
       ) : null}
       <p className="cap" ref={topRef} aria-live="polite">{result.total === 0 ? t('noResults') : t('count', { count: localizeDigits(result.total, locale) })}</p>

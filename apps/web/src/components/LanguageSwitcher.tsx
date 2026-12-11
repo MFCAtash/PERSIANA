@@ -15,7 +15,7 @@ export function LanguageSwitcher({ locale }: { locale: Locale }) {
   const label = c('switchTo');
   return (
     <Link
-      className="he-lang"
+      className="he-lang lang"
       href={pathname}
       locale={other}
       lang={other}

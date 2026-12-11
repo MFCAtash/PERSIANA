@@ -16,7 +16,7 @@ import type { TierPreference } from './useShowcaseEffects';
 const TRANSITIONS: ShowcaseTransition[] = ['kenburns', 'crossfade', 'mask', 'blur'];
 const CAPTIONS: ShowcaseCaption[] = ['overlay', 'below', 'none'];
 const TIERS: TierPreference[] = ['auto', 'high', 'medium', 'low'];
-const INTERVALS = [4000, 5000, 7000, 9000];
+const INTERVALS = [3000, 4000, 5000, 7000, 9000];
 
 export function ShowcaseLab({ locale }: { locale: Locale }) {
   const t = useTranslations('Stories');

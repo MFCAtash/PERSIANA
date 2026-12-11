@@ -9,9 +9,12 @@ import '@persiana/ui/components.css';
 import '@persiana/design-tokens/maqams.css';
 import '@persiana/design-tokens/theme-families.css';
 import '@persiana/ui/haft-eghlim.css';
+import '@persiana/ui/light.css';
+import '@persiana/ui/motion.css';
 import '../../globals.css';
 import '../../stories.css';
 import { LocaleShell } from '@/components/LocaleShell';
+import { GlobalEffects } from '@/components/GlobalEffects';
 import { routing } from '@/i18n/routing';
 import { robotsFor, SITE_URL } from '@/lib/seo';
 
@@ -39,6 +42,7 @@ export default async function Layout({ children, params }: { children: ReactNode
   return (
     <LocaleShell locale={locale} theme="dark">
       {children}
+        <GlobalEffects />
     </LocaleShell>
   );
 }

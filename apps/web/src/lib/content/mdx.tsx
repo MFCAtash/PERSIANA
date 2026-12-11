@@ -3,8 +3,8 @@ import type { ReactNode } from 'react';
 import { compileMDX } from 'next-mdx-remote/rsc';
 import { localizeDigits, type Locale } from '@persiana/shared-utils';
 import { Accordion, AccordionItem, Cite, PullQuote } from '@persiana/ui';
-import rehypeSlug from 'rehype-slug';
 import remarkGfm from 'remark-gfm';
+import { rehypeHeadingIds } from './rehype-heading-ids';
 import { rehypeSectionNumbers } from './rehype-section-numbers';
 import type { Body } from './types';
 
@@ -38,8 +38,8 @@ function mdxComponents(locale: Locale, citeLabel?: (n: string) => string) {
  * cannot break the build); `.mdx` files get full MDX. Frontmatter is already stripped by splitFrontmatter.
  */
 export async function renderBody(body: Body, options: RenderOptions = {}): Promise<ReactNode> {
-  // rehype-slug first: ids must be computed from the heading text alone, then the number is prepended
-  const rehypePlugins = options.sectionNumbers ? [rehypeSlug, [rehypeSectionNumbers, { locale: body.locale }] as [typeof rehypeSectionNumbers, { locale: typeof body.locale }]] : [rehypeSlug];
+  // stable ASCII ids first (encoding-safe ToC anchors), then the gold section number is prepended
+  const rehypePlugins = options.sectionNumbers ? [rehypeHeadingIds, [rehypeSectionNumbers, { locale: body.locale }] as [typeof rehypeSectionNumbers, { locale: typeof body.locale }]] : [rehypeHeadingIds];
   const { content } = await compileMDX({
     source: body.source,
     components: mdxComponents(body.locale, options.citeLabel),

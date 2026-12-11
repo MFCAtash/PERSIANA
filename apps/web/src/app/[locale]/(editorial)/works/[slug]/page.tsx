@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { isLocale, localizeDigits, type Locale } from '@persiana/shared-utils';
-import { AudioFacade, Badge, Breadcrumb, buttonClass, CompareSlider, Container, Divider, FactsBox, Note, PoeticEpigraph, ReadingComfort, Timeline, VideoFacade, type Fact } from '@persiana/ui';
+import { AudioFacade, Badge, Breadcrumb, buttonClass, CompareSlider, Container, Divider, FactsBox, Maqam, maqamForWork, Note, PoeticEpigraph, ReadingComfort, Timeline, VideoFacade, type Fact } from '@persiana/ui';
 import { ArticleTools } from '@/components/ArticleTools';
 import { ReadingProgress } from '@/components/ReadingProgress';
 import { ScrollSpyToc } from '@/components/ScrollSpyToc';
@@ -66,11 +66,17 @@ export default async function WorkPage({ params }: { params: Promise<Params> }) 
   const work = getWork(slug);
   if (!work) notFound();
 
-  const [t, c, lb] = await Promise.all([getTranslations({ locale, namespace: 'Work' }), getTranslations({ locale, namespace: 'Common' }), getTranslations({ locale, namespace: 'Lightbox' })]);
+  const [t, c, lb, s] = await Promise.all([getTranslations({ locale, namespace: 'Work' }), getTranslations({ locale, namespace: 'Common' }), getTranslations({ locale, namespace: 'Lightbox' }), getTranslations({ locale, namespace: 'Sources' })]);
   const body = work.bodies[locale];
   const { title: lead, rest } = body ? splitLeadHeading(body.source) : { title: null, rest: '' };
   const content = body ? await renderBody({ ...body, source: rest }, { sectionNumbers: true, citeLabel: (n) => t('citeLabel', { n }) }) : null;
-  const toc = body ? extractToc(rest) : [];
+  const contentToc = body ? extractToc(rest) : [];
+  const hasSources = Boolean(body?.frontmatter.sources?.length);
+  const toc = [
+    ...contentToc,
+    { id: 'epigraph-h', label: t('poeticMargin') },
+    ...(hasSources ? [{ id: 'sources-h', label: s('title') }] : []),
+  ];
   const hero = heroImage(work);
   const secondary = usableImages(work).find((i) => i.role === 'hero-secondary');
   const name = workName(work, locale);
@@ -85,6 +91,9 @@ export default async function WorkPage({ params }: { params: Promise<Params> }) 
   const relatedSlugs = relatedTo(work.slug, all.map((w) => listingItem(w, locale))).map((i) => i.slug);
   const related = relatedSlugs.map((s) => all.find((w) => w.slug === s)).filter((w): w is NonNullable<typeof w> => Boolean(w));
   const pins = getWorks().flatMap((w) => (w.coordinates ? [{ slug: w.slug, name: workName(w, locale), lng: w.coordinates[0], lat: w.coordinates[1] }] : []));
+  // Every work page carries its own art family on the hero and gallery; unknown
+  // slugs fall back to the editorial page default (ivory-gold).
+  const workMaqam = maqamForWork(work.slug, 'editorial');
 
   const pageUrl = `${SITE_URL}/${locale}/works/${slug}/`;
   const ld = [
@@ -93,12 +102,12 @@ export default async function WorkPage({ params }: { params: Promise<Params> }) 
   ];
 
   return (
-    <>
+    <Maqam as="div" mode="editorial" name={workMaqam} className="work-page-maqam">
       {ld.map((o, i) => <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJson(o) }} />)}
       <ReadingProgress />
-      <Container style={{ paddingBlockStart: 'var(--space-6)' }}>
+      <Container style={{ paddingBlockStart: 'var(--space-6)' }} data-work-maqam={workMaqam}>
         <Breadcrumb label={t('breadcrumb')} items={[{ label: t('home'), href: `/${locale}/` }, { label: t('works'), href: `/${locale}/works/` }, { label: name }]} />
-        <header className="hero-ed hero-ed--clean" data-hero-layout={hero && hero.height > hero.width ? 'portrait' : 'landscape'} data-hero-count={secondary ? '2' : '1'}>
+        <Maqam as="header" mode="editorial" name={workMaqam} className="hero-ed hero-ed--clean work-hero-maqam" data-hero-layout={hero && hero.height > hero.width ? 'portrait' : 'landscape'} data-hero-count={secondary ? '2' : '1'}>
           <div className="hero-ed-pair">
             {hero ? (
               <figure className="hero-ed-frame hero-ed-frame-main">
@@ -111,7 +120,7 @@ export default async function WorkPage({ params }: { params: Promise<Params> }) 
               </figure>
             ) : null}
           </div>
-        </header>
+        </Maqam>
         <div className="work-hero-meta">
           <p className="overline">{[locale === 'fa' ? work.meta.province : null, locale === 'fa' ? work.bodies.fa?.frontmatter.period : null].filter(Boolean).join(' · ')}</p>
           {work.meta.status !== 'published' ? <div><Badge tone="warning">{c('draft')}</Badge></div> : null}
@@ -133,10 +142,17 @@ export default async function WorkPage({ params }: { params: Promise<Params> }) 
             <Divider theme="editorial" />
             {content}
             <section aria-labelledby="epigraph-h" style={{ marginBlockStart: 'var(--space-8)' }}>
-              <h2 id="epigraph-h" className="t-h4" style={{ marginBlockEnd: 'var(--space-2)' }}>{t('poeticMargin')}</h2>
+              <h2 id="epigraph-h" className="t-h4" style={{ marginBlockEnd: 'var(--space-2)' }}>
+                <span className="ui-secnum" aria-hidden="true">{localizeDigits(String(contentToc.length + 1).padStart(2, '0'), locale)}</span>
+                {t('poeticMargin')}
+              </h2>
               <PoeticEpigraph verse={epigraph.verse} poet={epigraph.poet} translation={epigraph.translation} side="end" />
             </section>
-            <SourcesList locale={locale} sources={body?.frontmatter.sources ?? []} />
+            <SourcesList
+              locale={locale}
+              sources={body?.frontmatter.sources ?? []}
+              sectionNumber={localizeDigits(String(contentToc.length + 2).padStart(2, '0'), locale)}
+            />
           </article>
           <FactsBox
             title={t('keyFacts')}
@@ -145,20 +161,20 @@ export default async function WorkPage({ params }: { params: Promise<Params> }) 
           />
         </div>
 
-        <section aria-labelledby="map-h" style={{ marginBlockStart: 'var(--space-16)' }}>
+        <section aria-labelledby="map-h" className="ui-chapter-reveal" style={{ marginBlockStart: 'var(--space-16)' }}>
           <h2 id="map-h" className="t-h3" style={{ marginBlockEnd: 'var(--space-4)' }}>{t('approxMap')}</h2>
           <div className="wrap"><HeritageImageMap pins={pins} highlight={work.slug} label={`${t('approxMap')}: ${name}`} locale={locale} compact /></div>
         </section>
 
         {timeline.length > 0 ? (
-          <section aria-labelledby="tl-h" style={{ marginBlockStart: 'var(--space-16)' }}>
+          <section aria-labelledby="tl-h" className="ui-chapter-reveal" style={{ marginBlockStart: 'var(--space-16)' }}>
             <h2 id="tl-h" className="t-h3" style={{ marginBlockEnd: 'var(--space-4)' }}>{t('timeline')}</h2>
             <Timeline label={t('timeline')} headingLevel={3} items={timeline.map((r) => ({ id: r.id, label: r.label, title: r.title, ...(r.text ? { body: r.text } : {}) }))} />
           </section>
         ) : null}
 
         {videos.length > 0 ? (
-          <section aria-labelledby="vid-h" style={{ marginBlockStart: 'var(--space-16)' }}>
+          <section aria-labelledby="vid-h" className="ui-chapter-reveal" style={{ marginBlockStart: 'var(--space-16)' }}>
             <h2 id="vid-h" className="t-h3" style={{ marginBlockEnd: 'var(--space-4)' }}>{t('video')}</h2>
             {videos.map((v) => (
               <VideoFacade
@@ -177,21 +193,21 @@ export default async function WorkPage({ params }: { params: Promise<Params> }) 
         ) : null}
 
         {compare ? (
-          <section aria-labelledby="compare-h" style={{ marginBlockStart: 'var(--space-16)' }}>
+          <section aria-labelledby="compare-h" className="ui-chapter-reveal" style={{ marginBlockStart: 'var(--space-16)' }}>
             <h2 id="compare-h" className="t-h3" style={{ marginBlockEnd: 'var(--space-4)' }}>{t('compareTitle')}</h2>
             <CompareSlider before={compare.before} after={compare.after} labels={compare.labels} />
           </section>
         ) : null}
 
         {audio ? (
-          <section aria-labelledby="audio-h" style={{ marginBlockStart: 'var(--space-16)' }}>
+          <section aria-labelledby="audio-h" className="ui-chapter-reveal" style={{ marginBlockStart: 'var(--space-16)' }}>
             <h2 id="audio-h" className="t-h3" style={{ marginBlockEnd: 'var(--space-4)' }}>{t('audioTitle')}</h2>
             <AudioFacade src={audio.src} title={audio.title} playLabel={audio.playLabel} pauseLabel={audio.pauseLabel} credit={audio.credit} />
           </section>
         ) : null}
 
         {gallery.length > 0 ? (
-          <section aria-labelledby="gal-h" style={{ marginBlockStart: 'var(--space-16)' }}>
+          <Maqam as="section" mode="editorial" name={workMaqam} className="ui-chapter-reveal work-gallery-maqam" aria-labelledby="gal-h" style={{ marginBlockStart: 'var(--space-16)' }}>
             <h2 id="gal-h" className="t-h3" style={{ marginBlockEnd: 'var(--space-4)' }}>{t('gallery')}</h2>
             <GalleryGrid
               locale={locale}
@@ -201,7 +217,7 @@ export default async function WorkPage({ params }: { params: Promise<Params> }) 
                 return { id: ref.id, workSlug: work.slug, workName: name, thumb: <ResponsiveImage work={work} image={im} alt="" sizes="(min-width: 1024px) 25vw, 50vw" />, lightbox: lightboxItem(ref, locale), credit: imageCredit(im, locale) };
               })}
             />
-          </section>
+          </Maqam>
         ) : null}
 
         {related.length > 0 ? (
@@ -211,6 +227,6 @@ export default async function WorkPage({ params }: { params: Promise<Params> }) 
           </section>
         ) : null}
       </Container>
-    </>
+    </Maqam>
   );
 }

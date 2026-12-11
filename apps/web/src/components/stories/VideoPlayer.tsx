@@ -5,7 +5,7 @@ import { useTranslations } from 'next-intl';
 import type { Locale } from '@persiana/shared-utils';
 import { useRouter } from '@/i18n/navigation';
 import { formatPlaybackTime } from '@/lib/stories/format';
-import { readStoryState, useStoryState, PLAYBACK_RATES, SEEK_STEPS } from '@/lib/stories/store';
+import { DEFAULT_SETTINGS, readStoryState, useStoryState, PLAYBACK_RATES, SEEK_STEPS } from '@/lib/stories/store';
 import { useStoryVariants } from '@/lib/stories/variant';
 import type { Story, StoryChapter } from '@/lib/stories/types';
 import {
@@ -106,13 +106,14 @@ export function VideoPlayer({
   const mounted = useRef(true);
 
   // --- persisted preferences (LocalStorage via the stories store) ---
-  const persisted = readStoryState().settings;
-  const [volume, setVolume] = useState(persisted.volume);
-  const [muted, setMuted] = useState(persisted.muted);
-  const [rate, setRate] = useState(persisted.rate);
-  const [seekStep, setSeekStep] = useState(persisted.seekStep || DEFAULT_SEEK_STEP);
-  const [autoQuality, setAutoQuality] = useState(persisted.autoQuality);
-  const [infoHidden, setInfoHidden] = useState(persisted.infoHidden);
+  // Start from SSR-safe defaults so the first client render matches the server HTML;
+  // the saved preferences are adopted in the effect below, after hydration.
+  const [volume, setVolume] = useState(DEFAULT_SETTINGS.volume);
+  const [muted, setMuted] = useState(DEFAULT_SETTINGS.muted);
+  const [rate, setRate] = useState(DEFAULT_SETTINGS.rate);
+  const [seekStep, setSeekStep] = useState(DEFAULT_SETTINGS.seekStep || DEFAULT_SEEK_STEP);
+  const [autoQuality, setAutoQuality] = useState(DEFAULT_SETTINGS.autoQuality);
+  const [infoHidden, setInfoHidden] = useState(DEFAULT_SETTINGS.infoHidden);
 
   // --- ephemeral playback state ---
   const [playing, setPlaying] = useState(false);
@@ -139,6 +140,22 @@ export function VideoPlayer({
   useEffect(() => { menuRef.current = menu; }, [menu]);
   useEffect(() => { hoverRef.current = hover; }, [hover]);
   useEffect(() => { isSeekingRef.current = isSeeking; }, [isSeeking]);
+
+  // Adopt the browser's saved player preferences after hydration. The store's server
+  // snapshot is empty, so this can never mismatch the server-rendered markup. The update
+  // is deferred through requestAnimationFrame so the effect never cascades a render.
+  const persistedSettings = state.settings;
+  useEffect(() => {
+    const id = window.requestAnimationFrame(() => {
+      setVolume(persistedSettings.volume);
+      setMuted(persistedSettings.muted);
+      setRate(persistedSettings.rate);
+      setSeekStep(persistedSettings.seekStep || DEFAULT_SEEK_STEP);
+      setAutoQuality(persistedSettings.autoQuality);
+      setInfoHidden(persistedSettings.infoHidden);
+    });
+    return () => window.cancelAnimationFrame(id);
+  }, [persistedSettings]);
 
   const scrolledOut = useScrollMiniPlayer(shellRef);
 
@@ -812,7 +829,7 @@ export function VideoPlayer({
             <span className="st-spacer" />
 
             <div className="st-controls-secondary">
-              <button type="button" className="st-round st-desktop" onClick={() => changeRate(rate === 1 ? 1.25 : 1)} aria-label={t('speed')}>
+              <button type="button" className="st-round st-desktop" onClick={() => changeRate(rate === 1 ? 1.25 : 1)} aria-label={`${t('speed')} ${rate === 1 ? '1×' : rate + '×'}`}>
                 <span className="st-rate">{rate === 1 ? '1×' : `${rate}×`}</span>
               </button>
 

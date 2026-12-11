@@ -66,7 +66,7 @@ export function SiteNav({
                   <span className="he-mega-media">
                     {work.image ? (
                       // eslint-disable-next-line @next/next/no-img-element
-                      <img src={work.image} alt="" loading="lazy" decoding="async" />
+                      <img src={work.image} alt="" loading="lazy" decoding="async" width={4} height={5} />
                     ) : (
                       <span className="he-mega-arch" />
                     )}

@@ -45,7 +45,7 @@ export function SiteHeader({ locale, theme, works = [] }: { locale: Locale; them
   }, [open]);
 
   return (
-    <GlassHeader className="site-hdr" threshold={8}>
+    <GlassHeader className="site-hdr he-navpill" threshold={8}>
       <LightRaysBackground />
       <GoldenDustParticles />
       <div className="wrap in">

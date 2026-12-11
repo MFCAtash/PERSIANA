@@ -20,7 +20,8 @@ export type ShowcaseCategory =
   | 'shushtar'
   | 'persian-garden'
   | 'chogha-zanbil'
-  | 'hyrcanian-forests';
+  | 'hyrcanian-forests'
+  | 'hormuz';
 
 /** Editorial grouping shown as a small chip above each frame title. */
 export type ShowcaseChapter = 'stone' | 'tile' | 'water' | 'night' | 'forest';
@@ -76,10 +77,11 @@ const CHAPTER_BY_CATEGORY: Record<ShowcaseCategory, ShowcaseChapter> = {
   'persian-garden': 'water',
   'chogha-zanbil': 'stone',
   'hyrcanian-forests': 'forest',
+  hormuz: 'water',
 };
 
 /** Night frames get their own chapter regardless of the site they belong to. */
-const NIGHT_FRAME_IDS = new Set(['persepolis-night', 'pasargadae-night']);
+const NIGHT_FRAME_IDS = new Set(['persepolis-night']);
 
 function chapterFor(input: ImageInput): ShowcaseChapter {
   if (input.chapter) return input.chapter;
@@ -108,7 +110,7 @@ function image(input: ImageInput): ShowcaseImage {
 }
 
 /**
- * Nineteen candidate frames across the nine heritage sites. These are the
+ * Thirty candidate frames across ten heritage sites. These are the
  * images the visitor can pick from in /stories/showcase.
  */
 export const SHOWCASE_CANDIDATES: ShowcaseImage[] = [
@@ -269,41 +271,6 @@ export const SHOWCASE_CANDIDATES: ShowcaseImage[] = [
     objectPosition: 'center 35%',
   }),
   image({
-    id: 'pasargadae-cyrus',
-    category: 'pasargadae',
-    base: '/media/pasargadae/pasargadae__detail__04-cyrus-golden',
-    width: 1080,
-    height: 828,
-    widths: [480, 960],
-    title: { fa: 'آرامگاه کوروش در نور طلایی', en: 'The Tomb of Cyrus in Golden Light' },
-    alt: {
-      fa: 'آرامگاه کوروش در دشت پاسارگاد با نور گرم',
-      en: 'The tomb of Cyrus on the Pasargadae plain in warm light',
-    },
-    description: {
-      fa: 'آرامگاه کوروش در دشت پاسارگاد؛ سنگ سفید و نور گرم دشت.',
-      en: 'The tomb of Cyrus on the Pasargadae plain: white stone and warm field light.',
-    },
-  }),
-  image({
-    id: 'pasargadae-night',
-    category: 'pasargadae',
-    base: '/media/pasargadae/pasargadae__hero__03-cyrus-milky-way',
-    width: 1080,
-    height: 1364,
-    widths: [480, 960],
-    title: { fa: 'کوروش زیر آسمان شب', en: 'Cyrus Beneath the Night Sky' },
-    alt: {
-      fa: 'آرامگاه کوروش در شب و رد کهکشان بر فراز دشت',
-      en: 'The tomb of Cyrus at night with the Milky Way above the plain',
-    },
-    description: {
-      fa: 'آرامگاه در شب و رد کهکشان بر فراز دشت؛ تنها سنگ و آسمان.',
-      en: 'The tomb at night with the Milky Way overhead: just stone and sky.',
-    },
-    objectPosition: 'center 38%',
-  }),
-  image({
     id: 'pasargadae-sunset',
     category: 'pasargadae',
     base: '/media/pasargadae/pasargadae__detail__05-cyrus-sunset',
@@ -336,24 +303,6 @@ export const SHOWCASE_CANDIDATES: ShowcaseImage[] = [
       fa: 'جزئیات سنگ و کتیبه؛ جایی که صخره به سند تبدیل می‌شود.',
       en: 'Stone and inscription in close-up: where a cliff becomes a document.',
     },
-  }),
-  image({
-    id: 'bisotun-darius',
-    category: 'bisotun',
-    base: '/media/bisotun/bisotun__hero__02-relief-darius',
-    width: 1400,
-    height: 1758,
-    widths: [480, 960, 1400],
-    title: { fa: 'داریوش بر صخره', en: 'Darius on the Cliff' },
-    alt: {
-      fa: 'نقش‌برجستهٔ داریوش و همراهانش بر صخرهٔ بیستون',
-      en: 'The relief of Darius and his companions on the Bisotun cliff',
-    },
-    description: {
-      fa: 'داریوش و همراهانش بر صخره؛ روایتی که از سنگ بالا رفته است.',
-      en: 'Darius and his companions on the cliff: a narrative carved upward.',
-    },
-    objectPosition: 'center 30%',
   }),
   image({
     id: 'takht-soleyman',
@@ -440,29 +389,295 @@ export const SHOWCASE_CANDIDATES: ShowcaseImage[] = [
       en: 'Morning mist over the valleys: a forest older than history.',
     },
   }),
+  image({
+    id: 'persepolis-gate-sky',
+    category: 'persepolis',
+    base: '/media/showcase/persepolis-gate-sky',
+    width: 1080,
+    height: 710,
+    widths: [480, 720, 960, 1080],
+    chapter: 'stone',
+    title: { fa: 'دروازهٔ ملل زیر آسمان', en: 'Gate of All Nations Under the Sky' },
+    alt: {
+      fa: 'ستون‌ها و دروازهٔ سنگی تخت جمشید در برابر آسمان آبی و ابرهای سفید',
+      en: 'The stone gate and columns of Persepolis beneath a blue sky and white clouds',
+    },
+    description: {
+      fa: 'ستون‌های برافراشته و دروازهٔ سنگی؛ ورودی باشکوهی که هنوز آسمان را قاب می‌گیرد.',
+      en: 'Standing columns and a stone gate: a monumental entrance that still frames the sky.',
+    },
+  }),
+  image({
+    id: 'naqsh-dusk-reflection',
+    category: 'naqsh-e-jahan',
+    base: '/media/showcase/naqsh-dusk-reflection',
+    width: 1080,
+    height: 492,
+    widths: [480, 720, 960, 1080],
+    chapter: 'water',
+    title: { fa: 'غروب آینه‌ای میدان', en: 'The Square in Mirror Dusk' },
+    alt: {
+      fa: 'میدان نقش جهان در غروب بنفش با انعکاس ایوان‌ها و گنبد در آب',
+      en: 'Naqsh-e Jahan Square at violet dusk, its portals and dome reflected in the water',
+    },
+    description: {
+      fa: 'غروب بنفش و انعکاس ایوان‌ها در آب؛ میدان به آینه بدل می‌شود.',
+      en: 'A violet dusk and the portals mirrored in water: the square becomes a mirror.',
+    },
+  }),
+  image({
+    id: 'lotfollah-gold-dome',
+    category: 'naqsh-e-jahan',
+    base: '/media/showcase/lotfollah-gold-dome',
+    width: 1080,
+    height: 728,
+    widths: [480, 720, 960, 1080],
+    chapter: 'tile',
+    title: { fa: 'گنبد طلایی', en: 'The Golden Dome' },
+    alt: {
+      fa: 'نمای درونی گنبد طلایی و کاشی‌کاری لاجوردی مسجد شیخ لطف‌الله',
+      en: 'The gold interior and lapis tilework of the Sheikh Lotfollah Mosque dome',
+    },
+    description: {
+      fa: 'طلای کاشی و لاجورد درون گنبد؛ نور از پنجره‌ها به هندسه می‌رسد.',
+      en: 'Gold tile and lapis inside the dome: light from the windows meets geometry.',
+    },
+  }),
+  image({
+    id: 'stained-glass-carpet',
+    category: 'naqsh-e-jahan',
+    base: '/media/showcase/stained-glass-carpet',
+    width: 1080,
+    height: 814,
+    widths: [480, 720, 960, 1080],
+    chapter: 'tile',
+    title: { fa: 'نور رنگی و فرش', en: 'Stained Light and Carpet' },
+    alt: {
+      fa: 'نور رنگی پنجره‌های شیشه‌رنگی بر فرش و ستون‌های سنگی اصفهان',
+      en: 'Coloured light from stained-glass windows across the carpet and stone columns of Isfahan',
+    },
+    description: {
+      fa: 'نور رنگی پنجره‌ها بر فرش و سنگ؛ کف زمین به تابلوی رنگ بدل می‌شود.',
+      en: 'Coloured window light on carpet and stone: the floor becomes a painting of colour.',
+    },
+  }),
+  image({
+    id: 'naqsh-day-panorama',
+    category: 'naqsh-e-jahan',
+    base: '/media/showcase/naqsh-day-panorama',
+    width: 1080,
+    height: 678,
+    widths: [480, 720, 960, 1080],
+    chapter: 'tile',
+    title: { fa: 'میدان در روشنایی روز', en: 'The Square in Daylight' },
+    alt: {
+      fa: 'نمای باز میدان نقش جهان با حوض، باغچه‌ها و ایوان‌ها در روز',
+      en: 'An open day view of Naqsh-e Jahan Square with its pool, gardens and portals',
+    },
+    description: {
+      fa: 'حوض، چمن و ایوان‌ها در روشنایی روز؛ میدان در کامل‌ترین قاب.',
+      en: 'Pool, lawn and portals in daylight: the square in its fullest frame.',
+    },
+  }),
+  image({
+    id: 'lotfollah-blue-dome',
+    category: 'naqsh-e-jahan',
+    base: '/media/showcase/lotfollah-blue-dome',
+    width: 1080,
+    height: 721,
+    widths: [480, 720, 960, 1080],
+    chapter: 'tile',
+    title: { fa: 'گنبد لاجوردی', en: 'The Lapis Dome' },
+    alt: {
+      fa: 'نمای درونی گنبد لاجوردی مسجد شیخ لطف‌الله با کاشی‌های آبی و طلایی',
+      en: 'The lapis interior of the Sheikh Lotfollah dome with blue and gold tiles',
+    },
+    description: {
+      fa: 'آبی لاجورد و طلایی؛ گنبد از درون آسمانی کوچک می‌سازد.',
+      en: 'Lapis blue and gold: the dome makes a small sky of its interior.',
+    },
+  }),
+  image({
+    id: 'lotfollah-warm-dome',
+    category: 'naqsh-e-jahan',
+    base: '/media/showcase/lotfollah-warm-dome',
+    width: 1080,
+    height: 712,
+    widths: [480, 720, 960, 1080],
+    chapter: 'tile',
+    title: { fa: 'گنبد در نور گرم', en: 'The Dome in Warm Light' },
+    alt: {
+      fa: 'گنبد مسجد شیخ لطف‌الله در نور گرم با کاشی‌های طلایی و آبی',
+      en: 'The Sheikh Lotfollah dome in warm light with gold and blue tiles',
+    },
+    description: {
+      fa: 'نور گرم بر کاشی‌های گنبد؛ هندسه‌ای که آرام می‌درخشد.',
+      en: 'Warm light on the dome’s tiles: a geometry that glows quietly.',
+    },
+  }),
+  image({
+    id: 'naqsh-rostam-sunset',
+    category: 'persepolis',
+    base: '/media/showcase/naqsh-rostam-sunset',
+    width: 1080,
+    height: 721,
+    widths: [480, 720, 960, 1080],
+    chapter: 'stone',
+    title: { fa: 'نقش رستم در غروب', en: 'Naqsh-e Rostam at Dusk' },
+    alt: {
+      fa: 'آرامگاه‌های صخره‌ای شاهان هخامنشی در نقش رستم زیر نور غروب',
+      en: 'The rock-cut Achaemenid tombs of Naqsh-e Rostam in dusk light',
+    },
+    description: {
+      fa: 'آرامگاه‌های صخره‌ای در غروب؛ تاریخ در دل کوه کنده شده است.',
+      en: 'Rock-cut tombs at dusk: history carved into the mountain.',
+    },
+  }),
+  image({
+    id: 'hormuz-red-beach-aerial',
+    category: 'hormuz',
+    base: '/media/showcase/hormuz-red-beach-aerial',
+    width: 1080,
+    height: 1174,
+    widths: [480, 720, 960, 1080],
+    chapter: 'water',
+    title: { fa: 'ساحل سرخ هرمز از بالا', en: 'Hormuz Red Beach from Above' },
+    alt: {
+      fa: 'نمای هوایی ساحل سرخ جزیرهٔ هرمز و آب فیروزه‌ای خلیج فارس',
+      en: 'An aerial view of Hormuz’s red beach and the turquoise water of the Persian Gulf',
+    },
+    description: {
+      fa: 'خاک سرخ و آب فیروزه‌ای؛ جزیره‌ای که رنگش باورنکردنی است.',
+      en: 'Red earth and turquoise water: an island whose colour seems unreal.',
+    },
+  }),
+  image({
+    id: 'hormuz-red-cliff',
+    category: 'hormuz',
+    base: '/media/showcase/hormuz-red-cliff',
+    width: 1080,
+    height: 1348,
+    widths: [480, 720, 960, 1080],
+    chapter: 'water',
+    title: { fa: 'صخرهٔ سرخ هرمز', en: 'The Red Cliff of Hormuz' },
+    alt: {
+      fa: 'صخره و ساحل سرخ جزیرهٔ هرمز در کنار آب آبی خلیج فارس',
+      en: 'The red cliff and shore of Hormuz beside the blue water of the Persian Gulf',
+    },
+    description: {
+      fa: 'صخره‌های سرخ در کنار آب؛ مرز خشکی و دریا در هرمز.',
+      en: 'Red cliffs beside the water: the edge of land and sea at Hormuz.',
+    },
+  }),
+  image({
+    id: 'hyrcanian-autumn-clouds',
+    category: 'hyrcanian-forests',
+    base: '/media/showcase/hyrcanian-autumn-clouds',
+    width: 1080,
+    height: 622,
+    widths: [480, 720, 960, 1080],
+    chapter: 'forest',
+    title: { fa: 'ابر و پاییز هیرکانی', en: 'Clouds and Autumn in Hyrcania' },
+    alt: {
+      fa: 'ابرها بر فراز کوه‌های جنگل هیرکانی و درختان پاییزی',
+      en: 'Clouds over the mountains of the Hyrcanian forest and autumn trees',
+    },
+    description: {
+      fa: 'ابرها بر فراز جنگل و رنگ پاییز؛ هیرکانی در یک قاب.',
+      en: 'Clouds above the forest and the colour of autumn: Hyrcania in one frame.',
+    },
+  }),
+  image({
+    id: 'hyrcanian-cloud-village',
+    category: 'hyrcanian-forests',
+    base: '/media/showcase/hyrcanian-cloud-village',
+    width: 1080,
+    height: 1081,
+    widths: [480, 720, 960, 1080],
+    chapter: 'forest',
+    title: { fa: 'روستا بالای ابرها', en: 'Village Above the Clouds' },
+    alt: {
+      fa: 'روستایی بر دامنهٔ سبز کوه‌های هیرکانی بالای دریای ابر',
+      en: 'A village on a green Hyrcanian mountainside above a sea of clouds',
+    },
+    description: {
+      fa: 'روستا بر فراز دریای ابر؛ زندگی در بلندای جنگل.',
+      en: 'A village above a sea of cloud: life at the height of the forest.',
+    },
+  }),
+  // Three added frames; ids named after the matched artwork.
+  // NOTE: no image input; matching recovers subject + project alt, but exact
+  // wording/visual + any alt-vs-file_name conflicts need human review.
+  image({
+    id: 'persian-garden-fin-pavilion',
+    category: 'persian-garden',
+    base: '/media/showcase/persian-garden-fin-pavilion',
+    width: 1080,
+    height: 724,
+    widths: [480, 720, 960, 1080],
+    chapter: 'water',
+    title: { fa: 'باغ ایرانی؛ پاویلیون فین', en: 'Persian Garden; Fin Pavilion' },
+    alt: {
+      fa: 'باغ ایرانی با پاویلیون فین؛ متن دقیق برای دسترسی‌پذیری نیازمند بازبینی است',
+      en: 'Persian garden with a fin pavilion; precise accessibility text needs review',
+    },
+    description: {
+      fa: 'پاویلیون فین در باغ ایرانی؛ توضیح دقیق نیازمند تأیید است.',
+      en: 'Fin pavilion in a Persian garden; precise description needs confirmation.',
+    },
+  }),
+  image({
+    id: 'persian-garden-miniature-garden',
+    category: 'persian-garden',
+    base: '/media/showcase/persian-garden-miniature-garden',
+    width: 1080,
+    height: 1356,
+    widths: [480, 720, 960, 1080],
+    chapter: 'water',
+    title: { fa: 'باغ مینیاتور', en: 'Miniature Garden' },
+    alt: {
+      fa: 'باغ مینیاتور ایرانی؛ متن دقیق برای دسترسی‌پذیری نیازمند بازبینی است',
+      en: 'Persian miniature garden; precise accessibility text needs review',
+    },
+    description: {
+      fa: 'باغ مینیاتور؛ توضیح دقیق نیازمند تأیید است.',
+      en: 'Miniature garden; precise description needs confirmation.',
+    },
+  }),
 ];
 
 /**
- * The fourteen frames chosen for the Stories hero. The order is an editorial
- * arc: day, square, gold, rock, gilded interior, water, garden, glass, sunset,
- * tombs, columns, night, cosmos, mist. It alternates sites so two frames of the
- * same site rarely sit back to back.
+ * The twenty-five frames chosen for the Stories hero. The order is an
+ * editorial arc: stone, square, tile and dome, the gilded interior, water and
+ * garden, the red coast of Hormuz, night and cosmos, then the Hyrcanian forest.
+ * It alternates sites so two frames of the same site rarely sit back to back.
  */
 export const HERO_SHOWCASE_DEFAULT_IDS = [
+  'persepolis-gate-sky',
   'persepolis-sky',
+  'persepolis-sunset',
+  'persepolis-rostam',
+  'naqsh-rostam-sunset',
+  'naqsh-dusk-reflection',
   'naqsh-square',
-  'pasargadae-cyrus',
-  'bisotun-darius',
+  'lotfollah-gold-dome',
+  'naqsh-day-panorama',
+  'lotfollah-blue-dome',
+  'lotfollah-warm-dome',
+  'stained-glass-carpet',
+  'naqsh-glass',
   'naqsh-dome-gold',
+  'pasargadae-sunset',
   'shushtar-sunset',
   'persian-garden',
-  'naqsh-glass',
-  'pasargadae-sunset',
-  'persepolis-rostam',
-  'persepolis-sunset',
+  'hormuz-red-beach-aerial',
+  'hormuz-red-cliff',
   'persepolis-night',
-  'pasargadae-night',
   'hyrcanian-mist',
+  'hyrcanian-autumn-clouds',
+  'hyrcanian-cloud-village',
+  'persian-garden-fin-pavilion',
+  'persian-garden-miniature-garden',
 ] as const;
 
 const BY_ID = new Map(SHOWCASE_CANDIDATES.map((item) => [item.id, item]));
@@ -485,7 +700,7 @@ export function resolveShowcaseImages(ids: readonly string[]): ShowcaseImage[] {
 export const HERO_SHOWCASE_IMAGES = resolveShowcaseImages(HERO_SHOWCASE_DEFAULT_IDS);
 
 export const HERO_SHOWCASE_DEFAULTS = {
-  intervalMs: 5000,
+  intervalMs: 3000,
   fadeMs: 1000,
   transition: 'kenburns' as const,
   caption: 'overlay' as const,

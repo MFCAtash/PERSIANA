@@ -2,10 +2,11 @@ import type { ReactNode } from 'react';
 import { NextIntlClientProvider } from 'next-intl';
 import { getMessages, getTranslations, setRequestLocale } from 'next-intl/server';
 import { dirOf, type Locale } from '@persiana/shared-utils';
-import { defaultMaqamForTheme, PwaRegister, SeasonalMaqam, type MaqamName, type Theme } from '@persiana/ui';
+import { defaultMaqamForTheme, PwaRegister, SeasonalMaqam, SkipLink, type MaqamName, type Theme } from '@persiana/ui';
 import { getWorks, heroImage, workName } from '@/lib/content';
 import { getManifestEntry } from '@/lib/media-manifest';
 import { pictureData } from '@/lib/media';
+import { EarlyScripts } from './EarlyScripts';
 import { MswBoot } from './MswBoot';
 import { PageTransition } from './PageTransition';
 import { SiteFooter } from './SiteFooter';
@@ -49,11 +50,12 @@ export async function LocaleShell({ locale, theme, maqam, mode, children }: { lo
       suppressHydrationWarning
     >
       <head>
-        <link rel="stylesheet" href="/fonts/fonts.css" />
-        <link rel="stylesheet" href="/fonts/nastaliq.css" />
-        {/* Apply the visitor's locally saved theme before first paint (static export, no flash). */}
-        <script dangerouslySetInnerHTML={{ __html: themeBoot }} suppressHydrationWarning />
-        <script dangerouslySetInnerHTML={{ __html: storyBoot }} suppressHydrationWarning />
+        {/* Fonts are applied via a non-render-blocking media swap (see EarlyScripts). The stylesheet links themselves already start the fetch eagerly, so a separate preload would only trigger a "preloaded but unused" warning (media="print" rules are not applied to the screen). */}
+        <link rel="stylesheet" href="/fonts/fonts.css" media="print" suppressHydrationWarning />
+        <link rel="stylesheet" href="/fonts/nastaliq.css" media="print" suppressHydrationWarning />
+        {/* Pre-hydration scripts (theme, story variant, font swap, interaction buffers) are injected
+            server-side via a client component so React never re-renders a <script> on client navigation. */}
+        <EarlyScripts themeBoot={themeBoot} storyBoot={storyBoot} />
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
         <link rel="manifest" href="/manifest.json" />
@@ -64,7 +66,7 @@ export async function LocaleShell({ locale, theme, maqam, mode, children }: { lo
         <PwaRegister enabled={process.env.NODE_ENV === 'production'} />
         <NextIntlClientProvider locale={locale} messages={clientMessages}>
           <MswBoot />
-          <a className="skip" href="#main">{t('skip')}</a>
+          <SkipLink target="#main" label={t('skip')} />
           <SiteHeader locale={locale} theme={theme} works={navWorks} />
           <main id="main"><PageTransition>{children}</PageTransition></main>
           <SiteFooter locale={locale} theme={theme} />

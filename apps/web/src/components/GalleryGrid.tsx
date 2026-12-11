@@ -48,7 +48,7 @@ export function GalleryGrid({ entries, labels, locale, withFilter = false }: { e
         {shown.map((e, i) => (
           <li key={e.id}>
             <figure>
-              <button type="button" className="ui-gallery-btn" aria-haspopup="dialog" aria-label={t('open', { name: e.lightbox.alt })} onClick={() => { setIndex(i); setOpen(true); }}>{e.thumb}</button>
+              <button type="button" className="ui-gallery-btn ui-media-reveal" aria-haspopup="dialog" aria-label={t('open', { name: e.lightbox.alt })} onClick={() => { setIndex(i); setOpen(true); }}>{e.thumb}</button>
               <figcaption><span className="ui-gallery-work">{e.workName}</span> · {e.credit}</figcaption>
             </figure>
           </li>

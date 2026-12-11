@@ -4,12 +4,15 @@ import { localizeDigits, type Locale } from '@persiana/shared-utils';
 export interface SourceItem { title: string; author?: string | undefined; year?: number | undefined; url?: string | undefined; tier: number; accessed_at?: string | undefined }
 
 /** Visible source list for verified texts (roadmap: every claim traceable). Server component; links open safely. */
-export async function SourcesList({ locale, sources }: { locale: Locale; sources: SourceItem[] }) {
+export async function SourcesList({ locale, sources, sectionNumber }: { locale: Locale; sources: SourceItem[]; sectionNumber?: string }) {
   if (sources.length === 0) return null;
   const t = await getTranslations({ locale, namespace: 'Sources' });
   return (
     <section aria-labelledby="sources-h" className="sources">
-      <h2 id="sources-h" className="t-h3">{t('title')}</h2>
+      <h2 id="sources-h" className="t-h3">
+        {sectionNumber ? <span className="ui-secnum" aria-hidden="true">{sectionNumber}</span> : null}
+        {t('title')}
+      </h2>
       <ol>
         {sources.map((s, i) => (
           <li key={`${i}-${s.title}`} id={`src-${i + 1}`}>

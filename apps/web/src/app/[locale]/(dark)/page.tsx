@@ -6,7 +6,8 @@ import { FaravaharDivider } from '@/components/FaravaharDivider';
 import { HeroTriptych } from '@/components/HeroTriptych';
 import { HeritageImageMap } from '@/components/HeritageImageMap';
 import { HomeGallery } from '@/components/HomeGallery';
-import { WorkCard } from '@/components/WorkCard';
+import { HomeShowcase } from '@/components/HomeShowcase';
+import { SHOWCASE_CANDIDATES } from '@/lib/stories/showcase';
 import { Link } from '@/i18n/navigation';
 import { routing } from '@/i18n/routing';
 import { lightboxItem } from '@/lib/gallery';
@@ -32,8 +33,6 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   const t = await getTranslations({ locale, namespace: 'Home' });
   const ts = await getTranslations({ locale, namespace: 'Stories' });
   const works = getWorks();
-  // The section promises ten works — show every one of them, each with its own cover.
-  const featured = works;
   // Ten frames for the ten heritage sites — each work's best approved image.
   const strip = works.flatMap((work) => {
     const image = heroImage(work);
@@ -44,15 +43,19 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   const pins = works.flatMap((w) => (w.coordinates ? [{ slug: w.slug, name: workName(w, locale), lng: w.coordinates[0], lat: w.coordinates[1], category: w.meta.category }] : []));
   return (
     <>
-      <section className="hero sec">
+      <section className="hero sec hero--cinema">
         <Container className="grid">
-          <div>
+          <div className="hero-copy">
+            <span className="hero-ornament" aria-hidden="true">
+              <span className="hero-ornament-mark">✦</span>
+            </span>
             <Overline>{t('overline')}</Overline>
-            <h1 className="t-display">
+            <h1 className="t-display hero-title-gold">
               {t('titleLine1')}
               <br />
               {t('titleLine2')}
             </h1>
+            <span className="hero-divider" aria-hidden="true" />
             <p className="lead" style={{ marginBlockStart: 'var(--space-5)' }}>{t('lead')}</p>
             <div className="cta">
               <Link className={buttonClass({ variant: 'primary', size: 'lg' })} href="/works">{t('ctaWorks')}</Link>
@@ -65,19 +68,10 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       <FaravaharDivider />
       <Section>
         <Container>
-          <div className="sec-head">
-            <div>
-              <Overline>{t('featured')}</Overline>
-              <h2 className="t-h2">{t('featuredTitle')}</h2>
-            </div>
-            <Link className={buttonClass({ variant: 'ghost' })} href="/works">{t('all')}</Link>
-          </div>
-          <div className="cards cards-featured">
-            {featured.map((w) => <WorkCard key={w.slug} work={w} locale={locale} />)}
-          </div>
+          <HomeShowcase images={SHOWCASE_CANDIDATES} locale={locale} />
         </Container>
       </Section>
-      <Section>
+      <Section className="sec-spot ds-reveal">
         <Container className="split">
           <div>
             <Overline>{t('mapOverline')}</Overline>
@@ -90,7 +84,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           </div>
         </Container>
       </Section>
-      <Section>
+      <Section className="sec-spot ds-reveal">
         <Container className="split">
           <div>
             <Overline>{t('introOverline')}</Overline>
@@ -107,7 +101,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         </Container>
       </Section>
       {strip.length > 0 ? (
-        <Section>
+        <Section className="sec-spot ds-reveal">
           <Container>
             <div className="sec-head">
               <div>
@@ -142,7 +136,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           </Container>
         </Section>
       ) : null}
-      <Section>
+      <Section className="sec-spot ds-reveal">
         <Container>
           <Overline>{t('journalOverline')}</Overline>
           <h2 className="t-h2">{t('journalTitle')}</h2>

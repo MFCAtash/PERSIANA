@@ -1,9 +1,19 @@
-/** Minimal, single-colour Faravahar divider for the home and works pages. */
+import { BrandMark } from './BrandMark';
+
+/**
+ * Faravahar divider: a hairline rule split around the brand mark (the Faravahar)
+ * used on hero and section breaks. Pure geometry + `currentColor`, no raster.
+ * The `.he-iwanp-divider*` class hooks are historical (they predate the mark's
+ * return to the Faravahar) and are kept so no generated CSS has to change.
+ */
 export function FaravaharDivider() {
   return (
-    <div className="he-faravahar-divider" aria-hidden="true">
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/logo/faravahar-divider.svg" alt="" width={720} height={180} loading="lazy" />
+    <div className="he-iwanp-divider" aria-hidden="true">
+      <span className="he-iwanp-divider-rule" />
+      <span className="he-iwanp-divider-mark">
+        <BrandMark />
+      </span>
+      <span className="he-iwanp-divider-rule" />
     </div>
   );
 }

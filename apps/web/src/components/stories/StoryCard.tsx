@@ -44,7 +44,7 @@ export function StoryCard({
 
   return (
     <article className={`st-card st-card-${variant}`} onPointerEnter={enter} onPointerLeave={leave}>
-      <Link className="st-card-link" href={`/stories/${story.slug}`} aria-label={story.title[locale]}>
+      <Link className="st-card-link" href={`/stories/${story.slug}`}>
         <span className="st-card-media">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={story.poster} alt="" width={1280} height={720} loading="lazy" decoding="async" />

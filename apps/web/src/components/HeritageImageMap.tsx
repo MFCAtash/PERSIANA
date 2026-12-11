@@ -1,10 +1,11 @@
 'use client';
 /* eslint-disable @next/next/no-img-element */
-import { useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import type { Locale } from '@persiana/shared-utils';
 import { Link } from '@/i18n/navigation';
 import { MAP_VIEWBOX, project } from '@/lib/map';
+import { declutterPins } from '@/lib/pin-layout';
 
 export interface HeritagePin { slug: string; name: string; lng: number; lat: number; province?: string }
 
@@ -33,17 +34,45 @@ export function HeritageImageMap({
   const [zoom, setZoom] = useState(1);
   const current = pins.find((p) => p.slug === selected) ?? pins[0];
 
+  // Pins for neighbouring works can land on top of each other on a country-scale
+  // map, so their 26px targets would overlap. Measure the rendered map once and
+  // nudge those pins apart by a few pixels (the map is explicitly approximate).
+  const stageRef = useRef<HTMLDivElement>(null);
+  const [box, setBox] = useState<{ w: number; h: number } | null>(null);
+  useEffect(() => {
+    const el = stageRef.current;
+    if (!el) return;
+    const measure = () => setBox({ w: el.clientWidth, h: el.clientHeight });
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  const layout = useMemo(() => {
+    if (!box || box.w === 0 || box.h === 0) return null;
+    const points = pins.map((p) => {
+      const [x, y] = project(p.lng, p.lat);
+      return { slug: p.slug, x: (x / MAP_VIEWBOX.width) * box.w, y: (y / MAP_VIEWBOX.height) * box.h };
+    });
+    return new Map(declutterPins(points).map((p) => [p.slug, p]));
+  }, [pins, box]);
+
   const position = (p: HeritagePin) => {
+    const placed = layout?.get(p.slug);
+    if (placed && box) {
+      return { left: `${(placed.x / box.w) * 100}%`, top: `${(placed.y / box.h) * 100}%` };
+    }
     const [x, y] = project(p.lng, p.lat);
     return { left: `${(x / MAP_VIEWBOX.width) * 100}%`, top: `${(y / MAP_VIEWBOX.height) * 100}%` };
   };
 
   return (
     <div className={`he-heritage-map${compact ? ' he-heritage-map-compact' : ''}${stackAside ? ' he-heritage-map-stack' : ''}`}>
-      <div className="he-heritage-stage">
+      <div className="he-heritage-stage" ref={stageRef}>
         <div className="he-heritage-zoom" style={{ transform: `scale(${zoom})` }}>
           <img src="/maps/iran-vintage.jpg" alt={label} loading="lazy" decoding="async" width={1080} height={1088} />
-          {pins.map((p, i) => {
+          {pins.map((p) => {
             const active = p.slug === selected;
             return (
               <button
@@ -55,7 +84,7 @@ export function HeritageImageMap({
                 aria-pressed={active}
                 onClick={() => setSelected(p.slug)}
               >
-                <span className="he-heritage-pin-dot" aria-hidden="true">{i + 1}</span>
+                <span className="he-heritage-pin-dot" aria-hidden="true" />
                 {active ? <span className="he-heritage-pin-name">{p.name}</span> : null}
               </button>
             );
@@ -70,7 +99,7 @@ export function HeritageImageMap({
         {current ? (
           <div className="he-heritage-card" aria-live="polite">
             <p className="cap">{t('selected')}</p>
-            <strong>{current.name}</strong>
+            <h2>{current.name}</h2>
             {current.province ? <span className="cap">{current.province}</span> : null}
             <Link className="btn btn-primary btn-sm" href={`/works/${current.slug}`}>{t('read')}</Link>
           </div>
@@ -82,11 +111,11 @@ export function HeritageImageMap({
           <ul className="he-heritage-list">
             {pins.map((p, i) => (
               <li key={p.slug}>
-                <button type="button" className={p.slug === selected ? 'is-active' : undefined} onClick={() => setSelected(p.slug)}>
+                <Link href={`/works/${p.slug}`} className={p.slug === selected ? 'is-active' : undefined} aria-current={p.slug === selected ? 'true' : undefined} onClick={(e) => { e.preventDefault(); setSelected(p.slug); }}>
                   <span className="he-iran-num" aria-hidden="true">{i + 1}</span>
                   <span>{p.name}</span>
                   {p.province ? <span className="cap">{p.province}</span> : null}
-                </button>
+                </Link>
               </li>
             ))}
           </ul>

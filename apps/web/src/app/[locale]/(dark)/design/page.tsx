@@ -4,7 +4,10 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { isLocale, type Locale } from '@persiana/shared-utils';
 import { Container, MAQAM_META, Overline, Section, THEME_FAMILY_NAMES, type ThemeFamilyName } from '@persiana/ui';
 import { BrandMark } from '@/components/BrandMark';
+import { ArtDirectionGallery } from '@/components/ArtDirectionGallery';
+import { DesignStudio } from '@/components/DesignStudio';
 import s from '@/components/DesignPreview.module.css';
+import { SHOWCASE_CANDIDATES } from '@/lib/stories/showcase';
 import { routing } from '@/i18n/routing';
 import { pageMetadata } from '@/lib/seo';
 
@@ -20,25 +23,6 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 }
 
 const PAIRS = ['a', 'b', 'c', 'd'] as const;
-
-function StarMark() {
-  return (
-    <svg className={s.star} viewBox="0 0 120 120" role="img" aria-hidden="true" focusable="false">
-      <g fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinejoin="round">
-        <path
-          className={s.starFill}
-          d="M60 4 75 32 105 15 88 45 116 60 88 75 105 105 75 88 60 116 45 88 15 105 32 75 4 60 32 45 15 15 45 32Z"
-        />
-        <circle cx="60" cy="60" r="21" />
-        <circle cx="60" cy="60" r="13" opacity="0.55" />
-        <path d="M60 39c9 7 9 14 0 21-9-7-9-14 0-21Z" />
-        <path d="M60 81c-9-7-9-14 0-21 9 7 9 14 0 21Z" />
-        <path d="M39 60c7-9 14-9 21 0-7 9-14 9-21 0Z" />
-        <path d="M81 60c-7 9-14 9-21 0 7-9 14-9 21 0Z" />
-      </g>
-    </svg>
-  );
-}
 
 const MOCK_CLASS = { a: s.mockA, b: s.mockB, c: s.mockC } as const;
 
@@ -65,6 +49,21 @@ export default async function DesignPage({ params }: { params: Promise<{ locale:
   setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: 'Design' });
   const navLabels = [t('navHome'), t('navWorks'), t('navGallery'), t('navStories')];
+  const seenCategory = new Set<string>();
+  const studioImages = SHOWCASE_CANDIDATES.filter((image) => {
+    if (image.category === 'shushtar') return false;
+    if (seenCategory.has(image.category)) return false;
+    seenCategory.add(image.category);
+    return true;
+  })
+    .slice(0, 8)
+    .map((image) => ({
+      id: image.id,
+      src: image.src,
+      thumb: image.thumb,
+      title: image.title[locale as Locale],
+      category: image.category,
+    }));
 
   return (
     <Section className="sec">
@@ -78,32 +77,14 @@ export default async function DesignPage({ params }: { params: Promise<{ locale:
             <h2 id="design-logo" className="t-h2">{t('logoTitle')}</h2>
             <p className={s.blockLead}>{t('logoLead')}</p>
           </div>
-          <ul className={`${s.grid} ${s.logoGrid}`} role="list">
+          <ul className={s.grid} role="list">
             <li className={s.card}>
               <div className={s.stage}>
-                <BrandMark className={s.faravahar} />
+                <BrandMark className={s.iwanP} />
               </div>
               <span className={s.tag}>{t('optionA')}</span>
               <h3>{t('logoA')}</h3>
               <p>{t('logoANote')}</p>
-            </li>
-            <li className={s.card}>
-              <div className={s.stage}>
-                <span className={s.monogram} aria-hidden="true">
-                  <span className={s.monogramLetter}>پ</span>
-                </span>
-              </div>
-              <span className={s.tag}>{t('optionB')}</span>
-              <h3>{t('logoB')}</h3>
-              <p>{t('logoBNote')}</p>
-            </li>
-            <li className={s.card}>
-              <div className={s.stage}>
-                <StarMark />
-              </div>
-              <span className={s.tag}>{t('optionC')}</span>
-              <h3>{t('logoC')}</h3>
-              <p>{t('logoCNote')}</p>
             </li>
           </ul>
         </section>
@@ -165,6 +146,26 @@ export default async function DesignPage({ params }: { params: Promise<{ locale:
         </section>
 
         <p className={s.choose}>{t('choose')}</p>
+
+        <DesignStudio locale={locale} images={studioImages} />
+
+        <ArtDirectionGallery locale={locale} images={studioImages} />
+
+        <p className="adg-lead" style={{ marginBlockStart: 'var(--space-12)' }}>
+          {locale === 'fa' ? 'همهٔ فیچرها و ۵۵ ایده را زنده ببینید:' : 'See every feature and all 55 ideas live:'}{' '}
+          <a className="ds-gold-underline" href={`/${locale}/design/lab/`}>
+            {locale === 'fa' ? 'آزمایشگاه فیچر →' : 'Feature Lab →'}
+          </a>
+        </p>
+
+        <p className="adg-lead" style={{ marginBlockStart: 'var(--space-4)' }}>
+          {locale === 'fa'
+            ? 'فونت نستعلیق، تیتر صفحهٔ اصلی، منو، اسکرول، نمایشگر تصویر و پالت نور را زنده ببینید و انتخاب کنید:'
+            : 'See the Nastaliq type, the home headline, menu, scroll, showcases and light palette live — and choose:'}{' '}
+          <a className="ds-gold-underline" href={`/${locale}/design/ideas/`}>
+            {locale === 'fa' ? 'آزمایشگاه ایده‌ها →' : 'Ideas Lab →'}
+          </a>
+        </p>
       </Container>
     </Section>
   );

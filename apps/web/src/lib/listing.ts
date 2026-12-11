@@ -22,8 +22,12 @@ export interface ListingItem {
 }
 export interface ListingResult { items: ListingItem[]; total: number; page: number; pageCount: number }
 
-/** `rank` = slugs in search-relevance order (null/undefined when there is no query or the index has not loaded yet). */
-export function applyListing(all: ListingItem[], state: ListingState, locale: Locale, rank?: readonly string[] | null): ListingResult {
+/**
+ * `rank` = slugs in search-relevance order (null/undefined when there is no query or the index has not loaded yet).
+ * `options.all` returns the whole (already filtered) list on one page: the unfiltered catalogue shows every
+ * work, and paging at PAGE_SIZE only applies once the reader sorts or filters.
+ */
+export function applyListing(all: ListingItem[], state: ListingState, locale: Locale, rank?: readonly string[] | null, options: { all?: boolean } = {}): ListingResult {
   let list = all.filter((w) =>
     (state.category === 'all' || w.category === state.category) &&
     (state.type === 'all' || w.type === state.type) &&
@@ -55,6 +59,7 @@ export function applyListing(all: ListingItem[], state: ListingState, locale: Lo
   }
 
   const total = list.length;
+  if (options.all) return { items: list, total, page: 1, pageCount: 1 };
   const pageCount = Math.max(1, Math.ceil(total / PAGE_SIZE));
   const page = Math.min(Math.max(1, state.page), pageCount);
   return { items: list.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE), total, page, pageCount };
