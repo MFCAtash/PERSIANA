@@ -53,11 +53,36 @@ for (const family of src.families) {
   }
 }
 
+// Structural guards for the two non-colour media. Print and forced-colors
+// deliberately hand contrast to the user agent, so the gate checks that the
+// rules are still present instead of pretending a token ratio applies there.
+const style = (rel) => readFileSync(new URL(rel, root), 'utf8');
+const componentsCss = style('packages/ui/src/styles/components.css');
+const lightCss = style('packages/ui/src/styles/light.css');
+const mediaChecks = [
+  [
+    'print forces Canvas / CanvasText',
+    /@media print\s*\{[\s\S]*?background:\s*Canvas\s*!important;[\s\S]*?color:\s*CanvasText\s*!important/.test(componentsCss),
+  ],
+  [
+    'forced-colors hides decorative light',
+    /@media \(forced-colors:\s*active\)\s*\{[\s\S]*?\.ds-frame-halo[\s\S]*?display:\s*none/.test(lightCss),
+  ],
+  [
+    'prefers-contrast: more strengthens rims',
+    /@media \(prefers-contrast:\s*more\)\s*\{[\s\S]*?\.ds-frame-rim/.test(lightCss),
+  ],
+];
+const missingMedia = mediaChecks.filter(([, ok]) => !ok);
+
 const bad = results.filter((r) => !r.ok);
-if (bad.length) {
-  console.log(`FAIL: ${bad.length} contrast violation(s)`);
+if (bad.length || missingMedia.length) {
+  if (bad.length) console.log(`FAIL: ${bad.length} contrast violation(s)`);
   for (const r of bad) console.log(`  ${r.family} [${r.mode}] ${r.name}: ${r.value} < ${r.min}`);
+  for (const [name] of missingMedia) console.log(`FAIL: missing ${name}`);
 } else {
-  console.log(`PASS: ${results.length} checks, 0 violations (${src.families.length} families × 2 modes)`);
+  console.log(
+    `PASS: ${results.length} colour checks + ${mediaChecks.length} print/forced-colors guards, 0 violations (${src.families.length} families × 2 modes)`,
+  );
 }
-process.exit(bad.length ? 1 : 0);
+process.exit(bad.length || missingMedia.length ? 1 : 0);

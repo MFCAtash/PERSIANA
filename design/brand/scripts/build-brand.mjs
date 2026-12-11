@@ -4,7 +4,7 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { f, starPath, circlePath } from '../../../packages/ui/svg-library/src/geometry.mjs';
+import { f } from '../../../packages/ui/svg-library/src/geometry.mjs';
 import { loadSource, flattenTheme } from '../../../packages/design-tokens/scripts/lib.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -17,18 +17,37 @@ const COL = {
   light: { symbol: P.goldInk,     word: P.darkInk,   bg: P.ivory },
 };
 
-/* ---------- Symbol: Ivan-and-Star (128 x 128) ---------- */
+/* ---------- Symbol: the Faravahar (winged royal emblem), 128 x 128 ----------
+   One mark for the whole system: the same geometry as apps/web/src/app/icon.svg and
+   the live <BrandMark>. Monochrome (single ink + opacity accents) so it reads on
+   dark, light and forced-colour surfaces; the raster favicon keeps the gold finish. */
 const SYM_W = 128;
-const symbolBody = (symColor) => {
-  const star = starPath(64, 86, 17, 8, 2) + circlePath(64, 86, 4.5);
-  return [
-    `<path d="M20 122V62A44 54 0 0 1 108 62V122" fill="none" stroke="${symColor}" stroke-width="4" stroke-linejoin="miter"/>`,
-    `<path d="M33 122V62A31 40 0 0 1 95 62V122" fill="none" stroke="${symColor}" stroke-width="2.5" stroke-linejoin="miter"/>`,
-    `<path d="M12 62H33M95 62H116" fill="none" stroke="${symColor}" stroke-width="2.5"/>`,
-    `<path d="M8 122H120" fill="none" stroke="${symColor}" stroke-width="4"/>`,
-    `<path d="${star}" fill="${symColor}" fill-rule="evenodd"/>`,
-  ].join('');
-};
+const FEATHER = 'M0 0C13-8 31-13 49-10 39-2 18 5 0 0Z';
+const WING_USES = [
+  'rotate(-34) scale(.72)',
+  'rotate(-26) scale(.82)',
+  'rotate(-18) scale(.92)',
+  'rotate(-10) scale(1)',
+  'rotate(-2) scale(.96)',
+  'translate(2 8) rotate(8) scale(.84)',
+  'translate(3 9) rotate(0) scale(.78)',
+  'translate(4 16) rotate(16) scale(.66)',
+];
+const symbolBody = (c) => `<defs><path id="fv-feather" d="${FEATHER}"/><g id="fv-wing"><g transform="translate(62 46)">${WING_USES.map(
+  (t) => `<use href="#fv-feather" transform="${t}"/>`,
+).join('')}</g></g></defs><g fill="none" stroke="${c}" stroke-width="0.7" stroke-linejoin="round">` +
+  `<circle cx="64" cy="45" r="52" fill="${c}" stroke="none" fill-opacity="0.10"/>` +
+  `<circle cx="64" cy="30" r="18" stroke-opacity="0.42" stroke-width="1.4"/>` +
+  `<circle cx="64" cy="30" r="13" stroke-opacity="0.22" stroke-width="0.8"/>` +
+  `<g fill="${c}"><use href="#fv-wing"/><use href="#fv-wing" transform="translate(128 0) scale(-1 1)"/></g>` +
+  `<path d="M54 27 55 11 64 20 73 11 74 27Z" fill="${c}"/>` +
+  `<circle cx="64" cy="9" r="1.8" fill="${c}" stroke="none"/>` +
+  `<circle cx="64" cy="30" r="7.4" fill="${c}"/>` +
+  `<path d="M57 38C53 46 55 55 60 64H68C73 55 75 46 71 38C68 41 60 41 57 38Z" fill="${c}"/>` +
+  `<path d="M56 43C49 48 49 57 58 56M72 43C79 48 79 57 70 56" stroke-width="2.2" stroke-linecap="round"/>` +
+  `<circle cx="64" cy="54" r="5.4" stroke-width="2.4"/>` +
+  `<g fill="${c}"><path d="M62 62C57 74 55 87 59 101C63 92 65 78 65 66Z"/><path d="M64 63C64 76 64 90 64 104C66 90 66 76 66 63Z"/><path d="M66 62C71 74 73 87 69 101C65 92 63 78 63 66Z"/></g>` +
+  `</g>`;
 
 /* ---------- Wordmark PERSIANA: constructed letters, cap height 40 ---------- */
 const LETTERS = {
@@ -100,14 +119,17 @@ for (const [vn, c] of Object.entries(variants)) {
   }
 }
 
-/* ---------- Favicon (adaptive) + pinned tab ---------- */
-const favBody = (col) => `<path d="M10 58V30A22 26 0 0 1 54 30V58" fill="none" stroke="${col}" stroke-width="6" stroke-linejoin="miter"/><path d="M5 58H59" fill="none" stroke="${col}" stroke-width="6"/><path d="${starPath(32, 41, 10.5, 8, 2)}" fill="${col}"/>`;
-out('favicon/favicon.svg', `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64"><title>PERSIANA</title><style>.m{stroke:${COL.light.symbol};fill:none}.s{fill:${COL.light.symbol}}@media (prefers-color-scheme:dark){.m{stroke:${COL.dark.symbol}}.s{fill:${COL.dark.symbol}}}</style><path class="m" d="M10 58V30A22 26 0 0 1 54 30V58" stroke-width="6" stroke-linejoin="miter"/><path class="m" d="M5 58H59" stroke-width="6"/><path class="s" d="${starPath(32, 41, 10.5, 8, 2)}"/></svg>`);
-out('favicon/safari-pinned-tab.svg', `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">${favBody('#000')}</svg>`);
-// Raster source tiles (opaque dark tile + gold glyph): rasterized by scripts/rasterize.py
+/* ---------- Favicon (dark tile + gold Faravahar) + pinned tab ---------- */
+const fvFavicon = (col) => `<g transform="scale(${f(64 / SYM_W)})">${symbolBody(col)}</g>`;
+out(
+  'favicon/favicon.svg',
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64"><title>PERSIANA</title><rect width="64" height="64" rx="14" fill="${COL.dark.bg}"/>${fvFavicon(COL.dark.symbol)}</svg>`,
+);
+out('favicon/safari-pinned-tab.svg', `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">${fvFavicon('#000')}</svg>`);
+// Raster source tiles (opaque dark tile + gold Faravahar): rasterized by scripts/rasterize.py
 const tile = (size, radiusPct, glyphPct) => {
   const g = size * glyphPct, o = (size - g) / 2;
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${size} ${size}" width="${size}" height="${size}"><rect width="${size}" height="${size}" rx="${f(size * radiusPct)}" fill="${COL.dark.bg}"/><g transform="translate(${f(o)} ${f(o)}) scale(${f(g / 64)})">${favBody(COL.dark.symbol)}</g></svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${size} ${size}" width="${size}" height="${size}"><rect width="${size}" height="${size}" rx="${f(size * radiusPct)}" fill="${COL.dark.bg}"/><g transform="translate(${f(o)} ${f(o)}) scale(${f(g / SYM_W)})">${symbolBody(COL.dark.symbol)}</g></svg>`;
 };
 out('favicon/_src/tile-rounded.svg', tile(512, 0.2, 0.62));
 out('favicon/_src/tile-full.svg', tile(512, 0, 0.62));

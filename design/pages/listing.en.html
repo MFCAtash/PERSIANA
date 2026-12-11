@@ -55,9 +55,9 @@ h1,h2,h3,h4{font-family:var(--font-display);margin:0;font-weight:var(--weight-bo
 /* header */
 .site-hdr{position:sticky;inset-block-start:0;z-index:var(--z-header);background:var(--color-bg-surface1);border-bottom:1px solid var(--color-border-subtle)}
 .site-hdr .in{display:flex;align-items:center;justify-content:space-between;gap:var(--space-4);min-height:var(--header-height)}
-.brand img{height:40px;width:auto}.site-hdr nav{display:none;gap:var(--space-1)}.site-hdr .nl{font-family:var(--font-ui);font-size:1.05em}
+.brand img{height:40px;width:auto}.site-hdr .in > nav{display:none;gap:var(--space-1)}.site-hdr .nl{font-family:var(--font-ui);font-size:1.05em}
 .hdr-end{display:flex;gap:var(--space-2);align-items:center}.menu-btn{min-width:var(--tap-target)}
-@media (min-width:1024px){.site-hdr nav{display:flex}.menu-btn{display:none}.brand img{height:44px}}
+@media (min-width:1024px){.site-hdr .in > nav{display:flex}.menu-btn{display:none}.brand img{height:44px}}
 /* hero + arch */
 .hero{position:relative;overflow:hidden}.hero .grid{display:grid;gap:var(--space-8);align-items:center}
 @media (min-width:1024px){.hero .grid{grid-template-columns:1.05fr .95fr;gap:var(--space-16)}}

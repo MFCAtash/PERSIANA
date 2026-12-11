@@ -922,8 +922,8 @@
           "name": "display/line-height-fa",
           "type": "FLOAT",
           "values": {
-            "Mobile": 1.35,
-            "Desktop": 1.35
+            "Mobile": 1.95,
+            "Desktop": 1.95
           }
         },
         {
@@ -946,8 +946,8 @@
           "name": "h1/line-height-fa",
           "type": "FLOAT",
           "values": {
-            "Mobile": 1.4,
-            "Desktop": 1.4
+            "Mobile": 2,
+            "Desktop": 2
           }
         },
         {
@@ -970,8 +970,8 @@
           "name": "h2/line-height-fa",
           "type": "FLOAT",
           "values": {
-            "Mobile": 1.5,
-            "Desktop": 1.5
+            "Mobile": 2.05,
+            "Desktop": 2.05
           }
         },
         {
@@ -994,8 +994,8 @@
           "name": "h3/line-height-fa",
           "type": "FLOAT",
           "values": {
-            "Mobile": 1.55,
-            "Desktop": 1.55
+            "Mobile": 2.1,
+            "Desktop": 2.1
           }
         },
         {
@@ -1018,8 +1018,8 @@
           "name": "h4/line-height-fa",
           "type": "FLOAT",
           "values": {
-            "Mobile": 1.6,
-            "Desktop": 1.6
+            "Mobile": 2.15,
+            "Desktop": 2.15
           }
         },
         {
@@ -1042,8 +1042,8 @@
           "name": "bodyLg/line-height-fa",
           "type": "FLOAT",
           "values": {
-            "Mobile": 2,
-            "Desktop": 2
+            "Mobile": 2.45,
+            "Desktop": 2.45
           }
         },
         {
@@ -1066,8 +1066,8 @@
           "name": "body/line-height-fa",
           "type": "FLOAT",
           "values": {
-            "Mobile": 1.9,
-            "Desktop": 1.9
+            "Mobile": 2.4,
+            "Desktop": 2.4
           }
         },
         {
@@ -1090,8 +1090,8 @@
           "name": "bodySm/line-height-fa",
           "type": "FLOAT",
           "values": {
-            "Mobile": 1.8,
-            "Desktop": 1.8
+            "Mobile": 2.35,
+            "Desktop": 2.35
           }
         },
         {
@@ -1114,8 +1114,8 @@
           "name": "caption/line-height-fa",
           "type": "FLOAT",
           "values": {
-            "Mobile": 1.75,
-            "Desktop": 1.75
+            "Mobile": 2.3,
+            "Desktop": 2.3
           }
         },
         {
@@ -1138,48 +1138,48 @@
           "name": "overline/line-height-fa",
           "type": "FLOAT",
           "values": {
-            "Mobile": 1.6,
-            "Desktop": 1.6
+            "Mobile": 2.2,
+            "Desktop": 2.2
           }
         },
         {
           "name": "family/faBody",
           "type": "STRING",
           "values": {
-            "Mobile": "Amiri",
-            "Desktop": "Amiri"
+            "Mobile": "Gulzar",
+            "Desktop": "Gulzar"
           }
         },
         {
           "name": "family/faDisplay",
           "type": "STRING",
           "values": {
-            "Mobile": "Amiri",
-            "Desktop": "Amiri"
+            "Mobile": "Gulzar",
+            "Desktop": "Gulzar"
           }
         },
         {
           "name": "family/faUi",
           "type": "STRING",
           "values": {
-            "Mobile": "Lateef Persiana",
-            "Desktop": "Lateef Persiana"
+            "Mobile": "Gulzar",
+            "Desktop": "Gulzar"
           }
         },
         {
           "name": "family/enBody",
           "type": "STRING",
           "values": {
-            "Mobile": "Inter",
-            "Desktop": "Inter"
+            "Mobile": "EB Garamond",
+            "Desktop": "EB Garamond"
           }
         },
         {
           "name": "family/enDisplay",
           "type": "STRING",
           "values": {
-            "Mobile": "Playfair Display",
-            "Desktop": "Playfair Display"
+            "Mobile": "Cormorant Garamond",
+            "Desktop": "Cormorant Garamond"
           }
         },
         {

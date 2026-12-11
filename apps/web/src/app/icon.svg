@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="PERSIANA">
+  <rect width="128" height="128" rx="28" fill="#101010"/>
+  <defs>
+    <linearGradient id="fv-gold" x1="0" y1="0" x2="0.25" y2="1">
+      <stop offset="0" stop-color="#F2D7A4"/>
+      <stop offset="0.42" stop-color="#E8B75A"/>
+      <stop offset="1" stop-color="#A78441"/>
+    </linearGradient>
+    <radialGradient id="fv-halo" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0.25" stop-color="#E8B75A" stop-opacity="0.28"/>
+      <stop offset="0.7" stop-color="#E8B75A" stop-opacity="0.08"/>
+      <stop offset="1" stop-color="#E8B75A" stop-opacity="0"/>
+    </radialGradient>
+    <path id="fv-feather" d="M0 0C13-8 31-13 49-10 39-2 18 5 0 0Z"/>
+    <g id="fv-wing">
+      <g transform="translate(62 46)">
+        <use href="#fv-feather" transform="rotate(-34) scale(.72)"/>
+        <use href="#fv-feather" transform="rotate(-26) scale(.82)"/>
+        <use href="#fv-feather" transform="rotate(-18) scale(.92)"/>
+        <use href="#fv-feather" transform="rotate(-10) scale(1)"/>
+        <use href="#fv-feather" transform="rotate(-2) scale(.96)"/>
+        <use href="#fv-feather" transform="translate(2 8) rotate(8) scale(.84)"/>
+        <use href="#fv-feather" transform="translate(3 9) rotate(0) scale(.78)"/>
+        <use href="#fv-feather" transform="translate(4 16) rotate(16) scale(.66)"/>
+      </g>
+    </g>
+  </defs>
+  <g transform="translate(0 6)">
+    <circle cx="64" cy="45" r="52" fill="url(#fv-halo)"/>
+    <circle cx="64" cy="30" r="18" fill="none" stroke="#E8B75A" stroke-opacity="0.42" stroke-width="1.4"/>
+    <circle cx="64" cy="30" r="13" fill="none" stroke="#E8B75A" stroke-opacity="0.22" stroke-width="0.8"/>
+    <g fill="url(#fv-gold)" stroke="#E8B75A" stroke-opacity="0.32" stroke-width="0.7" stroke-linejoin="round">
+      <use href="#fv-wing"/>
+      <use href="#fv-wing" transform="translate(128 0) scale(-1 1)"/>
+    </g>
+    <path d="M54 27 55 11 64 20 73 11 74 27Z" fill="url(#fv-gold)" stroke="#E8B75A" stroke-opacity="0.4" stroke-width="0.8" stroke-linejoin="round"/>
+    <circle cx="64" cy="9" r="1.8" fill="#E8B75A"/>
+    <circle cx="64" cy="30" r="7.4" fill="url(#fv-gold)" stroke="#E8B75A" stroke-opacity="0.45" stroke-width="0.8"/>
+    <path d="M57 38C53 46 55 55 60 64H68C73 55 75 46 71 38C68 41 60 41 57 38Z" fill="url(#fv-gold)" stroke="#E8B75A" stroke-opacity="0.4" stroke-width="0.8"/>
+    <path d="M56 43C49 48 49 57 58 56M72 43C79 48 79 57 70 56" fill="none" stroke="#E8B75A" stroke-width="2.2" stroke-linecap="round"/>
+    <circle cx="64" cy="54" r="5.4" fill="none" stroke="url(#fv-gold)" stroke-width="2.4"/>
+    <g fill="url(#fv-gold)" stroke="#E8B75A" stroke-opacity="0.35" stroke-width="0.7">
+      <path d="M62 62C57 74 55 87 59 101C63 92 65 78 65 66Z"/>
+      <path d="M64 63C64 76 64 90 64 104C66 90 66 76 66 63Z"/>
+      <path d="M66 62C71 74 73 87 69 101C65 92 63 78 63 66Z"/>
+    </g>
+  </g>
+</svg>
