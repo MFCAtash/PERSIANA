@@ -1,6 +1,7 @@
 'use client';
-import { useId, useState, type ReactNode } from 'react';
-import { cn } from '@persiana/shared-utils';
+import { useId, useState, type ElementType, type ReactNode } from 'react';
+import { cn, normalizeFa } from '@persiana/shared-utils';
+import { safeHref } from '../lib/safeUrl';
 
 export interface BazaarSuggestion {
   id: string;
@@ -22,6 +23,8 @@ export interface BazaarSearchProps {
   emptyLabel?: string;
   submitLabel?: string;
   clearLabel?: string;
+  /** Link renderer, e.g. next-intl <Link>. Defaults to <a>. */
+  linkAs?: ElementType;
   className?: string;
 }
 
@@ -40,8 +43,10 @@ export function BazaarSearch({
   emptyLabel = 'نتیجه‌ای پیدا نشد',
   submitLabel = 'جست‌وجو',
   clearLabel = 'پاک کردن جست‌وجو',
+  linkAs,
   className,
 }: BazaarSearchProps) {
+  const A = (linkAs ?? 'a') as ElementType;
   const id = useId();
   const [inner, setInner] = useState(defaultValue ?? '');
   const query = value ?? inner;
@@ -49,8 +54,15 @@ export function BazaarSearch({
     if (value === undefined) setInner(next);
     onChange?.(next);
   };
-  const q = query.trim().toLowerCase();
-  const results = q ? suggestions.filter((s) => `${s.keywords ?? ''} ${typeof s.label === 'string' ? s.label : ''} ${s.meta ?? ''}`.toLowerCase().includes(q)) : [];
+  const q = query.trim();
+  const needle = normalizeFa(q);
+  const results = needle
+    ? suggestions.filter((s) => {
+        const meta = typeof s.meta === 'string' || typeof s.meta === 'number' ? String(s.meta) : '';
+        const haystack = `${s.keywords ?? ''} ${typeof s.label === 'string' ? s.label : ''} ${meta}`;
+        return normalizeFa(haystack).includes(needle);
+      })
+    : [];
 
   return (
     <div className={cn('he-bazaar', className)} role="search" aria-label={label}>
@@ -79,10 +91,10 @@ export function BazaarSearch({
           <ul className="he-bazaar-results" aria-label={label}>
             {results.map((item) => (
               <li key={item.id} className="he-bazaar-result">
-                <a href={item.href} className="he-bazaar-link">
+                <A href={safeHref(item.href)} className="he-bazaar-link">
                   <span className="he-bazaar-label">{item.label}</span>
                   {item.meta ? <span className="he-bazaar-meta">{item.meta}</span> : null}
-                </a>
+                </A>
               </li>
             ))}
           </ul>

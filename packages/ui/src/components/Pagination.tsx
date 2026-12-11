@@ -58,7 +58,12 @@ export function Pagination({ page, pageCount, label, prevLabel, nextLabel, pageL
   const cur = Math.min(Math.max(1, page), pageCount);
   const item = (n: number, content: ReactNode, aria: string, extra?: { current?: boolean; disabled?: boolean; cls?: string }) => {
     const cls = cn('ui-page', extra?.current && 'is-current', extra?.disabled && 'is-disabled', extra?.cls);
-    if (extra?.disabled) return <span className={cls} aria-disabled="true" aria-label={aria}>{content}</span>;
+    if (extra?.disabled)
+      return (
+        <span className={cls} role="button" aria-label={aria} aria-disabled="true">
+          {content}
+        </span>
+      );
     if (hrefFor) return <a className={cls} href={hrefFor(n)} aria-label={aria} aria-current={extra?.current ? 'page' : undefined}>{content}</a>;
     return <button type="button" className={cls} aria-label={aria} aria-current={extra?.current ? 'page' : undefined} onClick={() => onPageChange?.(n)}>{content}</button>;
   };

@@ -1,5 +1,6 @@
 import type { ElementType, ReactNode } from 'react';
 import { cn, localizeDigits } from '@persiana/shared-utils';
+import { safeHref } from '../lib/safeUrl';
 import { Toranj } from '../signature/HaftEghlim';
 
 export interface CarpetItem {
@@ -35,7 +36,7 @@ export function CarpetIndex({ items, label, linkAs, locale = 'fa', className }: 
       <ol className="he-carpet-list">
         {items.slice(0, 10).map((item, index) => (
           <li key={item.id} className="he-carpet-item" data-pos={index + 1}>
-            <A href={item.href} className="he-carpet-link">
+            <A href={safeHref(item.href)} className="he-carpet-link">
               {item.visual ? <span className="he-carpet-visual" style={{ backgroundImage: `url("${item.visual.src}")` }} aria-hidden="true" /> : null}
               <span className="he-carpet-num" aria-hidden="true">{localizeDigits(index + 1, locale)}</span>
               <span className="he-carpet-label">{item.label}</span>

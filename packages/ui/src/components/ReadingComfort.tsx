@@ -87,7 +87,7 @@ export function ReadingComfort({ locale = 'fa', labels, className }: ReadingComf
     <div className={cn('he-reading', className)} role="group" aria-label={L.group}>
       <span className="he-reading-glyph" aria-hidden="true">ا</span>
       <button type="button" className="he-reading-btn" onClick={() => setScaleIdx((i) => Math.max(0, i - 1))} disabled={scaleIdx === 0} aria-label={L.smaller}>−</button>
-      <output className="he-reading-status" aria-live="polite">{status}</output>
+      <span className="he-reading-status" aria-live="polite" aria-atomic="true">{status}</span>
       <button type="button" className="he-reading-btn" onClick={() => setScaleIdx((i) => Math.min(SCALES.length - 1, i + 1))} disabled={scaleIdx === SCALES.length - 1} aria-label={L.larger}>+</button>
       <button type="button" className="he-reading-btn he-reading-line" onClick={() => setLineIdx((i) => (i + 1) % LINES.length)} aria-label={L.line} aria-pressed={line > 1}>↕</button>
       <button type="button" className="he-reading-btn he-reading-reset" onClick={() => { setScaleIdx(1); setLineIdx(0); }} aria-label={L.reset}>↺</button>

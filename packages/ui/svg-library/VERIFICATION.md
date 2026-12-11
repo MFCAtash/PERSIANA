@@ -45,8 +45,8 @@ Result: **ALL PASS** (58 renders, 33 elements).
 | rosettes | `rosette-16` | editorial | 28.8% | 3.00:1 | PASS |
 | rosettes | `rosette-mark` | dark | 34.9% | 7.81:1 | PASS |
 | rosettes | `rosette-mark` | editorial | 34.9% | 3.00:1 | PASS |
-| rosettes | `rosette-loader` | dark | 18.8% | 7.81:1 | PASS |
-| rosettes | `rosette-loader` | editorial | 19.1% | 3.00:1 | PASS |
+| rosettes | `rosette-loader` | dark | 19.1% | 7.81:1 | PASS |
+| rosettes | `rosette-loader` | editorial | 18.9% | 3.00:1 | PASS |
 | dividers | `divider-stepped` | dark | 6.2% | 7.81:1 | PASS |
 | dividers | `divider-stepped` | editorial | 5.7% | 3.00:1 | PASS |
 | dividers | `divider-rosette` | dark | 6.8% | 7.81:1 | PASS |

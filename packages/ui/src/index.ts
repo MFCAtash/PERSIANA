@@ -44,3 +44,15 @@ export * from './components/ScrollExperience';
 export * from './components/ThemeSwitcher';
 export { starRatio, starPath, rosettePath, steppedMerlonPath, circlePath, diamondPath } from './lib/geometry';
 export * from './components/Panorama360';
+export * from './components/LightFrame';
+export * from './components/HaloCard';
+export * from './components/SpecularStrip';
+
+export * from './components/Toast';
+export * from './components/Popover';
+export * from './components/Callout';
+export * from './components/Combobox';
+export * from './components/FormControls';
+export * from './components/SkipLink';
+export * from './components/DataTable';
+export * from './components/SearchDialog';

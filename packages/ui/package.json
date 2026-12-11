@@ -10,7 +10,9 @@
     ".": "./src/index.ts",
     "./styles.css": "./src/styles/ui.css",
     "./components.css": "./src/styles/components.css",
-    "./haft-eghlim.css": "./src/styles/haft-eghlim.css"
+    "./haft-eghlim.css": "./src/styles/haft-eghlim.css",
+    "./light.css": "./src/styles/light.css",
+    "./motion.css": "./src/styles/motion.css"
   },
   "scripts": {
     "css": "node scripts/extract-css.mjs",

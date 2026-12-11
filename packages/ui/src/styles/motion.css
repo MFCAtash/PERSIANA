@@ -1,0 +1,52 @@
+/* PERSIANA narrative motion — token-only, additive, never gates content.
+   Scroll-driven reveals only run where `animation-timeline: view()` exists and
+   the visitor allows motion. Everywhere else the element is fully visible in
+   its final state, so no JS, no CLS and no hidden content. */
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .ui-media-reveal {
+      animation: ui-media-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 32%;
+    }
+
+    .ui-chapter-reveal {
+      animation: ui-chapter-in linear forwards;
+      animation-timeline: view();
+      animation-range: entry 4% cover 28%;
+    }
+  }
+}
+
+@keyframes ui-media-in {
+  from {
+    opacity: 0.45;
+    clip-path: inset(8% 0 0 0 round var(--radius-sm));
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0 0 0 0 round var(--radius-sm));
+  }
+}
+
+@keyframes ui-chapter-in {
+  from {
+    opacity: 0.6;
+    transform: translateY(var(--space-3));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media print, (prefers-reduced-motion: reduce) {
+  .ui-media-reveal,
+  .ui-chapter-reveal {
+    animation: none !important;
+    opacity: 1 !important;
+    clip-path: none !important;
+    transform: none !important;
+  }
+}

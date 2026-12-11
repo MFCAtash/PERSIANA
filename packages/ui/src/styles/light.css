@@ -1,0 +1,338 @@
+/* PERSIANA light surfaces — token-only.
+   LightFrame, HaloCard and SpecularStrip. Imported after theme tokens. */
+
+/* ---- LightFrame ---- */
+.ds-frame {
+  --mx: 50%;
+  --my: 42%;
+  --mxdeg: 0deg;
+  position: relative;
+  margin: 0;
+  isolation: isolate;
+  border-radius: var(--radius-lg, 18px);
+  overflow: visible;
+}
+.ds-frame-halo {
+  position: absolute;
+  inset: -12%;
+  z-index: -1;
+  border-radius: inherit;
+  filter: blur(34px);
+  opacity: 0.45;
+  background: radial-gradient(
+    55% 55% at var(--mx) var(--my),
+    color-mix(in srgb, var(--color-text-accent) 55%, transparent),
+    transparent 72%
+  );
+  pointer-events: none;
+}
+.ds-frame-halo--outer {
+  inset: -22%;
+  filter: blur(58px);
+  opacity: 0.18;
+  background: radial-gradient(
+    62% 62% at var(--mx) var(--my),
+    color-mix(in srgb, var(--color-text-accent) 34%, transparent),
+    transparent 74%
+  );
+}
+.ds-frame-rim {
+  position: absolute;
+  inset: -1px;
+  z-index: 2;
+  border-radius: inherit;
+  padding: 1px;
+  background: conic-gradient(
+    from var(--mxdeg),
+    transparent 0 30%,
+    color-mix(in srgb, var(--color-text-accent) 60%, transparent) 50%,
+    transparent 70%
+  );
+  -webkit-mask: linear-gradient(var(--color-text-primary) 0 0) content-box, linear-gradient(var(--color-text-primary) 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+.ds-frame-glint {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    transparent 32%,
+    color-mix(in srgb, var(--color-text-primary) 22%, transparent) 49%,
+    transparent 66%
+  );
+  opacity: 0;
+  transform: translateX(-120%);
+}
+.ds-frame:hover .ds-frame-glint,
+.ds-frame:focus-visible .ds-frame-glint,
+.ds-frame:focus-within .ds-frame-glint {
+  animation: ds-frame-glint-once 0.9s ease-out both;
+}
+@keyframes ds-frame-glint-once {
+  0% { opacity: 0; transform: translateX(-120%); }
+  18% { opacity: 0.75; }
+  100% { opacity: 0; transform: translateX(120%); }
+}
+.ds-frame-inner {
+  position: relative;
+  z-index: 1;
+  border-radius: inherit;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--color-border-subtle) 70%, transparent);
+}
+.ds-frame-inner img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  border-radius: inherit;
+}
+.ds-frame-grain {
+  display: none;
+}
+.ds-frame.has-grain .ds-frame-grain {
+  display: block;
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0.5;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+}
+.ds-frame.has-reflect .ds-frame-inner {
+  -webkit-box-reflect: below 6px linear-gradient(to bottom, transparent 84%, color-mix(in srgb, var(--color-text-primary) 12%, transparent));
+}
+.ds-frame.is-museum .ds-frame-inner {
+  filter: saturate(0.75) brightness(0.82);
+}
+.ds-frame.is-museum .ds-frame-halo--inner {
+  opacity: 0.26;
+}
+.ds-frame.is-museum .ds-frame-halo--outer {
+  opacity: 0.08;
+}
+.ds-frame.is-focusable:focus-visible {
+  outline: 2px solid var(--color-text-accent);
+  outline-offset: 4px;
+}
+
+/* Scroll-driven light: the inner halo slowly gains presence. Browsers
+   without scroll timelines keep the static halo above. */
+@supports (animation-timeline: scroll()) {
+  .ds-frame:not(.is-museum) .ds-frame-halo--inner {
+    animation: ds-frame-light linear both;
+    animation-timeline: scroll(root block);
+    animation-range: 0 100vh;
+  }
+}
+@keyframes ds-frame-light {
+  from { opacity: 0.28; }
+  to { opacity: 0.62; }
+}
+
+/* ---- HaloCard ---- */
+.ds-halo-card {
+  --mx: 50%;
+  --my: 50%;
+  --mxdeg: 0deg;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: clamp(16px, 2.2vw, 24px);
+  border: 1px solid color-mix(in srgb, var(--color-border-subtle) 70%, transparent);
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--color-bg-surface1) 55%, transparent);
+  color: var(--color-text-primary);
+  text-decoration: none;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.ds-halo-card:hover {
+  transform: translateY(-3px);
+  border-color: color-mix(in srgb, var(--color-text-accent) 45%, transparent);
+  box-shadow: 0 24px 60px -34px color-mix(in srgb, var(--color-bg-canvas) 90%, transparent);
+}
+.ds-halo {
+  position: absolute;
+  inset: -8%;
+  z-index: -1;
+  border-radius: inherit;
+  filter: blur(26px);
+  opacity: 0.32;
+  background: radial-gradient(
+    55% 55% at var(--mx) var(--my),
+    color-mix(in srgb, var(--color-text-accent) 50%, transparent),
+    transparent 72%
+  );
+  pointer-events: none;
+}
+.ds-rim {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: conic-gradient(
+    from var(--mxdeg),
+    transparent 0 32%,
+    color-mix(in srgb, var(--color-text-accent) 55%, transparent) 50%,
+    transparent 68%
+  );
+  -webkit-mask: linear-gradient(var(--color-text-primary) 0 0) content-box, linear-gradient(var(--color-text-primary) 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+.ds-kicker {
+  color: var(--color-text-accent);
+  font: var(--weight-medium) var(--text-caption-size) / 1 var(--font-ui);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+.ds-halo-title {
+  margin: 0;
+  font: var(--weight-semibold) var(--text-h5-size) / 1.3 var(--font-display);
+}
+.ds-halo-body {
+  color: var(--color-text-secondary);
+  font: var(--text-body-sm-size) / 1.7 var(--font-body);
+}
+.ds-halo-card.is-glass {
+  background: color-mix(in srgb, var(--color-bg-surface1) 55%, transparent);
+  backdrop-filter: blur(14px) saturate(1.2);
+}
+.ds-halo-card.is-museum {
+  background: color-mix(in srgb, var(--color-bg-canvas) 88%, var(--color-bg-surface1));
+}
+.ds-halo-card.is-museum .ds-halo {
+  opacity: 0.18;
+}
+.ds-halo-card.is-focusable:focus-visible {
+  outline: 2px solid var(--color-text-accent);
+  outline-offset: 4px;
+}
+
+/* ---- SpecularStrip ---- */
+.ds-strip {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-block: 8px 16px;
+  scrollbar-width: none;
+  mask-image: linear-gradient(to right, transparent, var(--color-text-primary) 4%, var(--color-text-primary) 96%, transparent);
+}
+.ds-strip::-webkit-scrollbar {
+  display: none;
+}
+.ds-strip-item {
+  scroll-snap-align: start;
+  flex: 0 0 clamp(150px, 22vw, 230px);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.ds-strip-item img {
+  inline-size: 100%;
+  block-size: clamp(110px, 14vw, 150px);
+  object-fit: cover;
+  border-radius: 12px;
+}
+.ds-strip-cap {
+  color: var(--color-text-secondary);
+  font: var(--text-body-sm-size) / 1.5 var(--font-body);
+}
+
+/* ---- accessibility + motion ---- */
+@media (prefers-contrast: more) {
+  .ds-frame-rim,
+  .ds-rim {
+    background: conic-gradient(
+      from var(--mxdeg),
+      transparent 0 22%,
+      var(--color-text-accent) 50%,
+      transparent 78%
+    );
+  }
+  .ds-frame-inner,
+  .ds-halo-card {
+    border-color: color-mix(in srgb, var(--color-text-primary) 55%, transparent);
+  }
+}
+@media (forced-colors: active) {
+  .ds-frame-halo,
+  .ds-frame-halo--outer,
+  .ds-frame-rim,
+  .ds-frame-glint,
+  .ds-frame-grain,
+  .ds-halo,
+  .ds-rim {
+    display: none;
+  }
+  .ds-frame-inner,
+  .ds-halo-card {
+    border-color: CanvasText;
+  }
+  .ds-frame.is-focusable:focus-visible,
+  .ds-halo-card.is-focusable:focus-visible {
+    outline-color: Highlight;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ds-frame-glint {
+    animation: none !important;
+    opacity: 0;
+    transform: none;
+  }
+  .ds-frame-halo--inner,
+  .ds-frame-halo--outer {
+    animation: none !important;
+  }
+  .ds-halo-card {
+    transition: none;
+  }
+  .ds-halo-card:hover {
+    transform: none;
+  }
+}
+
+/* Print: the picture, not the light. Decorative layers are removed and the
+   frame falls back to a plain hairline; the reading progress bar is hidden. */
+@media print {
+  .ds-frame-halo,
+  .ds-frame-halo--outer,
+  .ds-frame-rim,
+  .ds-frame-glint,
+  .ds-frame-grain,
+  .ds-halo,
+  .ds-rim,
+  .rp {
+    display: none !important;
+  }
+  .ds-frame.has-reflect .ds-frame-inner {
+    -webkit-box-reflect: unset;
+  }
+  .ds-frame.is-museum .ds-frame-inner {
+    filter: none;
+  }
+  .ds-frame-inner,
+  .ds-halo-card {
+    border-color: CanvasText;
+    box-shadow: none;
+  }
+  .ds-halo-card {
+    background: transparent;
+  }
+  .ds-strip {
+    mask-image: none;
+    overflow: visible;
+    flex-wrap: wrap;
+  }
+}
+
