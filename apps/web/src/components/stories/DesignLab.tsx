@@ -106,7 +106,7 @@ export function DesignLab({ locale }: { locale: Locale }) {
                 </button>
               </div>
               <div className="st-variant-host" data-hero={value}>
-                <FeaturedHero story={featured} locale={locale} headingId={`lab-hero-${value}`} />
+                <FeaturedHero story={featured} locale={locale} headingId={`lab-hero-${value}`} labelOverride={heroName(value)} />
               </div>
             </div>
           ))}

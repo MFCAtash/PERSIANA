@@ -70,7 +70,7 @@
   overflow: hidden;
 }
 
-.faravahar {
+.iwanP {
   inline-size: 12rem;
 }
 
@@ -173,6 +173,7 @@
 }
 
 .headerStudy {
+  min-inline-size: 0;
   padding: var(--space-3);
   border: var(--border-hairline) solid var(--color-border-subtle);
   border-radius: var(--radius-lg);
@@ -181,9 +182,12 @@
 
 .mock {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: var(--space-3);
   min-block-size: 4rem;
+  min-inline-size: 0;
+  padding-block: var(--space-2);
   padding-inline: var(--space-3);
   border-radius: var(--radius-md);
   background: var(--color-bg-canvas);
@@ -212,14 +216,17 @@
 .mockLinks {
   display: flex;
   flex: 1;
+  flex-wrap: wrap;
   justify-content: center;
   gap: var(--space-3);
+  min-inline-size: 0;
   color: var(--color-text-secondary);
   font-size: var(--text-caption-size);
 }
 
 .mockActions {
   display: flex;
+  flex-shrink: 0;
   gap: var(--space-2);
 }
 

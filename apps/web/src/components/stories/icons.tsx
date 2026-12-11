@@ -33,10 +33,10 @@ export const IconMute = (p: P) => (
   <svg {...base(p)}><path d="M4 9v6h3.5L12 19V5L7.5 9H4Z" /><path d="m16 9 5 6M21 9l-5 6" /></svg>
 );
 export const IconBack10 = (p: P) => (
-  <svg {...base(p)}><path d="M4 5v5h5" /><path d="M4.6 10a8 8 0 1 1 1.7 6.1" /><text x="12" y="15.5" textAnchor="middle" fontSize="6.4" fill="currentColor" stroke="none" fontFamily="inherit">10</text></svg>
+  <svg {...base(p)}><path d="M4 5v5h5" /><path d="M4.6 10a8 8 0 1 1 1.7 6.1" /></svg>
 );
 export const IconForward10 = (p: P) => (
-  <svg {...base(p)}><path d="M20 5v5h-5" /><path d="M19.4 10a8 8 0 1 0-1.7 6.1" /><text x="12" y="15.5" textAnchor="middle" fontSize="6.4" fill="currentColor" stroke="none" fontFamily="inherit">10</text></svg>
+  <svg {...base(p)}><path d="M20 5v5h-5" /><path d="M19.4 10a8 8 0 1 0-1.7 6.1" /></svg>
 );
 export const IconFullscreen = (p: P) => (
   <svg {...base(p)}><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" /></svg>

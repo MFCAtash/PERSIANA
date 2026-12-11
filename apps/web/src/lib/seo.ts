@@ -29,14 +29,16 @@ export const routeIndexable = (path: string): boolean => STATIC_ROUTES.find((r) 
  * `indexable` (default: routes.json) must be false for: unverified content, a page whose translation is pending, personal pages (favourites).
  */
 export function pageMetadata(o: { locale: string; path: string; title: string; description?: string; indexable?: boolean; type?: 'website' | 'article' }): Metadata {
+  // Never emit an empty meta description: fall back to a truthful, non-claiming line.
+  const description = (o.description && o.description.trim().length > 0) ? o.description.trim() : o.title;
   return {
     title: o.title,
-    description: o.description,
+    description,
     alternates: alternatesFor(o.path, o.locale),
     robots: robotsFor(o.indexable ?? routeIndexable(o.path)),
     openGraph: {
       title: o.title,
-      description: o.description,
+      description,
       type: o.type ?? 'website',
       locale: o.locale === 'fa' ? 'fa_IR' : 'en_US',
       url: `/${o.locale}${o.path}`,

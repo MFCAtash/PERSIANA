@@ -11,7 +11,7 @@ import type { Story } from '@/lib/stories/types';
 import { HeroShowcase } from './hero-showcase/HeroShowcase';
 import { IconInfo, IconPlay, IconSparkle } from './icons';
 
-export function FeaturedHero({ story, locale, headingId = 'st-hero-title' }: { story: Story; locale: Locale; headingId?: string }) {
+export function FeaturedHero({ story, locale, headingId = 'st-hero-title', labelOverride }: { story: Story; locale: Locale; headingId?: string; /** Unique variant name; disambiguates landmarks when several previews share a page (e.g. design lab). */ labelOverride?: string }) {
   const t = useTranslations('Stories');
   const { state } = useStoryState();
   const series = story.seriesId ? SERIES_BY_ID.get(story.seriesId) : undefined;
@@ -20,8 +20,14 @@ export function FeaturedHero({ story, locale, headingId = 'st-hero-title' }: { s
   const saved = state.progress[story.slug];
   const ratio = progressRatio(saved);
 
+  const storyTitle = story.title[locale];
+  const sectionName = labelOverride ? `${storyTitle} — ${labelOverride}` : undefined;
+
   return (
-    <section className="st-hero" aria-labelledby={headingId}>
+    <section
+      className="st-hero"
+      {...(sectionName ? { 'aria-label': sectionName } : { 'aria-labelledby': headingId })}
+    >
       {/* The old auto-playing films are replaced by a curated image showcase.
           No film plays above the page and no editorial text sits on a video. */}
       <div className="st-hero-frame">
@@ -34,6 +40,7 @@ export function FeaturedHero({ story, locale, headingId = 'st-hero-title' }: { s
           caption={HERO_SHOWCASE_DEFAULTS.caption}
           thumbnails={HERO_SHOWCASE_DEFAULTS.thumbnails}
           tier={HERO_SHOWCASE_DEFAULTS.tier}
+          regionLabel={labelOverride ? `${t('hsRegion')} — ${labelOverride}` : undefined}
         />
       </div>
 
@@ -45,7 +52,7 @@ export function FeaturedHero({ story, locale, headingId = 'st-hero-title' }: { s
             {series ? <span className="st-dot">·</span> : null}
             {series ? <Link className="st-hero-series" href={`/stories/series/${series.slug}`}>{series.title[locale]}</Link> : null}
           </p>
-          <h2 className="st-hero-title" id={headingId}>{story.title[locale]}</h2>
+          <h2 className="st-hero-title" id={headingId}>{storyTitle}</h2>
           <p className="st-hero-lead">{story.description[locale]}</p>
           <div className="st-hero-meta">
             <span className="st-chip-solid">{formatPlaybackTime(story.duration, locale)}</span>
@@ -71,7 +78,7 @@ export function FeaturedHero({ story, locale, headingId = 'st-hero-title' }: { s
         </div>
 
         {/* Compact episode strip — below the video, never over it. */}
-        <aside className="st-hero-side" aria-label={t('featured')}>
+        <aside className="st-hero-side" aria-label={labelOverride ? `${t('featured')} — ${labelOverride}` : t('featured')}>
           {series && seriesSlug ? (
             <>
               <p className="st-hero-side-title">{series.title[locale]}</p>

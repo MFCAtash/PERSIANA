@@ -143,7 +143,7 @@ export default async function StoryDetailPage({ params }: { params: Promise<{ lo
           <aside className="st-watch-aside">
             {series && seriesPage ? (
               <section className="st-aside-series" aria-labelledby="st-aside-series-title">
-                <Link href={`/stories/series/${series.slug}`} className="st-aside-series-media">
+                <Link href={`/stories/series/${series.slug}`} className="st-aside-series-media" aria-label={series.title[locale]}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={series.poster} alt="" width={1280} height={720} loading="lazy" decoding="async" />
                 </Link>
@@ -155,7 +155,7 @@ export default async function StoryDetailPage({ params }: { params: Promise<{ lo
               </section>
             ) : null}
 
-            <section className="st-aside-related" aria-labelledby="st-aside-related-title">
+            <section className="st-aside-related" aria-label={t('recommended')}>
               <h2 className="st-aside-heading" id="st-aside-related-title">{t('relatedStories')}</h2>
               <ul className="st-mini-list" role="list">
                 {related.slice(3, 6).map((entry) => (

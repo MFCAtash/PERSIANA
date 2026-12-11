@@ -23,6 +23,8 @@ export interface HeroShowcaseProps {
   tier?: TierPreference;
   autoPlay?: boolean;
   className?: string;
+  /** Unique accessible name for this showcase's region. Defaults to the shared label. */
+  regionLabel?: string;
 }
 
 const SIZES = '(max-width: 767px) 100vw, (max-width: 1199px) 92vw, 1200px';
@@ -82,7 +84,7 @@ function SourceSet({
 export function HeroShowcase({
   images,
   locale,
-  intervalMs = 5600,
+  intervalMs = 3000,
   fadeMs = 1000,
   transition = 'kenburns',
   caption = 'overlay',
@@ -90,6 +92,7 @@ export function HeroShowcase({
   tier = 'auto',
   autoPlay = true,
   className,
+  regionLabel,
 }: HeroShowcaseProps) {
   const t = useTranslations('Stories');
   const { tier: resolvedTier, reducedMotion } = useEffectsTier(tier);
@@ -107,6 +110,22 @@ export function HeroShowcase({
   const engine = useShowcaseEngine({ count, durationMs: intervalMs, autoplay, ref: stageRef });
   useShowcasePause(stageRef, engine.pause, engine.resume);
   useShowcasePreloader(usable, engine.index);
+
+  // Deep link: a link like #frame=<id> opens the showcase on that exact frame.
+  useEffect(() => {
+    const match = /(?:^|[#&])frame=([^&]+)/.exec(window.location.hash);
+    if (!match) return;
+    const target = images.findIndex((image) => image.id === decodeURIComponent(match[1] ?? ''));
+    if (target < 0) return;
+    // Defer one frame so the URL read updates state through a callback, not synchronously.
+    const id = window.requestAnimationFrame(() => {
+      engine.go(target);
+      if (reducedMotion) setStartedByUser(true);
+    });
+    return () => window.cancelAnimationFrame(id);
+    // Read the hash once on mount; the engine helpers are stable for this read.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const index = count > 0 ? Math.min(engine.index, count - 1) : 0;
   const previous = engine.previous === null ? null : Math.min(engine.previous, Math.max(count - 1, 0));
@@ -244,7 +263,7 @@ export function HeroShowcase({
       lang={locale}
       role="region"
       aria-roledescription={t('hsCarousel')}
-      aria-label={t('hsRegion')}
+      aria-label={regionLabel ?? t('hsRegion')}
       tabIndex={0}
       data-tier={resolvedTier}
       data-transition={transition}
@@ -324,6 +343,7 @@ export function HeroShowcase({
               <span className="st-hs-grain" />
               <span className="st-hs-border" />
               <span className="st-hs-leak" />
+              <span className="st-hs-letterbox" />
             </div>
 
             <div className="st-hs-top">
