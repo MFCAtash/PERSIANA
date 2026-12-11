@@ -89,3 +89,11 @@ Sources now render on work pages (`SourcesList` was only used on architecture/jo
 
 ## Update 2026-11-15 (b) - backend and database started (apps/api, ADR-0018)
 Backend was 0 lines; now: query core + contract validator + 56 passing tests, FastAPI layer (compiled, never run), PostgreSQL/PostGIS schema, Alembic migration, seed with parity check, Dockerfile, CI workflow (all of the last group never run against FastAPI/PostgreSQL). The API exposes only published+verified works: 0 of 10 today. Next: first real run of `api.yml`, then a `PostgresRepository`.
+
+## Update 2026-12-06 - real build + Design Studio 2.0
+
+Real, measured state on the owner machine: `npm run build` 104 static pages, `typecheck` 0 errors, `test` 115/115, `static:check` 166 files / 0 problems, `lint` 0 errors (12 pre-existing warnings), browser run on `/fa` and `/en` with 0 console errors. The older "nothing built" notes above are historical.
+
+Design Studio 2.0 added to `/fa/design/` and `/en/design/`: six light signatures (Mithra Dawn, Lapis Night, Turquoise Dome, Saffron Dusk, Garden Emerald, Rose Mirror), a live stage with halo intensity / reflection / grain toggles and image navigation, five SVG mark directions — **the Faravahar, the restored project mark, is first and selected by default**, then Iwan P (previous), Eight-Petal Lotus, Achaemenid Wing and Muqarnas Step — and three light recipes. No new dependency; CSS lives in `globals.css` (`ds2-*`).
+
+Next two phases and the full idea catalogue: `docs/NEXT-PHASES.fa.md`. Critical path is unchanged: 0/10 works READY, 0/81 licences verified, deployment not executed.
