@@ -2,7 +2,7 @@
 // Copies everything the static site needs from the monorepo into apps/web/public (generated, git-ignored except fonts):
 //   fonts (packages/fonts) · ornaments (svg-library/themed) · brand logos · tokens/ui CSS for 404.html · approved images · GeoJSON
 // Run by `npm run dev` / `npm run build` (prebuild).  Needs only the `yaml` dependency.
-import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { closeSync, cpSync, existsSync, mkdirSync, openSync, readFileSync, readdirSync, rmSync, statSync, unlinkSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parse } from 'yaml';
@@ -14,6 +14,49 @@ const pub = join(web, 'public');
 const content = process.env.PERSIANA_CONTENT_DIR ? resolve(process.env.PERSIANA_CONTENT_DIR) : join(repo, 'content');
 const yml = (f) => parse(readFileSync(f, 'utf8').replace(/^\uFEFF/, ''));
 const fresh = (d) => { rmSync(d, { recursive: true, force: true }); mkdirSync(d, { recursive: true }); };
+
+/*
+ * Serialize syncs. `npm run dev` and `npm run build` both invoke sync, and both
+ * wipe/rewrite public/media. Two of them running at once used to delete the
+ * output directory underneath the other process, which surfaced as sharp
+ * "unable to open for write / No such file or directory". A cross-process lock
+ * plus a non-destructive media sync (below) removes that race.
+ */
+const lockPath = join(web, '.sync.lock');
+const sleep = (ms) => Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
+function acquireLock() {
+  const started = Date.now();
+  for (;;) {
+    try {
+      const fd = openSync(lockPath, 'wx');
+      writeFileSync(fd, String(process.pid));
+      closeSync(fd);
+      return;
+    } catch (error) {
+      if (error.code !== 'EEXIST') throw error;
+      try {
+        // A lock older than 10 minutes is assumed stale (crashed process).
+        if (Date.now() - statSync(lockPath).mtimeMs > 10 * 60 * 1000) {
+          unlinkSync(lockPath);
+          continue;
+        }
+      } catch {
+        continue; // lock vanished between checks, retry immediately
+      }
+      if (Date.now() - started > 120_000) {
+        throw new Error('sync-assets: another sync is still running (.sync.lock held) — wait for it or delete apps/web/.sync.lock');
+      }
+      sleep(250);
+    }
+  }
+}
+function releaseLock() {
+  try { unlinkSync(lockPath); } catch { /* already gone */ }
+}
+process.on('exit', releaseLock);
+process.on('SIGINT', () => { releaseLock(); process.exit(130); });
+process.on('SIGTERM', () => { releaseLock(); process.exit(143); });
+acquireLock();
 
 // fonts (same layout fonts.css expects)
 await import('../../../packages/fonts/scripts/sync-to-web.mjs');
@@ -36,11 +79,24 @@ mkdirSync(join(pub, 'assets'), { recursive: true });
 cpSync(join(repo, 'packages/design-tokens/dist/tokens.css'), join(pub, 'assets/tokens.css'));
 cpSync(join(repo, 'packages/ui/src/styles/ui.css'), join(pub, 'assets/ui.css'));
 
-// images (approved only) + GeoJSON
-fresh(join(pub, 'media'));
-// Stories media is source material (not generated): copy it back after the wipe.
+// images (approved only) + GeoJSON.
+// Do NOT wipe public/media: dev and build both run this script and a wipe races
+// with the other process (and with Next's file watcher). processImage already
+// overwrites only changed files, so an incremental sync is safe and idempotent.
+mkdirSync(join(pub, 'media'), { recursive: true });
+// Stories media is source material (not generated): keep it in sync.
 const storiesMedia = join(web, 'media', 'stories');
 if (existsSync(storiesMedia)) cpSync(storiesMedia, join(pub, 'media', 'stories'), { recursive: true });
+
+// Cinematic showcase renditions (built by scripts/build-showcase-media.mjs).
+// These are fully generated; drop any stale strays (e.g. sources) before copying.
+const showcaseMedia = join(web, 'media', 'showcase');
+const showcaseDest = join(pub, 'media', 'showcase');
+if (existsSync(showcaseMedia)) {
+  // Fully generated output: rebuild cleanly so removed frames cannot linger.
+  fresh(showcaseDest);
+  cpSync(showcaseMedia, showcaseDest, { recursive: true });
+}
 mkdirSync(join(pub, 'data'), { recursive: true });
 const pilot = yml(join(content, 'heritage/_pilot.yaml')).works;
 const geoFile = join(content, 'heritage/_geo.yaml');
@@ -50,6 +106,8 @@ for (const w of pilot) {
   const mf = join(content, 'heritage', w.slug, 'media.yaml');
   if (!existsSync(mf)) continue;
   const manifest = {};
+  // Create the target directory before sharp writes into it.
+  mkdirSync(join(pub, 'media', w.slug), { recursive: true });
   for (const im of yml(mf).images ?? []) {
     if (im.status !== 'approved') { skipped++; continue; }
     const src = join(content, 'heritage', w.slug, 'images', im.file_name);
@@ -57,7 +115,6 @@ for (const w of pilot) {
     manifest[im.file_name] = await processImage(src, join(pub, 'media', w.slug));
     imgs++;
   }
-  mkdirSync(join(pub, 'media', w.slug), { recursive: true });
   writeFileSync(join(pub, 'media', w.slug, 'manifest.json'), JSON.stringify(manifest));
   // self-hosted videos (approved only): file + poster + captions are copied as they are into /media/<slug>/videos/
   for (const v of yml(mf).videos ?? []) {

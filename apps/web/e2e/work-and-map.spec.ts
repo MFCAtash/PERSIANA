@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 
 test.describe('Persepolis vertical slice', () => {
   test('fa page: title, facts, draft notice, TOC anchors, credits', async ({ page }) => {
-    await page.goto('/fa/works/persepolis/');
+    await page.goto('/fa/works/persepolis/', { waitUntil: 'domcontentloaded' });
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('تخت جمشید');
     await expect(page.getByRole('complementary', { name: 'اطلاعات کلیدی' })).toBeVisible();
     await expect(page.locator('.note').first()).toContainText('پیش‌نویس');
@@ -11,19 +11,19 @@ test.describe('Persepolis vertical slice', () => {
     await expect(page.getByText('منبع و مجوز: در دست تکمیل').first()).toBeVisible();
   });
   test('en page shows the translation notice, never machine text', async ({ page }) => {
-    await page.goto('/en/works/persepolis/');
+    await page.goto('/en/works/persepolis/', { waitUntil: 'domcontentloaded' });
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Persepolis');
     await expect(page.getByText('English text of this work will be published after review')).toBeVisible();
   });
   test('SEO: hreflang alternates, noindex before release, JSON-LD', async ({ page }) => {
-    await page.goto('/fa/works/persepolis/');
+    await page.goto('/fa/works/persepolis/', { waitUntil: 'domcontentloaded' });
     await expect(page.locator('link[rel="alternate"][hreflang="en"]')).toHaveAttribute('href', /\/en\/works\/persepolis\//);
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);
     const ld = await page.locator('script[type="application/ld+json"]').first().textContent();
     expect(JSON.parse(ld ?? '{}')['@type']).toBeDefined();
   });
   test('explore: keyboard selection updates the panel; list is an equivalent', async ({ page }) => {
-    await page.goto('/fa/explore/');
+    await page.goto('/fa/explore/', { waitUntil: 'domcontentloaded' });
     const pin = page.getByRole('button', { name: 'پاسارگاد' });
     await pin.focus();
     await page.keyboard.press('Enter');

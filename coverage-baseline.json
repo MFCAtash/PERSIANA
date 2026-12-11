@@ -1,0 +1,20 @@
+{
+  "packages/shared-utils": {
+    "lines": 96.49,
+    "branches": 93.93,
+    "functions": 90.9,
+    "statements": 96.49
+  },
+  "packages/search": {
+    "lines": null,
+    "branches": null,
+    "functions": null,
+    "statements": null
+  },
+  "packages/api-client": {
+    "lines": 99.49,
+    "branches": 79.22,
+    "functions": 94.73,
+    "statements": 99.49
+  }
+}

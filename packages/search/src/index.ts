@@ -64,7 +64,9 @@ function fieldScore(field: string, q: string): number {
   if (field === q) return 5;
   if (field.startsWith(q)) return 4;
   if (field.split(/[\s|]+/).some((w) => w.startsWith(q))) return 3;
-  if (field.includes(q)) return 2;
+  // Mid-word matches are useful for real words but pure noise for 1–2 letter queries
+  // ("جم" must not match "مجموعه"); keep them only from three characters up.
+  if (q.length >= 3 && field.includes(q)) return 2;
   return 0;
 }
 

@@ -105,6 +105,8 @@ const css = [
   'packages/ui/src/styles/ui.css',
   'packages/ui/src/styles/components.css',
   'packages/ui/src/styles/haft-eghlim.css',
+  'packages/ui/src/styles/light.css',
+  'packages/ui/src/styles/motion.css',
   'packages/design-tokens/src/maqams.css',
   'packages/design-tokens/src/theme-families.css',
   'apps/web/src/app/globals.css',

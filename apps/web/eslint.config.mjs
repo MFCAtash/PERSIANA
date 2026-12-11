@@ -6,5 +6,13 @@ export default defineConfig([
   ...nextVitals,
   ...nextTs,
   { rules: { '@typescript-eslint/consistent-type-imports': 'warn' } },
-  globalIgnores(['.next/**', 'out/**', 'public/**', 'next-env.d.ts']),
+  globalIgnores([
+    '.next/**',
+    'out/**',
+    'public/**',
+    'next-env.d.ts',
+    'playwright-report/**',
+    'test-results/**',
+    'coverage/**',
+  ]),
 ]);

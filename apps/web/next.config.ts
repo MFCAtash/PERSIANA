@@ -15,5 +15,8 @@ const config: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
   transpilePackages: ['@persiana/ui', '@persiana/shared-utils', '@persiana/design-tokens'],
+  // Phase 8.5: native view transitions use the CSS `@view-transition` rule in
+  // globals.css. Next 16.4.6 does not recognise the old experimental key, so it
+  // must not be emitted as a config option (it only produced a build warning).
 };
 export default withNextIntl(config);

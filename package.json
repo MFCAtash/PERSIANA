@@ -100,5 +100,10 @@
     "packages/fonts",
     "packages/api-client",
     "packages/search"
-  ]
+  ],
+  "msw": {
+    "workerDirectory": [
+      "apps\\web\\public"
+    ]
+  }
 }

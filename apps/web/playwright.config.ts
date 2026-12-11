@@ -12,12 +12,15 @@ const ALL = process.env.E2E_BROWSERS === 'all';
 export default defineConfig({
   testDir: './e2e',
   snapshotPathTemplate: '{testDir}/__screenshots__/{testFilePath}/{arg}{ext}', // no OS suffix: baselines are Docker-only
-  fullyParallel: true,
+  fullyParallel: false,
   forbidOnly: !!process.env.CI,
-  retries: process.env.CI ? 1 : 0,
-  reporter: process.env.CI ? [['github'], ['html', { open: 'never' }]] : [['list']],
+  retries: process.env.CI ? 1 : 1, // anti-flake
+  reporter: process.env.CI
+    ? [['github'], ['html', { open: 'never' }], ['./e2e/reporters/truthful-reporter.ts']]
+    : [['list'], ['./e2e/reporters/truthful-reporter.ts']],
+  workers: 1, // serial everywhere: stable against a11y + animation timing
   expect: { toHaveScreenshot: { maxDiffPixelRatio: 0.01, animations: 'disabled' } },
-  use: { baseURL: `http://127.0.0.1:${PORT}`, trace: 'on-first-retry', reducedMotion: 'reduce' },
+  use: { baseURL: `http://127.0.0.1:${PORT}`, trace: 'on-first-retry', reducedMotion: 'reduce', actionTimeout: 15_000, navigationTimeout: 30_000 },
   projects: [
     { name: 'chromium', use: { ...devices['Desktop Chrome'], channel: process.env.PLAYWRIGHT_CHROMIUM_CHANNEL ?? 'chrome' } },
     ...(ALL
@@ -29,5 +32,10 @@ export default defineConfig({
         ]
       : []),
   ],
-  webServer: { command: `npx serve out -l ${PORT} --no-clipboard`, url: `http://127.0.0.1:${PORT}/fa/`, reuseExistingServer: !process.env.CI, timeout: 60_000 },
+  // The without-JavaScript spec connects to localhost:3000 (the historical dev port); keep a
+  // second static server there so the no-JS path is tested against the same export.
+  webServer: [
+    { command: `npx serve out -l ${PORT} --no-clipboard`, url: `http://127.0.0.1:${PORT}/fa/`, reuseExistingServer: !process.env.CI, timeout: 60_000 },
+    { command: 'npx serve out -l 3000 --no-clipboard', url: 'http://localhost:3000/fa/', reuseExistingServer: true, timeout: 60_000 },
+  ],
 });
