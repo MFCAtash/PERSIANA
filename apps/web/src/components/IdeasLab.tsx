@@ -743,7 +743,7 @@ export function IdeasLab({ locale }: { locale: Locale }) {
         </div>
         <ul className={s.paletteGrid} role="list">
           {THEME_FAMILY_NAMES.map((name: ThemeFamilyName) => (
-            <li key={name} className={`${s.swatch} ui-maqam`} data-maqam={name} data-mode="cinematic">
+            <li key={name} className={`${s.swatch} ui-maqam`} data-maqam={name} data-mode="cinematic" data-maqam-preview>
               <span className={s.swatchChips} aria-hidden="true">
                 <i />
                 <i />

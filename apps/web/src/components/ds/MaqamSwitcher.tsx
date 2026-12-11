@@ -10,7 +10,7 @@ export function MaqamSwitcher({ locale }: { locale: string }) {
   const fa = locale === 'fa';
 
   return (
-    <div className="ds-maqam" data-maqam={value} data-mode="cinematic">
+    <div className="ds-maqam" data-maqam={value} data-mode="cinematic" data-maqam-preview>
       <div className="ds-maqam-controls" role="radiogroup" aria-label={fa ? 'انتخاب مقام رنگی' : 'Choose colour maqam'}>
         {THEME_FAMILY_NAMES.map((name) => (
           <button

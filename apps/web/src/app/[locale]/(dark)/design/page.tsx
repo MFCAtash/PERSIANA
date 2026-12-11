@@ -131,7 +131,7 @@ export default async function DesignPage({ params }: { params: Promise<{ locale:
           </div>
           <ul className={`${s.grid} ${s.paletteGrid}`} role="list">
             {THEME_FAMILY_NAMES.map((name: ThemeFamilyName) => (
-              <li key={name} className={s.swatch} data-maqam={name} data-mode="cinematic">
+              <li key={name} className={s.swatch} data-maqam={name} data-mode="cinematic" data-maqam-preview>
                 <span className={s.swatchChip} aria-hidden="true">
                   <span />
                   <span />

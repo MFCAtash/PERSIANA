@@ -37,7 +37,9 @@ export async function LocaleShell({ locale, theme, maqam, mode, children }: { lo
   const initialMaqam = maqam ?? defaultMaqamForTheme(theme);
   const initialMode = mode ?? (theme === 'dark' ? 'cinematic' : 'editorial');
   // Restore a visitor's saved family before first paint; the server already renders the defaults.
-  const themeBoot = `try{var t=localStorage.getItem('persiana-theme');var p=t?JSON.parse(t):{};var m=p.maqam||${JSON.stringify(initialMaqam)};var d=p.mode||${JSON.stringify(initialMode)};document.documentElement.setAttribute('data-maqam',m);document.documentElement.setAttribute('data-mode',d)}catch(e){document.documentElement.setAttribute('data-maqam',${JSON.stringify(initialMaqam)});document.documentElement.setAttribute('data-mode',${JSON.stringify(initialMode)})}`;
+  // A saved EXPLICIT choice also marks <html data-maqam-scope="user">, which tells the maqam layer
+  // (maqams.css §4) that one family wins over every section-level maqam across the whole project.
+  const themeBoot = `try{var t=localStorage.getItem('persiana-theme');var p=t?JSON.parse(t):{};var m=p.maqam||${JSON.stringify(initialMaqam)};var d=p.mode||${JSON.stringify(initialMode)};var el=document.documentElement;el.setAttribute('data-maqam',m);el.setAttribute('data-mode',d);if(p.maqam){el.setAttribute('data-maqam-scope','user')}else{el.removeAttribute('data-maqam-scope')}}catch(e){var el2=document.documentElement;el2.setAttribute('data-maqam',${JSON.stringify(initialMaqam)});el2.setAttribute('data-mode',${JSON.stringify(initialMode)});el2.removeAttribute('data-maqam-scope')}`;
   const storyBoot = `try{var s=JSON.parse(localStorage.getItem('persiana.story.variant')||'{}');document.documentElement.setAttribute('data-story-hero',s.hero||'a');document.documentElement.setAttribute('data-story-card',s.card||'a');document.documentElement.setAttribute('data-story-layout',s.layout||'a')}catch(e){document.documentElement.setAttribute('data-story-hero','a');document.documentElement.setAttribute('data-story-card','a');document.documentElement.setAttribute('data-story-layout','a')}`;
   return (
     <html

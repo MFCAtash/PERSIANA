@@ -427,3 +427,81 @@ html[data-maqam] body {
   background-size: var(--he-girih-cell) var(--he-girih-cell);
   background-position: center;
 }
+
+/* ----------------------------------------------------------------------------
+   4 · GLOBAL CHOICE WINS (ADR-0019 amendment)
+   ----------------------------------------------------------------------------
+   The header switcher stores an explicit visitor choice; the pre-paint boot in
+   LocaleShell mirrors it onto <html data-maqam-scope="user">. From that moment
+   one family is THE theme of the whole project: section maqams (<Maqam> on a
+   work hero, gallery or any subtree) must stop re-pointing their own palette
+   and inherit the chosen family instead, so works, carpets and info panels
+   stay cohesively themed with the rest of the site.
+
+   Mechanism: every palette ingredient (--he-* from the nine maqams above,
+   --tf-* from theme-families.css) reverts to `inherit`, which resolves to the
+   root's computed value; the mapping blocks in sections 2 and the families
+   layer then derive --color-* from the VISITOR'S family. The section stops
+   painting its own canvas/pattern (transparent) so the body's continuous
+   pattern shows through without seams. colour-scheme follows <html> too.
+
+   Demo surfaces that preview OTHER families (theme swatches in the Ideas Lab,
+   design page and FeatureLab) opt out with [data-maqam-preview].
+   -------------------------------------------------------------------------- */
+html[data-maqam-scope='user'] [data-maqam]:not([data-maqam-preview]) {
+  color-scheme: inherit;
+  background-color: transparent;
+  background-image: none;
+
+  /* maqams.css palette ingredients */
+  --he-canvas: inherit;
+  --he-surface1: inherit;
+  --he-surface2: inherit;
+  --he-surface3: inherit;
+  --he-ink: inherit;
+  --he-ink-soft: inherit;
+  --he-accent: inherit;
+  --he-accent-strong: inherit;
+  --he-accent-hover: inherit;
+  --he-accent-active: inherit;
+  --he-accent-2: inherit;
+  --he-accent-3: inherit;
+  --he-on-accent: inherit;
+  --he-border-base: inherit;
+  --he-border-alpha: inherit;
+  --he-border-strong: inherit;
+  --he-focus: inherit;
+  --he-shade: inherit;
+  --he-on-shade: inherit;
+  --he-success: inherit;
+  --he-error: inherit;
+  --he-warning: inherit;
+  --he-info: inherit;
+  --he-ornament-2: inherit;
+  --he-bg-pattern: inherit;
+  --he-bg-size: inherit;
+
+  /* theme-families.css palette ingredients */
+  --tf-canvas: inherit;
+  --tf-surface: inherit;
+  --tf-surface1: inherit;
+  --tf-surface2: inherit;
+  --tf-surface3: inherit;
+  --tf-ink: inherit;
+  --tf-ink-soft: inherit;
+  --tf-accent: inherit;
+  --tf-accent-strong: inherit;
+  --tf-accent-hover: inherit;
+  --tf-accent-active: inherit;
+  --tf-secondary: inherit;
+  --tf-tertiary: inherit;
+  --tf-on-accent: inherit;
+  --tf-border-strong: inherit;
+  --tf-focus: inherit;
+  --tf-state-hover: inherit;
+  --tf-state-selected: inherit;
+  --tf-success: inherit;
+  --tf-error: inherit;
+  --tf-warning: inherit;
+  --tf-info: inherit;
+}

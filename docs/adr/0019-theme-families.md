@@ -23,9 +23,29 @@ The original per-page derivation (`maqamForWork(slug)` wrapped in `<Maqam>`) mad
 
 6. A single `ThemeSwitcher` in the site header writes `data-maqam` and `data-mode` on `<html>`, so every route (home, works, explore, architecture, gallery, work detail) re-points the same semantic tokens.
 7. The choice is persisted in `localStorage['persiana-theme']`, written **only** by explicit user actions. A pre-paint inline script (`themeBoot` in `LocaleShell`) restores it before the first paint; `<html>` carries `suppressHydrationWarning`.
-8. Per-page `<Maqam>` wrappers and `maqamForWork` were removed from `apps/web/src`; the route group's `Theme` still supplies the server-rendered default and the reset target.
+8. Section-level `<Maqam>` wrappers (work hero, gallery, carpet) still exist and still carry their own family for visitors who never touch the switcher; the route group's `Theme` supplies the server-rendered default and the reset target.
 9. The dropdown lists short labels for all twelve families, a segmented cinematic/editorial toggle, a checkmark for the active family, and a reset action. Full names remain available via `MAQAM_META` for accessible names.
 10. A `LanguageSwitcher` sits beside it and swaps only the locale segment (`/fa/…` ⇄ `/en/…`) via `next-intl`, preserving the current page and the saved theme across languages.
+
+## Amendment 2 — One explicit choice rules the whole project (ADR-0019-A2)
+
+A saved choice must beat every section-level maqam, so a work's hero, facts
+panel and gallery stop looking different from the rest of the site:
+
+11. When `localStorage['persiana-theme']` holds a family, `themeBoot` and
+    `ThemeSwitcher` mark `<html data-maqam-scope="user">` (pre-paint, no flash).
+12. `maqams.css` §4 neutralises every descendant `[data-maqam]` under that
+    marker: all palette ingredients (`--he-*`, `--tf-*`) revert to `inherit`,
+    the section stops painting its own canvas/pattern (transparent) and
+    `color-scheme` follows `<html>`. The mapping blocks still run, now
+    deriving `--color-*` from the visitor's single family — works, carpets and
+    info panels render one cohesive theme everywhere.
+13. Surfaces that deliberately preview *other* families (Ideas Lab and design
+    page swatches, the FeatureLab `MaqamSwitcher`) opt out with
+    `data-maqam-preview`.
+14. The reset action forgets the saved choice entirely (key removed, marker
+    dropped), so per-section maqams return for visitors who want the page
+    defaults.
 
 ## Consequences
 

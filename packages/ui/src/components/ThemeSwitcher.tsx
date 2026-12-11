@@ -72,6 +72,9 @@ export function ThemeSwitcher({ locale = 'fa', pageTheme = 'dark', className }: 
       const el = document.documentElement;
       if (nextMaqam) el.setAttribute('data-maqam', nextMaqam);
       if (nextMode) el.setAttribute('data-mode', nextMode);
+      // An explicit saved choice means ONE family rules the whole project (maqams.css §4).
+      if (nextMaqam) el.setAttribute('data-maqam-scope', 'user');
+      else el.removeAttribute('data-maqam-scope');
     } catch {
       /* private mode: defaults are fine */
     }
@@ -83,6 +86,8 @@ export function ThemeSwitcher({ locale = 'fa', pageTheme = 'dark', className }: 
     const el = document.documentElement;
     el.setAttribute('data-maqam', maqam);
     el.setAttribute('data-mode', nextMode);
+    // Explicit selection: section maqams across every page yield to this family.
+    el.setAttribute('data-maqam-scope', 'user');
     try {
       window.localStorage.setItem(KEY, JSON.stringify({ maqam, mode: nextMode }));
     } catch {
@@ -100,7 +105,21 @@ export function ThemeSwitcher({ locale = 'fa', pageTheme = 'dark', className }: 
   }, [open]);
 
   const reset = () => {
-    apply(defaultMaqamForTheme(pageTheme), pageTheme === 'dark' ? 'cinematic' : 'editorial');
+    const maqam = defaultMaqamForTheme(pageTheme);
+    const nextMode: ThemeFamilyMode = pageTheme === 'dark' ? 'cinematic' : 'editorial';
+    setCurrent(maqam);
+    setMode(nextMode);
+    const el = document.documentElement;
+    el.setAttribute('data-maqam', maqam);
+    el.setAttribute('data-mode', nextMode);
+    // Back to the page defaults: no saved choice remains, so section maqams
+    // (work heroes, galleries…) are free to carry their own family again.
+    el.removeAttribute('data-maqam-scope');
+    try {
+      window.localStorage.removeItem(KEY);
+    } catch {
+      /* ignore */
+    }
     setOpen(false);
   };
 

@@ -570,6 +570,8 @@ describe('global theme switcher', () => {
     fireEvent.click(screen.getByRole('button', { expanded: false }));
     fireEvent.click(screen.getByRole('button', { name: /آب و آسیاب/ }));
     expect(document.documentElement.getAttribute('data-maqam')).toBe('shushtar-water');
+    // An explicit choice marks the whole project as governed by one family.
+    expect(document.documentElement.getAttribute('data-maqam-scope')).toBe('user');
     expect(JSON.parse(localStorage.getItem('persiana-theme') as string).maqam).toBe('shushtar-water');
   });
 
@@ -578,8 +580,13 @@ describe('global theme switcher', () => {
     fireEvent.click(screen.getByRole('button', { expanded: false }));
     fireEvent.click(screen.getByRole('button', { name: 'سینمایی' }));
     expect(document.documentElement.getAttribute('data-mode')).toBe('cinematic');
+    expect(document.documentElement.getAttribute('data-maqam-scope')).toBe('user');
     fireEvent.click(screen.getByRole('button', { name: 'پیشفرض' }));
     expect(document.documentElement.getAttribute('data-maqam')).toBe('ivory-gold');
     expect(document.documentElement.getAttribute('data-mode')).toBe('editorial');
+    // Reset forgets the choice: no saved family, no global override, so
+    // section maqams (work heroes, galleries) carry their own family again.
+    expect(document.documentElement.hasAttribute('data-maqam-scope')).toBe(false);
+    expect(localStorage.getItem('persiana-theme')).toBeNull();
   });
 });
