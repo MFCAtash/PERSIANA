@@ -1145,6 +1145,15 @@ html[data-season] .he-header-frieze { border-block-end-color: var(--season-accen
   transition: color var(--duration-fast) var(--ease-standard),
     background-color var(--duration-fast) var(--ease-standard);
 }
+/* Menu type steps up once the pill has room for it: the seven links already
+   fill the 1024–1279px strip at 14px, so the larger sizes start at 1280px
+   (15px) and open further at 1600px (16px, same as the mobile drawer). */
+@media (min-width: 1280px) {
+  .he-nav-link { font-size: 0.9375rem; }
+}
+@media (min-width: 1600px) {
+  .he-nav-link { font-size: 1rem; }
+}
 .he-nav-link > span { position: relative; z-index: 1; }
 .he-nav-link:hover { color: var(--color-text-accent); background: var(--color-state-hover); }
 .he-nav-link:focus-visible {
