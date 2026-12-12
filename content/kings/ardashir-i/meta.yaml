@@ -30,3 +30,10 @@ timeline:
 facts:
   - key: زندگی
     value: حدود ۱۸۰ تا ۲۴۲ میلادی
+cover:
+  src: /royal/kings/ardashir-i/cover.jpg
+  alt_fa: بازآفرینی هنری اردشیر بابکان، بنیان‌گذار شاهنشاهی ساسانی، با تاج
+    جواهرنشان و درفش فروهر
+  credit_fa: بازآفرینی هنری دیجیتال
+  width: 1080
+  height: 991

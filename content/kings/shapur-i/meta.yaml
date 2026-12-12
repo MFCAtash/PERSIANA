@@ -24,3 +24,21 @@ timeline:
     title: شکست امپراتور روم، والرین، در سال ۲۶۰ میلادی و اسارت او
   - year: ۲۷۰ میلادی
     title: در حدود سال ۲۷۰ میلادی درگذشت.
+cover:
+  src: /royal/kings/shapur-i/cover.jpg
+  alt_fa: بازآفرینی هنری شاپور یکم ساسانی در حالی که امپراتور روم در برابرش زانو
+    زده است
+  credit_fa: بازآفرینی هنری دیجیتال
+  width: 1080
+  height: 708
+gallery:
+  - src: /royal/kings/shapur-i/gallery-1.jpg
+    alt_fa: بازآفرینی هنری شاپور یکم با تاج جواهرنشان و درفش فروهر
+    credit_fa: بازآفرینی هنری دیجیتال
+    width: 1080
+    height: 875
+  - src: /royal/kings/shapur-i/gallery-2.jpg
+    alt_fa: بازآفرینی هنری شاپور یکم سوار بر اسب سفید در برابر امپراتور روم
+    credit_fa: بازآفرینی هنری دیجیتال
+    width: 1080
+    height: 860

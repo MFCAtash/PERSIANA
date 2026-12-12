@@ -59,3 +59,13 @@ gallery:
       انوشیروان"
     width: 1080
     height: 747
+  - src: /royal/empires/sasanian/gallery-2.jpg
+    alt_fa: بازآفرینی هنری اردشیر بابکان، بنیان‌گذار شاهنشاهی ساسانی
+    credit_fa: بازآفرینی هنری دیجیتال
+    width: 1080
+    height: 991
+  - src: /royal/empires/sasanian/gallery-3.jpg
+    alt_fa: بازآفرینی هنری شاپور یکم و اسارت امپراتور روم
+    credit_fa: بازآفرینی هنری دیجیتال
+    width: 1080
+    height: 708

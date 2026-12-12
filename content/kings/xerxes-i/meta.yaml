@@ -33,7 +33,18 @@ facts:
     value: حدود ۵۱۹ تا ۴۶۵ پیش از میلاد
 cover:
   src: /royal/kings/xerxes-i/cover.jpg
-  alt_fa: دروازهٔ ملل در تخت جمشید با مجسمه‌های گاو انسان‌سر
-  credit_fa: عکس از مجموعهٔ مالک پروژه
+  alt_fa: بازآفرینی هنری خشایارشا یکم با تاج طلایی، ردای سرخ و عصای شاهی در تخت جمشید
+  credit_fa: بازآفرینی هنری دیجیتال
   width: 1080
-  height: 1341
+  height: 882
+gallery:
+  - src: /royal/kings/xerxes-i/gallery-1.jpg
+    alt_fa: بازآفرینی هنری خشایارشا با تاج زرین و درفش فروهر
+    credit_fa: بازآفرینی هنری دیجیتال
+    width: 1080
+    height: 870
+  - src: /royal/kings/xerxes-i/gallery-2.jpg
+    alt_fa: دروازهٔ ملل در تخت جمشید با مجسمه‌های گاو انسان‌سر
+    credit_fa: عکس از مجموعهٔ مالک پروژه
+    width: 1080
+    height: 1341
