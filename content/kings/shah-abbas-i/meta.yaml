@@ -30,6 +30,17 @@ facts:
     value: ۱۵۷۱ تا ۱۶۲۹ میلادی
 cover:
   src: /royal/kings/shah-abbas-i/cover.jpg
-  alt_fa: کاخ عالی‌قاپو در میدان نقش جهان اصفهان هنگام غروب
-  width: 399
-  height: 501
+  alt_fa: بازآفرینی هنری شاه عباس یکم در میدان نقش جهان اصفهان
+  credit_fa: بازآفرینی هنری دیجیتال
+  width: 1080
+  height: 609
+gallery:
+  - src: /royal/kings/shah-abbas-i/gallery-1.jpg
+    alt_fa: بازآفرینی هنری شاه عباس یکم در برابر مسجد امام اصفهان
+    credit_fa: بازآفرینی هنری دیجیتال
+    width: 1080
+    height: 1004
+  - src: /royal/kings/shah-abbas-i/gallery-2.jpg
+    alt_fa: کاخ عالی‌قاپو در میدان نقش جهان اصفهان هنگام غروب
+    width: 399
+    height: 501

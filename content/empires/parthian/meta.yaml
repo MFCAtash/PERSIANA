@@ -51,3 +51,8 @@ gallery:
     alt_fa: لوح تصویری شاهان اشکانی با نام و دورهٔ حکومت هر یک
     width: 1080
     height: 735
+  - src: /royal/empires/parthian/gallery-2.jpg
+    alt_fa: بازآفرینی هنری مهرداد یکم اشکانی، پادشاه نامدار اشکانی
+    credit_fa: بازآفرینی هنری دیجیتال
+    width: 1080
+    height: 875

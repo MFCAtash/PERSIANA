@@ -22,3 +22,15 @@ timeline:
     title: دورهٔ حکومت مهرداد یکم
   - year: ۱۳۸ پیش از میلاد
     title: حدود ۱۳۸ پیش از میلاد درگذشت.
+cover:
+  src: /royal/kings/mithridates-i/cover.jpg
+  alt_fa: بازآفرینی هنری چهرهٔ مهرداد یکم اشکانی با تاج جواهرنشان و درفش
+  credit_fa: بازآفرینی هنری دیجیتال
+  width: 1080
+  height: 875
+gallery:
+  - src: /royal/kings/mithridates-i/gallery-1.jpg
+    alt_fa: بازآفرینی هنری مهرداد یکم اشکانی در برابر نقش‌برجسته‌های پارتی
+    credit_fa: بازآفرینی هنری دیجیتال
+    width: 1080
+    height: 711

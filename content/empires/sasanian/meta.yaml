@@ -69,3 +69,13 @@ gallery:
     credit_fa: بازآفرینی هنری دیجیتال
     width: 1080
     height: 708
+  - src: /royal/empires/sasanian/gallery-4.jpg
+    alt_fa: بازآفرینی هنری خسرو پرویز، پادشاه ساسانی
+    credit_fa: بازآفرینی هنری دیجیتال
+    width: 1080
+    height: 988
+  - src: /royal/empires/sasanian/gallery-5.jpg
+    alt_fa: بازآفرینی هنری شاپور دوم ساسانی
+    credit_fa: بازآفرینی هنری دیجیتال
+    width: 1080
+    height: 870

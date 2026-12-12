@@ -28,3 +28,15 @@ timeline:
 facts:
   - key: زندگی
     value: ۱۴۸۷ تا ۱۵۲۴ میلادی
+cover:
+  src: /royal/kings/shah-ismail-i/cover.jpg
+  alt_fa: بازآفرینی هنری شاه اسماعیل یکم صفوی با پرچم شیر و خورشید در اصفهان
+  credit_fa: بازآفرینی هنری دیجیتال
+  width: 1080
+  height: 992
+gallery:
+  - src: /royal/kings/shah-ismail-i/gallery-1.jpg
+    alt_fa: بازآفرینی هنری شاه اسماعیل یکم با ردای سبز در اصفهان
+    credit_fa: بازآفرینی هنری دیجیتال
+    width: 1080
+    height: 994

@@ -25,3 +25,15 @@ timeline:
     title: تسخیر اورشلیم در سال ۶۱۴ میلادی
   - year: ۶۲۸ میلادی
     title: در سال ۶۲۸ میلادی از سلطنت برکنار و کشته شد
+cover:
+  src: /royal/kings/khosrow-ii/cover.jpg
+  alt_fa: بازآفرینی هنری خسرو پرویز با تاج جواهرنشان و درفش فروهر
+  credit_fa: بازآفرینی هنری دیجیتال
+  width: 1080
+  height: 988
+gallery:
+  - src: /royal/kings/khosrow-ii/gallery-1.jpg
+    alt_fa: بازآفرینی هنری خسرو پرویز سوار بر اسب سفید با تبرزین
+    credit_fa: بازآفرینی هنری دیجیتال
+    width: 1080
+    height: 874
