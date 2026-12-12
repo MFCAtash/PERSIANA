@@ -50,11 +50,6 @@
     "indexable": false
   },
   {
-    "path": "/architecture/",
-    "theme": "editorial",
-    "indexable": true
-  },
-  {
     "path": "/journal/",
     "theme": "editorial",
     "indexable": true

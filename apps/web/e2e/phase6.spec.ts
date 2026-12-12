@@ -30,7 +30,7 @@ test.describe('CLS ≤ 0.1 on every page', () => {
 test.describe('motion', () => {
   test.use({ reducedMotion: 'reduce' });
   test('reduced motion: nothing is hidden or animated', async ({ page }) => {
-    await page.goto('/fa/architecture/');
+    await page.goto('/fa/works/');
     await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
     const hidden = await page.evaluate(() => [...document.querySelectorAll('[data-reveal],[data-reveal-arch]')].filter((e) => getComputedStyle(e).opacity === '0' || getComputedStyle(e).clipPath.includes('100%')).length);
     expect(hidden).toBe(0);
@@ -46,7 +46,7 @@ test('first paint is never animated; client navigation is', async ({ page }) => 
 test('without JavaScript nothing is hidden', async ({ browser }) => {
   const ctx = await browser.newContext({ javaScriptEnabled: false });
   const page = await ctx.newPage();
-  await page.goto('http://localhost:3000/fa/architecture/');
+  await page.goto('http://localhost:3000/fa/works/');
   expect(await page.locator('[data-reveal="pending"],[data-reveal-arch="pending"]').count()).toBe(0);
   await ctx.close();
 });
@@ -59,18 +59,11 @@ test.describe('content features', () => {
     expect(await cards.count()).toBeLessThanOrEqual(3);
     await expect(page.locator('#rel-h ~ * a[href$="/works/persepolis/"], #rel-h ~ * a[href$="/works/persepolis"]')).toHaveCount(0);
   });
-  test('architecture timeline is chronological and links to works', async ({ page }) => {
-    await page.goto('/en/architecture/');
-    const years = await page.locator('.ui-tl-label').allTextContents();
-    expect(years.length).toBe(10);
-    expect(years.map(Number)).toEqual([...years.map(Number)].sort((a, b) => a - b));
-    await expect(page.locator('.ui-tl-item a').first()).toHaveAttribute('href', /\/en\/works\//);
-  });
   test('no console errors on key pages', async ({ page }) => {
     const errors: string[] = [];
     page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
     page.on('pageerror', (e) => errors.push(String(e)));
-    for (const p of ['/fa/', '/fa/works/', '/en/gallery/', '/fa/architecture/', '/fa/explore/']) await page.goto(p, { waitUntil: 'networkidle' });
+    for (const p of ['/fa/', '/fa/works/', '/en/gallery/', '/fa/design/ideas/', '/fa/explore/']) await page.goto(p, { waitUntil: 'networkidle' });
     expect(errors).toEqual([]);
   });
 });

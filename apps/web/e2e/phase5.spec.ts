@@ -10,7 +10,7 @@ test.describe('5.11 responsive matrix — no horizontal overflow, RTL and LTR', 
   for (const locale of LOCALES) for (const w of WIDTHS) {
     test(`${locale} @${w}`, async ({ page }) => {
       await page.setViewportSize({ width: w, height: 900 });
-      for (const p of ['/', '/works/', '/gallery/', '/architecture/', '/about/']) {
+      for (const p of ['/', '/works/', '/gallery/', '/about/', '/contact/']) {
         await page.goto(`/${locale}${p}`);
         const over = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
         expect(over, `${locale}${p} @${w}`).toBeLessThanOrEqual(0);

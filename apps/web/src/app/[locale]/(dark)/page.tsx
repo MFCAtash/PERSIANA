@@ -85,18 +85,12 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         </Container>
       </Section>
       <Section className="sec-spot ds-reveal">
-        <Container className="split">
-          <div>
+        <Container>
+          <div style={{ maxInlineSize: '62ch' }}>
             <Overline>{t('introOverline')}</Overline>
             <h2 className="t-h2">{t('introTitle')}</h2>
             <p className="lead">{t('introLead', { count: localizeDigits(works.length, locale) })}</p>
             <div className="cta"><Link className={buttonClass({ variant: 'secondary' })} href="/about">{t('introCta')}</Link></div>
-          </div>
-          <div>
-            <Overline>{t('archOverline')}</Overline>
-            <h2 className="t-h2">{t('archTitle')}</h2>
-            <p className="lead">{t('archLead')}</p>
-            <div className="cta"><Link className={buttonClass({ variant: 'secondary' })} href="/architecture">{t('archCta')}</Link></div>
           </div>
         </Container>
       </Section>

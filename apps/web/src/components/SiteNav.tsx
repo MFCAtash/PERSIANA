@@ -7,7 +7,6 @@ import { Link, usePathname } from '@/i18n/navigation';
 export const NAV_ITEMS = [
   { key: 'home', href: '/' },
   { key: 'works', href: '/works' },
-  { key: 'architecture', href: '/architecture' },
   { key: 'explore', href: '/explore' },
   { key: 'gallery', href: '/gallery' },
   { key: 'stories', href: '/stories' },
