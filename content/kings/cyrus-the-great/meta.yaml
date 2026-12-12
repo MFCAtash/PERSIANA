@@ -31,16 +31,31 @@ facts:
     value: حدود ۶۰۰ تا ۵۳۰ پیش از میلاد
 cover:
   src: /royal/kings/cyrus-the-great/cover.jpg
-  alt_fa: آرامگاه کوروش بزرگ در پاسارگاد زیر آسمان شب
-  credit_fa: عکس از مجموعهٔ مالک پروژه
+  alt_fa: بازآفرینی هنری چهرهٔ کوروش بزرگ با تاج هخامنشی در برابر نقش‌برجسته‌های
+    تخت جمشید
+  credit_fa: بازآفرینی هنری دیجیتال
   width: 1080
-  height: 1364
+  height: 874
 gallery:
   - src: /royal/kings/cyrus-the-great/gallery-1.jpg
+    alt_fa: بازآفرینی هنری نیم‌رخ کوروش بزرگ با تاج طلایی و ردای ارغوانی در تخت جمشید
+    credit_fa: بازآفرینی هنری دیجیتال
+    width: 1080
+    height: 882
+  - src: /royal/kings/cyrus-the-great/gallery-2.jpg
+    alt_fa: حکاکی قدیمی نیم‌رخ کوروش، شاه ایران
+    width: 1074
+    height: 757
+  - src: /royal/kings/cyrus-the-great/gallery-3.jpg
+    alt_fa: آرامگاه کوروش بزرگ در پاسارگاد زیر آسمان شب
+    credit_fa: عکس از مجموعهٔ مالک پروژه
+    width: 1080
+    height: 1364
+  - src: /royal/kings/cyrus-the-great/gallery-4.jpg
     alt_fa: آرامگاه کوروش بزرگ در پاسارگاد هنگام غروب
     width: 485
     height: 632
-  - src: /royal/kings/cyrus-the-great/gallery-2.jpg
+  - src: /royal/kings/cyrus-the-great/gallery-5.jpg
     alt_fa: آرامگاه کوروش بزرگ در پاسارگاد در روز
     width: 399
     height: 501

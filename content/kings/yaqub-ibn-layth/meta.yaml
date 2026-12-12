@@ -29,3 +29,9 @@ facts:
     value: حدود ۸۴۰ تا ۸۷۹ میلادی
   - key: زادگاه
     value: قرنین در سیستان.
+cover:
+  src: /royal/kings/yaqub-ibn-layth/cover.jpg
+  alt_fa: بازآفرینی هنری یعقوب لیث صفاری زیر پرچم صفاریان
+  credit_fa: بازآفرینی هنری دیجیتال
+  width: 1080
+  height: 1003

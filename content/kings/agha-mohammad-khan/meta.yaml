@@ -30,3 +30,8 @@ timeline:
 facts:
   - key: زندگی
     value: حدود ۱۷۴۲ تا ۱۷۹۷ میلادی
+cover:
+  src: /royal/kings/agha-mohammad-khan/cover.jpg
+  alt_fa: مینیاتور قدیمی آقامحمدخان قاجار با تاج قاجاری و شمشیر
+  width: 1080
+  height: 1515

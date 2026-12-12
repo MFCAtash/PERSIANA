@@ -22,3 +22,9 @@ timeline:
     title: دورهٔ حکومت ارشک یکم
   - year: ۲۴۷ پیش از میلاد
     title: تأسیس حکومت اشکانی در حدود ۲۴۷ پیش از میلاد
+cover:
+  src: /royal/kings/arsaces-i/cover.jpg
+  alt_fa: بازآفرینی هنری چهرهٔ ارشک یکم، بنیان‌گذار سلسلهٔ اشکانی
+  credit_fa: بازآفرینی هنری دیجیتال
+  width: 1080
+  height: 994

@@ -32,3 +32,18 @@ facts:
     value: ۱۸۷۸ تا ۱۹۴۴ میلادی
   - key: نام پیش از سلطنت
     value: رضاخان میرپنج.
+cover:
+  src: /royal/kings/reza-shah/cover.jpg
+  alt_fa: رضاشاه در لباس نظامی آراسته به نشان‌ها
+  width: 1080
+  height: 1078
+gallery:
+  - src: /royal/kings/reza-shah/gallery-1.jpg
+    alt_fa: رضاشاه جوان در لباس نظامی با نشان و حمایل
+    credit_fa: عکس تاریخی
+    width: 1080
+    height: 1282
+  - src: /royal/kings/reza-shah/gallery-2.jpg
+    alt_fa: رضاشاه با کلاه نظامی و نشان‌های افتخار
+    width: 1080
+    height: 1021

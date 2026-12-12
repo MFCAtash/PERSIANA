@@ -28,3 +28,18 @@ timeline:
 facts:
   - key: زندگی
     value: ۱۹۱۹ تا ۱۹۸۰ میلادی
+cover:
+  src: /royal/kings/mohammad-reza-shah/cover.jpg
+  alt_fa: محمدرضاشاه در لباس رسمی نظامی در برابر پرچم شیر و خورشید
+  width: 1080
+  height: 992
+gallery:
+  - src: /royal/kings/mohammad-reza-shah/gallery-1.jpg
+    alt_fa: محمدرضاشاه جوان در لباس رسمی نظامی
+    credit_fa: عکس تاریخی
+    width: 1080
+    height: 720
+  - src: /royal/kings/mohammad-reza-shah/gallery-2.jpg
+    alt_fa: محمدرضاشاه جوان در لباس نظامی آراسته به نشان‌ها
+    width: 1080
+    height: 1183

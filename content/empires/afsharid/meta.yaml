@@ -53,3 +53,14 @@ timeline:
   - year: ۱۷۹۶ میلادی
     title: در سال ۱۷۹۶ میلادی، با قدرت‌گیری آقامحمدخان قاجار و کنار رفتن شاهرخ، دوره
       افشاریان در ایران پایان یافت
+gallery:
+  - src: /royal/empires/afsharid/gallery-1.jpg
+    alt_fa: بازآفرینی هنری شاه دورهٔ افشاریه با تاج جواهرنشان در برابر سپاه
+    credit_fa: بازآفرینی هنری دیجیتال
+    width: 1080
+    height: 1002
+  - src: /royal/empires/afsharid/gallery-2.jpg
+    alt_fa: بازآفرینی هنری سوار جنگی شاه دورهٔ افشاریه بر اسب سفید
+    credit_fa: بازآفرینی هنری دیجیتال
+    width: 1080
+    height: 859

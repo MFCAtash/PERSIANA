@@ -22,3 +22,9 @@ timeline:
     title: دورهٔ حکومت مهرداد دوم
   - year: ۸۸ پیش از میلاد
     title: در حدود ۸۸ پیش از میلاد درگذشت
+cover:
+  src: /royal/kings/mithridates-ii/cover.jpg
+  alt_fa: بازآفرینی هنری چهرهٔ مهرداد دوم اشکانی
+  credit_fa: بازآفرینی هنری دیجیتال
+  width: 1080
+  height: 720
