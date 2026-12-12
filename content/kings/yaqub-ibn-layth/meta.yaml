@@ -1,0 +1,31 @@
+slug: yaqub-ibn-layth
+order: 13
+name_fa: یعقوب لیث صفاری
+name_en: Yaʿqub ibn al-Layth
+dynasty_fa: صفاریان
+dynasty_en: Saffarid
+empire: saffarid
+reign_fa: ۸۶۱ تا ۸۷۹ میلادی
+reign_en: 861–879 CE
+title_fa: بنیان‌گذار سلسله صفاریان
+title_en: Founder of the Saffarids
+era_fa: دورهٔ اسلامی
+era_en: Islamic period
+summary_fa: یعقوب لیث از چهره‌های مهم احیای قدرت سیاسی ایرانیان پس از ورود اسلام بود
+summary_en: Founder of the Saffarids; rising from Sistan, he took Khorasan and
+  established one of the first independent Iranian states after the Islamic
+  conquest.
+status: published
+verified: true
+timeline:
+  - year: ۸۶۱ میلادی
+    title: در سال ۸۶۱ میلادی به فرمانروایی سیستان رسید و سلسله صفاریان را بنیان گذاشت
+  - year: ۸۷۶ میلادی
+    title: شکست در نبرد دیرالعاقول در سال ۸۷۶ میلادی در تلاش برای تصرف بغداد
+  - year: ۸۷۹ میلادی
+    title: در سال ۸۷۹ میلادی درگذشت. پس از او برادرش عمرو لیث به حکومت رسید.
+facts:
+  - key: زندگی
+    value: حدود ۸۴۰ تا ۸۷۹ میلادی
+  - key: زادگاه
+    value: قرنین در سیستان.

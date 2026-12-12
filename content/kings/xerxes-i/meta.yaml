@@ -1,0 +1,39 @@
+slug: xerxes-i
+order: 3
+name_fa: خشایارشا یکم
+name_en: Xerxes I
+dynasty_fa: هخامنشیان
+dynasty_en: Achaemenid
+empire: achaemenid
+reign_fa: ۴۸۶ تا ۴۶۵ پیش از میلاد
+reign_en: 486–465 BCE
+title_fa: پادشاه لشکرکشی بزرگ به یونان
+title_en: King of Kings of the Achaemenids
+era_fa: ایران باستان
+era_en: Ancient Iran
+summary_fa: پسر داریوش بزرگ و آتوسا. خشایارشا امپراتوری بزرگی را حفظ کرد و
+  پروژه‌های مهم معماری را توسعه داد؛ اما لشکرکشی به یونان با وجود موفقیت‌های
+  اولیه، به اهداف نهایی خود نرسید
+summary_en: Son and successor of Darius; under him Persepolis was expanded and
+  the Persian Wars with Greece reached their height.
+status: published
+verified: true
+timeline:
+  - year: حدود ۵۱۹ تا ۴۶۵ پیش از میلاد
+    title: زندگی
+  - year: ۴۸۶ تا ۴۶۵ پیش از میلاد
+    title: دورهٔ حکومت خشایارشا یکم
+  - year: ۴۸۰ پیش از میلاد
+    title: اجرای لشکرکشی گسترده به یونان در سال ۴۸۰ پیش از میلاد
+  - year: ۴۶۵ پیش از میلاد
+    title: در سال ۴۶۵ پیش از میلاد در جریان توطئه‌ای در دربار کشته شد و اردشیر یکم
+      جانشین او شد
+facts:
+  - key: زندگی
+    value: حدود ۵۱۹ تا ۴۶۵ پیش از میلاد
+cover:
+  src: /royal/kings/xerxes-i/cover.jpg
+  alt_fa: دروازهٔ ملل در تخت جمشید با مجسمه‌های گاو انسان‌سر
+  credit_fa: عکس از مجموعهٔ مالک پروژه
+  width: 1080
+  height: 1341

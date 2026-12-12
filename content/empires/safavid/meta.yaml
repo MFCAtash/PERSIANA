@@ -1,0 +1,66 @@
+slug: safavid
+order: 6
+name_fa: صفویان
+name_en: Safavid Dynasty
+type_fa: حکومت
+type_en: Dynasty
+span_fa: ۱۵۰۱ تا ۱۷۳۶ میلادی
+span_en: 1501–1736 CE
+founder_fa: شاه اسماعیل اول
+founder_en: Shah Ismail I
+capital_fa: تبریز، قزوین و اصفهان
+capital_en: Tabriz, Qazvin, Isfahan
+era_fa: دورهٔ اسلامی
+era_en: Islamic period
+summary_fa: صفویان یکی از مهم‌ترین سلسله‌های تاریخ ایران هستند که از سال ۱۵۰۱ تا
+  ۱۷۳۶ میلادی بر ایران حکومت کردند.
+summary_en: The Safavids re-established a centralised Iranian state around
+  Twelver Shiʿism and turned Isfahan into one of the most magnificent capitals
+  of its age.
+status: published
+verified: true
+facts:
+  - key: آخرین پادشاه پیش از پایان رسمی
+    value: عباس سوم
+  - key: پادشاهان برجسته
+    value: شاه اسماعیل اول، شاه تهماسب اول، شاه عباس اول و شاه عباس دوم
+  - key: مهم‌ترین دستاوردها
+    value: یکپارچگی سیاسی ایران، رسمی‌شدن تشیع، شکوفایی معماری و توسعه تجارت
+  - key: علت پایان
+    value: حمله افغان‌ها، ضعف ساختاری و قدرت‌گیری نادرشاه
+timeline:
+  - year: ۱۵۰۱ تا ۱۷۳۶ میلادی
+    title: صفویان یکی از مهم‌ترین سلسله‌های تاریخ ایران هستند که از سال ۱۵۰۱ تا ۱۷۳۶
+      میلادی بر ایران حکومت کردند
+  - year: ۱۴۸۷ میلادی
+    title: شاه اسماعیل یکم در سال ۱۴۸۷ میلادی متولد شد و در سال ۱۵۰۱ میلادی پس از
+      تصرف تبریز، دولت صفوی را تأسیس کرد
+  - year: ۱۵۰۱ میلادی
+    title: تأسیس دولت صفوی در سال ۱۵۰۱ میلادی
+  - year: ۱۵۱۴ میلادی
+    title: یکی از مهم‌ترین رویدادهای دوران شاه اسماعیل، نبرد چالدران در سال ۱۵۱۴
+      میلادی با امپراتوری عثمانی بود
+  - year: ۱۵۲۴ میلادی
+    title: شاه اسماعیل در سال ۱۵۲۴ میلادی درگذشت
+  - year: ۱۵۲۴ تا ۱۵۷۶ میلادی
+    title: شاه تهماسب اول از سال ۱۵۲۴ تا ۱۵۷۶ میلادی حکومت کرد
+  - year: ۱۵۴۸ میلادی
+    title: انتقال پایتخت از تبریز به قزوین در سال ۱۵۴۸ میلادی
+  - year: ۱۵۵۵ میلادی
+    title: انعقاد پیمان آماسیه با عثمانی در سال ۱۵۵۵ میلادی
+  - year: ۱۵۷۶ تا ۱۵۷۷ میلادی
+    title: "شاه اسماعیل دوم: از سال ۱۵۷۶ تا ۱۵۷۷ میلادی حکومت کرد"
+  - year: ۱۵۷۸ تا ۱۵۸۷ میلادی
+    title: "شاه محمد خدابنده: از سال ۱۵۷۸ تا ۱۵۸۷ میلادی حکومت کرد"
+cover:
+  src: /royal/empires/safavid/cover.jpg
+  alt_fa: مسجد امام در میدان نقش جهان اصفهان
+  credit_fa: عکس از مجموعهٔ مالک پروژه
+  width: 1024
+  height: 1280
+gallery:
+  - src: /royal/empires/safavid/gallery-1.jpg
+    alt_fa: کاخ چهلستون اصفهان در شب با انعکاس در حوض
+    credit_fa: عکس از مجموعهٔ مالک پروژه
+    width: 1080
+    height: 737

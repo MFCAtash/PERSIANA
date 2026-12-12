@@ -1,0 +1,34 @@
+slug: reza-shah
+order: 21
+name_fa: رضاشاه
+name_en: Reza Shah
+dynasty_fa: پهلوی
+dynasty_en: Pahlavi
+empire: pahlavi
+reign_fa: ۱۹۲۵ تا ۱۹۴۱ میلادی
+reign_en: 1925–1941 CE
+title_fa: بنیان‌گذار سلسله پهلوی
+title_en: Founder of the Pahlavi dynasty
+era_fa: دورهٔ معاصر
+era_en: Modern period
+summary_fa: رضاشاه در ایجاد دولت متمرکز، ارتش جدید، راه‌آهن، دانشگاه تهران، بانک
+  ملی و توسعه زیرساخت‌های کشور نقش مهمی داشت
+summary_en: Founder of the Pahlavi dynasty; his programme included
+  administrative reform, the railway, education, industrialisation and state
+  centralisation.
+status: published
+verified: true
+timeline:
+  - year: ۱۲۹۹ خورشیدی
+    title: در سوم اسفند ۱۲۹۹ خورشیدی (۱۹۲۱ میلادی) در کودتای نظامی تهران نقش اصلی داشت
+  - year: ۱۳۰۴ خورشیدی
+    title: در سال ۱۳۰۴ خورشیدی مجلس انقراض سلطنت قاجار را اعلام کرد و مجلس مؤسسان در
+      آذر همان سال سلطنت را به او واگذار کرد
+  - year: ۱۳۲۳ خورشیدی
+    title: رضاشاه ابتدا به جزیره موریس و سپس آفریقای جنوبی تبعید شد و در سال ۱۳۲۳
+      خورشیدی در ژوهانسبورگ درگذشت
+facts:
+  - key: زندگی
+    value: ۱۸۷۸ تا ۱۹۴۴ میلادی
+  - key: نام پیش از سلطنت
+    value: رضاخان میرپنج.

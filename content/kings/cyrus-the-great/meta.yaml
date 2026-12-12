@@ -1,0 +1,46 @@
+slug: cyrus-the-great
+order: 1
+name_fa: کوروش بزرگ
+name_en: Cyrus the Great
+dynasty_fa: هخامنشیان
+dynasty_en: Achaemenid
+empire: achaemenid
+reign_fa: ۵۵۹ تا ۵۳۰ پیش از میلاد
+reign_en: 559–530 BCE
+title_fa: بنیان‌گذار امپراتوری هخامنشی
+title_en: Founder of the Achaemenid Empire
+era_fa: ایران باستان
+era_en: Ancient Iran
+summary_fa: پسر کمبوجیه یکم؛ بنیان‌گذار قدرت شاهنشاهی هخامنشی. کوروش با تأسیس
+  امپراتوری هخامنشی، فتح بابل و ایجاد یک نظام چندقومیتی، تأثیری ماندگار بر تاریخ
+  ایران و خاورمیانه گذاشت
+summary_en: Founder of the Achaemenid Empire and a defining figure of ancient
+  Iranian history; his conquests of Media, Lydia and Babylon created the first
+  great multi-ethnic empire of the Iranian plateau.
+status: published
+verified: true
+timeline:
+  - year: ۵۵۰ پیش از میلاد
+    title: کوروش از خاندان پادشاهان پارس بود
+  - year: ۵۳۹ پیش از میلاد
+    title: فتح بابل در سال ۵۳۹ پیش از میلاد و پایان دادن به امپراتوری بابل نو
+  - year: ۵۳۰ پیش از میلاد
+    title: اطلاعات قطعی درباره جزئیات آخرین لشکرکشی و مرگ او محدود است
+facts:
+  - key: زندگی
+    value: حدود ۶۰۰ تا ۵۳۰ پیش از میلاد
+cover:
+  src: /royal/kings/cyrus-the-great/cover.jpg
+  alt_fa: آرامگاه کوروش بزرگ در پاسارگاد زیر آسمان شب
+  credit_fa: عکس از مجموعهٔ مالک پروژه
+  width: 1080
+  height: 1364
+gallery:
+  - src: /royal/kings/cyrus-the-great/gallery-1.jpg
+    alt_fa: آرامگاه کوروش بزرگ در پاسارگاد هنگام غروب
+    width: 485
+    height: 632
+  - src: /royal/kings/cyrus-the-great/gallery-2.jpg
+    alt_fa: آرامگاه کوروش بزرگ در پاسارگاد در روز
+    width: 399
+    height: 501

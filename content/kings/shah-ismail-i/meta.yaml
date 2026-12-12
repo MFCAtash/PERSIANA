@@ -1,0 +1,30 @@
+slug: shah-ismail-i
+order: 16
+name_fa: شاه اسماعیل یکم
+name_en: Shah Ismail I
+dynasty_fa: صفویان
+dynasty_en: Safavid
+empire: safavid
+reign_fa: ۱۵۰۱ تا ۱۵۲۴ میلادی
+reign_en: 1501–1524 CE
+title_fa: بنیان‌گذار سلسله صفویه
+title_en: Founder of the Safavids
+era_fa: دورهٔ اسلامی
+era_en: Islamic period
+summary_fa: فرزند شیخ حیدر و از نوادگان شیخ صفی‌الدین اردبیلی. شاه اسماعیل با
+  تأسیس دولت صفوی، متحد کردن بخش بزرگی از ایران و رسمی کردن تشیع دوازده‌امامی،
+  یکی از مهم‌ترین تحولات هویتی و سیاسی تاریخ ایران را رقم زد
+summary_en: Founder of the Safavids; basing his state on Twelver Shiʿism, he
+  restored Iran’s political unity and made Tabriz his capital.
+status: published
+verified: true
+timeline:
+  - year: ۱۵۰۱ میلادی
+    title: شاه اسماعیل در نوجوانی با حمایت نیروهای قزلباش قدرت گرفت
+  - year: ۱۵۱۴ میلادی
+    title: شکست در نبرد چالدران در سال ۱۵۱۴ میلادی در برابر عثمانی‌ها
+  - year: ۱۵۲۴ میلادی
+    title: در سال ۱۵۲۴ میلادی درگذشت و پسرش شاه تهماسب یکم جانشین او شد
+facts:
+  - key: زندگی
+    value: ۱۴۸۷ تا ۱۵۲۴ میلادی

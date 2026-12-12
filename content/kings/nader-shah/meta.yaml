@@ -1,0 +1,34 @@
+slug: nader-shah
+order: 18
+name_fa: نادرشاه افشار
+name_en: Nader Shah
+dynasty_fa: افشاریان
+dynasty_en: Afsharid
+empire: afsharid
+reign_fa: ۱۷۳۶ تا ۱۷۴۷ میلادی
+reign_en: 1736–1747 CE
+title_fa: بنیان‌گذار سلسله افشاریه
+title_en: Founder of the Afsharids
+era_fa: دورهٔ اسلامی
+era_en: Islamic period
+summary_fa: متولد خراسان؛ از ایل افشار. نادرشاه با بازسازی ارتش و بازپس‌گیری
+  بخش‌های اشغال‌شده ایران، قدرت نظامی کشور را احیا کرد؛ اما جنگ‌های مداوم، فشار
+  اقتصادی و خشونت‌های دوران پایانی حکومتش موجب تضعیف و فروپاشی سریع امپراتوری او
+  شد
+summary_en: Founder of the Afsharids; his campaigns recovered the Caucasus,
+  reached India and reshaped the army.
+status: published
+verified: true
+timeline:
+  - year: ۱۶۸۸ تا ۱۷۴۷ میلادی
+    title: زندگی
+  - year: ۱۷۳۶ تا ۱۷۴۷ میلادی
+    title: دورهٔ حکومت نادرشاه افشار
+  - year: ۱۷۳۶ میلادی
+    title: در سال ۱۷۳۶ میلادی در دشت مغان به پادشاهی رسید و سلسله افشاریه را بنیان
+      گذاشت
+  - year: ۱۷۴۷ میلادی
+    title: در سال ۱۷۴۷ میلادی توسط گروهی از افسران و سربازان خود در خراسان کشته شد
+facts:
+  - key: زندگی
+    value: ۱۶۸۸ تا ۱۷۴۷ میلادی

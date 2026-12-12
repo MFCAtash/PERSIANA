@@ -1,0 +1,35 @@
+slug: shah-abbas-i
+order: 17
+name_fa: شاه عباس بزرگ
+name_en: Shah Abbas I
+dynasty_fa: صفویان
+dynasty_en: Safavid
+empire: safavid
+reign_fa: ۱۵۸۷ تا ۱۶۲۹ میلادی
+reign_en: 1588–1629 CE
+title_fa: یکی از مهم‌ترین پادشاهان صفوی
+title_en: Abbas the Great
+era_fa: دورهٔ اسلامی
+era_en: Islamic period
+summary_fa: پسر شاه محمد خدابنده. شاه عباس با اصلاح ارتش، تقویت اقتصاد و تجارت،
+  توسعه معماری و بازسازی قدرت سیاسی ایران، دوران مهمی از شکوفایی دولت صفوی را
+  رقم زد
+summary_en: "The Safavid zenith: he moved the capital to Isfahan, built the
+  Naqsh-e Jahan square and reformed the army."
+status: published
+verified: true
+timeline:
+  - year: ۱۵۷۱ تا ۱۶۲۹ میلادی
+    title: زندگی
+  - year: ۱۵۸۷ تا ۱۶۲۹ میلادی
+    title: دورهٔ حکومت شاه عباس بزرگ
+  - year: ۱۶۲۹ میلادی
+    title: در سال ۱۶۲۹ میلادی درگذشت.
+facts:
+  - key: زندگی
+    value: ۱۵۷۱ تا ۱۶۲۹ میلادی
+cover:
+  src: /royal/kings/shah-abbas-i/cover.jpg
+  alt_fa: کاخ عالی‌قاپو در میدان نقش جهان اصفهان هنگام غروب
+  width: 399
+  height: 501

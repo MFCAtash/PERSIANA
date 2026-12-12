@@ -1,0 +1,38 @@
+slug: darius-the-great
+order: 2
+name_fa: داریوش بزرگ
+name_en: Darius the Great
+dynasty_fa: هخامنشیان
+dynasty_en: Achaemenid
+empire: achaemenid
+reign_fa: ۵۲۲ تا ۴۸۶ پیش از میلاد
+reign_en: 522–486 BCE
+title_fa: سازمان‌دهنده و توسعه‌دهنده امپراتوری هخامنشی
+title_en: Organiser of the empire and builder of Persepolis
+era_fa: ایران باستان
+era_en: Ancient Iran
+summary_fa: از شاخه‌ای دیگر از خاندان هخامنشی؛ پسر ویشتاسپ. داریوش ساختار اداری،
+  اقتصادی، مالیاتی و ارتباطی امپراتوری را به شکل چشمگیری توسعه داد و آن را به یک
+  حکومت سازمان‌یافته و گسترده تبدیل کرد
+summary_en: He organised the Achaemenid state through satrapies, the Royal Road
+  and coinage; Persepolis and the Behistun inscription are among his lasting
+  monuments.
+status: published
+verified: true
+timeline:
+  - year: حدود ۵۵۰ تا ۴۸۶ پیش از میلاد
+    title: زندگی
+  - year: ۵۲۲ تا ۴۸۶ پیش از میلاد
+    title: دورهٔ حکومت داریوش بزرگ
+  - year: ۴۹۰ پیش از میلاد
+    title: ورود به یونان و شکست در نبرد ماراتن در سال ۴۹۰ پیش از میلاد
+  - year: ۴۸۶ پیش از میلاد
+    title: در سال ۴۸۶ پیش از میلاد درگذشت و خشایارشا جانشین او شد
+facts:
+  - key: زندگی
+    value: حدود ۵۵۰ تا ۴۸۶ پیش از میلاد
+cover:
+  src: /royal/kings/darius-the-great/cover.jpg
+  alt_fa: نقش‌برجستهٔ شاهی داریوش بزرگ در بیستون زیر فروهر
+  width: 399
+  height: 501
