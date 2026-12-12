@@ -1,6 +1,7 @@
 import type { MetadataRoute } from 'next';
 import { routing } from '@/i18n/routing';
 import { getWorks } from '@/lib/content';
+import { getEmpires, getKings } from '@/lib/royal';
 import { indexingAllowed, SITE_URL, STATIC_ROUTES } from '@/lib/seo';
 
 export const dynamic = 'force-static';
@@ -17,5 +18,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const works = getWorks()
     .filter((w) => w.meta.status === 'published')
     .flatMap((w) => routing.locales.filter((l) => w.bodies[l] !== null).map((l) => ({ url: url(l, `/works/${w.slug}/`), alternates: alt(`/works/${w.slug}/`) })));
-  return [...statics, ...works];
+  const kings = getKings()
+    .filter((k) => k.meta.status === 'published' && k.body)
+    .map((k) => ({ url: url('fa', `/kings/${k.slug}/`), alternates: alt(`/kings/${k.slug}/`) }));
+  const empires = getEmpires()
+    .filter((e) => e.meta.status === 'published' && e.body)
+    .map((e) => ({ url: url('fa', `/empires/${e.slug}/`), alternates: alt(`/empires/${e.slug}/`) }));
+  return [...statics, ...works, ...kings, ...empires];
 }

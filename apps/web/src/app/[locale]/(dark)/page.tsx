@@ -12,6 +12,7 @@ import { Link } from '@/i18n/navigation';
 import { routing } from '@/i18n/routing';
 import { lightboxItem } from '@/lib/gallery';
 import { getWorks, heroImage, workName } from '@/lib/content';
+import { getEmpires, getKings } from '@/lib/royal';
 import { pageMetadata } from '@/lib/seo';
 import type { Metadata } from 'next';
 
@@ -33,6 +34,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   const t = await getTranslations({ locale, namespace: 'Home' });
   const ts = await getTranslations({ locale, namespace: 'Stories' });
   const works = getWorks();
+  const kings = getKings();
+  const empires = getEmpires();
   // Ten frames for the ten heritage sites — each work's best approved image.
   const strip = works.flatMap((work) => {
     const image = heroImage(work);
@@ -69,6 +72,26 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       <Section>
         <Container>
           <HomeShowcase images={SHOWCASE_CANDIDATES} locale={locale} />
+        </Container>
+      </Section>
+      <Section className="sec-spot ds-reveal">
+        <Container>
+          <div className="royal-home">
+            <Link className="royal-home-tile" href="/kings">
+              <span className="royal-home-index" aria-hidden="true">{localizeDigits(String(kings.length), locale)}</span>
+              <Overline>{t('kingsOverline')}</Overline>
+              <span className="royal-home-title">{t('kingsTitle')}</span>
+              <span className="royal-home-lead">{t('kingsLead')}</span>
+              <span className="royal-home-cta">{t('kingsCta')} <span aria-hidden="true">{locale === 'fa' ? '←' : '→'}</span></span>
+            </Link>
+            <Link className="royal-home-tile" href="/empires">
+              <span className="royal-home-index" aria-hidden="true">{localizeDigits(String(empires.length), locale)}</span>
+              <Overline>{t('empiresOverline')}</Overline>
+              <span className="royal-home-title">{t('empiresTitle')}</span>
+              <span className="royal-home-lead">{t('empiresLead')}</span>
+              <span className="royal-home-cta">{t('empiresCta')} <span aria-hidden="true">{locale === 'fa' ? '←' : '→'}</span></span>
+            </Link>
+          </div>
         </Container>
       </Section>
       <Section className="sec-spot ds-reveal">

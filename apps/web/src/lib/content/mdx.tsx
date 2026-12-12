@@ -37,7 +37,7 @@ function mdxComponents(locale: Locale, citeLabel?: (n: string) => string) {
  * Renders a body. `.draft.md` is compiled as plain markdown (format "md": a stray "<" or "{" in a received text
  * cannot break the build); `.mdx` files get full MDX. Frontmatter is already stripped by splitFrontmatter.
  */
-export async function renderBody(body: Body, options: RenderOptions = {}): Promise<ReactNode> {
+export async function renderBody(body: Pick<Body, 'locale' | 'format' | 'source'>, options: RenderOptions = {}): Promise<ReactNode> {
   // stable ASCII ids first (encoding-safe ToC anchors), then the gold section number is prepended
   const rehypePlugins = options.sectionNumbers ? [rehypeHeadingIds, [rehypeSectionNumbers, { locale: body.locale }] as [typeof rehypeSectionNumbers, { locale: typeof body.locale }]] : [rehypeHeadingIds];
   const { content } = await compileMDX({

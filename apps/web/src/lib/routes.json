@@ -10,6 +10,16 @@
     "indexable": true
   },
   {
+    "path": "/kings/",
+    "theme": "dark",
+    "indexable": true
+  },
+  {
+    "path": "/empires/",
+    "theme": "dark",
+    "indexable": true
+  },
+  {
     "path": "/explore/",
     "theme": "dark",
     "indexable": true
