@@ -33,6 +33,18 @@ facts:
     value: حدود ۵۵۰ تا ۴۸۶ پیش از میلاد
 cover:
   src: /royal/kings/darius-the-great/cover.jpg
-  alt_fa: نقش‌برجستهٔ شاهی داریوش بزرگ در بیستون زیر فروهر
-  width: 399
-  height: 501
+  alt_fa: بازآفرینی هنری نیم‌رخ داریوش بزرگ با تاج طلایی و ردای ارغوانی در برابر
+    نقش‌برجسته‌های تخت جمشید
+  credit_fa: بازآفرینی هنری دیجیتال
+  width: 1080
+  height: 877
+gallery:
+  - src: /royal/kings/darius-the-great/gallery-1.jpg
+    alt_fa: بازآفرینی هنری داریوش بزرگ با تاج جواهرنشان، عصای شاهی و درفش فروهر
+    credit_fa: بازآفرینی هنری دیجیتال
+    width: 1080
+    height: 991
+  - src: /royal/kings/darius-the-great/gallery-2.jpg
+    alt_fa: نقش‌برجستهٔ شاهی داریوش بزرگ در بیستون زیر فروهر
+    width: 399
+    height: 501
