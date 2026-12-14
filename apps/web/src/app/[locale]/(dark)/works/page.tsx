@@ -6,7 +6,8 @@ import { CarpetIndex } from '@persiana/ui/components/CarpetIndex';
 import { Container, Overline } from '@persiana/ui/components/primitives';
 import { FaravaharDivider } from '@/components/FaravaharDivider';
 import { WorkCard } from '@/components/WorkCard';
-import { WorksBrowser } from '@/components/WorksBrowser';
+import { WorksIsland } from '@/components/WorksIsland';
+import { WorksStaticCatalogue } from '@/components/WorksStaticCatalogue';
 import { Link } from '@/i18n/navigation';
 import { routing } from '@/i18n/routing';
 import { getWorks, heroImage, workName, imageAlt } from '@/lib/content';
@@ -55,7 +56,9 @@ export default async function WorksPage({ params }: { params: Promise<{ locale: 
           />
         </section>
       </div>
-      <WorksBrowser entries={entries} locale={locale} />
+      <WorksIsland entries={entries} locale={locale}>
+        <WorksStaticCatalogue entries={entries} locale={locale} />
+      </WorksIsland>
     </Container>
   );
 }

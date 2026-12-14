@@ -2,11 +2,11 @@
 
 written = the deliverable exists in the repo. verified = it was run, measured or approved by the owner. Weights and phase estimates: `docs/progress-model.json`.
 
-Overall: **67% written**, **49% verified**.
+Overall: **67% written**, **50% verified**.
 
 | Track | Written | Verified |
 |---|---|---|
-| frontend | 86% | 71% |
+| frontend | 86% | 72% |
 | backend | 45% | 15% |
 | devops | 25% | 10% |
 | content | 18% | 0% |
@@ -16,11 +16,11 @@ Overall: **67% written**, **49% verified**.
 | 0 Prerequisites | 3 | 55% | 45% | D1, fonts (ADR-0008), tooling done; open: licences, host/domain, F1/F2, env:check run |
 | 1 PRD, IA, data model, API contract | 5 | 85% | 60% | pack delivered, contract checker passes; exit criteria not approved by owner |
 | 2 Visual identity and UI/UX | 12 | 80% | 60% | 2.1-2.5 and 2.7-2.11 delivered; Figma file (2.6) and user test not done |
-| 3 Frontend infrastructure and slice | 10 | 95% | 85% | built (167 static fa/en pages); typecheck 0, 510 tests, audits green |
+| 3 Frontend infrastructure and slice | 10 | 95% | 85% | built (167 static fa/en pages); typecheck 0, 516 tests, audits green |
 | 4 Design System in code | 10 | 92% | 80% | Storybook stories + tests; ds:audit 0; axe 166/0 |
-| 5 Pages | 12 | 92% | 80% | 167 static pages fa/en; a11y 166/0; links 167/0; smoke 62/0 |
+| 5 Pages | 12 | 93% | 82% | 167 static pages fa/en; a11y 166/0; links 167/0; smoke 62/0; the works listing (5.3) is now a server-rendered catalogue + deferred island (ADR-0021) |
 | 6 Media and interaction | 7 | 88% | 70% | components + A1 responsive image pipeline verified; per-work media waits on verified dates/approved assets |
-| 7 QA, performance, SEO, a11y, release v1 | 8 | 77% | 60% | gates run green locally (axe 166/0, perf budget PASS at the 185 KB ratchet, /fa/ JS 172.8); A7+A7b added unit + e2e coverage of the sensitive paths (web coverage 99.8% lines, ratchet locked; only defensive branches remain); A2+A2b cut initial JS (barrel split + next/dynamic islands); release blocked on content/licences/domain; LCP<2.5s open (works-listing island + image weight) |
+| 7 QA, performance, SEO, a11y, release v1 | 8 | 80% | 65% | gates run green locally (axe 166/0, perf budget PASS at the tightened 180 KB ratchet, /fa/ JS 172.9); A7+A7b added unit + e2e coverage of the sensitive paths (web coverage 99.8% lines, ratchet locked; only defensive branches remain); A2+A2b cut initial JS (barrel split + next/dynamic islands) and the works-listing island deferred the last app-side chunk (/fa/works/ 177.0 -> 172.6); release blocked on content/licences/domain; LCP<2.5s open (image weight) |
 | 8 Backend and data connection | 10 | 45% | 15% | framework-free query core + thin FastAPI layer + Alembic + seed written; PostgresRepository (PostGIS) written and its row->response parity proven without a database (test_postgres_map.py); SQL runs only in CI's PostGIS service — no local PostgreSQL/PostGIS run |
 | 9 Full DevOps, hardening, v2 | 5 | 25% | 10% | CI/security/deploy workflows, nginx and cloudflare configs written; no remote/tags so no workflow has run |
 | C Content line (10 works), computed | 18 | 18% | 0% | computed from facts.md, media.yaml, licence register, body files |

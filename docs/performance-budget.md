@@ -4,7 +4,7 @@ Targets: Lighthouse Performance ≥ 90 · Accessibility ≥ 95 · SEO ≥ 95 · 
 
 | Item | Long-term target | Regression ratchet (`perf-budget.json`) |
 |---|---|---|
-| Initial JS per page (gzip) | ≈ 150–170 KB | ≤ 185 KB |
+| Initial JS per page (gzip) | ≈ 150–170 KB | ≤ 180 KB |
 | Initial CSS per page (gzip) | ≤ 45 KB | ≤ 65 KB |
 | HTML per page (gzip) | ≤ 60 KB | ≤ 60 KB |
 | Preloaded font | ≤ 175 KB | ≤ 175 KB |
@@ -13,9 +13,9 @@ Targets: Lighthouse Performance ≥ 90 · Accessibility ≥ 95 · SEO ≥ 95 · 
 | Fonts | subset fa+latin, font-display: swap, preload main font only | — |
 | Heavy libs on Home | none without justification | — |
 
-The bytes gate (`npm run perf:budget`, CI build job) enforces the **ratchet**: budgets sit ~4.5% above the
+The bytes gate (`npm run perf:budget`, CI build job) enforces the **ratchet**: budgets sit above the
 measured export so any regression fails while the long-term target is approached incrementally. Measured
-2026-12-15 (13 pages, fa/en, incl. timeline/dynasties/compare/kings/empires): JS ≤ 177 KB, CSS ≤ 63 KB, HTML ≤ 45 KB, hero 7.3 KB.
+2026-12-15 (13 pages, fa/en, incl. timeline/dynasties/compare/kings/empires): JS ≤ 176 KB, CSS ≤ 63 KB, HTML ≤ 45 KB, hero 7.3 KB.
 The typed API client and its zod schemas were moved off the initial bundle (dynamic import in
 `apps/web/src/lib/data/source.ts`) — about 32 KB gzip shaved off the default static build.
 A2 (2026-12-14): `apps/web/scripts/perf-budget.mjs` now measures first-render transfer weight, so
@@ -34,8 +34,15 @@ boundaries, `ssr: false`), so it is fetched after hydration instead of shipping 
   work-detail map — loaded after hydration with a height-reserving placeholder.
 Net effect: `/fa/` 184.2 → 172.8 KB, the shared floor 173.4 → 171.7 KB, the worst measured page
 (`/fa/works/`) 184.2 → 177.0 KB. The framework floor (React DOM + the app-router client runtime) is
-~137 KB of the total; the remaining path to the 170 KB target is the works-browser listing island
-(SSR a static grid, hydrate filters on demand).
+~137 KB of the total.
+A2b+ / works-listing island (2026-12-15, ADR-0021): the last app-side weight was the `/works/` listing
+(search + filters + sort + saved searches + pagination), an eager client component whose ~14 KB raw chunk
+shipped on first render even for a plain browse. The page is now a **server-rendered catalogue** (the
+toolbar in its default state and every card in the HTML) wrapped by a client shell that loads the
+interactive island with a bare runtime `import()` on the first toolbar interaction (or at once when the URL
+already has a query). The island chunk is **not referenced by the page HTML** (no `<script src>`, no
+preload), so a reader who only browses downloads none of it. Measured: `/fa/works/` **177.0 → 172.6 KB gz** —
+the page is now at/below the site floor. JS ratchet tightened **185 → 180 KB**.
 
 Protocol: Lighthouse CI = mean of 3 runs in Docker with fixed throttling; soft threshold in PR (warn < 85),
 hard threshold on main/staging. History is stored; the trend goes into the Case Study.

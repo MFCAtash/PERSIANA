@@ -24,10 +24,10 @@ beforeEach(() => {
 });
 
 describe('works pre-hydration buffer', () => {
-  it('records inputs and changes that happen inside the works browser', () => {
-    document.body.innerHTML = '<div data-works-browser><input id="q" value="تخت"><select id="s"></select></div>';
+  it('records inputs and changes to the listing controls', () => {
+    document.body.innerHTML = '<div data-works-browser><input id="works-q" value="تخت"><select data-select="province"></select></div>';
     run();
-    const input = document.getElementById('q')!;
+    const input = document.getElementById('works-q')!;
     input.dispatchEvent(new Event('input', { bubbles: true }));
     input.dispatchEvent(new Event('change', { bubbles: true }));
 
@@ -43,8 +43,8 @@ describe('works pre-hydration buffer', () => {
     expect(w().__persianaWorksPending).toEqual([]);
   });
 
-  it('stops a captured click from reaching the rest of the page, and records it', () => {
-    document.body.innerHTML = '<div data-works-browser><button id="b">کلیک</button></div>';
+  it('stops a captured control click from reaching the rest of the page, and records it', () => {
+    document.body.innerHTML = '<div data-works-browser><button data-facet="category" data-value="natural" id="b">طبیعی</button></div>';
     run();
     const bubble = vi.fn();
     document.addEventListener('click', bubble);
@@ -55,12 +55,24 @@ describe('works pre-hydration buffer', () => {
     document.removeEventListener('click', bubble);
   });
 
+  it('lets clicks on the cards and favourite buttons pass through untouched', () => {
+    document.body.innerHTML = '<div data-works-browser><div class="cards"><a href="/fa/works/x/"><button class="ui-fav" id="heart"></button></a></div></div>';
+    run();
+    const bubble = vi.fn();
+    document.addEventListener('click', bubble);
+    document.getElementById('heart')!.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+
+    expect(bubble).toHaveBeenCalledTimes(1); // reached its own handler
+    expect(w().__persianaWorksPending).toEqual([]);
+    document.removeEventListener('click', bubble);
+  });
+
   it('does nothing once the workspace is already hydrated', () => {
-    document.body.innerHTML = '<div data-works-browser><input id="q" value="v"></div>';
+    document.body.innerHTML = '<div data-works-browser><input id="works-q" value="v"></div>';
     w().__persianaWorksHydrated = true;
     run();
     expect(w().__persianaWorksPending).toBeUndefined();
-    document.getElementById('q')!.dispatchEvent(new Event('input', { bubbles: true }));
+    document.getElementById('works-q')!.dispatchEvent(new Event('input', { bubbles: true }));
     expect(w().__persianaWorksPending).toBeUndefined();
   });
 });
