@@ -159,6 +159,9 @@ export default async function KingPage({ params }: { params: Promise<Params> }) 
                   {t('relatedEmpire')}: {empireName(empire, locale)}
                 </Link>
               ) : null}
+              <Link className={buttonClass({ variant: 'ghost', size: 'sm' })} href={`/compare?kind=kings&a=${king.slug}`}>
+                {t('compare')}
+              </Link>
               <Link className={buttonClass({ variant: 'ghost', size: 'sm' })} href="/kings">
                 {t('allKings')}
               </Link>

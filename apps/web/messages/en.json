@@ -32,6 +32,7 @@
     "empires": "Governments",
     "timeline": "Timeline",
     "dynasties": "Lineage",
+    "compare": "Compare",
     "explore": "Explore Iran",
     "gallery": "Gallery",
     "journal": "Journal",
@@ -235,6 +236,7 @@
     "prev": "Previous king",
     "next": "Next king",
     "allKings": "All kings",
+    "compare": "Compare with another king",
     "breadcrumb": "Breadcrumb",
     "empireLink": "View the government",
     "portraitAlt": "Portrait of {name}",
@@ -276,6 +278,7 @@
     "prev": "Previous government",
     "next": "Next government",
     "allEmpires": "All governments",
+    "compare": "Compare with another government",
     "breadcrumb": "Breadcrumb"
   },
   "Journal": {
@@ -412,6 +415,28 @@
     "openTimeline": "Unified timeline",
     "openKings": "All kings",
     "openEmpires": "All governments"
+  },
+  "Compare": {
+    "overline": "Compare",
+    "title": "Compare kings and governments",
+    "lead": "Set two kings, or two governments, side by side and read the facts recorded in this archive in one table. Your selection stays in the page address, so a comparison can be shared.",
+    "kindLabel": "Comparison kind",
+    "kindKings": "Kings",
+    "kindEmpires": "Governments",
+    "selectA": "First side",
+    "selectB": "Second side",
+    "swap": "Swap the two sides",
+    "factsTitle": "Comparison table",
+    "factLabel": "Fact",
+    "openPage": "Full page",
+    "copyLink": "Copy comparison link",
+    "copied": "Link copied",
+    "copyFailed": "Could not copy; take the address manually",
+    "differNote": "{count, plural, =0 {No row differs} one {# row differs} other {# rows differ}}. Differing rows carry a side mark.",
+    "empty": "Nothing is recorded to compare.",
+    "openKings": "All kings",
+    "openEmpires": "All governments",
+    "openTimeline": "Unified timeline"
   },
   "Search": {
     "open": "Search",

@@ -80,6 +80,9 @@ export default async function KingsPage({ params }: { params: Promise<{ locale: 
           <Link className={buttonClass({ variant: 'secondary', size: 'sm' })} href="/timeline">
             {tt('openTimeline')}
           </Link>
+          <Link className={buttonClass({ variant: 'ghost', size: 'sm' })} href="/compare?kind=kings">
+            {t('compare')}
+          </Link>
         </p>
       </section>
 

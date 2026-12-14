@@ -30,6 +30,11 @@
     "indexable": true
   },
   {
+    "path": "/compare/",
+    "theme": "dark",
+    "indexable": true
+  },
+  {
     "path": "/explore/",
     "theme": "dark",
     "indexable": true

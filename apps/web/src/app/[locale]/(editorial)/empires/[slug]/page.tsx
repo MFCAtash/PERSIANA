@@ -150,6 +150,9 @@ export default async function EmpirePage({ params }: { params: Promise<Params> }
                   {t('kingsTitle')}
                 </Link>
               ) : null}
+              <Link className={buttonClass({ variant: 'ghost', size: 'sm' })} href={`/compare?kind=empires&a=${empire.slug}`}>
+                {t('compare')}
+              </Link>
               <Link className={buttonClass({ variant: 'ghost', size: 'sm' })} href="/empires">
                 {t('allEmpires')}
               </Link>

@@ -81,6 +81,9 @@ export default async function EmpiresPage({ params }: { params: Promise<{ locale
           <Link className={buttonClass({ variant: 'secondary', size: 'sm' })} href="/timeline">
             {tt('openTimeline')}
           </Link>
+          <Link className={buttonClass({ variant: 'ghost', size: 'sm' })} href="/compare?kind=empires">
+            {t('compare')}
+          </Link>
         </p>
       </section>
 

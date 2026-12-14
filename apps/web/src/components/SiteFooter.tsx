@@ -20,6 +20,7 @@ export async function SiteFooter({ locale, theme }: { locale: Locale; theme: The
             <Link href="/empires">{n('empires')}</Link>
             <Link href="/timeline">{n('timeline')}</Link>
             <Link href="/dynasties">{n('dynasties')}</Link>
+            <Link href="/compare">{n('compare')}</Link>
             <Link href="/explore">{t('map')}</Link>
             <Link href="/gallery">{n('gallery')}</Link>
             <Link href="/stories">{n('stories')}</Link>

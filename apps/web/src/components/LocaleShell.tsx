@@ -12,7 +12,7 @@ import { PageTransition } from './PageTransition';
 import { SiteFooter } from './SiteFooter';
 import { SiteHeader } from './SiteHeader';
 
-export const CLIENT_NAMESPACES = ['Nav', 'Common', 'Works', 'Explore', 'Favorites', 'Gallery', 'Lightbox', 'Search', 'Video', 'Stories', 'NotFound', 'ErrorPage'] as const;
+export const CLIENT_NAMESPACES = ['Nav', 'Common', 'Works', 'Explore', 'Favorites', 'Gallery', 'Lightbox', 'Search', 'Video', 'Stories', 'NotFound', 'ErrorPage', 'Compare'] as const;
 
 /**
  * The <html> element for one page: lang, dir and the page's FIXED theme (ADR-0003) are rendered on the server,
