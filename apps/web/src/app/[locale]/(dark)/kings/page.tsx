@@ -10,6 +10,7 @@ import { RoyalRail } from '@/components/royal/RoyalRail';
 import { Link } from '@/i18n/navigation';
 import { routing } from '@/i18n/routing';
 import { getKings, kingDynasty, kingName, kingReign } from '@/lib/royal';
+import { parseYearRangeFa } from '@/lib/royal/years';
 import { pageMetadata } from '@/lib/seo';
 
 export function generateStaticParams() {
@@ -52,6 +53,8 @@ export default async function KingsPage({ params }: { params: Promise<{ locale: 
       era: locale === 'fa' ? king.meta.era_fa : king.meta.era_en,
       meta: kingReign(king, locale),
       haystack: [name, dynasty, kingReign(king, locale), king.meta.title_fa ?? '', summary].join(' '),
+      // numeric sort key from the owner's Persian date text; null when it has no digits
+      startYear: parseYearRangeFa(king.meta.reign_fa)?.start ?? null,
       card: <KingCard key={king.slug} king={king} locale={locale} draftLabel={draftLabel} />,
     };
   });
@@ -98,6 +101,11 @@ export default async function KingsPage({ params }: { params: Promise<{ locale: 
           allEras: t('allEras'),
           facetLabel: t('dynasty'),
           eraLabel: t('era'),
+          sortLabel: t('sortLabel'),
+          sortArchive: t('sortArchive'),
+          sortChronology: t('sortChronology'),
+          sortRecent: t('sortRecent'),
+          sortName: t('sortName'),
           count: t('count'),
           noResults: t('noResults'),
           clear: locale === 'fa' ? 'پاک‌کردن' : 'Clear',

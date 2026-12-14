@@ -3,6 +3,7 @@
 import { useMemo, useState, type ReactNode } from 'react';
 import { localizeDigits } from '@persiana/shared-utils';
 import { Chip } from '@persiana/ui';
+import { ROYAL_SORTS, sortRoyal, type RoyalSort } from '@/lib/royal/sort';
 
 export interface RoyalEntry {
   slug: string;
@@ -11,6 +12,8 @@ export interface RoyalEntry {
   era: string;
   meta: string;
   haystack: string;
+  /** start of this entry's reign/span (astronomical years, BCE negative); null when unknown */
+  startYear: number | null;
   card: ReactNode;
 }
 
@@ -21,15 +24,28 @@ export interface RoyalBrowserLabels {
   allEras: string;
   facetLabel: string;
   eraLabel: string;
+  sortLabel: string;
+  sortArchive: string;
+  sortChronology: string;
+  sortRecent: string;
+  sortName: string;
   count: string;
   noResults: string;
   clear: string;
 }
 
+const SORT_LABEL: Record<RoyalSort, keyof Pick<RoyalBrowserLabels, 'sortArchive' | 'sortChronology' | 'sortRecent' | 'sortName'>> = {
+  archive: 'sortArchive',
+  chronology: 'sortChronology',
+  recent: 'sortRecent',
+  name: 'sortName',
+};
+
 /**
- * Client-side search + facet filter for the royal archive. Cards are rendered on
- * the server and passed in; this component only decides which are visible, so
- * every kingdom page stays a static HTML page.
+ * Client-side search + facet filter + sort for the royal archive. Cards are
+ * rendered on the server and passed in; this component only decides which are
+ * visible and in what order, so every archive page stays a static HTML page with
+ * the full, archive-ordered list present for no-JS readers and crawlers.
  */
 export function RoyalBrowser({
   entries,
@@ -47,7 +63,9 @@ export function RoyalBrowser({
   const [q, setQ] = useState('');
   const [facet, setFacet] = useState('all');
   const [era, setEra] = useState('all');
+  const [sort, setSort] = useState<RoyalSort>('archive');
   const query = q.trim().toLocaleLowerCase(locale === 'fa' ? 'fa' : 'en');
+  const collator = useMemo(() => new Intl.Collator(locale === 'fa' ? 'fa' : 'en'), [locale]);
 
   const visible = useMemo(
     () =>
@@ -60,13 +78,16 @@ export function RoyalBrowser({
     [entries, facet, era, query, locale],
   );
 
-  const active = query.length > 0 || facet !== 'all' || era !== 'all';
+  const ordered = useMemo(() => sortRoyal(visible, sort, (a, b) => collator.compare(a, b)), [visible, sort, collator]);
+
+  const active = query.length > 0 || facet !== 'all' || era !== 'all' || sort !== 'archive';
   const clear = () => {
     setQ('');
     setFacet('all');
     setEra('all');
+    setSort('archive');
   };
-  const count = localizeDigits(String(visible.length), locale);
+  const count = localizeDigits(String(ordered.length), locale);
 
   return (
     <div className="royal-browser">
@@ -100,19 +121,31 @@ export function RoyalBrowser({
             </Chip>
           ))}
         </div>
-        {active ? (
-          <button type="button" className="royal-clear" onClick={clear}>
-            {labels.clear}
-          </button>
-        ) : null}
+        <div className="royal-toolbar">
+          <label className="royal-sort">
+            <span className="royal-sort-label">{labels.sortLabel}</span>
+            <select value={sort} onChange={(e) => setSort(e.target.value as RoyalSort)}>
+              {ROYAL_SORTS.map((s) => (
+                <option key={s} value={s}>
+                  {labels[SORT_LABEL[s]]}
+                </option>
+              ))}
+            </select>
+          </label>
+          {active ? (
+            <button type="button" className="royal-clear" onClick={clear}>
+              {labels.clear}
+            </button>
+          ) : null}
+        </div>
       </div>
 
       <p className="royal-count" aria-live="polite">
         {labels.count.replace('{count}', count)}
       </p>
 
-      {visible.length > 0 ? (
-        <div className="royal-grid">{visible.map((e) => <div key={e.slug}>{e.card}</div>)}</div>
+      {ordered.length > 0 ? (
+        <div className="royal-grid">{ordered.map((e) => <div key={e.slug}>{e.card}</div>)}</div>
       ) : (
         <p className="royal-empty">{labels.noResults}</p>
       )}

@@ -10,6 +10,7 @@ import { RoyalRail } from '@/components/royal/RoyalRail';
 import { Link } from '@/i18n/navigation';
 import { routing } from '@/i18n/routing';
 import { empireName, empireSpan, empireType, getEmpires } from '@/lib/royal';
+import { parseYearRangeFa } from '@/lib/royal/years';
 import { pageMetadata } from '@/lib/seo';
 
 export function generateStaticParams() {
@@ -53,6 +54,8 @@ export default async function EmpiresPage({ params }: { params: Promise<{ locale
       era: locale === 'fa' ? empire.meta.era_fa : empire.meta.era_en,
       meta: empireSpan(empire, locale),
       haystack: [name, type, founder, empireSpan(empire, locale), summary].join(' '),
+      // numeric sort key from the owner's Persian date text; null when it has no digits
+      startYear: parseYearRangeFa(empire.meta.span_fa)?.start ?? null,
       card: <EmpireCard key={empire.slug} empire={empire} locale={locale} draftLabel={draftLabel} />,
     };
   });
@@ -99,6 +102,11 @@ export default async function EmpiresPage({ params }: { params: Promise<{ locale
           allEras: t('allEras'),
           facetLabel: t('type'),
           eraLabel: t('era'),
+          sortLabel: t('sortLabel'),
+          sortArchive: t('sortArchive'),
+          sortChronology: t('sortChronology'),
+          sortRecent: t('sortRecent'),
+          sortName: t('sortName'),
           count: t('count'),
           noResults: t('noResults'),
           clear: locale === 'fa' ? 'پاک‌کردن' : 'Clear',
