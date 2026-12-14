@@ -42,5 +42,7 @@ export function empireFacts(e: Empire, locale: Locale): RoyalFact[] {
 
 export const coverOf = (meta: { cover?: RoyalImage }): RoyalImage | undefined => meta.cover;
 export const galleryOf = (meta: { gallery?: RoyalImage[] }): RoyalImage[] => (meta.gallery ?? []).filter((i) => i.src);
+/** Letter(s) for the designed monogram fallback, when no cover image is set. */
+export const monogramOf = (meta: { monogram?: string }, name: string): string => meta.monogram?.trim() || ([...name.trim()][0] ?? '—');
 
 export const royalPath = (kind: 'kings' | 'empires', slug: string): string => `/${kind}/${slug}`;

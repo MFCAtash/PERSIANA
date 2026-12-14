@@ -67,10 +67,18 @@ export function SiteSearch({ locale }: { locale: Locale }) {
 
   const close = () => { setOpen(false); setQ(''); setHits(null); };
   const query = q.trim();
+  const kindLabel: Record<Hit['kind'], string> = {
+    heritage: t('kindHeritage'),
+    king: t('kindKing'),
+    empire: t('kindEmpire'),
+    architecture: '',
+    article: '',
+  };
   const results = (hits ?? []).map((h) => ({
     id: `${h.kind}:${h.slug}`,
     title: h.title,
     href: hitHref(h),
+    ...(kindLabel[h.kind] ? { kind: kindLabel[h.kind] } : {}),
     ...(h.snippet ? { snippet: h.snippet } : {}),
   }));
 

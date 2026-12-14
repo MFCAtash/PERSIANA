@@ -1,7 +1,7 @@
 import type { Locale } from '@persiana/shared-utils';
 import { Badge } from '@persiana/ui';
 import { Link } from '@/i18n/navigation';
-import { coverOf, kingDynasty, kingName, kingReign, kingSummary, kingTitle, type King } from '@/lib/royal';
+import { coverOf, kingDynasty, kingName, kingReign, kingSummary, kingTitle, monogramOf, type King } from '@/lib/royal';
 import { RoyalMedia } from './RoyalMedia';
 
 /** One king in the archive grid: portrait, dynasty, reign and a one-line summary. */
@@ -13,6 +13,7 @@ export function KingCard({ king, locale, draftLabel }: { king: King; locale: Loc
         <RoyalMedia
           image={coverOf(king.meta)}
           name={name}
+          monogram={monogramOf(king.meta, name)}
           className="royal-card-media"
           sizes="(min-width: 1280px) 300px, (min-width: 768px) 33vw, 80vw"
           badge={kingDynasty(king, locale)}

@@ -8,9 +8,10 @@
 import { normalizeFa } from '@persiana/shared-utils';
 
 export type FieldName = 'title' | 'aliases' | 'province' | 'period' | 'summary';
+export type DocKind = 'heritage' | 'architecture' | 'article' | 'king' | 'empire';
 export interface RawDoc {
   slug: string;
-  kind: 'heritage' | 'architecture' | 'article';
+  kind: DocKind;
   title: string;
   aliases?: string[];
   province?: string;
@@ -27,7 +28,7 @@ export interface SearchDoc {
   /** normalized fields */
   n: Record<FieldName, string>;
 }
-export interface Hit { slug: string; kind: RawDoc['kind']; title: string; snippet?: string; category?: string; score: number }
+export interface Hit { slug: string; kind: DocKind; title: string; snippet?: string; category?: string; score: number }
 
 const WEIGHT: Record<FieldName, number> = { title: 10, aliases: 8, province: 3, period: 3, summary: 1 };
 

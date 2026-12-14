@@ -26,6 +26,7 @@ import {
   kingSummary,
   kingTitle,
   kingsOfEmpire,
+  monogramOf,
   type RoyalEvent,
 } from '@/lib/royal';
 import { pageMetadata } from '@/lib/seo';
@@ -123,6 +124,7 @@ export default async function KingPage({ params }: { params: Promise<Params> }) 
             <RoyalMedia
               image={cover}
               name={name}
+              monogram={monogramOf(king.meta, name)}
               className="royal-hero-media"
               sizes="(min-width: 1024px) 380px, 82vw"
               priority

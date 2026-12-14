@@ -22,6 +22,7 @@ import {
   getEmpireSlugs,
   getEmpires,
   kingsOfEmpire,
+  monogramOf,
   type RoyalEvent,
 } from '@/lib/royal';
 import { pageMetadata } from '@/lib/seo';
@@ -115,6 +116,7 @@ export default async function EmpirePage({ params }: { params: Promise<Params> }
             <RoyalMedia
               image={cover}
               name={name}
+              monogram={monogramOf(empire.meta, name)}
               className="royal-hero-media royal-hero-media--wide"
               sizes="(min-width: 1024px) 460px, 88vw"
               priority

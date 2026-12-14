@@ -198,6 +198,7 @@
     "source": "Source link",
     "zoom": "Zoom",
     "compare": "Compare",
+    "download": "Download image",
     "exit": "Exit zoom"
   },
   "Kings": {
@@ -381,9 +382,12 @@
   },
   "Search": {
     "open": "Search",
-    "title": "Search the works",
+    "title": "Search Persian heritage",
     "label": "Search term",
-    "placeholder": "Work name, province or period",
+    "placeholder": "Work, king, government, province or period",
+    "kindHeritage": "Work",
+    "kindKing": "King",
+    "kindEmpire": "Government",
     "hint": "Type to see results. Press / to open search.",
     "noResults": "No results found.",
     "count": "{count} results",

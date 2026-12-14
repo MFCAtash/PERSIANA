@@ -35,6 +35,8 @@ interface RoyalBase {
   summary_en?: string;
   status: 'draft' | 'published';
   verified: boolean;
+  /** Letter(s) for the designed fallback tile shown when no cover image exists. */
+  monogram?: string;
   cover?: RoyalImage;
   gallery?: RoyalImage[];
   facts?: RoyalFact[];

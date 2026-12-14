@@ -1,7 +1,7 @@
 import type { Locale } from '@persiana/shared-utils';
 import { Badge } from '@persiana/ui';
 import { Link } from '@/i18n/navigation';
-import { coverOf, empireName, empireSpan, empireSummary, empireType, type Empire } from '@/lib/royal';
+import { coverOf, empireName, empireSpan, empireSummary, empireType, monogramOf, type Empire } from '@/lib/royal';
 import { RoyalMedia } from './RoyalMedia';
 
 /** One government/empire in the archive: emblem/cover, span, founder and capitals. */
@@ -13,6 +13,7 @@ export function EmpireCard({ empire, locale, draftLabel }: { empire: Empire; loc
         <RoyalMedia
           image={coverOf(empire.meta)}
           name={name}
+          monogram={monogramOf(empire.meta, name)}
           className="royal-card-media royal-card-media--wide"
           sizes="(min-width: 1280px) 380px, (min-width: 768px) 50vw, 90vw"
           badge={empireType(empire, locale)}

@@ -14,7 +14,7 @@ export interface LightboxItem {
   license?: string;
   sourceUrl?: string;
 }
-export interface LightboxLabels { close: string; next: string; prev: string; dialog: string; creditMissing: string; creditPrefix: string; licensePrefix: string; source: string; zoom?: string; compare?: string; exit?: string }
+export interface LightboxLabels { close: string; next: string; prev: string; dialog: string; creditMissing: string; creditPrefix: string; licensePrefix: string; source: string; zoom?: string; compare?: string; download?: string; exit?: string }
 export interface LightboxProps {
   open: boolean;
   items: LightboxItem[];
@@ -32,13 +32,17 @@ const Chev = ({ flip }: { flip?: boolean }) => (
 /** Image viewer on top of the modal primitives. ←/→ follow reading direction; Home/End; credit + licence always visible; neighbours are preloaded. */
 export function Lightbox({ open, items, index, onIndexChange, onClose, labels, locale = 'fa' }: LightboxProps) {
   const [zoom, setZoom] = useState(false);
+  // Zoom-to-point: the transform-origin follows the click, so the detail the
+  // reader tapped stays under their finger instead of jumping to the centre.
+  const [origin, setOrigin] = useState('50% 50%');
   const [compare, setCompare] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
   const uid = useId();
   useModal(ref, open, onClose);
   const n = items.length;
   const i = Math.min(Math.max(index, 0), Math.max(n - 1, 0));
-  const go = (to: number) => { if (n > 0) onIndexChange((to + n) % n); };
+  const reset = () => { setZoom(false); setOrigin('50% 50%'); };
+  const go = (to: number) => { if (n > 0) { reset(); onIndexChange((to + n) % n); } };
 
   useEffect(() => {
     if (!open) return;
@@ -64,12 +68,15 @@ export function Lightbox({ open, items, index, onIndexChange, onClose, labels, l
         <div className="ui-lb-top">
           <span className="ui-lb-count" aria-live="polite">{localizeDigits(`${i + 1} / ${n}`, locale)}</span>
           <div className="ui-lb-tools">
-            {n > 1 && labels.compare ? <button type="button" className="ui-iconbtn" aria-pressed={compare} aria-label={labels.compare} title={labels.compare} onClick={() => { setCompare((v) => !v); setZoom(false); }}>
+            {n > 1 && labels.compare ? <button type="button" className="ui-iconbtn" aria-pressed={compare} aria-label={labels.compare} title={labels.compare} onClick={() => { setCompare((v) => !v); reset(); }}>
               <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M8 2v12M2 8h12" stroke="currentColor" strokeWidth="1.4" fill="none" /></svg>
             </button> : null}
-            {!compare && labels.zoom ? <button type="button" className="ui-iconbtn" aria-pressed={zoom} aria-label={zoom ? labels.exit || labels.close : labels.zoom} title={zoom ? labels.exit || labels.close : labels.zoom} onClick={() => setZoom((v) => !v)}>
+            {!compare && labels.zoom ? <button type="button" className="ui-iconbtn" aria-pressed={zoom} aria-label={zoom ? labels.exit || labels.close : labels.zoom} title={zoom ? labels.exit || labels.close : labels.zoom} onClick={() => { if (zoom) reset(); else { setOrigin('50% 50%'); setZoom(true); } }}>
               <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="7" cy="7" r="4.5" fill="none" stroke="currentColor" strokeWidth="1.4" /><path d="M10.5 10.5 14 14M7 4.5v5M4.5 7h5" stroke="currentColor" strokeWidth="1.4" fill="none" /></svg>
             </button> : null}
+            {labels.download ? <a className="ui-iconbtn" href={it.src} download aria-label={labels.download} title={labels.download}>
+              <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M8 2v7.5M4.8 6.8 8 10l3.2-3.2M3 13h10" stroke="currentColor" strokeWidth="1.4" fill="none" strokeLinecap="round" strokeLinejoin="round" /></svg>
+            </a> : null}
             <button type="button" className="ui-iconbtn" aria-label={labels.close} onClick={onClose}>
               <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" strokeWidth="1.6" fill="none" /></svg>
             </button>
@@ -85,7 +92,21 @@ export function Lightbox({ open, items, index, onIndexChange, onClose, labels, l
             />
           ) : (
             // eslint-disable-next-line @next/next/no-img-element
-            <img key={it.src} className={`ui-lb-img${zoom ? ' is-zoomed' : ''}`} src={it.src} alt={it.alt} onClick={() => setZoom((v) => !v)} />
+            <img
+              key={it.src}
+              className={`ui-lb-img${zoom ? ' is-zoomed' : ''}`}
+              style={{ transformOrigin: origin }}
+              src={it.src}
+              alt={it.alt}
+              onClick={(e) => {
+                if (zoom) { reset(); return; }
+                const r = e.currentTarget.getBoundingClientRect();
+                const x = Math.min(100, Math.max(0, ((e.clientX - r.left) / r.width) * 100));
+                const y = Math.min(100, Math.max(0, ((e.clientY - r.top) / r.height) * 100));
+                setOrigin(`${x}% ${y}%`);
+                setZoom(true);
+              }}
+            />
           )}
           {n > 1 ? <button type="button" className="ui-iconbtn ui-lb-nav" aria-label={labels.next} onClick={() => go(i + 1)}><Chev flip={rtl} /></button> : <span />}
         </div>

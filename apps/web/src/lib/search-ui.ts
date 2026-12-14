@@ -19,9 +19,15 @@ export const SITE_SEARCH_PREHYDRATION_SCRIPT = `(function () {
   }, true);
 })();`;
 
-/** Only heritage works have pages today; other kinds (architecture/article) get a link once their pages exist. */
-export const hasPage = (h: Pick<Hit, 'kind'>): boolean => h.kind === 'heritage';
-export const hitHref = (h: Pick<Hit, 'slug'>): string => `/works/${h.slug}`;
+/** Kinds that have a page in the archive. Architecture dropped its page with the section; articles are journal-only. */
+const HREF: Partial<Record<Hit['kind'], string>> = {
+  heritage: '/works',
+  king: '/kings',
+  empire: '/empires',
+};
+
+export const hasPage = (h: Pick<Hit, 'kind'>): boolean => h.kind in HREF;
+export const hitHref = (h: Pick<Hit, 'kind' | 'slug'>): string => `${HREF[h.kind] ?? '/works'}/${h.slug}`;
 export const linkable = (hits: Hit[]): Hit[] => hits.filter(hasPage);
 
 /** Next index when moving through `count` results with arrow keys; -1 means "back to the input". No wrap-around past the ends. */
