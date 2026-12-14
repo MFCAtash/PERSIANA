@@ -14,4 +14,18 @@
 
 Coverage targets (proposal): shared-utils ≥ 90% lines / 85% branches · content scripts ≥ 85% · api ≥ 80%
 (each endpoint ≥ 1 test) · web/ui logic ≥ 70% · ratchet gate (no drop > 2%).
+
+## Current coverage (A7, 2026-12-15)
+
+The unit layer was extended to the previously unmeasured pure logic, and two e2e gaps were closed:
+
+| Layer | Where | State |
+|---|---|---|
+| Unit | `apps/web/tests/*` (43 files, 271 tests) | web coverage **94.7% lines** / 86.2% branches (v8) |
+| Unit | `packages/{ui,shared-utils,api-client,search}` | 134 / 12 / 14 / 9 tests |
+| E2E | `e2e/{navigation,phase5,phase6,phase7,search,ux,a11y,work-and-map,royal,monitoring}.spec.ts` | royal archive + monitoring fail-closed added in A7 |
+| Ratchet | `scripts/coverage-ratchet.mjs` + `coverage-baseline.json` | web/ui/shared-utils/api-client baselines locked |
+
+Newly covered in A7: gallery/lightbox, restoration pair, poetry, SEO, narration, listing rows, royal
+facts, slideshow timing, FLIP, story-variant, responsive resolvers, caravan routes, heading ids.
 User tests: round 1 (Phase 2, prototype), round 2 (end of Phase 7, staging), 3–5 people each.

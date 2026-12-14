@@ -19,14 +19,15 @@
 | `npm run build` | **۱۶۷** صفحهٔ استاتیک + `404.html` (fa/en) | ✅ |
 | `npm run typecheck` | ۰ خطا (همهٔ workspaceها) | ✅ |
 | `npm run lint` | ۰ خطا، **۰ هشدار** | ✅ |
-| تست JS (مجموع) | **۳۷۰** تست / ۴۳ فایل | ✅ |
-| — `@persiana/web` | ۲۰۱ / ۲۹ فایل | ✅ |
+| تست JS (مجموع) | **۴۴۰** تست / ۵۷ فایل | ✅ |
+| — `@persiana/web` | ۲۷۱ / ۴۳ فایل | ✅ |
 | — `@persiana/ui` | ۱۳۴ / ۱۰ فایل | ✅ |
 | — `@persiana/api-client` | ۱۴ / ۲ فایل | ✅ |
 | — `@persiana/shared-utils` | ۱۲ / ۱ فایل | ✅ |
 | — `@persiana/search` | ۹ / ۱ فایل | ✅ |
+| پوشش واحد `@persiana/web` (`vitest` v8) | **۹۴٫۷٪ خطوط** / ۸۶٫۲٪ شاخه / ۸۶٫۸٪ تابع | ✅ |
 | تست Python (`pytest apps/api`) | **۸۱ pass، ۵ skip** | ✅ |
-| `static:check` | ۲۲۲ فایل / ۰ مشکل | ✅ |
+| `static:check` | ۲۳۹ فایل / ۰ مشکل | ✅ |
 | `ds:audit` | ۱۸۶ فایل / ۰ مورد | ✅ |
 | `net:audit` | هیچ ارجاع شبکه‌ای بیرونی | ✅ |
 | `smoke` | ۶۲ صفحه / ۴۰۲ ارجاع / ۰ خطا | ✅ |
@@ -68,7 +69,7 @@
 | بک‌اند و API | ۴۵٪ | ۵٪ |
 | دیتابیس | ۴۰٪ | ۰٪ |
 | CI/CD | ۵۵٪ | ۲۰٪ |
-| تست | ۷۰٪ | ۶۰٪ |
+| تست | ۸۰٪ | ۷۰٪ |
 | مستندات | ۸۵٪ | ۴۵٪ |
 | امنیت | ۷۵٪ | ۵۵٪ |
 | پایش (monitoring) | ۴۵٪ (RUM سبک + گیرنده + uptime آماده؛ پیش‌فرض خاموش، بدون deploy/ذخیره‌سازی) | ۱۵٪ |
@@ -268,6 +269,7 @@
 9. پایش رگرسیون اندازه. 10. ضداسپم فرم تماس.
 
 ### ۸٫۸ تست‌نویسی
+0. **گام A7 (۲۰۲۶-۱۲-۱۵) بسته شد:** ۷۰ تست واحد جدید برای منطقِ حساس (گالری/لایت‌باکس، restoration، poetry، seo، narration، listing-items، حقایق سلطنتی، موتور اسلایدشو، flip، انتخاب طرح، responsive، مسیرهای کاروان، rehype ids) + ۲ اسپک e2e (آرشیو سلطنتی: kings/empires/compare/dynasties؛ و پایشِ fail-closed). پوشش واحد وب ۸۳٫۴٪ → **۹۴٫۷٪ خطوط** و ratchet روی همین مقدار قفل شد.
 1. unit برای helperهای سلطنتی ✅ (sort/compare/lineage/bodies/reading/years).
 2. contract محتوا/schema ✅. 3. snapshot بصری (باقی).
 4. axe روی ۱۶۶ صفحه ✅ (گیت `e2e/a11y.spec.ts` + `a11y:audit`). 5. RTL/LTR و فونت جایگزین (بخشی).
