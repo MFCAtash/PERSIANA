@@ -2151,5 +2151,8 @@ a.royal-tl-row:focus-visible { outline: 2px solid var(--color-border-accent); ou
 
 /* --- royal detail hooks --- */
 .royal-detail-page { padding-block-end: var(--space-10); }
+/* Reading layout mirrors the works page (contents / article / facts). A record whose
+   locale has no table of contents (e.g. a pending translation) keeps the wide article. */
+@media (min-width:1280px){ .royal-detail-page .detail.detail-no-toc { grid-template-columns: minmax(0,1fr) 300px; } }
 .royal-card--empire .royal-card-title { font-size: var(--text-h3-size); }
 .royal-gallery { margin-block-start: var(--space-6); }

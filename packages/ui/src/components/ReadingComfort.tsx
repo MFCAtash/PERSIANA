@@ -81,7 +81,7 @@ export function ReadingComfort({ locale = 'fa', labels, className }: ReadingComf
 
   const scale = SCALES[scaleIdx] ?? 1;
   const line = LINES[lineIdx] ?? 1;
-  const status = `${L.status}: ${localizeDigits(Math.round(scale * 100), locale)}٪${line > 1 ? ` · ${localizeDigits((line - 1) * 100, locale)}٪` : ''}`;
+  const status = `${L.status}: ${localizeDigits(Math.round(scale * 100), locale)}٪${line > 1 ? ` · ${localizeDigits(Math.round((line - 1) * 100), locale)}٪` : ''}`;
 
   return (
     <div className={cn('he-reading', className)} role="group" aria-label={L.group}>

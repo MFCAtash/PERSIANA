@@ -2,6 +2,7 @@ import type { Locale } from '@persiana/shared-utils';
 import type { Empire, King, RoyalFact, RoyalImage } from './types';
 
 export * from './load';
+export * from './reading';
 export type * from './types';
 
 export const kingName = (k: King, locale: Locale): string => (locale === 'fa' ? k.meta.name_fa : k.meta.name_en);

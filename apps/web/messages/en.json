@@ -22,7 +22,14 @@
     "single": "Single",
     "textDraft": "This text is a draft and will be finalised with the project owner’s approval before publication.",
     "loading": "Loading",
-    "close": "Close"
+    "close": "Close",
+    "toc": "Contents",
+    "tocMobile": "On this page",
+    "copyLink": "Copy link",
+    "copied": "Link copied",
+    "copyFailed": "Could not copy; copy the address manually",
+    "print": "Print",
+    "readingComfort": "Reading comfort"
   },
   "Nav": {
     "label": "Main",

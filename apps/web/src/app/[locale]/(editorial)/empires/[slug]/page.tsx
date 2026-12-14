@@ -2,8 +2,11 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { isLocale } from '@persiana/shared-utils';
-import { Badge, Breadcrumb, Container, FactsBox, Note, Overline, Timeline, buttonClass } from '@persiana/ui';
+import { Badge, Breadcrumb, Container, FactsBox, Note, Overline, ReadingComfort, Timeline, buttonClass } from '@persiana/ui';
 import { FaravaharDivider } from '@/components/FaravaharDivider';
+import { ArticleTools } from '@/components/ArticleTools';
+import { ReadingProgress } from '@/components/ReadingProgress';
+import { ScrollSpyToc } from '@/components/ScrollSpyToc';
 import { FavoriteButton } from '@/components/favorites';
 import { RoyalGallery } from '@/components/royal/RoyalGallery';
 import { RoyalMedia } from '@/components/royal/RoyalMedia';
@@ -24,6 +27,7 @@ import {
   getEmpires,
   kingsOfEmpire,
   monogramOf,
+  royalToc,
   type RoyalEvent,
 } from '@/lib/royal';
 import { pageMetadata } from '@/lib/seo';
@@ -85,6 +89,9 @@ export default async function EmpirePage({ params }: { params: Promise<Params> }
   // One body per locale; a locale that has not been written shows the pending-translation note (same rule as works).
   const body = empire.bodies[locale];
   const content = body ? await renderBody(body, { sectionNumbers: true }) : null;
+  // Contents column: the body's headings (same ids as the rendered sections) plus the
+  // timeline heading the Persian article appends; mirrors the works page reading layout.
+  const toc = royalToc(body, locale === 'fa' && timeline.length > 0 ? t('timelineHeading') : null);
 
   const pageUrl = `/${locale}/empires/${slug}/`;
   const ld = [
@@ -106,6 +113,7 @@ export default async function EmpirePage({ params }: { params: Promise<Params> }
       {ld.map((o, i) => (
         <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJson(o) }} />
       ))}
+      <ReadingProgress />
 
       <Container style={{ paddingBlockStart: 'var(--space-6)' }}>
         <Breadcrumb
@@ -160,11 +168,16 @@ export default async function EmpirePage({ params }: { params: Promise<Params> }
             </div>
           </div>
         </div>
+        <ArticleTools copyLabel={c('copyLink')} copiedLabel={c('copied')} failedLabel={c('copyFailed')} printLabel={c('print')} />
+        <div style={{ marginBlockStart: 'var(--space-3)' }}>
+          <ReadingComfort locale={locale} labels={{ group: c('readingComfort') }} />
+        </div>
         <FaravaharDivider />
       </Container>
 
       <Container className="sec">
-        <div className="detail">
+        <div className={toc.length > 0 ? 'detail' : 'detail detail-no-toc'}>
+          <ScrollSpyToc items={toc} label={c('toc')} mobileLabel={c('tocMobile')} />
           <article className="article prose-body" lang={content ? locale : undefined}>
             {content ? content : <Note>{locale === 'en' && empire.bodies.fa ? c('enPending') : t('bodyPending')}</Note>}
 
