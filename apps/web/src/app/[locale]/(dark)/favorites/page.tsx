@@ -3,10 +3,14 @@ import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { isLocale } from '@persiana/shared-utils';
 import { Container, Divider, Overline } from '@persiana/ui';
-import { FavoritesList } from '@/components/favorites';
+import { FavoritesList, type FavoriteEntry } from '@/components/favorites';
+import { EmpireCard } from '@/components/royal/EmpireCard';
+import { KingCard } from '@/components/royal/KingCard';
 import { WorkCard } from '@/components/WorkCard';
 import { routing } from '@/i18n/routing';
 import { getWorks } from '@/lib/content';
+import { favoriteId } from '@/lib/favorites';
+import { getEmpires, getKings } from '@/lib/royal';
 import { pageMetadata } from '@/lib/seo';
 
 export function generateStaticParams() {
@@ -24,8 +28,16 @@ export default async function FavoritesPage({ params }: { params: Promise<{ loca
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   setRequestLocale(locale);
-  const t = await getTranslations({ locale, namespace: 'Favorites' });
-  const entries = getWorks().map((w) => ({ slug: w.slug, card: <WorkCard key={w.slug} work={w} locale={locale} /> }));
+  const [t, tk, te] = await Promise.all([
+    getTranslations({ locale, namespace: 'Favorites' }),
+    getTranslations({ locale, namespace: 'Kings' }),
+    getTranslations({ locale, namespace: 'Empires' }),
+  ]);
+  const entries: FavoriteEntry[] = [
+    ...getWorks().map((w) => ({ id: favoriteId('work', w.slug), kind: 'work' as const, card: <WorkCard key={w.slug} work={w} locale={locale} /> })),
+    ...getKings().map((k) => ({ id: favoriteId('king', k.slug), kind: 'king' as const, card: <KingCard key={k.slug} king={k} locale={locale} draftLabel={tk('draft')} /> })),
+    ...getEmpires().map((e) => ({ id: favoriteId('empire', e.slug), kind: 'empire' as const, card: <EmpireCard key={e.slug} empire={e} locale={locale} draftLabel={te('draft')} /> })),
+  ];
   return (
     <Container className="sec">
       <Overline>{t('overline')}</Overline>

@@ -28,7 +28,7 @@ export const routeIndexable = (path: string): boolean => STATIC_ROUTES.find((r) 
  * Metadata for one page (roadmap 5.12): title, description, canonical + hreflang, Open Graph (pre-built image), robots.
  * `indexable` (default: routes.json) must be false for: unverified content, a page whose translation is pending, personal pages (favourites).
  */
-export function pageMetadata(o: { locale: string; path: string; title: string; description?: string; indexable?: boolean; type?: 'website' | 'article' }): Metadata {
+export function pageMetadata(o: { locale: string; path: string; title: string; description?: string; indexable?: boolean; type?: 'website' | 'article'; image?: string; imageAlt?: string }): Metadata {
   // Never emit an empty meta description: fall back to a truthful, non-claiming line.
   const description = (o.description && o.description.trim().length > 0) ? o.description.trim() : o.title;
   return {
@@ -42,7 +42,7 @@ export function pageMetadata(o: { locale: string; path: string; title: string; d
       type: o.type ?? 'website',
       locale: o.locale === 'fa' ? 'fa_IR' : 'en_US',
       url: `/${o.locale}${o.path}`,
-      images: [{ url: `/og/og-${o.locale}.png`, width: 1200, height: 630 }],
+      images: [{ url: o.image ?? `/og/og-${o.locale}.png`, width: 1200, height: 630, ...(o.imageAlt ? { alt: o.imageAlt } : {}) }],
     },
   };
 }

@@ -4,14 +4,24 @@ import { useTranslations } from 'next-intl';
 import { localizeDigits, type Locale } from '@persiana/shared-utils';
 import { Button } from '@persiana/ui';
 import { Link } from '@/i18n/navigation';
-import { FAVORITES_EVENT, FAVORITES_KEY, parseFavorites, serializeFavorites, toggleFavorite } from '@/lib/favorites';
+import {
+  FAVORITES_EVENT,
+  FAVORITES_KEY,
+  LEGACY_FAVORITES_KEY,
+  favoriteId,
+  parseFavorites,
+  serializeFavorites,
+  toggleFavorite,
+  type FavoriteKind,
+} from '@/lib/favorites';
 
 /**
- * Favourites store on top of localStorage (roadmap 5.10). Only slugs are stored.
+ * Favourites store on top of localStorage (roadmap 5.10). Works, kings and governments are saved by typed id.
  * - SSR/hydration: the server snapshot is always "empty", so the first client render matches the HTML; real state arrives right after
  *   hydration without any layout change (the heart keeps its size, the nav counter reserves its space).
  * - Tabs: the native `storage` event covers other tabs, a custom event covers this tab.
  * - Storage blocked (private mode / quota): state lives in memory for the session instead of throwing.
+ * - v1 (bare work slugs) is read as a fallback and rewritten as v2 on the next change.
  */
 let memory: string | null = null;
 let memoryOnly = false;
@@ -19,7 +29,7 @@ let memoryOnly = false;
 function read(): string | null {
   if (memoryOnly) return memory;
   try {
-    return window.localStorage.getItem(FAVORITES_KEY);
+    return window.localStorage.getItem(FAVORITES_KEY) ?? window.localStorage.getItem(LEGACY_FAVORITES_KEY);
   } catch {
     memoryOnly = true;
     return memory;
@@ -29,6 +39,7 @@ function write(value: string): void {
   if (!memoryOnly) {
     try {
       window.localStorage.setItem(FAVORITES_KEY, value);
+      window.localStorage.removeItem(LEGACY_FAVORITES_KEY);
       memory = value;
     } catch {
       memoryOnly = true;
@@ -40,7 +51,9 @@ function write(value: string): void {
   window.dispatchEvent(new Event(FAVORITES_EVENT));
 }
 function subscribe(onChange: () => void): () => void {
-  const onStorage = (e: StorageEvent) => { if (e.key === null || e.key === FAVORITES_KEY) onChange(); };
+  const onStorage = (e: StorageEvent) => {
+    if (e.key === null || e.key === FAVORITES_KEY || e.key === LEGACY_FAVORITES_KEY) onChange();
+  };
   window.addEventListener('storage', onStorage);
   window.addEventListener(FAVORITES_EVENT, onChange);
   return () => {
@@ -64,12 +77,13 @@ const Heart = () => (
 );
 
 /** Toggle button. The accessible name is constant; `aria-pressed` carries the state (no double announcement). */
-export function FavoriteButton({ slug, name }: { slug: string; name: string }) {
+export function FavoriteButton({ kind, slug, name }: { kind: FavoriteKind; slug: string; name: string }) {
   const t = useTranslations('Favorites');
   const { ids, toggle } = useFavorites();
-  const on = ids.includes(slug);
+  const id = favoriteId(kind, slug);
+  const on = ids.includes(id);
   return (
-    <button type="button" className="ui-iconbtn ui-fav" aria-pressed={on} aria-label={t('label', { name })} onClick={() => toggle(slug)}>
+    <button type="button" className="ui-iconbtn ui-fav" aria-pressed={on} aria-label={t('label', { name })} onClick={() => toggle(id)}>
       <Heart />
     </button>
   );
@@ -87,24 +101,38 @@ export function FavoritesNavLink({ locale, onNavigate }: { locale: Locale; onNav
   );
 }
 
-export interface FavoriteEntry { slug: string; card: ReactNode }
+export interface FavoriteEntry { id: string; kind: FavoriteKind; card: ReactNode }
+const GROUPS: FavoriteKind[] = ['work', 'king', 'empire'];
 
-/** The saved list: cards are rendered on the server for every work, the browser shows the saved subset. */
+/** The saved list: cards are rendered on the server for every work/king/government, the browser shows the saved subset. */
 export function FavoritesList({ entries, locale }: { entries: FavoriteEntry[]; locale: Locale }) {
   const t = useTranslations('Favorites');
   const { ids, clear } = useFavorites();
-  const known = new Set(entries.map((e) => e.slug));
-  const shown = ids.filter((id) => known.has(id)).map((id) => entries.find((e) => e.slug === id)).filter((e): e is FavoriteEntry => Boolean(e));
+  const known = new Set(entries.map((e) => e.id));
+  const shown = ids.filter((id) => known.has(id)).map((id) => entries.find((e) => e.id === id)).filter((e): e is FavoriteEntry => Boolean(e));
+  const groups = GROUPS.map((kind) => {
+    const label = kind === 'work' ? t('groupWork') : kind === 'king' ? t('groupKing') : t('groupEmpire');
+    return { kind, label, items: shown.filter((e) => e.kind === kind) };
+  }).filter((g) => g.items.length > 0);
   return (
     <div>
       <p className="cap" aria-live="polite">{shown.length === 0 ? t('empty') : t('count', { count: localizeDigits(shown.length, locale) })}</p>
       {shown.length === 0 ? (
-        <p><Link className="btn btn-secondary" href="/works">{t('browse')}</Link></p>
+        <div className="fav-empty-actions">
+          <Link className="btn btn-secondary" href="/works">{t('browseWorks')}</Link>
+          <Link className="btn btn-secondary" href="/kings">{t('browseKings')}</Link>
+          <Link className="btn btn-secondary" href="/empires">{t('browseEmpires')}</Link>
+        </div>
       ) : (
         <>
-          <div className="cards" style={{ marginBlockStart: 'var(--space-4)' }}>
-            {shown.map((e) => <div key={e.slug} style={{ display: 'contents' }}>{e.card}</div>)}
-          </div>
+          {groups.map((g) => (
+            <section key={g.kind} className="fav-group" aria-labelledby={`fav-${g.kind}`}>
+              <h2 id={`fav-${g.kind}`} className="t-h3">{g.label}</h2>
+              <div className="cards">
+                {g.items.map((e) => <div key={e.id} style={{ display: 'contents' }}>{e.card}</div>)}
+              </div>
+            </section>
+          ))}
           <p style={{ marginBlockStart: 'var(--space-6)' }}><Button variant="ghost" onClick={clear}>{t('clear')}</Button></p>
         </>
       )}

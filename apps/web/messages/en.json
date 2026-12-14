@@ -169,15 +169,20 @@
   "Favorites": {
     "overline": "Saved",
     "title": "Favourites",
-    "lead": "The works you marked with the heart button.",
+    "lead": "The works, kings and governments you marked with the heart button.",
     "label": "Save to favourites: {name}",
     "nav": "Favourites",
-    "navCount": "Favourites ({count} works)",
-    "empty": "You have not saved any work yet.",
-    "count": "{count} saved works",
-    "browse": "Browse works",
+    "navCount": "Favourites ({count})",
+    "empty": "You have not saved anything yet.",
+    "count": "{count} saved items",
+    "browseWorks": "Browse heritage",
+    "browseKings": "Browse kings",
+    "browseEmpires": "Browse governments",
+    "groupWork": "Heritage works",
+    "groupKing": "Kings",
+    "groupEmpire": "Governments",
     "clear": "Clear list",
-    "privacy": "Only the work’s identifier is stored in this browser; nothing is sent anywhere."
+    "privacy": "Only the identifier of a work, king or government is stored in this browser; nothing is sent anywhere."
   },
   "Gallery": {
     "overline": "Images",

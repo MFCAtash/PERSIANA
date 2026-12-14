@@ -11,7 +11,7 @@
     "sync": "node scripts/sync-assets.mjs && tsx scripts/build-search-docs.ts",
     "content:validate": "tsx scripts/validate-content.ts",
     "content:release": "tsx scripts/release-check.ts",
-    "prebuild": "npm run content:validate && npm run sync",
+    "prebuild": "npm run content:validate && npm run sync && npm run og:royal",
     "build": "next build",
     "start": "npx serve out",
     "lint": "eslint .",
@@ -23,6 +23,7 @@
     "perf:budget": "node scripts/perf-budget.mjs",
     "images": "node scripts/build-images.mjs",
     "og:generate": "node scripts/generate-og.mjs",
+    "og:royal": "node scripts/generate-royal-og.mjs",
     "build:icons": "node scripts/build-icons.mjs"
   },
   "dependencies": {

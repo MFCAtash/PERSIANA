@@ -125,7 +125,7 @@ export default async function WorkPage({ params }: { params: Promise<Params> }) 
           <p className="overline">{[locale === 'fa' ? work.meta.province : null, locale === 'fa' ? work.bodies.fa?.frontmatter.period : null].filter(Boolean).join(' · ')}</p>
           {work.meta.status !== 'published' ? <div><Badge tone="warning">{c('draft')}</Badge></div> : null}
           <h1 className="t-display">{name}</h1>
-          <FavoriteButton slug={work.slug} name={name} />
+          <FavoriteButton kind="work" slug={work.slug} name={name} />
           {hero ? <p className="cap">{imageCredit(hero, locale)}</p> : null}
         </div>
         <ArticleTools copyLabel={t('copyLink')} copiedLabel={t('copied')} failedLabel={t('copyFailed')} printLabel={t('print')} />

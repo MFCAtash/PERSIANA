@@ -4,6 +4,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { isLocale } from '@persiana/shared-utils';
 import { Badge, Breadcrumb, Container, FactsBox, Note, Overline, Timeline, buttonClass } from '@persiana/ui';
 import { FaravaharDivider } from '@/components/FaravaharDivider';
+import { FavoriteButton } from '@/components/favorites';
 import { RoyalGallery } from '@/components/royal/RoyalGallery';
 import { RoyalMedia } from '@/components/royal/RoyalMedia';
 import { KingCard } from '@/components/royal/KingCard';
@@ -46,6 +47,8 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
     description: locale === 'fa' ? empire.meta.summary_fa : empire.meta.summary_en ?? empire.meta.summary_fa,
     indexable,
     type: 'article',
+    image: `/og/royal/empires/${slug}-${locale}.png`,
+    imageAlt: `${empireName(empire, locale)} — ${empireSpan(empire, locale)}`,
   });
 }
 
@@ -141,6 +144,7 @@ export default async function EmpirePage({ params }: { params: Promise<Params> }
             </p>
             <p className="royal-hero-summary">{locale === 'fa' ? empire.meta.summary_fa : empire.meta.summary_en ?? empire.meta.summary_fa}</p>
             <div className="royal-hero-actions">
+              <FavoriteButton kind="empire" slug={empire.slug} name={name} />
               {kings.length > 0 ? (
                 <Link className={buttonClass({ variant: 'secondary', size: 'sm' })} href="#royal-kings">
                   {t('kingsTitle')}

@@ -1703,6 +1703,11 @@ html[data-theme='dark'] .brand-name{
   text-align: center;
 }
 
+/* --- favourites: mixed works, kings and governments --- */
+.fav-empty-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-block-start: var(--space-4); }
+.fav-group { margin-block-start: var(--space-10); }
+.fav-group > .t-h3 { margin-block-end: var(--space-4); }
+
 /* --- unified timeline (governments + kings on one axis) --- */
 .royal-tl { margin-block-start: var(--space-6); }
 .royal-tl-legend {

@@ -75,22 +75,24 @@ describe('listing', () => {
 });
 
 describe('favorites storage', () => {
-  it('key is versioned', () => expect(FAVORITES_KEY).toMatch(/:v1$/));
-  it('parses tolerantly', () => {
+  it('key is versioned', () => expect(FAVORITES_KEY).toMatch(/:v2$/));
+  it('parses tolerantly and migrates v1 work slugs', () => {
     expect(parseFavorites(null)).toEqual([]);
     expect(parseFavorites('not json')).toEqual([]);
     expect(parseFavorites('[1,2]')).toEqual([]);
-    expect(parseFavorites('{"v":1,"ids":["persepolis","persepolis","<script>",5,"bisotun"]}')).toEqual(['persepolis', 'bisotun']);
+    expect(parseFavorites('{"v":1,"ids":["persepolis","persepolis","<script>",5,"bisotun"]}')).toEqual(['work:persepolis', 'work:bisotun']);
+    expect(parseFavorites('{"v":2,"ids":["king:cyrus","empire:achaemenid","junk:x","<script>","work:bisotun"]}')).toEqual(['king:cyrus', 'empire:achaemenid', 'work:bisotun']);
   });
   it('round-trips and toggles', () => {
-    expect(parseFavorites(serializeFavorites(['a', 'b']))).toEqual(['a', 'b']);
-    expect(toggleFavorite(['a'], 'b')).toEqual(['a', 'b']);
-    expect(toggleFavorite(['a', 'b'], 'a')).toEqual(['b']);
-    expect(toggleFavorite(['a'], 'Bad Id!')).toEqual(['a']);
+    expect(parseFavorites(serializeFavorites(['work:a', 'king:b']))).toEqual(['work:a', 'king:b']);
+    expect(toggleFavorite(['work:a'], 'king:b')).toEqual(['work:a', 'king:b']);
+    expect(toggleFavorite(['work:a', 'king:b'], 'work:a')).toEqual(['king:b']);
+    expect(toggleFavorite(['work:a'], 'Bad Id!')).toEqual(['work:a']);
+    expect(toggleFavorite(['work:a'], 'king:Bad!')).toEqual(['work:a']);
   });
   it('is capped', () => {
-    const many = Array.from({ length: MAX_FAVORITES + 5 }, (_, i) => `w${i}`);
+    const many = Array.from({ length: MAX_FAVORITES + 5 }, (_, i) => `work:w${i}`);
     expect(parseFavorites(serializeFavorites(many))).toHaveLength(MAX_FAVORITES);
   });
-  it('drops ids of removed works', () => expect(onlyKnown(['a', 'gone'], new Set(['a']))).toEqual(['a']));
+  it('drops ids that no longer exist', () => expect(onlyKnown(['work:a', 'king:gone'], new Set(['work:a']))).toEqual(['work:a']));
 });

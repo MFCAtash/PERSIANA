@@ -31,7 +31,7 @@ export async function WorkCard({ work, locale }: { work: Work; locale: Locale })
       <div className="card-foot">
         <span className="cap">{work.meta.serial ? t('serial') : t('single')}</span>
         {work.meta.status !== 'published' ? <Badge tone="warning">{t('draft')}</Badge> : null}
-        <FavoriteButton slug={work.slug} name={name} />
+        <FavoriteButton kind="work" slug={work.slug} name={name} />
       </div>
     </article>
   );
