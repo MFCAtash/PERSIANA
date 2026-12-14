@@ -25,7 +25,8 @@
     "images": "node scripts/build-images.mjs",
     "og:generate": "node scripts/generate-og.mjs",
     "og:royal": "node scripts/generate-royal-og.mjs",
-    "build:icons": "node scripts/build-icons.mjs"
+    "build:icons": "node scripts/build-icons.mjs",
+    "a11y:audit": "node scripts/a11y-audit.mjs"
   },
   "dependencies": {
     "@persiana/design-tokens": "*",

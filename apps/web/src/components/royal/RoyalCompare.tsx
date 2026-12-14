@@ -1,7 +1,6 @@
 'use client';
 
-import { useMemo, useState } from 'react';
-import { useSearchParams } from 'next/navigation';
+import { useEffect, useMemo, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { Chip } from '@persiana/ui';
 import { Link } from '@/i18n/navigation';
@@ -48,11 +47,21 @@ function pick(data: CompareData, kind: CompareKind, id: string | null, fallback:
  */
 export function RoyalCompare({ data, labels }: { data: CompareData; labels: CompareLabels }) {
   const t = useTranslations('Compare');
-  const search = useSearchParams();
-  const [sel, setSel] = useState<Selection>(() => {
+  // Default selection first (server-rendered, no useSearchParams CSR bailout — the Suspense
+  // fallback swap was worth 0.165 CLS in Lighthouse); the shared-link selection is read from
+  // the URL once after mount and swapped in place (media boxes keep a fixed aspect ratio).
+  const [sel, setSel] = useState<Selection>(() => ({
+    kind: 'kings',
+    a: pick(data, 'kings', null, 0),
+    b: pick(data, 'kings', null, 1),
+  }));
+  useEffect(() => {
+    const search = new URLSearchParams(window.location.search);
     const kind: CompareKind = search.get('kind') === 'empires' ? 'empires' : 'kings';
-    return { kind, a: pick(data, kind, search.get('a'), 0), b: pick(data, kind, search.get('b'), 1) };
-  });
+    // One-time mount sync from the shared link; runs once ([] deps), so no cascade.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setSel({ kind, a: pick(data, kind, search.get('a'), 0), b: pick(data, kind, search.get('b'), 1) });
+  }, []);
   const [copied, setCopied] = useState<'idle' | 'ok' | 'fail'>('idle');
 
   const items = data[sel.kind];

@@ -92,9 +92,9 @@ Result: **ALL REQUIRED CHECKS PASS** (100 checks).
 | Error text | `status.error.fg` | `bg.canvas` | 6.24:1 | 4.5:1 | PASS |
 | Error text | `status.error.fg` | `bg.surface1` | 6.68:1 | 4.5:1 | PASS |
 | Error text | `status.error.fg` | `bg.surface2` | 5.71:1 | 4.5:1 | PASS |
-| Warning text | `status.warning.fg` | `bg.canvas` | 6.05:1 | 4.5:1 | PASS |
-| Warning text | `status.warning.fg` | `bg.surface1` | 6.47:1 | 4.5:1 | PASS |
-| Warning text | `status.warning.fg` | `bg.surface2` | 5.54:1 | 4.5:1 | PASS |
+| Warning text | `status.warning.fg` | `bg.canvas` | 8.02:1 | 4.5:1 | PASS |
+| Warning text | `status.warning.fg` | `bg.surface1` | 8.59:1 | 4.5:1 | PASS |
+| Warning text | `status.warning.fg` | `bg.surface2` | 7.34:1 | 4.5:1 | PASS |
 | Info text | `status.info.fg` | `bg.canvas` | 8.08:1 | 4.5:1 | PASS |
 | Info text | `status.info.fg` | `bg.surface1` | 8.66:1 | 4.5:1 | PASS |
 | Info text | `status.info.fg` | `bg.surface2` | 7.40:1 | 4.5:1 | PASS |
@@ -109,7 +109,7 @@ Result: **ALL REQUIRED CHECKS PASS** (100 checks).
 | Text on modal scrim | `text.onOverlay` | `bg.scrim over bg.canvas` | 8.80:1 | 7:1 | PASS |
 | Success text on its tint | `status.success.fg` | `status.success.bg over bg.canvas` | 4.93:1 | 4.5:1 | PASS |
 | Error text on its tint | `status.error.fg` | `status.error.bg over bg.canvas` | 5.35:1 | 4.5:1 | PASS |
-| Warning text on its tint | `status.warning.fg` | `status.warning.bg over bg.canvas` | 5.24:1 | 4.5:1 | PASS |
+| Warning text on its tint | `status.warning.fg` | `status.warning.bg over bg.canvas` | 6.85:1 | 4.5:1 | PASS |
 | Info text on its tint | `status.info.fg` | `status.info.bg over bg.canvas` | 6.90:1 | 4.5:1 | PASS |
 | Accent text on surface-3 (sand): must NOT be used for small text if this fails | `text.accent` | `bg.surface3` | 4.01:1 | 4.5:1 | ADVISORY (fails) |
 

@@ -127,7 +127,7 @@
       },
       "warningDeep": {
         "$type": "color",
-        "$value": "#7F5200"
+        "$value": "#664200"
       },
       "infoLight": {
         "$type": "color",
@@ -497,7 +497,7 @@
           },
           "bg": {
             "$type": "color",
-            "$value": "#7F52001A"
+            "$value": "#6642001A"
           }
         },
         "info": {

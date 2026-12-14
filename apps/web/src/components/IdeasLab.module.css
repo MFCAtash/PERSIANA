@@ -500,8 +500,11 @@
   font-size: 0.72rem;
   color: var(--color-text-secondary);
 }
-.revealItem:nth-child(2) { opacity: 0.55; transform: translateY(8px); }
-.revealItem:nth-child(3) { opacity: 0.3; transform: translateY(16px); }
+/* Progression is shown with offset + tint only: dimming text with opacity dropped the label
+   contrast to 3.5:1 / 1.9:1 (WCAG AA failure, axe "color-contrast" serious). Text stays at
+   full text-secondary contrast (8.9:1 on the lapis shade); the tint steps carry the effect. */
+.revealItem:nth-child(2) { transform: translateY(8px); background: color-mix(in srgb, var(--color-text-primary) 2%, transparent); }
+.revealItem:nth-child(3) { transform: translateY(16px); background: transparent; border-style: dashed; }
 .snapRow {
   display: flex;
   gap: 10px;

@@ -13,7 +13,7 @@ const ids = families.map((f) => f.id);
 const modeOf = (mode) => (mode === 'cinematic' ? 'dark' : 'light');
 const status = (mode) => mode === 'cinematic'
   ? { success: '#7ED0A4', error: '#F08C82', warning: '#E8BD63', info: '#86BEEA' }
-  : { success: '#2E6B4D', error: '#A3302A', warning: '#7F5200', info: '#234B73' };
+  : { success: '#2E6B4D', error: '#A3302A', warning: '#664200', info: '#234B73' };
 
 const lines = [];
 const push = (s = '') => lines.push(s);

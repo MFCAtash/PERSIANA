@@ -16,6 +16,8 @@ export function lightboxItem(ref: GalleryRef, locale: Locale): LightboxItem {
   const verified = ref.image.license_verified;
   return {
     src: p.fallback,
+    width: p.width,
+    height: p.height,
     alt: imageAlt(ref.image, ref.work, locale),
     caption: workName(ref.work, locale),
     credit: verified ? imageCredit(ref.image, locale) : undefined,

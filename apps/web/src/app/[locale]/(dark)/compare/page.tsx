@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import { Suspense } from 'react';
 import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { isLocale } from '@persiana/shared-utils';
@@ -28,7 +27,6 @@ export default async function ComparePage({ params }: { params: Promise<{ locale
   if (!isLocale(locale)) notFound();
   setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: 'Compare' });
-  const c = await getTranslations({ locale, namespace: 'Common' });
   const data = buildCompare(getKings(), getEmpires(), locale);
   const labels: CompareLabels = {
     kindLabel: t('kindLabel'),
@@ -53,9 +51,9 @@ export default async function ComparePage({ params }: { params: Promise<{ locale
       <p className="lead">{t('lead')}</p>
       <FaravaharDivider />
 
-      <Suspense fallback={<p className="rcmp-note">{c('loading')}</p>}>
-        <RoyalCompare data={data} labels={labels} />
-      </Suspense>
+      {/* No Suspense fallback: RoyalCompare server-renders its default selection and syncs
+          any shared-link selection after mount, so first paint already has the final layout. */}
+      <RoyalCompare data={data} labels={labels} />
 
       <div className="royal-tl-actions">
         <Link className={buttonClass({ variant: 'secondary', size: 'sm' })} href="/kings">

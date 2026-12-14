@@ -8,6 +8,9 @@ import { CompareSlider } from './CompareSlider';
 export interface LightboxItem {
   src: string;
   alt: string;
+  /** Intrinsic size when known: reserves the box before load (no layout shift, sized-images audits). */
+  width?: number;
+  height?: number;
   caption?: string;
   /** Photographer / author. Required by the media policy; a visible fallback is shown if missing. */
   credit?: string;
@@ -98,6 +101,8 @@ export function Lightbox({ open, items, index, onIndexChange, onClose, labels, l
               style={{ transformOrigin: origin }}
               src={it.src}
               alt={it.alt}
+              width={it.width}
+              height={it.height}
               onClick={(e) => {
                 if (zoom) { reset(); return; }
                 const r = e.currentTarget.getBoundingClientRect();

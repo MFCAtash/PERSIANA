@@ -229,7 +229,7 @@
           "name": "color/warningDeep",
           "type": "COLOR",
           "values": {
-            "Value": "#7F5200"
+            "Value": "#664200"
           }
         },
         {
@@ -653,7 +653,7 @@
           "type": "COLOR",
           "values": {
             "Dark Luxury": "#E0AE4B1F",
-            "Editorial": "#7F52001A"
+            "Editorial": "#6642001A"
           }
         },
         {

@@ -136,7 +136,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           <Container>
             <Link className="he-video-banner" href="/stories">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={galleryItems[0].src} alt="" loading="lazy" decoding="async" />
+              <img src={galleryItems[0].src} alt="" width={galleryItems[0].width} height={galleryItems[0].height} loading="lazy" decoding="async" />
               <span className="he-video-banner-body">
                 <span className="he-video-banner-play" aria-hidden="true">
                   <svg viewBox="0 0 24 24" width="24" height="24" focusable="false">

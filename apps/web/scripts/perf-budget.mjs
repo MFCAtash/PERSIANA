@@ -22,12 +22,13 @@ function measure(pagePath) {
   const text = html.toString('utf8');
   const attr = (tag, name) => [...text.matchAll(new RegExp(`<${tag}\\b[^>]*>`, 'g'))].map((m) => ({ tag: m[0], v: new RegExp(`${name}="([^"]+)"`).exec(m[0])?.[1] }));
   let js = 0, css = 0, font = 0, hero = 0;
+  const countedFonts = new Set(); // React emits duplicate <link rel=preload> tags for one font; the browser downloads it once
   for (const { v } of attr('script', 'src')) { const u = v && local(v); const b = u && read(u); if (b) js += gz(b); }
   for (const { tag, v } of attr('link', 'href')) {
     const u = v && local(v);
     if (!u) continue;
     if (/rel="stylesheet"/.test(tag)) { const b = read(u); if (b) css += gz(b); }
-    if (/rel="preload"/.test(tag) && /as="font"/.test(tag)) { const b = read(u); if (b) font += b.length; } // fonts are already compressed (woff/woff2)
+    if (/rel="preload"/.test(tag) && /as="font"/.test(tag) && !countedFonts.has(u)) { countedFonts.add(u); const b = read(u); if (b) font += b.length; } // fonts are already compressed (woff/woff2)
   }
   const pic = /<picture>([\s\S]*?)<\/picture>/.exec(text)?.[1] ?? '';
   for (const type of ['avif', 'webp']) {

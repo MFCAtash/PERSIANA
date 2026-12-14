@@ -75,6 +75,7 @@
     "content:promote": "python3 scripts/content-promote.py",
     "royal:en": "npm run royal:en -w @persiana/web --",
     "uptime:check": "node scripts/uptime-check.mjs",
+    "a11y:audit": "npm run a11y:audit -w @persiana/web --",
     "links:audit": "node scripts/links-audit.mjs",
     "links:audit:indexing": "node scripts/links-audit.mjs --indexing",
     "sbom": "node scripts/sbom.mjs",

@@ -1876,7 +1876,9 @@ html { scrollbar-width: thin; scrollbar-color: var(--color-border-accent) var(--
 
 /* ------------------------------------------------------------ Home · Iran map */
 .he-map-banner { inline-size: min(100%, 720px); margin: 0 auto var(--space-8); padding: clamp(8px, 1vw, 14px); border: var(--border-hairline) solid var(--color-border-accent); border-radius: var(--radius-sm); background: var(--color-bg-surface1); box-shadow: var(--shadow-lg); }
-.he-map-banner img { display: block; inline-size: 100%; block-size: auto; border-radius: 2px; }
+/* Explicit ratio (matches the 1080x1088 intrinsic size): the width/height attributes alone
+   did not reserve the box under Lighthouse's throttled scroll gather (footer CLS 0.165). */
+.he-map-banner img { display: block; inline-size: 100%; block-size: auto; aspect-ratio: 1080 / 1088; border-radius: 2px; }
 .he-map-banner figcaption { margin-block-start: var(--space-2); color: var(--color-text-secondary); font: var(--text-caption-size) / 1.4 var(--font-ui); text-align: center; }
 @media (max-width: 560px) { .he-map-banner { margin-block-end: var(--space-6); } .he-map-banner img { max-block-size: none; } }
 

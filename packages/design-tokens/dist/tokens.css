@@ -34,7 +34,7 @@
   --primitive-error-light: #EA7B72;
   --primitive-error-deep: #A3302A;
   --primitive-warning-light: #E0AE4B;
-  --primitive-warning-deep: #7F5200;
+  --primitive-warning-deep: #664200;
   --primitive-info-light: #6FAFDD;
   --primitive-border-gold-dark: #7D6D47;
   --primitive-border-stone-light: #867C66;
@@ -360,9 +360,9 @@
   --color-status-error-fg: #A3302A;
   --color-status-error-fg-rgb: 163 48 42;
   --color-status-error-bg: rgb(163 48 42 / 0.1);
-  --color-status-warning-fg: #7F5200;
-  --color-status-warning-fg-rgb: 127 82 0;
-  --color-status-warning-bg: rgb(127 82 0 / 0.1);
+  --color-status-warning-fg: #664200;
+  --color-status-warning-fg-rgb: 102 66 0;
+  --color-status-warning-bg: rgb(102 66 0 / 0.1);
   --color-status-info-fg: #234B73;
   --color-status-info-fg-rgb: 35 75 115;
   --color-status-info-bg: rgb(35 75 115 / 0.1);

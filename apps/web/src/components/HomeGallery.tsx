@@ -24,7 +24,7 @@ export function HomeGallery({ items, slugs, locale }: { items: LightboxItem[]; s
           <li key={item.src}>
             <figure>
               <button type="button" className="ui-gallery-btn" aria-label={g('open', { name: item.caption ?? '' })} onClick={() => { setIndex(i); setOpen(true); }}>
-                <img src={item.src} alt={item.alt} loading="lazy" />
+                <img src={item.src} alt={item.alt} width={item.width} height={item.height} loading="lazy" decoding="async" />
               </button>
               <figcaption>
                 <Link className="ui-gallery-work" href={`/works/${slugs[i]}`}>{item.caption}</Link>

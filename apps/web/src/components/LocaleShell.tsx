@@ -52,9 +52,23 @@ export async function LocaleShell({ locale, theme, maqam, mode, children }: { lo
       suppressHydrationWarning
     >
       <head>
-        {/* Fonts are applied via a non-render-blocking media swap (see EarlyScripts). The stylesheet links themselves already start the fetch eagerly, so a separate preload would only trigger a "preloaded but unused" warning (media="print" rules are not applied to the screen). */}
-        <link rel="stylesheet" href="/fonts/fonts.css" media="print" suppressHydrationWarning />
+        {/* fonts.css (5KB of @font-face rules) loads render-blocking on purpose: applying it via
+            the media swap reflowed intro copy when Gulzar landed (~45px CLS shift on the archive
+            pages), because body text had already painted in the fallback face. The primary text
+            faces are additionally preloaded so they arrive inside the display block period. The
+            fa preload is Gulzar alone (170KB of the 175KB font budget in perf-budget); Lateef uses
+            font-display: optional and never swaps late. En preloads both variable text faces.
+            nastaliq.css (poetry face, mostly below the fold) keeps the media swap. */}
+        <link rel="stylesheet" href="/fonts/fonts.css" suppressHydrationWarning />
         <link rel="stylesheet" href="/fonts/nastaliq.css" media="print" suppressHydrationWarning />
+        {locale === 'fa' ? (
+          <link rel="preload" href="/fonts/web/Gulzar-Regular.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+        ) : (
+          <>
+            <link rel="preload" href="/fonts/web/EBGaramond-VF.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+            <link rel="preload" href="/fonts/web/CormorantGaramond-VF.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+          </>
+        )}
         {/* Pre-hydration scripts (theme, story variant, font swap, interaction buffers) are injected
             server-side via a client component so React never re-renders a <script> on client navigation. */}
         <EarlyScripts themeBoot={themeBoot} storyBoot={storyBoot} />

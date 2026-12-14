@@ -7,8 +7,9 @@ import { BrandMark } from './BrandMark';
  * low-resolution hero photograph without touching the hero copy or its column.
  *
  * Plain <img> (not next/image) because the site is a static export with the image
- * optimizer disabled; width/height keep the layout stable and the first image is
- * fetched eagerly, the other two lazily.
+ * optimizer disabled; width/height keep the layout stable. All three frames sit
+ * above the fold, and the wide panorama wins LCP on desktop, so all three are
+ * fetched eagerly (main + panorama at high priority) instead of lazily.
  */
 const IMAGES = [
   {
@@ -61,10 +62,10 @@ export function HeroTriptych({ locale }: { locale: Locale }) {
         <span className="he-hero-frame-glow" aria-hidden="true" />
       </figure>
       <figure className="he-hero-frame he-hero-frame-night">
-        <img src={night.src} alt={night.alt[locale]} width={night.width} height={night.height} loading="lazy" decoding="async" />
+        <img src={night.src} alt={night.alt[locale]} width={night.width} height={night.height} loading="eager" decoding="async" />
       </figure>
       <figure className="he-hero-frame he-hero-frame-panorama">
-        <img src={panorama.src} alt={panorama.alt[locale]} width={panorama.width} height={panorama.height} loading="lazy" decoding="async" />
+        <img src={panorama.src} alt={panorama.alt[locale]} width={panorama.width} height={panorama.height} loading="eager" fetchPriority="high" decoding="async" />
       </figure>
       <span className="he-hero-rosette" aria-hidden="true">
         <BrandMark />

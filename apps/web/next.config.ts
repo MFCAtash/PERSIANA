@@ -18,5 +18,8 @@ const config: NextConfig = {
   // Phase 8.5: native view transitions use the CSS `@view-transition` rule in
   // globals.css. Next 16.4.6 does not recognise the old experimental key, so it
   // must not be emitted as a config option (it only produced a build warning).
+  // Multiple root layouts ([locale] groups) need the global 404 convention
+  // (src/app/global-not-found.tsx) so unmatched URLs get a titled, styled page.
+  experimental: { globalNotFound: true },
 };
 export default withNextIntl(config);
