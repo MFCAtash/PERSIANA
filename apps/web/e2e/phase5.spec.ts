@@ -3,7 +3,7 @@ import routes from '../src/lib/routes.json' with { type: 'json' };
 
 const LOCALES = ['fa', 'en'] as const;
 const WIDTHS = [360, 390, 768, 1024, 1440, 1920] as const; // roadmap 5.11 matrix
-const KEY = 'persiana:favorites:v1';
+const KEY = 'persiana:favorites:v2';
 const paths = routes.map((r) => r.path);
 
 test.describe('5.11 responsive matrix — no horizontal overflow, RTL and LTR', () => {
@@ -81,8 +81,8 @@ test.describe('5.10 favourites', () => {
     await heart(page).click();
     await expect(heart(page)).toHaveAttribute('aria-pressed', 'true');
     const raw = await page.evaluate((k) => localStorage.getItem(k), KEY);
-    expect(JSON.parse(raw ?? '{}')).toMatchObject({ v: 1 });
-    expect(raw).toMatch(/^\{"v":1,"ids":\["[a-z0-9-]+"\]\}$/); // identifiers only
+    expect(JSON.parse(raw ?? '{}')).toMatchObject({ v: 2 });
+    expect(raw).toMatch(/^\{"v":2,"ids":\["work:[a-z0-9-]+"\]\}$/); // typed identifiers only
     await page.reload();
     await expect(heart(page)).toHaveAttribute('aria-pressed', 'true');
     await page.goto('/fa/favorites/');
@@ -101,7 +101,7 @@ test.describe('5.10 favourites', () => {
   test('survives garbage in storage', async ({ page }) => {
     await page.addInitScript((k) => localStorage.setItem(k, '{{{not json'), KEY);
     await page.goto('/en/favorites/');
-    await expect(page.getByText('You have not saved any work yet.')).toBeVisible();
+    await expect(page.getByText('You have not saved anything yet.')).toBeVisible();
   });
   test('heart is keyboard operable and does not shift the layout', async ({ page }) => {
     await page.goto('/en/works/');
