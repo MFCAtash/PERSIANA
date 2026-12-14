@@ -49,3 +49,32 @@ describe('factory', () => {
     expect(createDataSource({ useApi: true, fetch: fetcher as unknown as typeof fetch }).kind).toBe('fallback');
   });
 });
+
+describe('degraded mode through the factory', () => {
+  const base = 'http://localhost:8000';
+  const combined = async (url: string) => {
+    if (url.startsWith(base)) return { ok: false, status: 503, json: async () => ({ error: { code: 'down', message: 'down' } }) };
+    return { ok: true, json: async () => (url.includes('search') ? { docs } : geo) };
+  };
+
+  it('loads the typed client lazily, tries the API first, then falls back to the static index', async () => {
+    const s = createDataSource({ useApi: true, apiBaseUrl: base, fetch: combined as unknown as typeof fetch });
+    expect(s.kind).toBe('fallback');
+    expect((await s.search('تخت', 'fa'))[0]?.slug).toBe('persepolis');
+    expect(s.lastUsed()).toBe('static');
+    expect((await s.mapSites('fa')).features).toHaveLength(1);
+    expect(s.lastUsed()).toBe('static');
+  });
+});
+
+describe('static source guards', () => {
+  it('rejects a missing geojson', async () => {
+    const s = createStaticSource(async () => ({ ok: false, json: async () => ({}) }));
+    await expect(s.mapSites('fa')).rejects.toThrow('geojson missing');
+  });
+
+  it('rejects a payload that is not a FeatureCollection', async () => {
+    const s = createStaticSource(async () => ({ ok: true, json: async () => ({ type: 'Point' }) }));
+    await expect(s.mapSites('fa')).rejects.toThrow('not a FeatureCollection');
+  });
+});

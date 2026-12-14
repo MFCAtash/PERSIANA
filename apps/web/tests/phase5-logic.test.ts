@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { FAVORITES_KEY, MAX_FAVORITES, onlyKnown, parseFavorites, serializeFavorites, toggleFavorite } from '../src/lib/favorites';
 import { applyListing, facet, PAGE_SIZE, type ListingItem } from '../src/lib/listing';
-import { periodKeys, provinceKeys, provinceLine } from '../src/lib/taxonomy';
+import { periodKeys, periodLabel, provinceKeys, provinceLabel, provinceLine } from '../src/lib/taxonomy';
 import { DEFAULT_STATE, parseListingState, serializeListingState, withChange } from '../src/lib/url-state';
 
 const item = (slug: string, order: number, over: Partial<ListingItem> = {}): ListingItem => ({
@@ -23,6 +23,12 @@ describe('taxonomy', () => {
   it('province line is localised', () => {
     expect(provinceLine('فارس، اصفهان و یزد', 'en')).toBe('Fars, Isfahan, Yazd');
     expect(provinceLine('فارس', 'fa')).toBe('فارس');
+  });
+  it('falls back to the raw key for an unknown label, and returns nothing for an unmatched line', () => {
+    expect(provinceLabel('unknown', 'en')).toBe('unknown');
+    expect(periodLabel('unknown', 'fa')).toBe('unknown');
+    expect(provinceLine('جایی ناشناخته', 'en')).toBe('');
+    expect(provinceLine(undefined, 'fa')).toBe('');
   });
 });
 

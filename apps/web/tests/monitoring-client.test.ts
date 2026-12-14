@@ -87,6 +87,20 @@ describe('initMonitoring gating', () => {
     expect(initMonitoring(s.deps)).toBe(false);
   });
 
+  it('fails closed (no throw) when a target refuses to listen', () => {
+    const s = setup({
+      documentTarget: {
+        visibilityState: 'visible',
+        location: { pathname: '/fa/' },
+        addEventListener: () => {
+          throw new Error('no listen');
+        },
+      },
+    });
+    expect(() => initMonitoring(s.deps)).not.toThrow();
+    expect(initMonitoring(s.deps)).toBe(false);
+  });
+
   it('survives a factory that returns null (unsupported browser)', () => {
     const s = setup({ observerFactory: () => null });
     expect(initMonitoring(s.deps)).toBe(true);

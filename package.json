@@ -2,7 +2,7 @@
   "name": "persiana",
   "private": true,
   "version": "0.17.0",
-  "description": "PERSIANA - Persian heritage site (static Next.js 16 monorepo, fa/en) + design system. Built and verified locally: typecheck 0, 440 JS tests (web coverage 94.7%), axe 166/0, links 167/0, smoke 62/0, perf budget PASS. Open: content, licences, domain, deploy.",
+  "description": "PERSIANA - Persian heritage site (static Next.js 16 monorepo, fa/en) + design system. Built and verified locally: typecheck 0, 510 JS tests (web coverage 99.8%), axe 166/0, links 167/0, smoke 62/0, perf budget PASS. Open: content, licences, domain, deploy.",
   "type": "module",
   "scripts": {
     "tokens:build": "node packages/design-tokens/scripts/build.mjs",

@@ -1,9 +1,9 @@
 {
   "apps/web": {
-    "lines": 94.74,
-    "branches": 86.22,
-    "functions": 86.84,
-    "statements": 94.74
+    "lines": 99.83,
+    "branches": 92.2,
+    "functions": 99.56,
+    "statements": 99.83
   },
   "packages/shared-utils": {
     "lines": 96.49,
