@@ -13,6 +13,8 @@ t('default policy is enforced and has no external hosts', () => {
   assert.doesNotMatch(p.value, /https?:/);
   assert.match(p.value, /frame-ancestors 'none'/);
   assert.match(p.value, /object-src 'none'/);
+  assert.match(p.value, /frame-src 'none'/);
+  assert.match(p.value, /script-src-attr 'none'/);
 });
 t('report-only mode keeps the observation header', () => assert.equal(policy({ mode: 'report-only' }).header, 'Content-Security-Policy-Report-Only'));
 t('hashes replace unsafe-inline for scripts', () => {

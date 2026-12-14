@@ -15,6 +15,28 @@ jobs:
       - run: npm ci
       - run: npm audit --audit-level=high --omit=dev     # runtime deps: blocking
       - run: npm audit --audit-level=critical            # dev deps: only critical blocks
+  python-audit:
+    name: pip-audit (runtime deps)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install pip-audit
+      - run: pip install -e apps/api                        # the API's runtime dependency set only
+      - run: pip-audit                                      # exits non-zero on any known advisory
+  codeql:
+    name: CodeQL (${{ matrix.language }})
+    runs-on: ubuntu-latest
+    permissions: { contents: read, security-events: write, packages: read }
+    strategy:
+      fail-fast: false
+      matrix: { language: ['javascript-typescript', 'python'] }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: github/codeql-action/init@v3
+        with: { languages: '${{ matrix.language }}' }
+      - uses: github/codeql-action/analyze@v3
   secrets:
     name: Secret scan (gitleaks)
     runs-on: ubuntu-latest

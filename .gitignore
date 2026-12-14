@@ -8,7 +8,9 @@ node_modules/
 out/
 coverage/
 *.tsbuildinfo
-.env*.local
+.env
+.env.*
+!.env.example
 apps/web/public/media/
 apps/web/public/data/
 apps/web/public/og/royal/

@@ -1,0 +1,15 @@
+# PERSIANA security.txt (RFC 9116)
+#
+# This is a TEMPLATE. Copy it into the exported site before deploy so it is served at
+#   https://<domain>/.well-known/security.txt
+#   cp deploy/well-known/security.txt apps/web/out/.well-known/security.txt
+# (or add that copy step to the deploy job). The values below are PLACEHOLDERS: replace Contact
+# and Canonical with the real, monitored address and final domain before launch. This is the open
+# owner item recorded in docs/adr/0017-security-headers-single-source.md.
+#
+# `npm run security-txt:test` checks this file (required fields, https canonical, future Expires).
+
+Contact: mailto:security@example.org
+Expires: 2027-12-31T00:00:00.000Z
+Canonical: https://example.org/.well-known/security.txt
+Preferred-Languages: fa, en

@@ -15,6 +15,7 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 from . import __version__
 from .queries import REPORT_MAX_BODY_BYTES, NotFound, QueryError, validate_report
 from .repository import FileRepository
+from .security import security_headers
 from .settings import Settings
 
 Locale = Literal["fa", "en"]
@@ -47,6 +48,14 @@ def create_app(settings: Settings | None = None, repo: FileRepository | None = N
 
     if cfg.cors_origins:
         app.add_middleware(CORSMiddleware, allow_origins=list(cfg.cors_origins), allow_methods=["GET", "POST"], allow_headers=["If-None-Match"])
+
+    # ---- security headers on every response (ADR-0020) ------------------------------
+    @app.middleware("http")
+    async def _security_headers(request: Request, call_next):
+        response = await call_next(request)
+        for name, value in security_headers(request.url.path).items():
+            response.headers.setdefault(name, value)
+        return response
 
     # ---- errors always have the contract's { code, message } shape ----------------
     @app.exception_handler(StarletteHTTPException)

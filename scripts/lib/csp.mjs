@@ -27,12 +27,16 @@ export function policy({ scriptHashes = null, styleHashes = [], mode = 'enforce'
     "media-src 'self'",
     "connect-src 'self'",
     `script-src ${script}`,
+    // Script *elements* keep 'unsafe-inline' until hashes are proven to fit (ADR-0015); inline
+    // event-handler *attributes* are already forbidden: nothing in the tree emits on*= handlers.
+    "script-src-attr 'none'",
     `style-src ${style}`,
     "style-src-attr 'unsafe-inline'", // React style={{…}} attributes; elements stay locked down
     "object-src 'none'",
     "base-uri 'self'",
     "form-action 'self'",
     "frame-ancestors 'none'",
+    "frame-src 'none'", // we embed nothing (videos are native <video>, self-hosted); no third-party frames
   ];
   return { header: mode === 'enforce' ? 'Content-Security-Policy' : 'Content-Security-Policy-Report-Only', value: d.join('; ') };
 }

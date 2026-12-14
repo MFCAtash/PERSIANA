@@ -25,7 +25,7 @@
 | — `@persiana/api-client` | ۱۴ / ۲ فایل | ✅ |
 | — `@persiana/shared-utils` | ۱۲ / ۱ فایل | ✅ |
 | — `@persiana/search` | ۹ / ۱ فایل | ✅ |
-| تست Python (`pytest apps/api`) | **۶۴ pass، ۵ skip** | ✅ |
+| تست Python (`pytest apps/api`) | **۸۱ pass، ۵ skip** | ✅ |
 | `static:check` | ۲۲۵ فایل / ۰ مشکل | ✅ |
 | `ds:audit` | ۱۸۹ فایل / ۰ مورد | ✅ |
 | `net:audit` | هیچ ارجاع شبکه‌ای بیرونی | ✅ |
@@ -48,7 +48,7 @@
 | لایسنس تصاویر | ۰ از ۸۱ تأییدشده | 🔴 |
 | فایل‌های پایتون بک‌اند | ۲۴ (+ Alembic + Dockerfile) | 🟡 |
 | workflowهای CI | ۸ (+ Dependabot) | 🟡 |
-| فایل مستندات (`docs/**/*.md`) | ۱۰۸ | ✅ |
+| فایل مستندات (`docs/**/*.md`) | ۱۱۰ | ✅ |
 | ADR | ۲۰ | ✅ |
 | مسیرهای صفحه (`page.tsx`) | ۲۸ | ✅ |
 
@@ -271,23 +271,24 @@
 2. contract محتوا/schema ✅. 3. snapshot بصری (باقی).
 4. axe روی ۱۶۶ صفحه ✅ (گیت `e2e/a11y.spec.ts` + `a11y:audit`). 5. RTL/LTR و فونت جایگزین (بخشی).
 6. دسترسی با صفحه‌کلید و focus trap (بخشی). 7. localStorage/favorites/reduced-motion (بخشی).
-8. Pytest ✅ (۶۴ pass) + Schemathesis (باقی). 9. بار سبک k6. 10. تست محتوا (منبع/تصویر/alt/لایسنس).
+8. Pytest ✅ (۸۱ pass) + Schemathesis (باقی). 9. بار سبک k6. 10. تست محتوا (منبع/تصویر/alt/لایسنس).
 11. آستانهٔ پوشش و ratchet ✅. 12. parity پیام‌های i18n ✅.
 
 ### ۸٫۹ مستندسازی
 1. `STATUS.md` واقعی + ستون آخرین اجرا (به‌روز، نیازمند بازبینی دوره‌ای).
-2. `ARCHITECTURE.md` به‌روز. 3. ADRهای جدید (۲۰ موجود).
+2. `ARCHITECTURE.md` به‌روز. 3. ADRهای جدید (۲۱ موجود).
 4. راهنمای محتوا + چک‌لیست تأیید ✅ (تا حدی). 5. `RUNBOOK.fa.md` (باقی).
 6. مرجع کامپوننت + Storybook عمومی. 7. `ROYAL-SECTIONS.fa.md` (باقی — اکنون `docs/CONTENT.md` بخش سلطنتی را دارد).
 8. درخت تصمیم لایسنس. 9. CHANGELOG خودکار. 10. صفحهٔ روش‌شناسی عمومی.
 
 ### ۸٫۱۰ امنیت
-1. CSP از Report-Only به Enforce (انجام شد، `script-src 'unsafe-inline'`)؛ گام بعد: nonce/hash.
-2. HSTS با preload (فعلاً بدون preload). 3. Trusted Types. 4. `Permissions-Policy` سخت‌گیرانه. 5. SRI.
-6. Rate limit + WAF. 7. Turnstile روی فرم‌ها. 8. هدرهای امن در FastAPI.
-9. Dependabot ✅ + `npm audit` ✅ + gitleaks ✅؛ Trivy (باقی).
+0. **گام A4 (۲۰۲۶-۱۲-۱۴) بسته شد:** CSP عمیق‌تر (افزودن `frame-src 'none'` و `script-src-attr 'none'`، همچنان enforce)، هدرهای پاسخ API (`security.py` + میدلور؛ ADR-0020)، تضمین فقط‌خواندنی با تست HTTP روی هر چهار متد، `SECURITY.md` + قالب `/.well-known/security.txt` (+ گیت `security-txt:test`)، سخت‌سازی `.gitignore` (`.env`)، و افزودن CodeQL + `pip-audit` به گردش‌کار `security`. بازِ مالک: ایمیل/دامنهٔ واقعی برای افشا.
+1. CSP از Report-Only به Enforce ✅ (`script-src 'unsafe-inline'`)؛ گام بعد: nonce/hash.
+2. HSTS با preload (فعلاً بدون preload). 3. Trusted Types. 4. `Permissions-Policy` سخت‌گیرانه ✅. 5. SRI.
+6. Rate limit + WAF. 7. Turnstile روی فرم‌ها. 8. هدرهای امن در FastAPI ✅ (A4).
+9. Dependabot ✅ + `npm audit` ✅ + gitleaks ✅ + `pip-audit` ✅ + CodeQL ✅؛ Trivy (باقی).
 10. چرخش رازها. 11. امضای تگ + محیط deploy فقط‌خواندنی. 12. پشتیبان رمزنگاری‌شده.
-13. `npm ci --ignore-scripts` و قفل نسخه. 14. محافظت مسیر ادمین. 15. `SECURITY.md` و سیاست افشای مسئولانه.
+13. `npm ci --ignore-scripts` و قفل نسخه. 14. محافظت مسیر ادمین. 15. `SECURITY.md` و سیاست افشای مسئولانه ✅ (ایمیل واقعی باز — مالک).
 16. پایش ناهنجاری و ضدربات.
 
 ## ۹. ماتریس اولویت

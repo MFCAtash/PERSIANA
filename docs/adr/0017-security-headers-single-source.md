@@ -18,4 +18,4 @@ The static site ships its headers from two hosts (Cloudflare Pages `_headers`, N
 - With `style-src 'self'` the first report-only run may list inline `<style>` tags from the framework; `npm run csp:audit` counts them (0 today). They would need hashes (or removal) only if a strict `style-src` is ever required.
 - `Cross-Origin-Resource-Policy: same-site` stops other sites from hot-linking images; crawlers fetch server-side and are unaffected. If a CDN on a different site is ever used for images, revisit this header.
 - HSTS makes plain-HTTP access to the domain fail for a year after the first HTTPS visit. Turn it on only when HTTPS works on the final domain (Cloudflare Pages: automatic).
-- Open item for the owner, not done here: a `/.well-known/security.txt` needs a real contact address.
+- Open item for the owner, not done here: `deploy/well-known/security.txt` is a template with placeholder `Contact`/`Canonical`; the real address and domain must replace it before launch, and `security.txt` must be copied to the served root. `npm run security-txt:test` guards the structure (see ADR-0020 and `SECURITY.md`).
