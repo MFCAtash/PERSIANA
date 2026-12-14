@@ -40,7 +40,26 @@ npm run build
 
 - بدنهٔ خام ≤ 16384 بایت (413 در غیر این صورت)، JSON نامعتبر ← 400، نقض قواعد ← 422 با قالب خطای `{code, message}` قرارداد.
 - اعتبارسنجی خالص در `persiana_api/queries.py::validate_report` (فیلد ناشناخته یا سنجهٔ ناشناخته رد می‌شود؛ سقف‌ها: CLS ‏≤10، بقیه ‎≤60000ms، پیام ≤1000، stack ‏≤4000).
-- پاسخ موفق: `202 {"accepted": true}` و یک خط لاگ ساخت‌یافته با logger ‏`persiana.monitoring`. **ذخیره‌سازی دیتابیسی در این پایه نیست** — sink فعلاً لاگ است؛ ماندگاری/داشبورد فاز بعد است.
+- پاسخ موفق: `202 {"accepted": true}` و یک خط لاگ ساخت‌یافته با logger ‏`persiana.monitoring`.
+- گزارشِ معتبر به یک **sink** سپرده می‌شود (`persiana_api/reports.py`) که **پیش‌فرض خاموش** است و هرگز خطای ذخیره‌سازی خودِ beacon را نمی‌شکند (خطا فقط لاگ می‌شود و پاسخ همان 202 می‌ماند).
+
+### ذخیره‌سازی (opt-in، مثل سمت مرورگر)
+
+| Sink | فعال‌سازی | چه می‌کند |
+|---|---|---|
+| `none` (پیش‌فرض) | — | فقط لاگ؛ هیچ چیزی نوشته نمی‌شود |
+| `jsonl` | `PERSIANA_REPORTS_SINK=jsonl` | یک JSON فشرده در هر خط در `PERSIANA_REPORTS_PATH` (پیش‌فرض `<repo>/var/reports/vitals.jsonl`)؛ چرخش بر پایهٔ اندازه با `PERSIANA_REPORTS_MAX_BYTES` (۵ مگابایت) و نگه‌داشت `PERSIANA_REPORTS_KEEP_FILES` (۵) نسخهٔ چرخیده |
+| `postgres` | `PERSIANA_REPORTS_SINK=postgres` + `PERSIANA_DATABASE_URL` | درج ردیف در جدول `monitoring_reports` (migration ‏`0002`) |
+
+- انتخاب با همان قانون fail-soft مخزن داده (ADR-0001/0018): `postgres` بدون URL یا با دیتابیس در دسترس‌نبودن → هشدار و سقوط به `none`.
+- جدول `monitoring_reports` **بخشی از شِمای محتوا نیست** (نه در `db/schema.sql` و نه در `docs/data-model.md`)؛ فقط تلمتری عملیاتی است و در migration جدا ساخته می‌شود.
+- **تجمیع (roll-up):** تابع خالص `reports.summarize` تعدادها و صدک‌های p50/p75/p95 هر سنجه را به‌تفکیک مسیر و کل می‌سازد؛
+  ```bash
+  python -m persiana_api.reports rollup --json          # یا npm run api:reports
+  python -m persiana_api.reports rollup --database-url "$PERSIANA_DATABASE_URL"
+  python -m persiana_api.reports prune --keep 10000     # نگه‌داشت نگهداشت روی دیتابیس
+  ```
+- **بدون endpoint خواندنی:** خروجی از CLI گرفته می‌شود تا API همان «فقط-خواندنی به‌علاوهٔ یک POST» بماند و دادهٔ پایش عمومی نشود (نبود auth تا انتخاب هاست).
 
 ## ۲. Uptime
 
@@ -60,4 +79,4 @@ node scripts/uptime-check.mjs --timeout=10000 --retries=2 --json
 - بک‌اند هنوز روی زیرساخت واقعی اجرا نشده؛ گیرنده فقط وقتی معنا دارد که API deploy باشد. تست‌ها بدون deploy با TestClient پاس می‌شوند.
 - INP تقریبی است (بالا). LCP/CLS/TTFB/FCP طبق تعریف رسمی‌اند.
 - GitHub cron حداقل دقایقش تضمینی نیست و ممکن است با تأخیر اجرا شود؛ برای SLA باید مانیتور خارجی (مثلاً Uptime Kuma روی سرور خودتان) در کنارش باشد — خود اسکریپت برای cron سرور هم قابل استفاده است.
-- ذخیره‌سازی، تجمیع و داشبورد vitals و اتصال به `/health/ready` دیتابیس واقعی، فازهای بعدی‌اند (نگاه کنید به `docs/PROJECT-AUDIT.fa.md`).
+- ذخیره‌سازی و تجمیع vitals اکنون ساخته شده است (`PERSIANA_REPORTS_SINK`، جدول `monitoring_reports`، `reports.summarize`) اما **روی زیرساخت واقعی اجرا نشده**؛ SQL دیتابیس مثل بقیهٔ فاز ۸ فقط در CI (سرویس PostGIS) اجرا می‌شود و محلی قابل آزمون نیست. داشبورد گرافیکی و اتصال به مانیتورینگ هاست، فازهای بعدی‌اند (نگاه کنید به `docs/PROJECT-AUDIT.fa.md`).

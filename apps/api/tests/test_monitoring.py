@@ -1,8 +1,11 @@
 """Monitoring ingest: pure validator (always runs) + HTTP behaviour (skipped without fastapi/httpx)."""
 import importlib.util
+import tempfile
 import unittest
+from pathlib import Path
 
 from persiana_api.queries import QueryError, validate_report
+from persiana_api.reports import JsonlReportSink, NullReportSink, read_jsonl
 
 HAVE = all(importlib.util.find_spec(m) for m in ("fastapi", "httpx"))
 
@@ -89,6 +92,45 @@ class HttpMonitoring(unittest.TestCase):
         r = self.client.post("/api/v1/vitals", content=big, headers={"content-type": "text/plain"})
         self.assertEqual(r.status_code, 413)
         self.assertEqual(set(r.json()), {"code", "message"})
+
+    def test_default_settings_store_nothing(self):
+        # Off by default: the default app carries a NullReportSink (docs/MONITORING.fa.md).
+        self.assertIsInstance(self.client.app.state.reports, NullReportSink)
+
+
+@unittest.skipUnless(HAVE, "fastapi/httpx not installed")
+class HttpPersistence(unittest.TestCase):
+    """With an explicit sink the ingest route persists the validated report (no database needed)."""
+
+    @classmethod
+    def setUpClass(cls):
+        from fastapi.testclient import TestClient
+
+        from persiana_api.app import create_app
+        from persiana_api.repository import FileRepository
+        from persiana_api.settings import Settings
+        from tests.support import synthetic_content
+
+        cls.td = synthetic_content()
+        cls.reports_td = tempfile.TemporaryDirectory()
+        cls.reports_path = Path(cls.reports_td.name) / "reports" / "vitals.jsonl"
+        repo = FileRepository.load(Path(cls.td.name))
+        cls.client = TestClient(create_app(Settings(content_dir=Path(cls.td.name)), repo, JsonlReportSink(cls.reports_path)))
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.td.cleanup()
+        cls.reports_td.cleanup()
+
+    def test_ingest_persists_one_normalized_line(self):
+        r = self.client.post("/api/v1/vitals", json={"type": "vitals", "path": "/fa/", "metrics": {"lcp": 1234, "cls": 0.01}})
+        self.assertEqual((r.status_code, r.json()), (202, {"accepted": True}))
+        self.assertEqual(read_jsonl(self.reports_path), [{"type": "vitals", "path": "/fa/", "metrics": {"lcp": 1234, "cls": 0.01}}])
+
+    def test_a_rejected_report_is_not_stored(self):
+        before = len(read_jsonl(self.reports_path))
+        self.client.post("/api/v1/vitals", json={"type": "vitals", "path": "/fa/?q=1", "metrics": {"lcp": 1}})
+        self.assertEqual(len(read_jsonl(self.reports_path)), before)
 
 
 if __name__ == "__main__":

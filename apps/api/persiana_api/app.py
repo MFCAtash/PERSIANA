@@ -14,6 +14,7 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from . import __version__
 from .queries import REPORT_MAX_BODY_BYTES, NotFound, QueryError, validate_report
+from .reports import ReportSink, build_sink
 from .repository import Repository, build_repository
 from .security import security_headers
 from .settings import Settings
@@ -28,11 +29,12 @@ def error(status: int, code: str, message: str) -> JSONResponse:
     return JSONResponse({"code": code, "message": message}, status_code=status)
 
 
-def create_app(settings: Settings | None = None, repo: Repository | None = None) -> FastAPI:
+def create_app(settings: Settings | None = None, repo: Repository | None = None, reports: ReportSink | None = None) -> FastAPI:
     cfg = settings or Settings()
     app = FastAPI(title="PERSIANA API", version=__version__, docs_url="/docs", redoc_url=None)
     app.state.settings = cfg
     app.state.repo = repo or build_repository(cfg)
+    app.state.reports = reports or build_sink(cfg)
 
     def db() -> Repository:
         return app.state.repo
@@ -88,7 +90,7 @@ def create_app(settings: Settings | None = None, repo: Repository | None = None)
             return error(503, "not_ready", "database not reachable" if r.kind == "postgres" else "content directory not found")
         return JSONResponse({"status": "ok", "version": __version__})
 
-    # ---- monitoring ingest (validate + log; no storage in this base) --------------------------
+    # ---- monitoring ingest (validate + log; persist only when a sink is configured) -----------
     @app.post("/api/v1/vitals", status_code=202)
     async def post_vitals(request: Request):
         declared = request.headers.get("content-length")
@@ -106,6 +108,12 @@ def create_app(settings: Settings | None = None, repo: Repository | None = None)
             return error(400, "validation_error", "body must be JSON")
         normalized = validate_report(payload)  # QueryError -> 422 via the handler above
         logging.getLogger("persiana.monitoring").info("report %s", json.dumps(normalized, ensure_ascii=False, separators=(",", ":")))
+        # Persist when a sink is configured (off by default). Telemetry must never break the beacon:
+        # a storage failure is logged, and the report is still accepted.
+        try:
+            app.state.reports.record(normalized)
+        except Exception as exc:  # noqa: BLE001 - any sink failure means "not stored now"
+            logging.getLogger("persiana.monitoring").warning("report sink failed (%s: %s)", type(exc).__name__, exc)
         return JSONResponse({"accepted": True}, status_code=202)
 
     # ---- heritage -----------------------------------------------------------------

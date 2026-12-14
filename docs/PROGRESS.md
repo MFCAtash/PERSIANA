@@ -2,12 +2,12 @@
 
 written = the deliverable exists in the repo. verified = it was run, measured or approved by the owner. Weights and phase estimates: `docs/progress-model.json`.
 
-Overall: **67% written**, **50% verified**.
+Overall: **68% written**, **50% verified**.
 
 | Track | Written | Verified |
 |---|---|---|
 | frontend | 86% | 72% |
-| backend | 45% | 15% |
+| backend | 52% | 18% |
 | devops | 25% | 10% |
 | content | 18% | 0% |
 
@@ -21,7 +21,7 @@ Overall: **67% written**, **50% verified**.
 | 5 Pages | 12 | 93% | 82% | 167 static pages fa/en; a11y 166/0; links 167/0; smoke 62/0; the works listing (5.3) is now a server-rendered catalogue + deferred island (ADR-0021) |
 | 6 Media and interaction | 7 | 88% | 70% | components + A1 responsive image pipeline verified; per-work media waits on verified dates/approved assets |
 | 7 QA, performance, SEO, a11y, release v1 | 8 | 80% | 65% | gates run green locally (axe 166/0, perf budget PASS at the tightened 180 KB ratchet, /fa/ JS 172.9); A7+A7b added unit + e2e coverage of the sensitive paths (web coverage 99.8% lines, ratchet locked; only defensive branches remain); A2+A2b cut initial JS (barrel split + next/dynamic islands) and the works-listing island deferred the last app-side chunk (/fa/works/ 177.0 -> 172.6); release blocked on content/licences/domain; LCP<2.5s open (image weight) |
-| 8 Backend and data connection | 10 | 45% | 15% | framework-free query core + thin FastAPI layer + Alembic + seed written; PostgresRepository (PostGIS) written and its row->response parity proven without a database (test_postgres_map.py); SQL runs only in CI's PostGIS service — no local PostgreSQL/PostGIS run |
+| 8 Backend and data connection | 10 | 52% | 18% | framework-free query core + thin FastAPI layer + Alembic + seed written; PostgresRepository (PostGIS) written with row->response parity proven without a database (test_postgres_map.py); monitoring ingest now persists to an opt-in sink (JSONL rotation, PostgresReportSink, pure roll-up; ADR-0022) with tests green locally; all SQL runs only in CI's PostGIS service — no local PostgreSQL/PostGIS run |
 | 9 Full DevOps, hardening, v2 | 5 | 25% | 10% | CI/security/deploy workflows, nginx and cloudflare configs written; no remote/tags so no workflow has run |
 | C Content line (10 works), computed | 18 | 18% | 0% | computed from facts.md, media.yaml, licence register, body files |
 

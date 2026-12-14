@@ -24,6 +24,9 @@ storybook-static/
 docs/phase-7/return-pack/
 docs/phase-7/phase7-return-pack.zip
 
+# monitoring reports written by the API when PERSIANA_REPORTS_SINK=jsonl (docs/MONITORING.fa.md)
+var/
+
 # Python generated
 __pycache__/
 *.py[cod]

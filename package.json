@@ -67,6 +67,7 @@
     "headers:audit": "node scripts/headers-audit.mjs",
     "api:test": "cd apps/api && python3 -m unittest discover -s tests -t .",
     "api:seed:dry": "cd apps/api && python3 -m persiana_api.seed --dry-run",
+    "api:reports": "cd apps/api && python3 -m persiana_api.reports rollup",
     "headers:test": "node scripts/test-headers.mjs",
     "security-txt:test": "node scripts/test-security-txt.mjs",
     "csp:audit": "node scripts/csp.mjs",

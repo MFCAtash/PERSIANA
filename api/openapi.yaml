@@ -38,7 +38,7 @@ paths:
   /api/v1/vitals:
     post:
       operationId: postVitals
-      summary: Ingest one Web Vitals or client-error report (validated and logged; not stored in this base)
+      summary: Ingest one Web Vitals or client-error report (validated and logged; stored only when a sink is configured)
       requestBody:
         required: true
         content:

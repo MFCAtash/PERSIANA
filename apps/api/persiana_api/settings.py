@@ -21,3 +21,10 @@ class Settings:
     db_pool_size: int = field(default_factory=lambda: int(os.environ.get("PERSIANA_DB_POOL_SIZE", "4")))
     # the in-process cache of the derived index (published sites); a re-seed is picked up after this many seconds
     db_cache_seconds: float = field(default_factory=lambda: float(os.environ.get("PERSIANA_DB_CACHE_SECONDS", "60")))
+    # monitoring reports (POST /api/v1/vitals): off by default. "none" only logs; "jsonl" appends to
+    # reports_path (size-rotated); "postgres" writes rows to monitoring_reports. docs/MONITORING.fa.md.
+    reports_sink: str = field(default_factory=lambda: os.environ.get("PERSIANA_REPORTS_SINK", "none").strip().lower())
+    reports_path: Path = field(default_factory=lambda: Path(os.environ.get("PERSIANA_REPORTS_PATH", REPO_ROOT / "var" / "reports" / "vitals.jsonl")))
+    reports_max_bytes: int = field(default_factory=lambda: int(os.environ.get("PERSIANA_REPORTS_MAX_BYTES", str(5 * 1024 * 1024))))
+    reports_keep_files: int = field(default_factory=lambda: int(os.environ.get("PERSIANA_REPORTS_KEEP_FILES", "5")))
+    reports_pool_size: int = field(default_factory=lambda: int(os.environ.get("PERSIANA_REPORTS_POOL_SIZE", "1")))
