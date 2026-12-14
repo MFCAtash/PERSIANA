@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { isLocale } from '@persiana/shared-utils';
-import { Container, Divider, Overline } from '@persiana/ui';
+import { Container, Divider, Overline } from '@persiana/ui/components/primitives';
 import { FavoritesList, type FavoriteEntry } from '@/components/favorites';
 import { EmpireCard } from '@/components/royal/EmpireCard';
 import { KingCard } from '@/components/royal/KingCard';

@@ -1,6 +1,6 @@
 import { getTranslations } from 'next-intl/server';
 import type { Locale } from '@persiana/shared-utils';
-import { Frieze, type Theme } from '@persiana/ui';
+import { Frieze, type Theme } from '@persiana/ui/components/primitives';
 import { IranMapBanner } from '@/components/IranMapBanner';
 import { Link } from '@/i18n/navigation';
 

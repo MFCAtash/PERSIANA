@@ -1,5 +1,5 @@
 import type { Locale } from '@persiana/shared-utils';
-import { Badge } from '@persiana/ui';
+import { Badge } from '@persiana/ui/components/primitives';
 import { Link } from '@/i18n/navigation';
 import { coverOf, kingDynasty, kingName, kingReign, kingSummary, kingTitle, monogramOf, type King } from '@/lib/royal';
 import { RoyalMedia } from './RoyalMedia';

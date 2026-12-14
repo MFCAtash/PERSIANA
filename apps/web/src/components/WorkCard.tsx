@@ -1,6 +1,7 @@
 import { getTranslations } from 'next-intl/server';
 import type { Locale } from '@persiana/shared-utils';
-import { ArchFrame, Badge, WorkMark } from '@persiana/ui';
+import { ArchFrame, Badge } from '@persiana/ui/components/primitives';
+import { WorkMark } from '@persiana/ui/components/Identity';
 import { Link } from '@/i18n/navigation';
 import { heroImage, imageAlt, workName, type Work } from '@/lib/content';
 import { provinceLine } from '@/lib/taxonomy';

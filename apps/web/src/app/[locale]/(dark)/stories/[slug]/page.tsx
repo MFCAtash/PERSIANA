@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { isLocale, localizeDigits } from '@persiana/shared-utils';
-import { Container } from '@persiana/ui';
+import { Container } from '@persiana/ui/components/primitives';
 import { EpisodeList } from '@/components/stories/EpisodeList';
 import { LocalViews, StoryActions } from '@/components/stories/StoryActions';
 import { StoryCard } from '@/components/stories/StoryCard';

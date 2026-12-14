@@ -1,7 +1,8 @@
 'use client';
 import { useEffect, useState, type ReactNode } from 'react';
 import { useTranslations } from 'next-intl';
-import { Chip, Lightbox, type LightboxItem, type LightboxLabels } from '@persiana/ui';
+import { Chip } from '@persiana/ui/components/primitives';
+import { Lightbox, type LightboxItem, type LightboxLabels } from '@persiana/ui/components/Lightbox';
 import type { Locale } from '@persiana/shared-utils';
 
 export interface GalleryEntry {

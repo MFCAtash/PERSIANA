@@ -1,6 +1,6 @@
 'use client';
 import { useTranslations } from 'next-intl';
-import { Container, Overline } from '@persiana/ui';
+import { Container, Overline } from '@persiana/ui/components/primitives';
 import { Link } from '@/i18n/navigation';
 
 export default function NotFound() {

@@ -1,7 +1,7 @@
 'use client';
 
 import { useId, useState } from 'react';
-import { MAQAM_META, THEME_FAMILY_NAMES, type ThemeFamilyName } from '@persiana/ui';
+import { MAQAM_META, THEME_FAMILY_NAMES, type ThemeFamilyName } from '@persiana/ui/components/Maqam';
 
 /** MaqamSwitcher — live theme-family switcher emitting data-maqam. */
 export function MaqamSwitcher({ locale }: { locale: string }) {

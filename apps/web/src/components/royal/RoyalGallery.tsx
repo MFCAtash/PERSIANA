@@ -1,7 +1,8 @@
 'use client';
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
-import { Lightbox, Note } from '@persiana/ui';
+import { Lightbox } from '@persiana/ui/components/Lightbox';
+import { Note } from '@persiana/ui/components/primitives';
 import type { RoyalImage } from '@/lib/royal';
 import { RoyalPicture } from './RoyalPicture';
 

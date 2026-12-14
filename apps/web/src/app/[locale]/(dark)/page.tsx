@@ -1,7 +1,7 @@
 import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { isLocale, localizeDigits } from '@persiana/shared-utils';
-import { buttonClass, Container, Overline, Section } from '@persiana/ui';
+import { buttonClass, Container, Overline, Section } from '@persiana/ui/components/primitives';
 import { FaravaharDivider } from '@/components/FaravaharDivider';
 import { HeroTriptych } from '@/components/HeroTriptych';
 import { HeritageImageMap } from '@/components/HeritageImageMap';

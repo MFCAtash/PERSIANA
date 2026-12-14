@@ -8,6 +8,9 @@
   ],
   "exports": {
     ".": "./src/index.ts",
+    "./components/*": "./src/components/*.tsx",
+    "./signature/*": "./src/signature/*.tsx",
+    "./lib/*": "./src/lib/*.ts",
     "./styles.css": "./src/styles/ui.css",
     "./components.css": "./src/styles/components.css",
     "./haft-eghlim.css": "./src/styles/haft-eghlim.css",

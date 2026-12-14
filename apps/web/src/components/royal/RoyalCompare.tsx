@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import { useTranslations } from 'next-intl';
-import { Chip } from '@persiana/ui';
+import { Chip } from '@persiana/ui/components/primitives';
 import { Link } from '@/i18n/navigation';
 import { compareRows, type CompareData, type CompareKind, type CompareItem } from '@/lib/royal/compare';
 import { RoyalMedia } from './RoyalMedia';

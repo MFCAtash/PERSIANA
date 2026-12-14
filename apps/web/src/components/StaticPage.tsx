@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { getTranslations } from 'next-intl/server';
 import type { Locale } from '@persiana/shared-utils';
-import { Breadcrumb, Container, Divider, Note, Overline } from '@persiana/ui';
+import { Breadcrumb, Container, Divider, Note, Overline } from '@persiana/ui/components/primitives';
 import { breadcrumbLd, safeJson } from '@/lib/jsonld';
 import { SITE_URL } from '@/lib/seo';
 

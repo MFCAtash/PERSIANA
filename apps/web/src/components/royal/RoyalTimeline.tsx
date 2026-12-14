@@ -2,7 +2,7 @@
 
 import { Fragment, useMemo, useState } from 'react';
 import type { Locale } from '@persiana/shared-utils';
-import { Chip } from '@persiana/ui';
+import { Chip } from '@persiana/ui/components/primitives';
 import { Link } from '@/i18n/navigation';
 import { formatAxisYear } from '@/lib/royal/years';
 

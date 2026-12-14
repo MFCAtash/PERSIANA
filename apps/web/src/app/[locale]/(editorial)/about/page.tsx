@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { isLocale } from '@persiana/shared-utils';
-import { PosterMaker, type PosterMakerLabels } from '@persiana/ui';
+import { PosterMaker, type PosterMakerLabels } from '@persiana/ui/components/PosterMaker';
 import { StaticPage } from '@/components/StaticPage';
 import { routing } from '@/i18n/routing';
 import { pageMetadata } from '@/lib/seo';

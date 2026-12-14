@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { isLocale } from '@persiana/shared-utils';
-import { Container, Overline, buttonClass } from '@persiana/ui';
+import { Container, Overline, buttonClass } from '@persiana/ui/components/primitives';
 import { FaravaharDivider } from '@/components/FaravaharDivider';
 import { EmpireCard } from '@/components/royal/EmpireCard';
 import { RoyalBrowser } from '@/components/royal/RoyalBrowser';

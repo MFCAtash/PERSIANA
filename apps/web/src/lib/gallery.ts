@@ -1,5 +1,5 @@
 import type { Locale } from '@persiana/shared-utils';
-import type { LightboxItem, LightboxLabels } from '@persiana/ui';
+import type { LightboxItem, LightboxLabels } from '@persiana/ui/components/Lightbox';
 import { imageAlt, imageCredit, usableImages, workName, type MediaImage, type Work } from './content';
 import { pictureData, type ResponsiveSources } from './media';
 import { getManifestEntry } from './media-manifest';

@@ -1,22 +1,15 @@
 'use client';
 
 import { useState } from 'react';
-import {
-  BazaarSearch,
-  Callout,
-  Checkbox,
-  Combobox,
-  DataTable,
-  Popover,
-  Progress,
-  RadioGroup,
-  Range,
-  SearchDialog,
-  SkipLink,
-  Switch,
-  Toast,
-  ToastRegion,
-} from '@persiana/ui';
+import { BazaarSearch } from '@persiana/ui/components/BazaarSearch';
+import { Callout } from '@persiana/ui/components/Callout';
+import { Checkbox, Progress, RadioGroup, Range, Switch } from '@persiana/ui/components/FormControls';
+import { Combobox } from '@persiana/ui/components/Combobox';
+import { DataTable } from '@persiana/ui/components/DataTable';
+import { Popover } from '@persiana/ui/components/Popover';
+import { SearchDialog } from '@persiana/ui/components/SearchDialog';
+import { SkipLink } from '@persiana/ui/components/SkipLink';
+import { Toast, ToastRegion } from '@persiana/ui/components/Toast';
 
 interface DemoRow { id: string; name: string; province: string; count: number }
 

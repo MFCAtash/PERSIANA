@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { isLocale } from '@persiana/shared-utils';
-import { Container, Overline } from '@persiana/ui';
+import { Container, Overline } from '@persiana/ui/components/primitives';
 import { DesignLab } from '@/components/stories/DesignLab';
 import { VariantBoot } from '@/components/stories/VariantBoot';
 import { Link } from '@/i18n/navigation';

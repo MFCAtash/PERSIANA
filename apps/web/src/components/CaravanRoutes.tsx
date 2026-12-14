@@ -1,5 +1,5 @@
 'use client';
-import { CaravanseraiCarousel, type CaravanItem } from '@persiana/ui';
+import { CaravanseraiCarousel, type CaravanItem } from '@persiana/ui/components/CaravanseraiCarousel';
 import { Link } from '@/i18n/navigation';
 
 /**

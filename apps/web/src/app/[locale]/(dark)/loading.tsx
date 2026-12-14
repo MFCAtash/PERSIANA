@@ -1,6 +1,7 @@
 'use client';
 import { useTranslations } from 'next-intl';
-import { ArchSkeleton, Container } from '@persiana/ui';
+import { ArchSkeleton } from '@persiana/ui/components/MediaExperience';
+import { Container } from '@persiana/ui/components/primitives';
 
 export default function Loading() {
   const t = useTranslations('Common');

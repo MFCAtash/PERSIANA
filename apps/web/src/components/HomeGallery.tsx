@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
 import type { Locale } from '@persiana/shared-utils';
-import { Lightbox, type LightboxItem } from '@persiana/ui';
+import { Lightbox, type LightboxItem } from '@persiana/ui/components/Lightbox';
 import type { ResponsiveSources } from '@/lib/media';
 import { Link } from '@/i18n/navigation';
 import { Picture } from './Picture';

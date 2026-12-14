@@ -3,7 +3,9 @@
 import { useEffect, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import type { Locale } from '@persiana/shared-utils';
-import { GlassHeader, IwanMobileMenu, ThemeSwitcher, type Theme } from '@persiana/ui';
+import { GlassHeader, IwanMobileMenu } from '@persiana/ui/components/NavigationClient';
+import { ThemeSwitcher } from '@persiana/ui/components/ThemeSwitcher';
+import type { Theme } from '@persiana/ui/components/primitives';
 import { Link } from '@/i18n/navigation';
 import { BrandMark } from './BrandMark';
 import { FavoritesNavLink } from './favorites';

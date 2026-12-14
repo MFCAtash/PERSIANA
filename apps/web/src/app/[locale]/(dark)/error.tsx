@@ -1,7 +1,8 @@
 'use client';
 import { useEffect } from 'react';
 import { useTranslations } from 'next-intl';
-import { Button, Container, Overline } from '@persiana/ui';
+import { Button } from '@persiana/ui/components/Button';
+import { Container, Overline } from '@persiana/ui/components/primitives';
 import { Link } from '@/i18n/navigation';
 import { reportClientError } from '@/lib/monitoring/client';
 

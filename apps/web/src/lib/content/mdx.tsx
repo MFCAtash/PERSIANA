@@ -2,7 +2,7 @@ import 'server-only';
 import type { ReactNode } from 'react';
 import { compileMDX } from 'next-mdx-remote/rsc';
 import { localizeDigits, type Locale } from '@persiana/shared-utils';
-import { Accordion, AccordionItem, Cite, PullQuote } from '@persiana/ui';
+import { Accordion, AccordionItem, Cite, PullQuote } from '@persiana/ui/components/Editorial';
 import remarkGfm from 'remark-gfm';
 import { rehypeHeadingIds } from './rehype-heading-ids';
 import { rehypeSectionNumbers } from './rehype-section-numbers';

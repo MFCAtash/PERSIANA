@@ -2,7 +2,7 @@
 import { useCallback, useMemo, useSyncExternalStore, type ReactNode } from 'react';
 import { useTranslations } from 'next-intl';
 import { localizeDigits, type Locale } from '@persiana/shared-utils';
-import { Button } from '@persiana/ui';
+import { Button } from '@persiana/ui/components/Button';
 import { Link } from '@/i18n/navigation';
 import {
   FAVORITES_EVENT,

@@ -8,7 +8,7 @@
 
 import { useEffect, useState, type ReactNode } from 'react';
 import type { Locale } from '@persiana/shared-utils';
-import { MAQAM_META, THEME_FAMILY_NAMES, type ThemeFamilyName } from '@persiana/ui';
+import { MAQAM_META, THEME_FAMILY_NAMES, type ThemeFamilyName } from '@persiana/ui/components/Maqam';
 import s from './IdeasLab.module.css';
 
 type Bi = { fa: string; en: string };

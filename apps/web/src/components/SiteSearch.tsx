@@ -3,7 +3,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import type { Hit } from '@persiana/search';
 import { localizeDigits, type Locale } from '@persiana/shared-utils';
-import { SearchDialog } from '@persiana/ui';
+import { SearchDialog } from '@persiana/ui/components/SearchDialog';
 import { Link } from '@/i18n/navigation';
 import { createDataSource } from '@/lib/data/source';
 import { hitHref, linkable } from '@/lib/search-ui';

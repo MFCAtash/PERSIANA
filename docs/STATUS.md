@@ -169,3 +169,21 @@ A1. The heritage `<work>` media already had an AVIF/WebP/JPEG pipeline; the roya
 Measured (this machine): the Qajar gallery image 353.8 KB → 50.4 KB (480 AVIF); royal page heroes ~49 KB (was 300–350 KB); the homepage mega-menu/map/gallery/video flags cleared outright in `uses-responsive-images`; `perf-budget` hero 24.9 → 7.3 KB (the smallest hero AVIF is now the 240 step).
 
 Gates: `typecheck` 0, web tests **201/201** (`media.test.ts` +1 case for the pure `responsiveFrom` resolver), `a11y:audit` **166 pages / 0 violations at every impact**, `build` OK (169 routes), `perf:budget` PASS. Lighthouse's image audits improved but are not yet zero; the residual is the Stories hero viewer and its 480 px sidebar/bottom thumbnails, the brand logo (a design asset) and the works-archive cards — the next image pass. Performance/LCP stays the open half of 8.9 (JS render delay) → A2.
+
+## Update 2026-12-14 (h) — JS diet (A2): measure first; the barrel, not the dialogs
+
+A2. The planned move was to `next/dynamic` the heavy overlays (Lightbox, SearchDialog) out of every page. **Measurement rejected it**, so it was reverted:
+
+- This is a fully static export; ~80% of the initial JS is the framework (`react-dom` 70.0 KB gz + Next router 44.3 KB gz + RSC runtime 8.6 KB), all fixed. App code is ~70 KB gz.
+- The search index is fetched as **JSON** (`public/data/search.{fa,en}.json`), not bundled, so splitting the dialog saves almost nothing.
+- `Lightbox`/`Dialog` already render `null` when closed and portal into `<body>`, so deferring them cannot change static HTML.
+- Lazy-loading a dialog whose `@persiana/ui` barrel is already eager does not split: it **duplicates** the barrel into the async chunk. Measured on `/fa/`: 228.8 → 237.0 KB gz (worse). Reverted.
+
+Two changes did hold up:
+
+- **Ruler correction — `apps/web/scripts/perf-budget.mjs`.** The tool claims to measure "what the browser must download for first render", but it counted the `<script nomodule>` core-js fallback (38.7 KB gz) — which **no supported browser** (Chrome/Edge/Firefox 111+, Safari 16.4+ — Next's own default targets, `dist/docs/03-architecture/supported-browsers.md`) ever requests. It is now reported separately and excluded, and the JS ratchet is tightened **240 → 200 KB** to lock in the corrected reading.
+- **Barrel split — `@persiana/ui`.** The package is one barrel of ~50 `export *` components; importing a single primitive from a client component pulled the whole barrel into every page (measured: `Combobox`, used only on the design lab page, shipped in `/fa/`'s initial bundle). `packages/ui/package.json` now exposes per-component subpaths (`@persiana/ui/components/*`, `…/signature/*`, `…/lib/*`) and all 55 app import sites (67 distinct symbols, every one resolved) import from them.
+
+Measured (this machine, `perf:budget`, JSON-corrected): `/fa/timeline/` 221.8 → **174.5** KB gz, `/fa/kings/` 221.8 → **174.5**, `/fa/compare/` 222.5 → **175.3**, `/fa/kings/cyrus-the-great/` 222.4 → **177.7**. Of the ~47 KB drop, 38.7 KB is the `nomodule` exclusion (never downloaded by supported browsers) and **~8.6 KB (list) / 6.0 KB (detail) is real app-side reduction**; the max across the 13 gated pages is 184.2 KB (target 170). The `/fa/` initial-chunk scan confirms `Combobox`/`CarpetIndex`/`PosterMaker`/`Panorama360`/`SangabNewsletter`/`MuqarnasStepper` are gone.
+
+Gates: `typecheck` 0 (all workspaces), web tests **201/201**, ui tests 134/134, `a11y:audit` **166 pages / 0 violations at every impact**, `links:audit` 167/0, `smoke` 62 pages / 402 refs / 0 error, `build` OK, `perf:budget` **PASS** at the tightened 200 KB ratchet.

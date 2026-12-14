@@ -5,7 +5,7 @@ import { isLocale } from '@persiana/shared-utils';
 import { StaticPage } from '@/components/StaticPage';
 import { routing } from '@/i18n/routing';
 import { pageMetadata } from '@/lib/seo';
-import { buttonClass } from '@persiana/ui';
+import { buttonClass } from '@persiana/ui/components/primitives';
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
 }

@@ -2,7 +2,7 @@
 
 import { useMemo, useState, type ReactNode } from 'react';
 import { localizeDigits } from '@persiana/shared-utils';
-import { Chip } from '@persiana/ui';
+import { Chip } from '@persiana/ui/components/primitives';
 import { ROYAL_SORTS, sortRoyal, type RoyalSort } from '@/lib/royal/sort';
 
 export interface RoyalEntry {

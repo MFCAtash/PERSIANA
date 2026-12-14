@@ -3,7 +3,9 @@
 import { Mark, type StudioImage } from './DesignStudio';
 import { localizeDigits } from '@persiana/shared-utils';
 import { Group6Demo } from './Group6Demo';
-import { HaloCard, LightFrame, SpecularItem, SpecularStrip } from '@persiana/ui';
+import { HaloCard } from '@persiana/ui/components/HaloCard';
+import { LightFrame } from '@persiana/ui/components/LightFrame';
+import { SpecularItem, SpecularStrip } from '@persiana/ui/components/SpecularStrip';
 import { MaqamSwitcher } from './ds/MaqamSwitcher';
 import { Timeline } from './ds/Timeline';
 import { StatCard } from './ds/StatCard';

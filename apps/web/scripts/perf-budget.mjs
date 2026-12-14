@@ -21,9 +21,16 @@ function measure(pagePath) {
   const html = readFileSync(file);
   const text = html.toString('utf8');
   const attr = (tag, name) => [...text.matchAll(new RegExp(`<${tag}\\b[^>]*>`, 'g'))].map((m) => ({ tag: m[0], v: new RegExp(`${name}="([^"]+)"`).exec(m[0])?.[1] }));
-  let js = 0, css = 0, font = 0, hero = 0;
+  let js = 0, jsLegacy = 0, css = 0, font = 0, hero = 0;
   const countedFonts = new Set(); // React emits duplicate <link rel=preload> tags for one font; the browser downloads it once
-  for (const { v } of attr('script', 'src')) { const u = v && local(v); const b = u && read(u); if (b) js += gz(b); }
+  for (const { tag, v } of attr('script', 'src')) {
+    const u = v && local(v); const b = u && read(u); if (!b) continue;
+    // `nomodule` is the legacy fallback bundle (core-js polyfills). Browsers that
+    // support ES modules — i.e. every browser this site targets: Chrome/Edge/
+    // Firefox 111+, Safari 16.4+ — never request it, so it is not part of
+    // first-render transfer weight. Counted separately as `jsLegacy`.
+    if (/\bnomodule\b/i.test(tag)) jsLegacy += gz(b); else js += gz(b);
+  }
   for (const { tag, v } of attr('link', 'href')) {
     const u = v && local(v);
     if (!u) continue;
@@ -36,7 +43,7 @@ function measure(pagePath) {
     if (set) { const first = set.split(',').map((s) => s.trim().split(' ')[0])[0]; const b = first && read(first); if (b) { hero = b.length; break; } }
   }
   if (!hero) { const src = /<img[^>]*\ssrc="([^"]+)"/.exec(pic)?.[1]; const b = src && local(src) && read(src); if (b) hero = b.length; }
-  return { page: pagePath, html: gz(html), js, css, font, hero };
+  return { page: pagePath, html: gz(html), js, jsLegacy, css, font, hero };
 }
 
 const rows = cfg.pages.map(measure);
@@ -50,6 +57,8 @@ const lines = rows.map((r) => {
   return `${fails.length ? '✘' : '✔'} ${r.page.padEnd(26)} ${checks.map(([n, v, m]) => `${n} ${v}/${m}KB`).join('  ')}`;
 });
 console.log(lines.join('\n'));
+const legacyMax = Math.max(0, ...rows.filter((r) => !r.missing).map((r) => r.jsLegacy));
+if (legacyMax) console.log(`(excluded from JS: ${kb(legacyMax)}KB gz legacy nomodule polyfills — not downloaded by any supported browser)`);
 console.log(bad ? `PERF BUDGET FAIL (${bad})` : 'PERF BUDGET PASS');
 
 if (process.argv.includes('--write')) {
