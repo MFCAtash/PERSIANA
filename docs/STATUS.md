@@ -1,16 +1,22 @@
-# PERSIANA project status (2026-11-02, roadmap v6)
+# PERSIANA project status (rebuilt 2026-12-14; the roadmap-v6 snapshot below is kept as history)
 
-| Phase | Name | Status |
+**Current — verified on the owner machine (`release/p0-hygiene`, 2026-12-14).** The site is built and green: `typecheck` 0 errors; 370 JS tests (web 201, ui 134, api-client 14, shared-utils 12, search 9); `a11y:audit` 166 pages / 0 axe violations at every impact; `links:audit` 167/0; `smoke` 62 pages / 402 refs / 0; `static:check` 225/0; `ds:audit` 189/0; `headers:audit` 2/0; `csp:test` 8/8; `build` OK (167 static fa/en pages); `perf:budget` PASS against the 200 KB JS ratchet (`/fa/` 184.2). Royal archive complete: **22/22 king covers, 9/9 government covers, 71 royal images**.
+
+| Phase | Name | Status (2026-12-14) |
 |---|---|---|
-| 0 | Prerequisites (front-end focused) | Partly done: **D1 closed (ten works)**, ten texts received. Open: photos and licences, Persian display font, static host, tool access test, F1/F2 files |
-| 1 | PRD, IA, data model, API contract | Draft pack delivered; PRD and sitemap updated for the ten works; exit criteria not yet approved |
-| 2 | Visual identity and UI/UX | **In progress**: 2.1-2.4 delivered, 2.5 half (spec + state sheet; Figma file pending), 2.6-2.11 remaining |
-| 3-9 | Front-end build to DevOps | Not started |
-| Content line | 10 pilot works | C0 (raw text) and C1 (facts skeleton, 84 unverified claims) done for all ten; C2 (UNESCO identity match) onward open; nothing verified or published |
+| 0 | Prerequisites | Partly done: ten works + texts received. **Open (owner): photo licences (0/81 verified), host/domain, F1/F2 files, `env:check`** |
+| 1 | PRD, IA, data model, API contract | Draft pack delivered; contract checker passes; exit criteria not owner-approved |
+| 2 | Visual identity and UI/UX | 2.1-2.5, 2.7-2.11 delivered. **Open (owner): Figma file (2.6), second user test** |
+| 3 | Frontend infrastructure and slice | **Built and verified** (build, type-check, tests and audits above) |
+| 4 | Design System in code | **Built and verified** (Storybook stories + tests; `ds:audit` 0) |
+| 5 | Pages | **Built and verified** — 167 static pages fa/en; a11y 166/0; links 167/0 |
+| 6 | Media and interaction | Components + the A1 responsive image pipeline **built and verified**; per-work media waits on verified dates / approved assets |
+| 7 | QA, performance, SEO, a11y, release v1 | Tooling and gates **run and green** locally; the release itself is blocked on content/licences/domain |
+| 8 | Backend and data connection | App-level not started: a framework-free query core + thin FastAPI layer + Alembic are **written**; PostgreSQL/PostGIS has not run |
+| 9 | Full DevOps, hardening, v2 | CI/security/deploy workflows, nginx and Cloudflare configs written; **no remote/tags, so no workflow has run** |
+| Content line | 10 pilot works | C0/C1 done; C2 onward open; **0/10 published, 0/81 licences verified** |
 
-Tools: `python3 scripts/pilot-status.py` (status table), `python3 scripts/media-intake.py` (photo intake; dry run by default).
-
-Next best step: send photos with credits, send F1/F2, then Figma + Home design (Hero: Persepolis), then Phase 3 with the Persepolis slice and the Persian Garden as second slice.
+Tools: `npm run progress` (written vs verified), `python3 scripts/pilot-status.py`, `python3 scripts/media-intake.py`. The dated updates below are the chronological log and are kept as written (some numbers in them predate the first successful build).
 
 ## Update 2026-11-03 (v0.4.2)
 Photos received: Bisotun 7, Takht-e Soleyman 8 (all `needs-review`: no source/author/licence, below size minimums, several watermarked or with overlay text; no portrait crop for Takht-e Soleyman). Earlier intake: Persepolis 10 files, Chogha Zanbil 5 files (licences unknown). Four Taq-e Bostan photos kept separately in `content/media-extra/taq-e-bostan/` (not a pilot work). Works 1-5 have photos; 6-10 have none. Next: fill `credits.csv` (source, author, licence) and replace low-res/watermarked images; send photos for Naqsh-e Jahan (6).
@@ -73,7 +79,7 @@ Phase 6b written (search dialog, scroll-spy ToC, reading progress, print). Statu
 First real rendering: 156 page views reviewed offline, 4 defects fixed (`docs/phase-5/ssr-review/`). Section numbers wired in. `next build`/e2e/axe still not run.
 
 ## Update 2026-11-07 (v0.15.0) - Phase 7 tooling
-Real status (the table at the top of this file is historical): phases 0-4 complete in code, 5-6b written, phase 7 tooling written and self-tested offline (`docs/phase-7/README.md`). Still nothing installed/built/browser-run. Blockers: step 7.0 (owner machine), 0/10 works READY, 0/81 licences verified, domain/host, Figma file. One command: `npm run phase7:check`.
+Real status (at the time of writing, the roadmap-v6 table at the top was the only summary; it is now superseded by the current header): phases 0-4 complete in code, 5-6b written, phase 7 tooling written and self-tested offline (`docs/phase-7/README.md`). Still nothing installed/built/browser-run. Blockers: step 7.0 (owner machine), 0/10 works READY, 0/81 licences verified, domain/host, Figma file. One command: `npm run phase7:check`.
 
 ## Update 2026-11-07 (v0.16.0) - one-command verification
 `npm run phase7:run` runs the whole 7.0-7.3 + 7.6 chain on the owner machine and produces `docs/phase-7/phase7-return-pack.zip`; `npm run case-study:fill` writes only measured numbers into the case study. Still nothing installed/built/browser-run here (no network). Blockers unchanged: step 7.0 real run (owner machine), 0/10 works READY, 0/81 licences verified, domain/host, Figma file, staging testers.

@@ -2,13 +2,13 @@
 
 written = the deliverable exists in the repo. verified = it was run, measured or approved by the owner. Weights and phase estimates: `docs/progress-model.json`.
 
-Overall: **59% written**, **20% verified**.
+Overall: **63% written**, **48% verified**.
 
 | Track | Written | Verified |
 |---|---|---|
-| frontend | 81% | 30% |
-| backend | 8% | 0% |
-| devops | 20% | 10% |
+| frontend | 85% | 69% |
+| backend | 20% | 5% |
+| devops | 25% | 10% |
 | content | 18% | 0% |
 
 | Phase | Weight | Written | Verified | Basis |
@@ -16,13 +16,13 @@ Overall: **59% written**, **20% verified**.
 | 0 Prerequisites | 3 | 55% | 45% | D1, fonts (ADR-0008), tooling done; open: licences, host/domain, F1/F2, env:check run |
 | 1 PRD, IA, data model, API contract | 5 | 85% | 60% | pack delivered, contract checker passes; exit criteria not approved by owner |
 | 2 Visual identity and UI/UX | 12 | 80% | 60% | 2.1-2.5 and 2.7-2.11 delivered; Figma file (2.6) and user test not done |
-| 3 Frontend infrastructure and slice | 10 | 90% | 20% | written; only offline gates ran; no install/build |
-| 4 Design System in code | 10 | 90% | 20% | written; behaviour checked in Chromium via esbuild bundle (28/28) only |
-| 5 Pages | 12 | 85% | 20% | all pages exist fa/en; 156 page views reviewed offline via SSR; no next build |
-| 6 Media and interaction | 7 | 85% | 15% | components and wiring written; no media assets, no browser run |
-| 7 QA, performance, SEO, a11y, release v1 | 8 | 55% | 10% | one-command tooling written and self-tested; the real run has not happened |
-| 8 Backend and data connection | 10 | 8% | 0% | only openapi.yaml, fixtures, MSW client and contract checker; no FastAPI, DB or Alembic |
-| 9 Full DevOps, hardening, v2 | 5 | 20% | 10% | CI/security/deploy workflows, nginx and cloudflare configs written; nothing executed |
+| 3 Frontend infrastructure and slice | 10 | 95% | 85% | built (167 static fa/en pages); typecheck 0, 370 tests, audits green |
+| 4 Design System in code | 10 | 92% | 80% | Storybook stories + tests; ds:audit 0; axe 166/0 |
+| 5 Pages | 12 | 92% | 80% | 167 static pages fa/en; a11y 166/0; links 167/0; smoke 62/0 |
+| 6 Media and interaction | 7 | 88% | 70% | components + A1 responsive image pipeline verified; per-work media waits on verified dates/approved assets |
+| 7 QA, performance, SEO, a11y, release v1 | 8 | 70% | 50% | gates run green locally (axe 166/0, perf budget PASS); release blocked on content/licences/domain; LCP<2.5s open |
+| 8 Backend and data connection | 10 | 20% | 5% | framework-free query core + thin FastAPI layer + Alembic written (56 tests run, 13 skipped); PostgreSQL/PostGIS not run |
+| 9 Full DevOps, hardening, v2 | 5 | 25% | 10% | CI/security/deploy workflows, nginx and cloudflare configs written; no remote/tags so no workflow has run |
 | C Content line (10 works), computed | 18 | 18% | 0% | computed from facts.md, media.yaml, licence register, body files |
 
 ## Content stages (average over 10 works)

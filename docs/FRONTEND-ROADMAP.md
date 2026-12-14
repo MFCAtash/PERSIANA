@@ -1,10 +1,10 @@
 # Front-end / UI / UX roadmap — where we are and what is next (v0.17.0)
 
-Legend: ✔ written (not yet built/run anywhere) · ◐ partly · ✘ not started · ⛔ blocked on owner input.
-"Written" is not "verified": nothing has been installed, type-checked, built or browser-tested yet (see `docs/phase-5/VERIFY.md`).
+Legend: ✔ done and verified · ◐ partly · ✘ not started · ⛔ blocked on owner input.
+The tree is built and verified on the owner machine (see the header of `docs/STATUS.md`): build, type-check, tests and audits are green. Where a mark below says "written", read it as "written and built" unless the row says otherwise.
 
 ## Where the project is
-Phases 0–4 complete in code; phase 5 (pages) and phase 6 (media/interaction) **written**, phase 6b (search + reading UX) **written**. The active step is **verification (5.15/5.16)**, then phase 7.
+Phases 0–4 complete; phase 5 (pages) and phase 6 (media/interaction + search/reading UX) **built and verified** — 167 static fa/en pages, `a11y:audit` 166/0, `links:audit` 167/0, `perf:budget` PASS. The active work is the owner-blocked content/licence line plus the remaining DevOps/deploy steps (phases 8–11).
 
 ## A. Design System and components (packages/ui)
 | Item | State |
