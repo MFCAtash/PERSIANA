@@ -24,6 +24,12 @@ class ContractParity(unittest.TestCase):
     def test_health(self):
         self.ok(self.ix.health(), "Health")
 
+    def test_monitoring_reports_match_contract(self):
+        from persiana_api.queries import validate_report
+
+        self.ok(validate_report({"type": "vitals", "path": "/fa/", "metrics": {"lcp": 900}}), "MonitoringReport")
+        self.ok(validate_report({"type": "error", "path": "/fa/", "message": "boom", "digest": "abc"}), "MonitoringReport")
+
     def test_list_and_detail(self):
         self.ok(self.ix.list_heritage(), "HeritagePage")
         self.ok(self.ix.list_heritage(page=9), "HeritagePage")
@@ -49,7 +55,7 @@ class ContractParity(unittest.TestCase):
 
     def test_every_operation_of_the_contract_is_covered(self):
         ops = {op["operationId"] for p in SPEC["paths"].values() for op in p.values()}
-        self.assertEqual(ops, {"getHealth", "getReady", "listHeritage", "getHeritage", "listHeritageComponents", "listProvinces", "listPeriods", "listStyles",
+        self.assertEqual(ops, {"getHealth", "getReady", "postVitals", "listHeritage", "getHeritage", "listHeritageComponents", "listProvinces", "listPeriods", "listStyles",
                                "listElements", "getArchitecture", "listArticles", "getArticle", "getMapSites", "getNearbySites", "search"})
 
 

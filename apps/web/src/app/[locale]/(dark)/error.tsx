@@ -3,11 +3,12 @@ import { useEffect } from 'react';
 import { useTranslations } from 'next-intl';
 import { Button, Container, Overline } from '@persiana/ui';
 import { Link } from '@/i18n/navigation';
+import { reportClientError } from '@/lib/monitoring/client';
 
-/** 500 page (static export: this is the client error boundary). Nothing is logged to a server; the digest is shown so it can be quoted in a report. */
+/** 500 page (static export: this is the client error boundary). The error is reported only when a monitoring endpoint is configured at build time (default off — see docs/MONITORING.fa.md); the digest is shown so it can be quoted in a report. */
 export default function ErrorPage({ error, reset }: { error: Error & { digest?: string }; reset: () => void }) {
   const t = useTranslations('ErrorPage');
-  useEffect(() => { /* no telemetry by design (privacy page) */ }, [error]);
+  useEffect(() => { void reportClientError(error, error.digest); }, [error]);
   return (
     <Container prose className="sec" role="alert">
       <Overline>{t('overline')}</Overline>

@@ -1,0 +1,28 @@
+name: uptime
+on:
+  schedule: [{ cron: '*/5 * * * *' }]
+  workflow_dispatch:
+concurrency:
+  group: uptime
+  cancel-in-progress: false
+permissions: { contents: read }
+env:
+  NODE_VERSION: 22
+  UPTIME_SITE_URL: ${{ vars.UPTIME_SITE_URL }}
+  UPTIME_API_URL: ${{ vars.UPTIME_API_URL }}
+
+jobs:
+  check:
+    name: Probe site + API readiness
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '${{ env.NODE_VERSION }}' }
+      - name: Probe targets (skips cleanly until repository variables are set)
+        run: |
+          if [ -z "$UPTIME_SITE_URL$UPTIME_API_URL" ]; then
+            echo "::notice::UPTIME_SITE_URL / UPTIME_API_URL repository variables are unset, so nothing was probed. Set them under Settings > Secrets and variables > Actions > Variables (see docs/MONITORING.fa.md)."
+          else
+            node scripts/uptime-check.mjs --timeout=10000 --retries=2
+          fi

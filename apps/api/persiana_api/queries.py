@@ -2,6 +2,7 @@
 `Index` is the in-memory, file-derived index. The same functions are what the database-backed repository must reproduce (ADR-0001, docs/data-model.md)."""
 from __future__ import annotations
 
+import math
 from typing import Any, Literal
 
 from . import __version__
@@ -210,3 +211,55 @@ class Index:
 
     def health(self) -> dict[str, str]:
         return {"status": "ok", "version": __version__}
+
+
+# ---- monitoring reports (POST /api/v1/vitals) ---------------------------------------------------
+# The browser sends one JSON report per page view (Web Vitals) or per client error. This base
+# only validates and logs them (see docs/MONITORING.fa.md); persistence is a later phase. The
+# caps mirror apps/web/src/lib/monitoring/vitals.ts — keep the two sides in step.
+
+VITAL_METRICS = ("ttfb", "fcp", "lcp", "cls", "inp")
+_METRIC_LIMITS = {"ttfb": 60_000, "fcp": 60_000, "lcp": 60_000, "cls": 10, "inp": 60_000}
+REPORT_MAX_BODY_BYTES = 16_384
+
+
+def validate_report(payload: object) -> dict[str, Any]:
+    """Returns the normalized report, or raises QueryError (HTTP 422). Unknown fields are rejected."""
+    if not isinstance(payload, dict):
+        raise QueryError("report must be a JSON object")
+    kind = payload.get("type")
+    if kind not in ("vitals", "error"):
+        raise QueryError("type must be 'vitals' or 'error'")
+    path = payload.get("path")
+    if not isinstance(path, str) or not path.startswith("/") or len(path) > 200 or "?" in path or "#" in path:
+        raise QueryError("path must be a query-free path of at most 200 characters")
+    if kind == "vitals":
+        if set(payload) - {"type", "path", "metrics", "ratings"}:
+            raise QueryError("unknown field in vitals report")
+        metrics = payload.get("metrics")
+        if not isinstance(metrics, dict) or not metrics:
+            raise QueryError("metrics must be a non-empty object")
+        clean: dict[str, Any] = {}
+        for name, value in metrics.items():
+            if name not in VITAL_METRICS:
+                raise QueryError(f"unknown metric: {name}")
+            if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value):
+                raise QueryError(f"metric {name} must be a finite number")
+            if value < 0 or value > _METRIC_LIMITS[name]:
+                raise QueryError(f"metric {name} out of range")
+            clean[name] = value
+        return {"type": "vitals", "path": path, "metrics": clean}
+    if set(payload) - {"type", "path", "message", "stack", "digest"}:
+        raise QueryError("unknown field in error report")
+    message = payload.get("message")
+    if not isinstance(message, str) or not message.strip() or len(message) > 1000:
+        raise QueryError("message must be a non-empty string of at most 1000 characters")
+    report: dict[str, Any] = {"type": "error", "path": path, "message": message.strip()}
+    for field, cap in (("stack", 4000), ("digest", 64)):
+        value = payload.get(field)
+        if value is None:
+            continue
+        if not isinstance(value, str) or len(value) > cap:
+            raise QueryError(f"{field} must be a string of at most {cap} characters")
+        report[field] = value
+    return report

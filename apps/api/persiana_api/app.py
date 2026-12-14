@@ -2,6 +2,7 @@
 Contract-first: /openapi.json serves api/openapi.yaml itself, so the documented contract can never drift from what the code claims."""
 import hashlib
 import json
+import logging
 from typing import Annotated, Any, Literal
 
 import yaml
@@ -12,7 +13,7 @@ from fastapi.responses import JSONResponse, Response
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from . import __version__
-from .queries import NotFound, QueryError
+from .queries import REPORT_MAX_BODY_BYTES, NotFound, QueryError, validate_report
 from .repository import FileRepository
 from .settings import Settings
 
@@ -45,7 +46,7 @@ def create_app(settings: Settings | None = None, repo: FileRepository | None = N
         return Response(body, media_type=media_type, headers=headers)
 
     if cfg.cors_origins:
-        app.add_middleware(CORSMiddleware, allow_origins=list(cfg.cors_origins), allow_methods=["GET"], allow_headers=["If-None-Match"])
+        app.add_middleware(CORSMiddleware, allow_origins=list(cfg.cors_origins), allow_methods=["GET", "POST"], allow_headers=["If-None-Match"])
 
     # ---- errors always have the contract's { code, message } shape ----------------
     @app.exception_handler(StarletteHTTPException)
@@ -77,6 +78,26 @@ def create_app(settings: Settings | None = None, repo: FileRepository | None = N
         if not r.ready:
             return error(503, "not_ready", "content directory not found")
         return JSONResponse({"status": "ok", "version": __version__})
+
+    # ---- monitoring ingest (validate + log; no storage in this base) --------------------------
+    @app.post("/api/v1/vitals", status_code=202)
+    async def post_vitals(request: Request):
+        declared = request.headers.get("content-length")
+        try:
+            if declared is not None and int(declared) > REPORT_MAX_BODY_BYTES:
+                return error(413, "payload_too_large", f"report exceeds {REPORT_MAX_BODY_BYTES} bytes")
+        except ValueError:
+            return error(400, "validation_error", "invalid Content-Length")
+        body = await request.body()
+        if len(body) > REPORT_MAX_BODY_BYTES:
+            return error(413, "payload_too_large", f"report exceeds {REPORT_MAX_BODY_BYTES} bytes")
+        try:
+            payload = json.loads(body or b"")
+        except (ValueError, UnicodeDecodeError):
+            return error(400, "validation_error", "body must be JSON")
+        normalized = validate_report(payload)  # QueryError -> 422 via the handler above
+        logging.getLogger("persiana.monitoring").info("report %s", json.dumps(normalized, ensure_ascii=False, separators=(",", ":")))
+        return JSONResponse({"accepted": True}, status_code=202)
 
     # ---- heritage -----------------------------------------------------------------
     @app.get("/api/v1/heritage")
