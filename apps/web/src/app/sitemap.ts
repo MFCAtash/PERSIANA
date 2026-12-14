@@ -8,7 +8,7 @@ export const dynamic = 'force-static';
 
 /**
  * Sitemap (roadmap 5.12). Empty until the release gate: NEXT_PUBLIC_ALLOW_INDEXING=true after `npm run content:release` passes.
- * Afterwards: indexable static routes + PUBLISHED works that have a body in that language (a pending translation is not listed).
+ * Afterwards: indexable static routes + PUBLISHED works/kings/governments that have a body in that language (a pending translation is not listed).
  */
 export default function sitemap(): MetadataRoute.Sitemap {
   if (!indexingAllowed()) return [];
@@ -19,10 +19,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     .filter((w) => w.meta.status === 'published')
     .flatMap((w) => routing.locales.filter((l) => w.bodies[l] !== null).map((l) => ({ url: url(l, `/works/${w.slug}/`), alternates: alt(`/works/${w.slug}/`) })));
   const kings = getKings()
-    .filter((k) => k.meta.status === 'published' && k.body)
-    .map((k) => ({ url: url('fa', `/kings/${k.slug}/`), alternates: alt(`/kings/${k.slug}/`) }));
+    .filter((k) => k.meta.status === 'published')
+    .flatMap((k) => routing.locales.filter((l) => k.bodies[l] !== null).map((l) => ({ url: url(l, `/kings/${k.slug}/`), alternates: alt(`/kings/${k.slug}/`) })));
   const empires = getEmpires()
-    .filter((e) => e.meta.status === 'published' && e.body)
-    .map((e) => ({ url: url('fa', `/empires/${e.slug}/`), alternates: alt(`/empires/${e.slug}/`) }));
+    .filter((e) => e.meta.status === 'published')
+    .flatMap((e) => routing.locales.filter((l) => e.bodies[l] !== null).map((l) => ({ url: url(l, `/empires/${e.slug}/`), alternates: alt(`/empires/${e.slug}/`) })));
   return [...statics, ...works, ...kings, ...empires];
 }

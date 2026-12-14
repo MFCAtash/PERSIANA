@@ -1,4 +1,5 @@
 /** Types for the royal-archive sections (kings and governments/empires). */
+import type { Locale } from '@persiana/shared-utils';
 
 export interface RoyalImage {
   src: string;
@@ -42,7 +43,6 @@ interface RoyalBase {
   facts?: RoyalFact[];
   timeline?: RoyalEvent[];
   sources?: RoyalSource[];
-  body_file?: string;
 }
 
 export interface KingMeta extends RoyalBase {
@@ -68,6 +68,7 @@ export interface EmpireMeta extends RoyalBase {
 }
 
 export interface RoyalBody {
+  locale: Locale;
   file: string;
   format: 'md' | 'mdx';
   source: string;
@@ -76,13 +77,15 @@ export interface RoyalBody {
 export interface King {
   slug: string;
   meta: KingMeta;
-  body: RoyalBody | null;
+  /** one body per locale; null = not written yet (the page shows a notice) */
+  bodies: Record<Locale, RoyalBody | null>;
 }
 
 export interface Empire {
   slug: string;
   meta: EmpireMeta;
-  body: RoyalBody | null;
+  /** one body per locale; null = not written yet (the page shows a notice) */
+  bodies: Record<Locale, RoyalBody | null>;
   /** slugs of the kings filed under this government */
   kings: string[];
 }

@@ -9,7 +9,7 @@ const king = (
 ): King =>
   ({
     slug,
-    body: null,
+    bodies: { fa: null, en: null },
     meta: {
       slug,
       order: 1,
@@ -32,7 +32,7 @@ const king = (
 const empire = (slug: string, kings: string[]): Empire =>
   ({
     slug,
-    body: null,
+    bodies: { fa: null, en: null },
     kings,
     meta: {
       slug,

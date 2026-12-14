@@ -43,7 +43,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const { locale, slug } = await params;
   const king = getKing(slug);
   if (!isLocale(locale) || !king) return {};
-  const indexable = king.meta.status === 'published' && Boolean(king.body) && locale === 'fa';
+  const indexable = king.meta.status === 'published' && king.bodies[locale] !== null;
   return pageMetadata({
     locale,
     path: `/kings/${slug}/`,
@@ -89,8 +89,9 @@ export default async function KingPage({ params }: { params: Promise<Params> }) 
     ? kingsOfEmpire(empire.slug).filter((k) => k.slug !== king.slug).slice(0, 3)
     : [];
   const timeline = timelineItems(king.meta.timeline, king.slug);
-  // Bodies exist only in Persian for now; the English pages show the pending-translation note (same rule as works).
-  const content = locale === 'fa' && king.body ? await renderBody({ ...king.body, locale }, { sectionNumbers: true }) : null;
+  // One body per locale; a locale that has not been written shows the pending-translation note (same rule as works).
+  const body = king.bodies[locale];
+  const content = body ? await renderBody(body, { sectionNumbers: true }) : null;
 
   const pageUrl = `/${locale}/kings/${slug}/`;
   const ld = [
@@ -174,7 +175,7 @@ export default async function KingPage({ params }: { params: Promise<Params> }) 
       <Container className="sec">
         <div className="detail">
           <article className="article prose-body" lang={content ? locale : undefined}>
-            {content ? content : <Note>{locale === 'en' && king.body ? c('enPending') : t('bodyPending')}</Note>}
+            {content ? content : <Note>{locale === 'en' && king.bodies.fa ? c('enPending') : t('bodyPending')}</Note>}
 
             {locale === 'fa' && timeline.length > 0 ? (
               <section aria-labelledby="royal-tl-h" className="royal-section">

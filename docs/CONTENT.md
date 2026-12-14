@@ -29,3 +29,12 @@ One voice per work (table of 29 voices in the Atlas appendix). Pasargadae: "begi
 Pilot manifest: `content/heritage/_pilot.yaml` (ten works, slugs, serial components, candidate UNESCO ids). Stages per work: C0 raw text (`fa.draft.md`, done) -> C1 `facts.md` skeleton (done) -> C2 match identity with the official UNESCO page -> C3 convert to the 14 sections and voice (`fa.mdx`; needs the Persepolis sample and the Atlas appendix) -> C4 verify claims, add sources, attribute disputed claims -> C5 English translation and human review. `status=published` only with `verified=true`.
 Disputed or numeric claims are marked **H** in each `facts.md`. Images: put files in `content/media-inbox/` named `{slug}__{role}__{nn}.jpg` with an optional `credits.csv`, then run `python3 scripts/media-intake.py`.
 Review of the received texts: `docs/phase-0/content-intake-review.md`. Generated table: `docs/phase-0/pilot-status.md`.
+
+
+## Royal archive (kings and governments)
+Each record lives in `content/kings/{slug}/` or `content/empires/{slug}/` with a `meta.yaml`, an optional `images/` folder and one body file per locale:
+
+- Persian: `fa.md` — or a written `fa.mdx` / received `fa.draft.md`, which take priority (`fa.mdx` → `fa.draft.md` → `fa.md`).
+- English: `en.md` — same priority (`en.mdx` → `en.draft.md` → `en.md`).
+
+A locale with no file renders the "translation pending" note and its page stays `noindex`; it is not listed in the sitemap. YAML frontmatter at the top of a body is stripped and ignored. English pages show only the English fields from `meta.yaml` — never mix the Persian `facts` or `timeline` into them.

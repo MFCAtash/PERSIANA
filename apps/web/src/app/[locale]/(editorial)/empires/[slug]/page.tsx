@@ -39,7 +39,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const { locale, slug } = await params;
   const empire = getEmpire(slug);
   if (!isLocale(locale) || !empire) return {};
-  const indexable = empire.meta.status === 'published' && Boolean(empire.body) && locale === 'fa';
+  const indexable = empire.meta.status === 'published' && empire.bodies[locale] !== null;
   return pageMetadata({
     locale,
     path: `/empires/${slug}/`,
@@ -82,8 +82,9 @@ export default async function EmpirePage({ params }: { params: Promise<Params> }
   const prev = index > 0 ? all[index - 1] : undefined;
   const next = index >= 0 && index < all.length - 1 ? all[index + 1] : undefined;
   const timeline = timelineItems(empire.meta.timeline, empire.slug);
-  // Bodies exist only in Persian for now; the English pages show the pending-translation note (same rule as works).
-  const content = locale === 'fa' && empire.body ? await renderBody({ ...empire.body, locale }, { sectionNumbers: true }) : null;
+  // One body per locale; a locale that has not been written shows the pending-translation note (same rule as works).
+  const body = empire.bodies[locale];
+  const content = body ? await renderBody(body, { sectionNumbers: true }) : null;
 
   const pageUrl = `/${locale}/empires/${slug}/`;
   const ld = [
@@ -165,7 +166,7 @@ export default async function EmpirePage({ params }: { params: Promise<Params> }
       <Container className="sec">
         <div className="detail">
           <article className="article prose-body" lang={content ? locale : undefined}>
-            {content ? content : <Note>{locale === 'en' && empire.body ? c('enPending') : t('bodyPending')}</Note>}
+            {content ? content : <Note>{locale === 'en' && empire.bodies.fa ? c('enPending') : t('bodyPending')}</Note>}
 
             {locale === 'fa' && timeline.length > 0 ? (
               <section aria-labelledby="royal-tl-h" className="royal-section">

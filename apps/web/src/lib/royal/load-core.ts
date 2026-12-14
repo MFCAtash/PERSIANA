@@ -6,6 +6,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import YAML from 'yaml';
+import { LOCALES, type Locale } from '@persiana/shared-utils';
 import { CONTENT_DIR } from '../content/paths';
 import { splitFrontmatter } from '../content/parse';
 import type { Empire, EmpireMeta, King, KingMeta, RoyalBody } from './types';
@@ -26,20 +27,28 @@ function readMeta<T>(file: string, required: string[]): T {
   return raw as T;
 }
 
-function readBody(dir: string, preferred?: string): RoyalBody | null {
-  const candidates = preferred
-    ? [{ name: preferred, format: preferred.endsWith('.mdx') ? ('mdx' as const) : ('md' as const) }]
-    : [
-        { name: 'fa.md', format: 'md' as const },
-        { name: 'fa.mdx', format: 'mdx' as const },
-      ];
-  for (const c of candidates) {
-    const file = path.join(dir, c.name);
-    if (!fs.existsSync(file)) continue;
-    const source = splitFrontmatter(fs.readFileSync(file, 'utf8')).body.trim();
-    return { file, format: c.format, source };
+/** Body file candidates for one locale, in priority order (a written .mdx first, a received .md second). */
+function bodyCandidates(dir: string, locale: Locale): { file: string; format: 'md' | 'mdx' }[] {
+  return [
+    { file: path.join(dir, `${locale}.mdx`), format: 'mdx' },
+    { file: path.join(dir, `${locale}.draft.md`), format: 'md' },
+    { file: path.join(dir, `${locale}.md`), format: 'md' },
+  ];
+}
+
+/** Reads the body for one locale, or null when the text has not been written yet. */
+export function readRoyalBody(dir: string, locale: Locale): RoyalBody | null {
+  for (const c of bodyCandidates(dir, locale)) {
+    if (!fs.existsSync(c.file)) continue;
+    const source = splitFrontmatter(fs.readFileSync(c.file, 'utf8')).body.trim();
+    return { locale, file: c.file, format: c.format, source };
   }
   return null;
+}
+
+/** Every language of one record; a locale without a file stays null and its page shows a notice. */
+function readBodies(dir: string): Record<Locale, RoyalBody | null> {
+  return Object.fromEntries(LOCALES.map((locale) => [locale, readRoyalBody(dir, locale)])) as Record<Locale, RoyalBody | null>;
 }
 
 function folders(dir: string): string[] {
@@ -63,7 +72,7 @@ function loadKings(): King[] {
       'empire',
     ]);
     if (meta.slug !== slug) throw new Error(`[royal] ${rel(dir)}: slug "${meta.slug}" does not match the folder "${slug}"`);
-    return { slug, meta, body: readBody(dir, meta.body_file) };
+    return { slug, meta, bodies: readBodies(dir) };
   });
   const seen = new Set<string>();
   for (const k of kings) {
@@ -86,7 +95,7 @@ function loadEmpires(kings: King[]): Empire[] {
       'founder_fa',
     ]);
     if (meta.slug !== slug) throw new Error(`[royal] ${rel(dir)}: slug "${meta.slug}" does not match the folder "${slug}"`);
-    return { slug, meta, body: readBody(dir, meta.body_file), kings: [] as string[] };
+    return { slug, meta, bodies: readBodies(dir), kings: [] as string[] };
   });
   const bySlug = new Map(empires.map((e) => [e.slug, e]));
   for (const king of kings) {

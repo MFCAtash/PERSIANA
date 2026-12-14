@@ -5,7 +5,7 @@ import type { Empire, King } from '../src/lib/royal/types';
 const king = (slug: string, order: number, empire: string, dynasty: string, reign: string): King =>
   ({
     slug,
-    body: null,
+    bodies: { fa: null, en: null },
     meta: {
       slug,
       order,
@@ -27,7 +27,7 @@ const king = (slug: string, order: number, empire: string, dynasty: string, reig
 const empire = (slug: string, order: number, kings: string[]): Empire =>
   ({
     slug,
-    body: null,
+    bodies: { fa: null, en: null },
     kings,
     meta: {
       slug,
