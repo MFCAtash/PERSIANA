@@ -11,6 +11,7 @@
     "sync": "node scripts/sync-assets.mjs && tsx scripts/build-search-docs.ts",
     "content:validate": "tsx scripts/validate-content.ts",
     "content:release": "tsx scripts/release-check.ts",
+    "royal:en": "tsx scripts/royal-en-workshop.ts",
     "prebuild": "npm run content:validate && npm run sync && npm run og:royal",
     "build": "next build",
     "start": "npx serve out",

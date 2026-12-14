@@ -39,6 +39,13 @@ Each record lives in `content/kings/{slug}/` or `content/empires/{slug}/` with a
 
 A locale with no file renders the "translation pending" note and its page stays `noindex`; it is not listed in the sitemap. YAML frontmatter at the top of a body is stripped and ignored. English pages show only the English fields from `meta.yaml` — never mix the Persian `facts` or `timeline` into them.
 
+English workshop (`en.workshop.md`, scaffolds only — never rendered):
+
+- Run `npm run royal:en` to generate a pre-titled English scaffold next to every Persian royal body that has no English body yet. Title/intro come from `name_en`/`summary_en` in `meta.yaml`; the 230 level-2 headings (151 distinct) come from the approved glossary in `apps/web/src/lib/royal/en-headings.ts`.
+- The scaffold filename is deliberately **not** one the loader reads, so an unfinished scaffold can never become a page. Write the prose, delete each section's `TODO(en)` line, then `npm run royal:en -- --promote <slug>` promotes a fully written scaffold to `en.md` (single clean frontmatter, markers stripped) and removes the scaffold.
+- `npm run royal:en -- --report` prints coverage; `-- --check` is the gate (glossary coverage, heading drift, leftover markers, scaffold next to a real body). `tests/royal-en-workshop.test.ts` fails if a Persian heading has no English entry.
+- A fresh record can start from `content/_templates/en.workshop.template.md`, but generating is preferred so headings match the glossary exactly.
+
 Imagery and covers:
 
 - `cover:` is the record's identity image (`src`, `alt_fa`, optional `credit_fa`, `width`, `height`). It is also the face used by the archive card, the hero, the comparison view and the share card. A record with no cover shows the designed monogram tile (never a broken image).

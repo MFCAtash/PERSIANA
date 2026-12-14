@@ -73,6 +73,7 @@
     "content:queue": "python3 scripts/content-queue.py --md",
     "content:mvp": "python3 scripts/content-queue.py --mvp",
     "content:promote": "python3 scripts/content-promote.py",
+    "royal:en": "npm run royal:en -w @persiana/web --",
     "links:audit": "node scripts/links-audit.mjs",
     "links:audit:indexing": "node scripts/links-audit.mjs --indexing",
     "sbom": "node scripts/sbom.mjs",
