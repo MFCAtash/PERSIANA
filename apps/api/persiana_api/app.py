@@ -14,7 +14,7 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from . import __version__
 from .queries import REPORT_MAX_BODY_BYTES, NotFound, QueryError, validate_report
-from .repository import FileRepository
+from .repository import Repository, build_repository
 from .security import security_headers
 from .settings import Settings
 
@@ -28,14 +28,14 @@ def error(status: int, code: str, message: str) -> JSONResponse:
     return JSONResponse({"code": code, "message": message}, status_code=status)
 
 
-def create_app(settings: Settings | None = None, repo: FileRepository | None = None) -> FastAPI:
+def create_app(settings: Settings | None = None, repo: Repository | None = None) -> FastAPI:
     cfg = settings or Settings()
     app = FastAPI(title="PERSIANA API", version=__version__, docs_url="/docs", redoc_url=None)
     app.state.settings = cfg
-    app.state.repo = repo or FileRepository.load(cfg.content_dir)
+    app.state.repo = repo or build_repository(cfg)
 
-    def ix():
-        return app.state.repo.index
+    def db() -> Repository:
+        return app.state.repo
 
     def reply(request: Request, data: Any, media_type: str = "application/json") -> Response:
         """JSON + ETag + short public cache. A matching If-None-Match gets an empty 304."""
@@ -79,13 +79,13 @@ def create_app(settings: Settings | None = None, repo: FileRepository | None = N
     # ---- health -------------------------------------------------------------------
     @app.get("/health")
     def get_health(request: Request):
-        return JSONResponse(ix().health())
+        return JSONResponse(db().health())
 
     @app.get("/health/ready")
     def get_ready(request: Request):
-        r: FileRepository = app.state.repo
+        r: Repository = app.state.repo
         if not r.ready:
-            return error(503, "not_ready", "content directory not found")
+            return error(503, "not_ready", "database not reachable" if r.kind == "postgres" else "content directory not found")
         return JSONResponse({"status": "ok", "version": __version__})
 
     # ---- monitoring ingest (validate + log; no storage in this base) --------------------------
@@ -113,32 +113,32 @@ def create_app(settings: Settings | None = None, repo: FileRepository | None = N
     def list_heritage(request: Request, locale: LocaleQ = "fa", category: Category | None = None, province: str | None = None, period: str | None = None,
                       style: str | None = None, q: Annotated[str | None, Query(max_length=100)] = None, sort: Literal["name", "year", "relevance"] = "name",
                       page: Annotated[int, Query(ge=1)] = 1, page_size: Annotated[int, Query(ge=1, le=50)] = 12):
-        return reply(request, ix().list_heritage(locale=locale, category=category, province=province, period=period, style=style, q=q, sort=sort, page=page, page_size=page_size))
+        return reply(request, db().list_heritage(locale=locale, category=category, province=province, period=period, style=style, q=q, sort=sort, page=page, page_size=page_size))
 
     @app.get("/api/v1/heritage/{slug}")
     def get_heritage(request: Request, slug: Slug, locale: LocaleQ = "fa"):
-        return reply(request, ix().get_heritage(slug))
+        return reply(request, db().get_heritage(slug))
 
     @app.get("/api/v1/heritage/{slug}/components")
     def list_components(request: Request, slug: Slug, locale: LocaleQ = "fa"):
-        return reply(request, ix().components(slug))
+        return reply(request, db().components(slug))
 
     # ---- taxonomies ---------------------------------------------------------------
     @app.get("/api/v1/provinces")
     def list_provinces(request: Request, locale: LocaleQ = "fa"):
-        return reply(request, ix().provinces())
+        return reply(request, db().provinces())
 
     @app.get("/api/v1/periods")
     def list_periods(request: Request, locale: LocaleQ = "fa"):
-        return reply(request, ix().periods())
+        return reply(request, db().periods())
 
     @app.get("/api/v1/styles")
     def list_styles(request: Request, locale: LocaleQ = "fa"):
-        return reply(request, ix().styles())
+        return reply(request, db().styles())
 
     @app.get("/api/v1/elements")
     def list_elements(request: Request, locale: LocaleQ = "fa"):
-        return reply(request, ix().elements())
+        return reply(request, db().elements())
 
     # ---- architecture and articles: no content yet (content/architecture and content/journal hold only templates) ----
     @app.get("/api/v1/architecture/{type}/{slug}")
@@ -156,16 +156,16 @@ def create_app(settings: Settings | None = None, repo: FileRepository | None = N
     # ---- map and search -----------------------------------------------------------
     @app.get("/api/v1/map/sites")
     def get_map_sites(request: Request, locale: LocaleQ = "fa"):
-        return reply(request, ix().map_sites(locale), "application/geo+json")
+        return reply(request, db().map_sites(locale), "application/geo+json")
 
     @app.get("/api/v1/map/nearby")
     def get_nearby(request: Request, lng: Annotated[float, Query(ge=-180, le=180)], lat: Annotated[float, Query(ge=-90, le=90)], locale: LocaleQ = "fa",
                    radius_km: Annotated[float, Query(ge=1, le=1000)] = 100, limit: Annotated[int, Query(ge=1, le=20)] = 5):
-        return reply(request, ix().nearby(lng, lat, radius_km, limit, locale))
+        return reply(request, db().nearby(lng, lat, radius_km, limit, locale))
 
     @app.get("/api/v1/search")
     def search(request: Request, q: Annotated[str, Query(min_length=1, max_length=100)], locale: LocaleQ = "fa", limit: Annotated[int, Query(ge=1, le=50)] = 10):
-        return reply(request, ix().search(q, locale, limit))
+        return reply(request, db().search(q, locale, limit))
 
     # ---- the served OpenAPI document is the contract file itself ---------------------
     def contract() -> dict[str, Any]:

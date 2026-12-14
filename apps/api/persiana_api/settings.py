@@ -15,3 +15,9 @@ class Settings:
     # comma-separated origins allowed to call the API from a browser (the static site normally calls it same-origin or via the proxy)
     cors_origins: tuple[str, ...] = field(default_factory=lambda: tuple(o.strip() for o in os.environ.get("PERSIANA_CORS_ORIGINS", "").split(",") if o.strip()))
     cache_seconds: int = field(default_factory=lambda: int(os.environ.get("PERSIANA_CACHE_SECONDS", "60")))
+    # data source: "file" (default, always works) or "postgres" (ADR-0001 derived index; falls back to files if unreachable)
+    repository: str = field(default_factory=lambda: os.environ.get("PERSIANA_REPOSITORY", "file").strip().lower())
+    database_url: str | None = field(default_factory=lambda: os.environ.get("PERSIANA_DATABASE_URL") or None)
+    db_pool_size: int = field(default_factory=lambda: int(os.environ.get("PERSIANA_DB_POOL_SIZE", "4")))
+    # the in-process cache of the derived index (published sites); a re-seed is picked up after this many seconds
+    db_cache_seconds: float = field(default_factory=lambda: float(os.environ.get("PERSIANA_DB_CACHE_SECONDS", "60")))

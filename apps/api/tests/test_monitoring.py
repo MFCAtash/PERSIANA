@@ -50,14 +50,14 @@ class ValidateReport(unittest.TestCase):
 class HttpMonitoring(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
+        from pathlib import Path
+
         from fastapi.testclient import TestClient
 
         from persiana_api.app import create_app
         from persiana_api.repository import FileRepository
         from persiana_api.settings import Settings
         from tests.support import synthetic_content
-
-        from pathlib import Path
 
         cls.td = synthetic_content()
         repo = FileRepository.load(Path(cls.td.name))

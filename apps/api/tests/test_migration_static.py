@@ -16,7 +16,7 @@ class Migration(unittest.TestCase):
         self.assertEqual(set(lists["TYPES"]), set(re.findall(r"CREATE TYPE (\w+)", SQL)))
 
     def test_children_are_dropped_before_parents(self):
-        order = ast.literal_eval(re.search(r"TABLES = (\[.*?\])", MIG, re.S).group(1))
+        order = ast.literal_eval(re.search(r"TABLES = (\[.*?\])", MIG, re.DOTALL).group(1))
         for child, parent in (("heritage_components", "heritage_sites"), ("site_criteria", "heritage_sites"), ("media", "heritage_sites"),
                               ("fact_notes", "sources"), ("site_sources", "sources"), ("heritage_sites", "provinces")):
             self.assertLess(order.index(child), order.index(parent), f"{child} must be dropped before {parent}")

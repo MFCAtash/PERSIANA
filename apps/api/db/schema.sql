@@ -136,6 +136,7 @@ CREATE TABLE media (
     height      integer,
     blur        text,
     role        text,
+    ord         integer NOT NULL DEFAULT 0,   -- position within the work's media.yaml: the hero (role='hero') and the gallery keep file order
     site_id     uuid REFERENCES heritage_sites (id) ON DELETE CASCADE
 );
 CREATE TABLE sources (
@@ -150,6 +151,7 @@ CREATE TABLE site_sources (
     site_id     uuid NOT NULL REFERENCES heritage_sites (id) ON DELETE CASCADE,
     source_id   uuid NOT NULL REFERENCES sources (id),
     accessed_at date,
+    ord         integer NOT NULL DEFAULT 0,   -- position within the work's frontmatter sources list
     PRIMARY KEY (site_id, source_id)
 );
 CREATE TABLE fact_notes (

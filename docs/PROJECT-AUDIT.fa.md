@@ -67,8 +67,8 @@
 |---|---|---|
 | فرانت‌اند (صفحات، کامپوننت، تم) | ۹۶٪ | ۸۵٪ |
 | بخش سلطنتی (پادشاهان + امپراتوری‌ها) | ۹۹٪ | ۹۵٪ |
-| بک‌اند و API | ۴۵٪ | ۵٪ |
-| دیتابیس | ۴۰٪ | ۰٪ |
+| بک‌اند و API | ۶۰٪ | ۱۵٪ |
+| دیتابیس | ۵۵٪ | ۵٪ |
 | CI/CD | ۵۵٪ | ۲۰٪ |
 | تست | ۸۰٪ | ۷۰٪ |
 | مستندات | ۸۵٪ | ۴۵٪ |
@@ -103,6 +103,7 @@
 10. آزمایشگاه ایده‌ها (۴۴ ایدهٔ زنده) و Feature Lab.
 11. ابزارهای کیفیت: smoke، static-check، ds-audit، net-audit، CSP test، links-audit، SBOM، Lighthouse CI، Playwright، axe، ریسک بودجهٔ عملکرد (ratchet). ESLint: **۰ خطا / ۰ هشدار**.
 12. پاکسازی فرانت‌اند (A3): سه کامپوننت مرده که کسی import نمی‌کرد حذف شد (`CinematicIntro`، `IranMap`، `IranMapInteractive` — نقشه‌های SVG قدیمی، جایگزین‌شده با `HeritageImageMap`)؛ هشدارهای ESLint از ۱۹ به ۰ رسید بدون شل‌کردن هیچ قاعده‌ای (مسائل واقعی اصلاح و موارد عمدی با disable مستند شدند).
+13. بک‌اند واقعی (D): `PostgresRepository` روی PostgreSQL + PostGIS نوشته شد و همان رابط `Repository` را پیاده می‌کند؛ شکل‌دهی و رتبه‌بندی همچنان فقط در `queries.Index` است و برابری «سطر ← پاسخ» با لودر فایل بدون دیتابیس اثبات شده است (`tests/test_postgres_map.py`). انتخاب با `PERSIANA_REPOSITORY=postgres` + `PERSIANA_DATABASE_URL` و **بازگشت خودکار به فایل‌ها** وقتی دیتابیس در دسترس نیست؛ `nearby`/`map` با PostGIS، جست‌وجو با `search_vector` + `pg_trgm`، و ترتیب رسانه/منابع با ستون `ord` حفظ می‌شود. لینت بک‌اند (`ruff check .`) سبز شد.
 
 ## ۴. فازهای ناقص
 
@@ -111,7 +112,7 @@
 | ۷ | QA، عملکرد، SEO، دسترس‌پذیری، انتشار | axe روی ۱۶۶ صفحه **اکنون صفر** است؛ مانده: اجرای واقعی زنجیره روی staging، baseline بصری، و اندازه‌گیری LCP/CLS در CI (LCP<۲٫۵s هنوز میسّر نشده) |
 | ۲ | هویت بصری | فایل Figma (۲٫۶) و تست کاربر دور دوم |
 | ۹ | حقیقت محتوا | C2–C6، تطبیق UNESCO، منبع‌دهی ۸۴ ادعا، لایسنس ۸۱ تصویر، متن fa/en سه اثر اول |
-| ۱۰ | بک‌اند | اجرای واقعی FastAPI/PostgreSQL/PostGIS، `PostgresRepository`، seed، Schemathesis |
+| ۱۰ | بک‌اند | کد کامل است (`PostgresRepository` + seed + migration)؛ مانده: **اجرای واقعی روی PostgreSQL/PostGIS** و Schemathesis (SQL در CI جاری می‌شود، نه روی ماشین مالک) |
 | ۱۱ | DevOps | دامنه، HTTPS، استقرار، rollback، پشتیبان/بازیابی، پایش، Trivy |
 
 ### شکاف‌های باقی‌ماندهٔ فرانت‌اند/بخش سلطنتی
@@ -123,10 +124,10 @@
 
 ## ۵. فازهای توسعه‌نیافته
 
-1. اجرای کامل بک‌اند در برابر دیتابیس واقعی (PostgreSQL/PostGIS).
+1. اجرای `PostgresRepository` در برابر PostgreSQL/PostGIS واقعی (کد نوشته شده و برابری پاسخ‌ها بدون دیتابیس اثبات شده؛ SQL فقط در CI اجرا می‌شود).
 2. استقرار production با TLS، دامنه، و بازگردانی آزمایش‌شده.
 3. پایش پایه ساخته شد (RUM سبک بدون کتابخانه + گیرندهٔ `/api/v1/vitals` + uptime روی `/health/ready`) ولی پیش‌فرض خاموش است و هنوز deploy/ذخیره‌سازی/هشدار خارجی ندارد؛ در production تا فعال‌سازی env و استقرار API چیزی دیده نمی‌شود.
-4. جست‌وجوی پیشرفتهٔ فارسی سمت سرور (pg_trgm + normalizeFa).
+4. جست‌وجوی پیشرفتهٔ فارسی سمت سرور — `PostgresRepository` کاندیدها را با `pg_trgm` + `search_vector` + `normalizeFa` محدود می‌کند (نوشته‌شده)؛ اجرای واقعی روی دیتابیس مانده است.
 5. حساب کاربری، مجموعه‌های شخصی، نظرات (خارج از Scope فعلی).
 6. ترجمهٔ کامل انگلیسی محتوا.
 7. اطلس کامل (۲۹ اثر)، تور ۳۶۰ و سه‌بعدی.
@@ -137,7 +138,7 @@
 2. **شروع تأیید محتوا/لایسنس سه اثر اول** (بازدارندهٔ مطلق انتشار).
 3. **اجرای واقعی `phase7:run`** روی staging و رفع نقص‌ها؛ axe روی کل ۱۶۶ صفحه انجام و صفر شد، Lighthouse با اعداد واقعی مانده.
 4. **استقرار staging** (Cloudflare Pages / Nginx) و بستن دامنه/هات.
-5. **اجرای واقعی بک‌اند**: PostgreSQL/PostGIS + `PostgresRepository` + seed + Schemathesis.
+5. **اجرای واقعی بک‌اند**: `PostgresRepository` (نوشته‌شده) روی PostgreSQL/PostGIS + seed + Schemathesis.
 6. **فعال‌سازی پایش پایه**: پایه ساخته شد (uptime روی `/health/ready`، Web Vitals سبک، Error tracking، گیرنده و workflow)؛ مانده: deploy API، ست‌کردن `NEXT_PUBLIC_VITALS_ENDPOINT` و متغیرهای uptime، و به‌روزرسانی متن حریم خصوصی پیش از فعال‌سازی (`docs/MONITORING.fa.md`).
 7. به‌روزرسانی `progress-model.json` و `STATUS.md` با اعداد واقعی.
 8. **فاز متن انگلیسی سلطنتی**: کارگاه (`royal:en`) آماده است؛ با رسیدن نثر مالک، هر رکورد با `--promote` منتشر می‌شود.

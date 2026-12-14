@@ -23,8 +23,8 @@ historical_periods(id, slug, name jsonb, summary jsonb, from_year, to_year)
 architecture_styles(id, slug, name jsonb)
 architectural_elements(id, slug, name jsonb, summary jsonb) + element_sites(element_id, site_id)
 articles(id, slug_fa, slug_en, title jsonb, body jsonb, category, published_at, status)
-media(id, type, path, alt jsonb, caption jsonb, author, license, license_url, source_url, attribution, width, height, blur, site_id)
-sources(id, title, author, year, url, tier) + site_sources(site_id, source_id, accessed_at)
+media(id, type, path, alt jsonb, caption jsonb, author, license, license_url, source_url, attribution, width, height, blur, role, ord, site_id)
+sources(id, title, author, year, url, tier) + site_sources(site_id, source_id, accessed_at, ord)
 fact_notes(id, site_id, section, kind, text jsonb, source_id)
 
 Removed from MVP: users, favorites, comments, ratings, audit_logs, settings, virtual_tours, panorama_scenes, translation tables.

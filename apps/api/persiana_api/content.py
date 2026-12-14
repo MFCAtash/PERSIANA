@@ -14,7 +14,7 @@ import yaml
 from .textfa import normalize_fa
 
 LOCALES = ("fa", "en")
-_FRONT = re.compile(r"\A---[ \t]*\r?\n(.*?)\r?\n---[ \t]*(?:\r?\n|\Z)(.*)\Z", re.S)
+_FRONT = re.compile(r"\A---[ \t]*\r?\n(.*?)\r?\n---[ \t]*(?:\r?\n|\Z)(.*)\Z", re.DOTALL)
 
 
 def split_frontmatter(text: str) -> tuple[dict[str, Any], str]:

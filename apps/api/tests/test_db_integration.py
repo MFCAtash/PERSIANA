@@ -28,8 +28,7 @@ class Database(unittest.TestCase):
 
     @classmethod
     def tearDownClass(cls):
-        for t in ("fact_notes site_sources sources media element_sites heritage_components site_criteria heritage_sites articles heritage_criteria "
-                  "architectural_elements architecture_styles historical_periods provinces").split():
+        for t in ["fact_notes", "site_sources", "sources", "media", "element_sites", "heritage_components", "site_criteria", "heritage_sites", "articles", "heritage_criteria", "architectural_elements", "architecture_styles", "historical_periods", "provinces"]:
             cls.conn.execute(f"DROP TABLE IF EXISTS {t} CASCADE")
         for t in ("media_type_t", "fact_kind_t", "confidence_t", "status_t", "category_t"):
             cls.conn.execute(f"DROP TYPE IF EXISTS {t} CASCADE")
@@ -72,6 +71,45 @@ class Database(unittest.TestCase):
         self.assertEqual([h[0] for h in hit], ["test-site-alpha"])
         fuzzy = self.conn.execute("SELECT slug FROM heritage_sites WHERE name_norm % 'test site alhpa' ORDER BY similarity(name_norm, 'test site alhpa') DESC LIMIT 1").fetchone()
         self.assertEqual(fuzzy[0], "test-site-alpha")
+
+    # ---- the repository the server actually uses -----------------------------------
+    def repo_and_index(self):
+        from persiana_api.postgres import PostgresRepository
+        from persiana_api.queries import Index
+
+        sync(self.conn, build_rows(self.sites))  # a clean, full seed for the read comparisons below
+        repo = PostgresRepository(URL, ttl_seconds=0)  # ttl 0: always re-read
+        self.addCleanup(repo.close)
+        return repo, Index(self.sites)
+
+    def test_6_every_read_shape_matches_the_file_index(self):
+        repo, ix = self.repo_and_index()
+        self.assertEqual(repo.health(), ix.health())
+        self.assertEqual(repo.provinces(), ix.provinces())
+        self.assertEqual(repo.periods(), ix.periods())
+        self.assertEqual(repo.styles(), ix.styles())
+        self.assertEqual(repo.elements(), ix.elements())
+        self.assertEqual(repo.map_sites("fa"), ix.map_sites("fa"))
+        for slug in [s.slug for s in self.sites]:
+            self.assertEqual(repo.get_heritage(slug), ix.get_heritage(slug), slug)
+            self.assertEqual(repo.components(slug), ix.components(slug), slug)
+
+    def test_7_search_and_list_match_the_file_index(self):
+        repo, ix = self.repo_and_index()
+        for q in ("\u0622\u0644\u0641\u0627", "alpha", "\u0628\u062a\u0627", "\u062a\u0633\u062a"):
+            self.assertEqual(repo.search(q), ix.search(q), q)
+        self.assertEqual(repo.list_heritage(q="alpha"), ix.list_heritage(q="alpha"))
+        self.assertEqual(repo.list_heritage(category="natural"), ix.list_heritage(category="natural"))
+        self.assertEqual(repo.list_heritage(sort="year", page_size=2), ix.list_heritage(sort="year", page_size=2))
+
+    def test_8_nearby_matches_the_python_reference(self):
+        from persiana_api.geo import haversine_km
+
+        repo, _ = self.repo_and_index()
+        got = repo.nearby(52.0, 30.0, radius_km=100)
+        self.assertEqual([x["slug"] for x in got], ["test-site-alpha", "test-site-beta"])
+        want = haversine_km(52.0, 30.0, 52.5, 30.4)
+        self.assertAlmostEqual(got[1]["distance_km"], round(want, 1), delta=0.5)  # geography spheroid vs haversine sphere
 
 
 if __name__ == "__main__":

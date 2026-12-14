@@ -61,18 +61,18 @@ def build_rows(sites: list[Site]) -> dict[str, list[dict[str, Any]]]:
         for code in s.criteria:  # criterion texts are not in the content yet: left NULL, never invented
             add("heritage_criteria", {"id": uid("criterion", code), "code": code, "text": None})
             add("site_criteria", {"id": f"{site_id}|{uid('criterion', code)}", "site_id": site_id, "criterion_id": uid("criterion", code)})
-        for src in s.sources:
+        for i, src in enumerate(s.sources):
             sid = uid("source", src.get("title"), src.get("author"), src.get("year"), src.get("url"))
             add("sources", {"id": sid, "title": src["title"], "author": src.get("author"), "year": src.get("year"), "url": src.get("url"), "tier": src["tier"]})
-            add("site_sources", {"id": f"{site_id}|{sid}", "site_id": site_id, "source_id": sid, "accessed_at": src.get("accessed_at")})
+            add("site_sources", {"id": f"{site_id}|{sid}", "site_id": site_id, "source_id": sid, "accessed_at": src.get("accessed_at"), "ord": i})
         if s.serial:
             for i, c in enumerate(s.components, start=1):
                 add("heritage_components", {"id": uid("component", s.slug, i), "site_id": site_id, "slug": f"{s.slug}-{i}", "name": {"fa": c, "en": c},
                                             "ord": i, "verified": s.verified, "confidence": s.confidence})
-        for m in s.media:
+        for i, m in enumerate(s.media):
             add("media", {"id": uid("media", s.slug, m["path"]), "type": m["type"], "path": m["path"], "alt": m["alt"], "author": m["author"], "license": m["license"],
                           "source_url": m.get("source_url"), "attribution": m.get("attribution"), "width": m.get("width"), "height": m.get("height"),
-                          "role": m.get("_role"), "site_id": site_id})
+                          "role": m.get("_role"), "ord": i, "site_id": site_id})
     return rows
 
 

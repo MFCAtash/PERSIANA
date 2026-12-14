@@ -13,7 +13,7 @@ MODEL = (ROOT / "docs" / "data-model.md").read_text(encoding="utf-8")
 
 def tables() -> dict[str, list[str]]:
     out: dict[str, list[str]] = {}
-    for m in re.finditer(r"CREATE TABLE (\w+) \((.*?)\n\);", SQL, re.S):
+    for m in re.finditer(r"CREATE TABLE (\w+) \((.*?)\n\);", SQL, re.DOTALL):
         cols = []
         for line in m.group(2).splitlines():
             line = line.strip()
@@ -24,7 +24,7 @@ def tables() -> dict[str, list[str]]:
 
 
 def enum(name: str) -> list[str]:
-    return re.findall(r"'([^']+)'", re.search(rf"CREATE TYPE {name}\s+AS ENUM \((.*?)\);", SQL, re.S).group(1))
+    return re.findall(r"'([^']+)'", re.search(rf"CREATE TYPE {name}\s+AS ENUM \((.*?)\);", SQL, re.DOTALL).group(1))
 
 
 class Schema(unittest.TestCase):
@@ -42,6 +42,8 @@ class Schema(unittest.TestCase):
             self.assertIn(c, cols)
         self.assertEqual(tables()["heritage_components"][:3], ["id", "site_id", "slug"])
         self.assertIn("ord", tables()["heritage_components"])
+        self.assertIn("ord", tables()["media"])
+        self.assertIn("ord", tables()["site_sources"])
 
     def test_enums_equal_the_data_model_and_the_contract(self):
         s = SPEC["components"]["schemas"]
