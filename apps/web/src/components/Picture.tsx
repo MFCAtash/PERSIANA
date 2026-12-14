@@ -37,22 +37,21 @@ export function Picture({
     className,
     width,
     height,
-    alt,
     loading: priority ? ('eager' as const) : ('lazy' as const),
     decoding: 'async' as const,
     fetchPriority: priority ? ('high' as const) : undefined,
   };
   if (!sources) {
-    // eslint-disable-next-line @next/next/no-img-element
-    return <img src={src} {...common} style={style} />;
+    // eslint-disable-next-line @next/next/no-img-element -- deliberate: a static export has no optimizer; this one primitive replaces next/image
+    return <img src={src} alt={alt} {...common} style={style} />;
   }
   return (
     <picture>
       <source type="image/avif" srcSet={sources.avif} sizes={sizes} />
       <source type="image/webp" srcSet={sources.webp} sizes={sizes} />
-      {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src={src}
+        alt={alt}
         srcSet={sources.jpeg}
         sizes={sizes}
         {...common}

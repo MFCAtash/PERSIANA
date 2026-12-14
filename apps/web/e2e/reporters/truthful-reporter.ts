@@ -14,7 +14,6 @@ export default class TruthfulReporter implements Reporter {
 
   onTestEnd(test: TestCase, result: TestResult): void {
     this.total++;
-    // eslint-disable-next-line no-console
     console.log(`[truthful] test=${JSON.stringify(test.title.slice(0, 48))} status=${result.status} errors=${result.errors?.length ?? 0}`);
     if (result.status === 'passed') this.passed++;
     else if (result.status === 'skipped') this.skipped++;
@@ -24,12 +23,10 @@ export default class TruthfulReporter implements Reporter {
 
   onEnd(result: FullResult): void {
     const ok = this.failed === 0; // gate on real failure, NOT `unexpected`
-    // eslint-disable-next-line no-console
     console.log(
       `[truthful] total=${this.total} passed=${this.passed} failed=${this.failed} skipped=${this.skipped} pwStatus=${result.status} => exit ${ok ? 0 : 1}`,
     );
     if (this.errorSummaries.length) {
-      // eslint-disable-next-line no-console
       console.log('[truthful] error samples:\n' + this.errorSummaries.slice(0, 5).join('\n'));
     }
     process.exitCode = ok ? 0 : 1;

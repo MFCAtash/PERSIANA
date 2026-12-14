@@ -360,6 +360,8 @@ export function HomeShowcase({ images, locale, className, variant = 'xl-cinema' 
                   return (
                     <div key={image.id} className={`hw-slide${active ? ' is-active' : ''}${leaving ? ' is-leaving' : ''}`} data-kb={slideIndex % 2} role="group" aria-roledescription={t('hsSlideRole')} aria-label={t('hsSlide', { current: localizeDigits(slideIndex + 1, locale), total: localizeDigits(count, locale) })} aria-hidden={!active}>
                       <SourceSet image={image} sizes={SIZES} locale={locale} active={active} onLoad={() => setReady(true)} onError={() => onImageError(image.id)} />
+                      {/* Decorative, aria-hidden compare thumbnail on a fixed-ratio stage; <Picture> would add a layout box for no benefit. */}
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
                       {compare ? <span className="hw-compare" aria-hidden="true"><img src={image.thumb} alt="" /></span> : null}
                       <span className="hw-reflect" aria-hidden="true" />
                     </div>

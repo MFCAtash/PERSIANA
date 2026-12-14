@@ -60,6 +60,9 @@ export async function LocaleShell({ locale, theme, maqam, mode, children }: { lo
       data-scroll-behavior="smooth"
       suppressHydrationWarning
     >
+      {/* The root layout returns <html> itself, so it owns <head>; the Next rules against a manual
+          <head>/<link rel="stylesheet"> are Pages-Router heuristics and do not apply to this static export. */}
+      {/* eslint-disable-next-line @next/next/no-head-element */}
       <head>
         {/* fonts.css (5KB of @font-face rules) loads render-blocking on purpose: applying it via
             the media swap reflowed intro copy when Gulzar landed (~45px CLS shift on the archive
@@ -68,7 +71,9 @@ export async function LocaleShell({ locale, theme, maqam, mode, children }: { lo
             fa preload is Gulzar alone (170KB of the 175KB font budget in perf-budget); Lateef uses
             font-display: optional and never swaps late. En preloads both variable text faces.
             nastaliq.css (poetry face, mostly below the fold) keeps the media swap. */}
+        {/* eslint-disable-next-line @next/next/no-css-tags -- deliberately a static, render-blocking font stylesheet, not a JS import */}
         <link rel="stylesheet" href="/fonts/fonts.css" suppressHydrationWarning />
+        {/* eslint-disable-next-line @next/next/no-css-tags -- media-swap variant of the poetry face, see above */}
         <link rel="stylesheet" href="/fonts/nastaliq.css" media="print" suppressHydrationWarning />
         {locale === 'fa' ? (
           <link rel="preload" href="/fonts/web/Gulzar-Regular.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />

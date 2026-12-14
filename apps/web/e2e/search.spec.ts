@@ -1,6 +1,6 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 
-const cards = (page: import('@playwright/test').Page) => page.locator('.cards article.card');
+const cards = (page: Page) => page.locator('.cards article.card');
 
 test.describe('Persian-aware static search on /fa/works/', () => {
   test.beforeEach(async ({ page }) => { await page.goto('/fa/works/', { waitUntil: 'domcontentloaded' }); await expect(cards(page)).toHaveCount(10); });

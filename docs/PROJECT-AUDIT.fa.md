@@ -18,7 +18,7 @@
 |---|---|---|
 | `npm run build` | **۱۶۷** صفحهٔ استاتیک + `404.html` (fa/en) | ✅ |
 | `npm run typecheck` | ۰ خطا (همهٔ workspaceها) | ✅ |
-| `npm run lint` | ۰ خطا، ۱۹ هشدار قدیمی | ✅ |
+| `npm run lint` | ۰ خطا، **۰ هشدار** | ✅ |
 | تست JS (مجموع) | **۳۷۰** تست / ۴۳ فایل | ✅ |
 | — `@persiana/web` | ۲۰۱ / ۲۹ فایل | ✅ |
 | — `@persiana/ui` | ۱۳۴ / ۱۰ فایل | ✅ |
@@ -26,8 +26,8 @@
 | — `@persiana/shared-utils` | ۱۲ / ۱ فایل | ✅ |
 | — `@persiana/search` | ۹ / ۱ فایل | ✅ |
 | تست Python (`pytest apps/api`) | **۸۱ pass، ۵ skip** | ✅ |
-| `static:check` | ۲۲۵ فایل / ۰ مشکل | ✅ |
-| `ds:audit` | ۱۸۹ فایل / ۰ مورد | ✅ |
+| `static:check` | ۲۲۲ فایل / ۰ مشکل | ✅ |
+| `ds:audit` | ۱۸۶ فایل / ۰ مورد | ✅ |
 | `net:audit` | هیچ ارجاع شبکه‌ای بیرونی | ✅ |
 | `smoke` | ۶۲ صفحه / ۴۰۲ ارجاع / ۰ خطا | ✅ |
 | `links:audit` | ۱۶۷ صفحه / ۰ مشکل | ✅ |
@@ -70,7 +70,7 @@
 | CI/CD | ۵۵٪ | ۲۰٪ |
 | تست | ۷۰٪ | ۶۰٪ |
 | مستندات | ۸۵٪ | ۴۵٪ |
-| امنیت | ۶۵٪ | ۳۰٪ |
+| امنیت | ۷۵٪ | ۵۵٪ |
 | پایش (monitoring) | ۴۵٪ (RUM سبک + گیرنده + uptime آماده؛ پیش‌فرض خاموش، بدون deploy/ذخیره‌سازی) | ۱۵٪ |
 | محتوا (۱۰ اثر) | ۲۰٪ | ۰٪ |
 | دوزبانه (EN محتوا) | ۰٪ | ۰٪ |
@@ -99,7 +99,8 @@
 8. خط زمان یکپارچهٔ ۲۵۰۰ ساله، جدول سلسله‌ها (dynasties)، صفحهٔ مقایسه، علاقه‌مندی‌های تایپ‌دار، کارت‌های OG اختصاصی هر شاه.
 9. نسخهٔ دوزبانهٔ زیرساخت متن (بدنهٔ `fa`/`en` مستقل؛ زبانی که متن ندارد note و `noindex` می‌گیرد).
 10. آزمایشگاه ایده‌ها (۴۴ ایدهٔ زنده) و Feature Lab.
-11. ابزارهای کیفیت: smoke، static-check، ds-audit، net-audit، CSP test، links-audit، SBOM، Lighthouse CI، Playwright، axe، ریسک بودجهٔ عملکرد (ratchet).
+11. ابزارهای کیفیت: smoke، static-check، ds-audit، net-audit، CSP test، links-audit، SBOM، Lighthouse CI، Playwright، axe، ریسک بودجهٔ عملکرد (ratchet). ESLint: **۰ خطا / ۰ هشدار**.
+12. پاکسازی فرانت‌اند (A3): سه کامپوننت مرده که کسی import نمی‌کرد حذف شد (`CinematicIntro`، `IranMap`، `IranMapInteractive` — نقشه‌های SVG قدیمی، جایگزین‌شده با `HeritageImageMap`)؛ هشدارهای ESLint از ۱۹ به ۰ رسید بدون شل‌کردن هیچ قاعده‌ای (مسائل واقعی اصلاح و موارد عمدی با disable مستند شدند).
 
 ## ۴. فازهای ناقص
 

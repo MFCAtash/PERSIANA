@@ -16,7 +16,7 @@ export interface NarrationTrack {
   status?: string;
 }
 
-export function narrationFor(work: Work, locale: Locale): NarrationTrack | null {
+export function narrationFor(work: Work): NarrationTrack | null {
   const raw = (work.media as unknown as { audio?: unknown }).audio;
   if (!Array.isArray(raw)) return null;
   const approved = raw.find((t) => {

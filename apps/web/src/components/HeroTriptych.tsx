@@ -53,7 +53,6 @@ type HeroImage = (typeof IMAGES)[number];
 function HeroFrameImage({ image, locale, priority = false }: { image: HeroImage; locale: Locale; priority?: boolean }) {
   const r = heroResponsive(image.src);
   const common = {
-    alt: image.alt[locale],
     width: image.width,
     height: image.height,
     loading: 'eager' as const,
@@ -61,16 +60,16 @@ function HeroFrameImage({ image, locale, priority = false }: { image: HeroImage;
     fetchPriority: priority ? ('high' as const) : undefined,
   };
   if (!r) {
-    // eslint-disable-next-line @next/next/no-img-element
-    return <img src={image.src} {...common} />;
+    // eslint-disable-next-line @next/next/no-img-element -- deliberate: a static export has no optimizer; the committed JPEG is the fallback
+    return <img src={image.src} alt={image.alt[locale]} {...common} />;
   }
   return (
     <picture>
       <source type="image/avif" srcSet={r.avif} sizes={image.sizes} />
       <source type="image/webp" srcSet={r.webp} sizes={image.sizes} />
-      {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src={image.src}
+        alt={image.alt[locale]}
         srcSet={r.jpeg}
         sizes={image.sizes}
         style={{ backgroundImage: `url(${r.blur})`, backgroundSize: 'cover' }}

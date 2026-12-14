@@ -61,6 +61,9 @@ export function RoyalCompare({ data, labels }: { data: CompareData; labels: Comp
     // One-time mount sync from the shared link; runs once ([] deps), so no cascade.
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setSel({ kind, a: pick(data, kind, search.get('a'), 0), b: pick(data, kind, search.get('b'), 1) });
+    // Mount-only: read the shared link once. `data` is a stable server prop; adding it to the deps
+    // would re-run the effect on every render and cascade setState.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   const [copied, setCopied] = useState<'idle' | 'ok' | 'fail'>('idle');
 

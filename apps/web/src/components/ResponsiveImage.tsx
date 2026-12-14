@@ -12,7 +12,6 @@ export function ResponsiveImage({ work, image, alt, sizes, priority = false, cla
     <picture>
       <source type="image/avif" srcSet={p.avif} sizes={sizes} />
       <source type="image/webp" srcSet={p.webp} sizes={sizes} />
-      {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         className={className}
         src={p.fallback}

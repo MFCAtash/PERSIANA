@@ -1,11 +1,11 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 import routes from '../src/lib/routes.json' with { type: 'json' };
 
 /** Phase 6 gates: no layout shift, reduced motion respected, related works, timeline, page transition, no client errors. */
 const CLS_BUDGET = 0.1; // roadmap exit criterion for phase 6: no CLS beyond "good"
 const PAGES = [...routes.map((r) => r.path), '/works/persepolis/', '/works/hyrcanian-forests/'];
 
-async function measureCls(page: import('@playwright/test').Page): Promise<number> {
+async function measureCls(page: Page): Promise<number> {
   return page.evaluate(() => new Promise<number>((resolve) => {
     let cls = 0;
     new PerformanceObserver((list) => { for (const e of list.getEntries() as unknown as { value: number; hadRecentInput: boolean }[]) if (!e.hadRecentInput) cls += e.value; }).observe({ type: 'layout-shift', buffered: true });

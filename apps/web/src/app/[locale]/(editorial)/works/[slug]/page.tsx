@@ -93,7 +93,7 @@ export default async function WorkPage({ params }: { params: Promise<Params> }) 
   const videos = usableVideos(work.media.videos);
   const epigraph = epigraphFor(work, locale);
   const compare = restorationPair(work, locale);
-  const narration = narrationFor(work, locale);
+  const narration = narrationFor(work);
   const audio = narration ? narrationPresentation(narration, work.slug, name, locale) : null;
   const all = getWorks();
   const relatedSlugs = relatedTo(work.slug, all.map((w) => listingItem(w, locale))).map((i) => i.slug);
