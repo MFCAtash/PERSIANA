@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { ApiError, type ApiClient } from '@persiana/api-client';
 import { buildDocs } from '@persiana/search';
-import { createApiSource, createDataSource, createFallbackSource, createStaticSource } from '@/lib/data/source';
+import { createDataSource, createStaticSource } from '@/lib/data/source';
+import { createApiSource, createFallbackSource } from '@/lib/data/api-source';
 
 const docs = buildDocs([{ slug: 'persepolis', kind: 'heritage', title: 'تخت جمشید', aliases: ['Persepolis'], category: 'cultural' }]);
 const geo = { type: 'FeatureCollection', features: [{ type: 'Feature', geometry: { type: 'Point', coordinates: [52.89, 29.93] }, properties: { slug: 'persepolis' } }] };

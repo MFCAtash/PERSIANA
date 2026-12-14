@@ -5,18 +5,18 @@ import { auditHeaders, expectedHeaders, nginxInheritanceProblems, parseHeadersFi
 let n = 0; const t = (name, fn) => { fn(); n++; console.log('ok', name); };
 const full = () => new Map(Object.entries(expectedHeaders()));
 
-t('expected set has HSTS, COOP, CORP and a CSP, and no preload', () => {
+t('expected set has HSTS, COOP, CORP and an enforced CSP, and no preload', () => {
   const e = expectedHeaders();
-  for (const k of ['Strict-Transport-Security', 'Cross-Origin-Opener-Policy', 'Cross-Origin-Resource-Policy', 'X-Content-Type-Options', 'Content-Security-Policy-Report-Only']) assert.ok(k in e, k);
+  for (const k of ['Strict-Transport-Security', 'Cross-Origin-Opener-Policy', 'Cross-Origin-Resource-Policy', 'X-Content-Type-Options', 'Content-Security-Policy']) assert.ok(k in e, k);
   assert.doesNotMatch(SECURITY_HEADERS['Strict-Transport-Security'], /preload/);
 });
-t('enforce mode swaps the CSP header name only', () => {
-  assert.ok('Content-Security-Policy' in expectedHeaders({ mode: 'enforce' }));
-  assert.equal(expectedHeaders({ mode: 'enforce' })['Content-Security-Policy'], expectedHeaders()['Content-Security-Policy-Report-Only']);
+t('report-only mode swaps the CSP header name only', () => {
+  assert.ok('Content-Security-Policy-Report-Only' in expectedHeaders({ mode: 'report-only' }));
+  assert.equal(expectedHeaders({ mode: 'report-only' })['Content-Security-Policy-Report-Only'], expectedHeaders()['Content-Security-Policy']);
 });
-t('a complete header set passes (report-only and enforce)', () => {
+t('a complete header set passes (enforce and report-only)', () => {
   assert.deepEqual(auditHeaders(full(), 'x'), []);
-  const m = full(); m.set('Content-Security-Policy', m.get('Content-Security-Policy-Report-Only')); m.delete('Content-Security-Policy-Report-Only');
+  const m = full(); m.set('Content-Security-Policy-Report-Only', m.get('Content-Security-Policy')); m.delete('Content-Security-Policy');
   assert.deepEqual(auditHeaders(m, 'x'), []);
 });
 t('missing and wrong headers are reported', () => {
@@ -31,21 +31,21 @@ t('weak HSTS and preload are reported', () => {
   assert.match(auditHeaders(b, 'x').join('\n'), /preload/);
 });
 t('CSP drift, unsafe-eval, external hosts and a double CSP are reported', () => {
-  const a = full(); a.set('Content-Security-Policy-Report-Only', "default-src 'self'");
+  const a = full(); a.set('Content-Security-Policy', "default-src 'self'");
   assert.match(auditHeaders(a, 'x').join('\n'), /differs from scripts\/lib\/csp\.mjs/);
-  const b = full(); b.set('Content-Security-Policy-Report-Only', expectedHeaders()['Content-Security-Policy-Report-Only'] + "; script-src 'unsafe-eval'");
+  const b = full(); b.set('Content-Security-Policy', expectedHeaders()['Content-Security-Policy'] + "; script-src 'unsafe-eval'");
   assert.match(auditHeaders(b, 'x').join('\n'), /unsafe-eval/);
-  const c = full(); c.set('Content-Security-Policy-Report-Only', expectedHeaders()['Content-Security-Policy-Report-Only'] + '; img-src https:');
+  const c = full(); c.set('Content-Security-Policy', expectedHeaders()['Content-Security-Policy'] + '; img-src https:');
   assert.match(auditHeaders(c, 'x').join('\n'), /wildcard or external/);
-  const d = full(); d.set('Content-Security-Policy', 'x');
+  const d = full(); d.set('Content-Security-Policy-Report-Only', 'x');
   assert.match(auditHeaders(d, 'x').join('\n'), /both CSP/);
 });
 t('per-page script hashes are an accepted CSP form', () => {
-  const m = full(); m.set('Content-Security-Policy-Report-Only', expectedHeaders()['Content-Security-Policy-Report-Only'].replace("'self' 'unsafe-inline'", "'self' 'sha256-AAAA='"));
+  const m = full(); m.set('Content-Security-Policy', expectedHeaders()['Content-Security-Policy'].replace("'self' 'unsafe-inline'", "'self' 'sha256-AAAA='"));
   assert.deepEqual(auditHeaders(m, 'x'), []);
 });
 t('a built _headers without a /* CSP passes only when CSP is optional', () => {
-  const m = full(); m.delete('Content-Security-Policy-Report-Only');
+  const m = full(); m.delete('Content-Security-Policy');
   assert.match(auditHeaders(m, 'x').join('\n'), /no Content-Security-Policy/);
   assert.deepEqual(auditHeaders(m, 'x', { requireCsp: false }), []);
 });

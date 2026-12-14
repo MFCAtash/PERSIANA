@@ -4,7 +4,7 @@ import { expect, test } from '@playwright/test';
 import routes from '../src/lib/routes.json' with { type: 'json' };
 
 // every static route + one work page
-const PAGES = [...routes.map((r) => r.path), '/works/persepolis/'];
+const PAGES = [...routes.map((r) => r.path), '/works/persepolis/', '/kings/cyrus-the-great/', '/empires/sasanian/'];
 for (const locale of ['fa', 'en']) {
   for (const p of PAGES) {
     test(`axe: ${locale}${p}`, async ({ page }) => {

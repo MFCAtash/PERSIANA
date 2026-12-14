@@ -1809,7 +1809,7 @@ a.royal-tl-row:focus-visible { outline: 2px solid var(--color-border-accent); ou
 .royal-card:hover, .royal-card:focus-within {
   border-color: var(--color-border-accent);
   transform: translateY(-2px);
-  box-shadow: var(--elev-raised, 0 10px 30px -18px rgba(0, 0, 0, 0.55));
+  box-shadow: var(--shadow-md);
 }
 .royal-card-link {
   display: flex;

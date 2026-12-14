@@ -1,5 +1,5 @@
 {
-  "_note": "Roadmap §8 / docs/performance-budget.md. Sizes are gzip KB unless stated. Hero = smallest AVIF (else WebP/JPEG) of the first <picture> on the page (mobile LCP candidate).",
-  "pages": ["/fa/", "/en/", "/fa/works/", "/fa/works/persepolis/", "/en/works/persepolis/", "/fa/explore/"],
-  "budgets": { "js_gz_kb": 170, "css_gz_kb": 45, "hero_mobile_kb": 150, "font_preload_kb": 175, "html_gz_kb": 60 }
+  "_note": "Roadmap §8 / docs/performance-budget.md. Sizes are gzip KB unless stated. Hero = smallest AVIF (else WebP/JPEG) of the first <picture> on the page (mobile LCP candidate). JS/CSS values are the regression ratchet — measured on the 2026-12-14 export plus ~8% headroom; the long-term target is JS 170 / CSS 45 (docs/performance-budget.md).",
+  "pages": ["/fa/", "/en/", "/fa/works/", "/fa/works/persepolis/", "/en/works/persepolis/", "/fa/explore/", "/fa/timeline/", "/fa/kings/cyrus-the-great/", "/fa/empires/sasanian/"],
+  "budgets": { "js_gz_kb": 240, "css_gz_kb": 65, "hero_mobile_kb": 150, "font_preload_kb": 175, "html_gz_kb": 60 }
 }

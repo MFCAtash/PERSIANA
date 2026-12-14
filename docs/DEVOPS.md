@@ -18,4 +18,4 @@ Phase 0 environment test: `npm run env:check` (roadmap §18 item "practical acce
 Healthcheck: GET /health, /health/ready · Backup: daily pg_dump, 7 daily + 4 weekly, encrypted off-site
 Restore drill before launch (RPO ≤ 24h, RTO ≤ 2h) · Rollback: redeploy previous tag; backward-compatible migrations
 Secrets: environment secrets / SOPS, .env.example in repo · Monitoring: uptime + disk/TLS/backup alerts
-Runbook: docs/deployment/runbook.md · Security: CSP report-only (Phase 3) → enforce (Phase 7–9), dependency audit, secret scan, SBOM.
+Runbook: docs/deployment/runbook.md · Security: CSP enforced (`Content-Security-Policy`, ADR-0015/0017), dependency audit, secret scan, SBOM.

@@ -3,7 +3,7 @@
 //   (no flag)       audit: counts inline scripts/styles in apps/web/out and says whether hash-based CSP is feasible
 //   --write         write apps/web/out/_headers = deploy/cloudflare-pages/_headers with the CSP line replaced
 //   --strict-hashes per-page script hashes instead of 'unsafe-inline' (only if the audit says it fits the host's limits)
-// Default policy (ADR-0015): everything 'self'; scripts allow 'unsafe-inline' until hashes are proven to fit; report-only until phase 7.
+// Default policy (ADR-0015): everything 'self'; scripts allow 'unsafe-inline' until hashes are proven to fit; ENFORCED from the release-hardening step (`--mode=report-only` builds the observation variant).
 import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -12,7 +12,7 @@ import { hashOf, headersLimits, inlineScripts, inlineStyles, policy } from './li
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = join(root, 'apps/web/out');
 const arg = (n) => process.argv.find((a) => a.startsWith(`--${n}=`))?.split('=')[1];
-const mode = arg('mode') ?? 'report-only';
+const mode = arg('mode') ?? 'enforce';
 const strict = process.argv.includes('--strict-hashes');
 if (!existsSync(OUT)) { console.error('apps/web/out is missing: run `npm run build` first.'); process.exit(1); }
 const walk = (p, out = []) => { for (const n of readdirSync(p)) { const f = join(p, n); statSync(f).isDirectory() ? walk(f, out) : f.endsWith('.html') && out.push(f); } return out; };

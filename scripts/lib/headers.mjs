@@ -14,8 +14,8 @@ export const SECURITY_HEADERS = Object.freeze({
   'X-Permitted-Cross-Domain-Policies': 'none',
 });
 
-/** Everything both host configs must send: the fixed headers plus the CSP line (report-only or enforce; same value either way). */
-export function expectedHeaders({ mode = 'report-only' } = {}) {
+/** Everything both host configs must send: the fixed headers plus the CSP line. Enforced from the release-hardening step; `mode: 'report-only'` still builds the observation variant. */
+export function expectedHeaders({ mode = 'enforce' } = {}) {
   const csp = policy({ mode });
   return { ...SECURITY_HEADERS, [csp.header]: csp.value };
 }

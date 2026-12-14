@@ -7,14 +7,14 @@ t('finds only executable inline scripts', () => assert.deepEqual(inlineScripts(h
 t('finds inline styles', () => assert.deepEqual(inlineStyles(html), ['a{}']));
 t('hash is sha256-base64 in quotes', () => assert.match(hashOf('self.x=1'), /^'sha256-[A-Za-z0-9+/]{43}='$/));
 t('hash is stable', () => assert.equal(hashOf('a'), hashOf('a')));
-t('default policy is report-only and has no external hosts', () => {
+t('default policy is enforced and has no external hosts', () => {
   const p = policy();
-  assert.equal(p.header, 'Content-Security-Policy-Report-Only');
+  assert.equal(p.header, 'Content-Security-Policy');
   assert.doesNotMatch(p.value, /https?:/);
   assert.match(p.value, /frame-ancestors 'none'/);
   assert.match(p.value, /object-src 'none'/);
 });
-t('enforce mode switches the header', () => assert.equal(policy({ mode: 'enforce' }).header, 'Content-Security-Policy'));
+t('report-only mode keeps the observation header', () => assert.equal(policy({ mode: 'report-only' }).header, 'Content-Security-Policy-Report-Only'));
 t('hashes replace unsafe-inline for scripts', () => {
   const v = policy({ scriptHashes: ["'sha256-x='"] }).value;
   assert.match(v, /script-src 'self' 'sha256-x='/);

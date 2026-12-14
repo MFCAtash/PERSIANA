@@ -1,4 +1,4 @@
-// Pure helpers for the CSP step (phase 6 "CSP report-only", phase 7 "enforce"). No I/O here, so they are unit-tested (scripts/test-csp.mjs).
+// Pure helpers for the CSP step (phase 6 "report-only", release hardening "enforce", the default since the release-hardening step). No I/O here, so they are unit-tested (scripts/test-csp.mjs).
 import { createHash } from 'node:crypto';
 
 /** Inline <script> bodies (no src attribute) of an HTML string. JSON data blocks (type=application/ld+json) are not executed → ignored. */
@@ -17,7 +17,7 @@ export const hashOf = (code) => `'sha256-${createHash('sha256').update(code, 'ut
 export const inlineStyles = (html) => [...html.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map((m) => m[1]).filter((x) => x.trim() !== '');
 
 /** Directive list. `scriptHashes` null → 'unsafe-inline' for scripts (documented fallback, ADR-0015). */
-export function policy({ scriptHashes = null, styleHashes = [], mode = 'report-only' } = {}) {
+export function policy({ scriptHashes = null, styleHashes = [], mode = 'enforce' } = {}) {
   const script = scriptHashes ? ["'self'", ...scriptHashes].join(' ') : "'self' 'unsafe-inline'";
   const style = ["'self'", ...styleHashes].join(' ');
   const d = [

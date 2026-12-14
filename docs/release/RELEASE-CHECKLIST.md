@@ -19,7 +19,7 @@ Tick only with evidence (a command output, a report file or a screenshot). Nothi
 
 ## 3. Security
 - [ ] `node scripts/csp.mjs` audit reviewed; report-only period clean
-- [ ] switch to `--mode=enforce`; smoke + e2e pass again
+- [ ] CSP sent enforced (`Content-Security-Policy`) — `policy()` defaults to enforce; smoke + e2e pass again
 - [ ] headers present on staging: `curl -I` shows CSP, nosniff, referrer-policy, frame-ancestors
 
 ## 4. Deploy

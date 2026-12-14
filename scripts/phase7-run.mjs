@@ -35,7 +35,7 @@ export const STEPS = [
   ['smoke', '7.2', 'Smoke audit of the export + DS audit + network audit', 'node scripts/smoke-routes.mjs && node scripts/ds-audit.mjs && node scripts/net-audit.mjs', 'core'],
   ['links', '7.2', 'Links / anchors / canonical / hreflang / sitemap audit of the export', 'node scripts/links-audit.mjs', 'core'],
   ['perf', '7.2', 'Performance budget (bytes), writes docs/phase-3/perf-report.md', 'node apps/web/scripts/perf-budget.mjs --write', 'core'],
-  ['csp', '7.3', 'CSP audit of the export (report-only)', 'node scripts/csp.mjs', 'core'],
+  ['csp', '7.3', 'CSP audit of the export (enforced policy)', 'node scripts/csp.mjs', 'core'],
   ['sbom', '7.3', 'SBOM (CycloneDX) from package-lock.json', 'node scripts/sbom.mjs --out=docs/phase-7/sbom.cdx.json', 'core'],
   ['audit', '7.3', 'Dependency audit (runtime: high, all: critical)', 'npm audit --omit=dev --audit-level=high && npm audit --audit-level=critical', 'core'],
   ['storybook', '7.6', 'Storybook build (a11y addon, both themes, RTL/LTR)', 'npm run build-storybook', 'ui'],

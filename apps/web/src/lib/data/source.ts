@@ -1,11 +1,15 @@
 /**
  * Data-source adapter (roadmap 3.5). The UI only talks to DataSource:
  *   static  — files in /data (default; NEXT_PUBLIC_USE_API=false)                       ADR-0001
- *   api     — typed client for the FastAPI backend (Phase 8)
+ *   api     — typed client for the FastAPI backend (Phase 8); built in ./api-source
  *   fallback— API first, static when the API is unreachable (degraded mode, tested)
+ *
+ * Only the static source lives in this module. The API client (and its zod schemas) is
+ * reached with a dynamic `import()` the first time an API call is made, so the default
+ * static build ships no schema/validator code to the browser (performance budget).
  */
-import { ApiError, createApiClient, type ApiClient, type GeoJson, GeoJsonSchema, type SearchResult } from '@persiana/api-client';
 import { search as staticSearch, type Hit, type SearchDoc, type SearchOptions } from '@persiana/search';
+import type { GeoJson } from '@persiana/api-client';
 import type { Locale } from '@persiana/shared-utils';
 
 export interface DataSource {
@@ -17,6 +21,13 @@ export interface DataSource {
 }
 
 type Fetcher = (url: string) => Promise<{ ok: boolean; json(): Promise<unknown> }>;
+
+/** Structural guard for the build-generated GeoJSON: no schema library in the browser bundle. */
+function asGeoJson(value: unknown): GeoJson {
+  const v = value as { type?: unknown; features?: unknown } | null;
+  if (!v || v.type !== 'FeatureCollection' || !Array.isArray(v.features)) throw new Error('geojson is not a FeatureCollection');
+  return value as GeoJson;
+}
 
 export function createStaticSource(fetcher: Fetcher = (u) => fetch(u)): DataSource {
   const cache = new Map<Locale, Promise<SearchDoc[]>>();
@@ -38,39 +49,9 @@ export function createStaticSource(fetcher: Fetcher = (u) => fetch(u)): DataSour
       const r = await fetcher(`/data/works.${locale}.geojson`);
       if (!r.ok) throw new Error('geojson missing');
       used = 'static';
-      return GeoJsonSchema.parse(await r.json());
+      return asGeoJson(await r.json());
     },
   };
-}
-
-const toHit = (r: SearchResult): Hit => ({ slug: r.slug, kind: r.kind, title: r.title, snippet: r.snippet, score: r.score });
-
-export function createApiSource(client: ApiClient): DataSource {
-  let used: 'api' | null = null;
-  return {
-    kind: 'api',
-    lastUsed: () => used,
-    async search(q, locale, opts) { const r = (await client.search({ q, locale, limit: opts?.limit })).map(toHit); used = 'api'; return r; },
-    async mapSites(locale) { const r = await client.getMapSites(locale); used = 'api'; return r; },
-  };
-}
-
-/** API first; on network/5xx/timeout fall back to the static source. 4xx are real answers and are not masked. */
-export function createFallbackSource(primary: DataSource, fallback: DataSource): DataSource {
-  let used: 'static' | 'api' | null = null;
-  const run = async <T,>(op: (s: DataSource) => Promise<T>): Promise<T> => {
-    try {
-      const r = await op(primary);
-      used = primary.lastUsed();
-      return r;
-    } catch (e) {
-      if (e instanceof ApiError && !e.unavailable) throw e;
-      const r = await op(fallback);
-      used = 'static';
-      return r;
-    }
-  };
-  return { kind: 'fallback', lastUsed: () => used, search: (q, l, o) => run((s) => s.search(q, l, o)), mapSites: (l) => run((s) => s.mapSites(l)) };
 }
 
 export interface DataSourceConfig { useApi?: boolean; apiBaseUrl?: string; fetch?: typeof fetch }
@@ -81,5 +62,15 @@ export function createDataSource(cfg: DataSourceConfig = {}): DataSource {
   const staticSrc = createStaticSource(fetcher);
   if (!useApi) return staticSrc;
   const base = cfg.apiBaseUrl ?? process.env.NEXT_PUBLIC_API_BASE_URL ?? 'http://localhost:8000';
-  return createFallbackSource(createApiSource(createApiClient({ baseUrl: base, fetch: cfg.fetch, timeoutMs: 2500, retries: 0 })), staticSrc);
+  // Load the typed client only when the API backend is enabled (Phase 8), off the static bundle.
+  let pending: Promise<DataSource> | null = null;
+  const api = () => (pending ??= import('./api-source').then((m) => m.createApiDataSource({ baseUrl: base, fetch: cfg.fetch, fallback: staticSrc })));
+  let used: 'static' | 'api' | null = null;
+  const run = async <T,>(op: (s: DataSource) => Promise<T>): Promise<T> => {
+    const real = await api();
+    const r = await op(real);
+    used = real.lastUsed();
+    return r;
+  };
+  return { kind: 'fallback', lastUsed: () => used, search: (q, l, o) => run((s) => s.search(q, l, o)), mapSites: (l) => run((s) => s.mapSites(l)) };
 }

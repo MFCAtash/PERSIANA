@@ -12,10 +12,10 @@ The static site ships its headers from two hosts (Cloudflare Pages `_headers`, N
 2. `_headers` and `deploy/nginx/security-headers.conf` carry exactly those values. Nginx includes the snippet at server level **and** in every location that sets its own `add_header`.
 3. `npm run headers:audit` (CI, build job) fails on any missing/different header, a double CSP, `unsafe-eval`, wildcard/external CSP sources, HSTS below one year, `preload`, or an nginx location that would drop the headers. `npm run headers:test` holds the unit tests (also in `selftest:tools`). `--out` also checks the built `apps/web/out/_headers`.
 4. New values: HSTS `max-age=31536000; includeSubDomains`; COOP `same-origin`; CORP `same-site`; `X-Permitted-Cross-Domain-Policies: none`; Permissions-Policy also denies payment, usb and motion sensors.
-5. **Not changed on purpose:** the CSP stays **Report-Only** (ADR-0015 §3). Enforcing needs a clean run on the real build, which has not happened. HSTS has no `preload`: that is an irreversible, domain-wide commitment for the owner to make once the domain is final.
+5. **CSP mode:** the CSP is now sent **enforced** (`Content-Security-Policy`), the default since the release-hardening step; `scripts/lib/csp.mjs` `policy()` defaults to `enforce` and `expectedHeaders()`/`headers:audit` follow. `--mode=report-only` still builds the observation variant for staging/preview. HSTS has no `preload`: that is an irreversible, domain-wide commitment for the owner to make once the domain is final.
 
 ## Consequences
-- With `style-src 'self'` the first report-only run may list inline `<style>` tags from the framework. That is the point of report-only: `npm run csp:audit` counts them; they need hashes (or removal) before `csp:enforce`.
+- With `style-src 'self'` the first report-only run may list inline `<style>` tags from the framework; `npm run csp:audit` counts them (0 today). They would need hashes (or removal) only if a strict `style-src` is ever required.
 - `Cross-Origin-Resource-Policy: same-site` stops other sites from hot-linking images; crawlers fetch server-side and are unaffected. If a CDN on a different site is ever used for images, revisit this header.
 - HSTS makes plain-HTTP access to the domain fail for a year after the first HTTPS visit. Turn it on only when HTTPS works on the final domain (Cloudflare Pages: automatic).
 - Open item for the owner, not done here: a `/.well-known/security.txt` needs a real contact address.
