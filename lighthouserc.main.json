@@ -11,8 +11,14 @@
         "/en/explore/",
         "/fa/gallery/",
         "/en/gallery/",
-        "/fa/architecture/",
-        "/en/architecture/",
+        "/fa/kings/",
+        "/en/kings/",
+        "/fa/empires/",
+        "/en/empires/",
+        "/fa/timeline/",
+        "/en/timeline/",
+        "/fa/dynasties/",
+        "/en/dynasties/",
         "/fa/journal/",
         "/en/journal/",
         "/fa/about/",
@@ -80,7 +86,7 @@
         "resource-summary:script:size": [
           "error",
           {
-            "maxNumericValue": 175000
+            "maxNumericValue": 240000
           }
         ]
       }

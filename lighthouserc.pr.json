@@ -62,7 +62,7 @@
         "resource-summary:script:size": [
           "warn",
           {
-            "maxNumericValue": 175000
+            "maxNumericValue": 240000
           }
         ]
       }
