@@ -1,9 +1,13 @@
 'use client';
 import { useEffect, useState, type ReactNode } from 'react';
+import dynamic from 'next/dynamic';
 import { useTranslations } from 'next-intl';
 import { Chip } from '@persiana/ui/components/primitives';
-import { Lightbox, type LightboxItem, type LightboxLabels } from '@persiana/ui/components/Lightbox';
+import type { LightboxItem, LightboxLabels } from '@persiana/ui/components/Lightbox';
 import type { Locale } from '@persiana/shared-utils';
+
+// Open-on-click only: the viewer is a lazy chunk, never part of the gallery page's first-render JS.
+const Lightbox = dynamic(() => import('@persiana/ui/components/Lightbox').then((m) => m.Lightbox), { ssr: false });
 
 export interface GalleryEntry {
   id: string;
@@ -55,7 +59,9 @@ export function GalleryGrid({ entries, labels, locale, withFilter = false }: { e
           </li>
         ))}
       </ul>
-      <Lightbox open={open} items={shown.map((e) => e.lightbox)} index={index} onIndexChange={setIndex} onClose={() => setOpen(false)} labels={labels} locale={locale} />
+      {open ? (
+        <Lightbox open={open} items={shown.map((e) => e.lightbox)} index={index} onIndexChange={setIndex} onClose={() => setOpen(false)} labels={labels} locale={locale} />
+      ) : null}
     </div>
   );
 }

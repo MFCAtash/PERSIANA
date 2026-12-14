@@ -13,7 +13,7 @@ import { VideoFacade } from '@persiana/ui/components/VideoFacade';
 import { ArticleTools } from '@/components/ArticleTools';
 import { ReadingProgress } from '@/components/ReadingProgress';
 import { ScrollSpyToc } from '@/components/ScrollSpyToc';
-import { HeritageImageMap } from '@/components/HeritageImageMap';
+import { LazyHeritageMap } from '@/components/LazyHeritageMap';
 import { mapsResponsive } from '@/lib/responsive';
 import { ResponsiveImage } from '@/components/ResponsiveImage';
 import { FavoriteButton } from '@/components/favorites';
@@ -171,7 +171,7 @@ export default async function WorkPage({ params }: { params: Promise<Params> }) 
 
         <section aria-labelledby="map-h" className="ui-chapter-reveal" style={{ marginBlockStart: 'var(--space-16)' }}>
           <h2 id="map-h" className="t-h3" style={{ marginBlockEnd: 'var(--space-4)' }}>{t('approxMap')}</h2>
-          <div className="wrap"><HeritageImageMap pins={pins} highlight={work.slug} label={`${t('approxMap')}: ${name}`} locale={locale} compact mapSources={mapsResponsive('/maps/iran-vintage.jpg')} /></div>
+          <div className="wrap"><LazyHeritageMap pins={pins} highlight={work.slug} label={`${t('approxMap')}: ${name}`} locale={locale} compact mapSources={mapsResponsive('/maps/iran-vintage.jpg')} /></div>
         </section>
 
         {timeline.length > 0 ? (

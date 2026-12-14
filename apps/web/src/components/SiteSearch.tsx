@@ -1,12 +1,16 @@
 'use client';
 import { useEffect, useMemo, useState } from 'react';
+import dynamic from 'next/dynamic';
 import { useTranslations } from 'next-intl';
 import type { Hit } from '@persiana/search';
 import { localizeDigits, type Locale } from '@persiana/shared-utils';
-import { SearchDialog } from '@persiana/ui/components/SearchDialog';
 import { Link } from '@/i18n/navigation';
 import { createDataSource } from '@/lib/data/source';
 import { hitHref, linkable } from '@/lib/search-ui';
+
+// The dialog is only ever shown after a click, so its module (and the overlay/focus-trap it
+// carries) is a lazy chunk: it is not part of any page's first-render JS.
+const SearchDialog = dynamic(() => import('@persiana/ui/components/SearchDialog').then((m) => m.SearchDialog), { ssr: false });
 
 /**
  * Site search: a button in the header (and the "/" key) opens a dialog over the static index. Nothing is requested until it is opened.
@@ -97,21 +101,23 @@ export function SiteSearch({ locale }: { locale: Locale }) {
       <button type="button" className="ui-iconbtn ui-search-btn" aria-haspopup="dialog" aria-label={t('open')} onClick={() => setOpen(true)}>
         <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6" fill="none" stroke="currentColor" strokeWidth="1.6" /><path d="M15 15l5 5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" /></svg>
       </button>
-      <SearchDialog
-        open={open}
-        onClose={close}
-        title={t('title')}
-        closeLabel={c('close')}
-        searchLabel={t('label')}
-        query={q}
-        onQueryChange={setQ}
-        results={results}
-        status={status}
-        failed={failed}
-        placeholder={t('placeholder')}
-        linkAs={Link}
-        onResultClick={close}
-      />
+      {open ? (
+        <SearchDialog
+          open={open}
+          onClose={close}
+          title={t('title')}
+          closeLabel={c('close')}
+          searchLabel={t('label')}
+          query={q}
+          onQueryChange={setQ}
+          results={results}
+          status={status}
+          failed={failed}
+          placeholder={t('placeholder')}
+          linkAs={Link}
+          onResultClick={close}
+        />
+      ) : null}
     </>
   );
 }

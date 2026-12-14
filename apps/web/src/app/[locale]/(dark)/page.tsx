@@ -4,9 +4,9 @@ import { isLocale, localizeDigits } from '@persiana/shared-utils';
 import { buttonClass, Container, Overline, Section } from '@persiana/ui/components/primitives';
 import { FaravaharDivider } from '@/components/FaravaharDivider';
 import { HeroTriptych } from '@/components/HeroTriptych';
-import { HeritageImageMap } from '@/components/HeritageImageMap';
 import { HomeGallery } from '@/components/HomeGallery';
-import { HomeShowcase } from '@/components/HomeShowcase';
+import { HomeShowcaseLazy } from '@/components/HomeShowcaseLazy';
+import { LazyHeritageMap } from '@/components/LazyHeritageMap';
 import { Picture } from '@/components/Picture';
 import { SHOWCASE_CANDIDATES } from '@/lib/stories/showcase';
 import { Link } from '@/i18n/navigation';
@@ -74,7 +74,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       <FaravaharDivider />
       <Section>
         <Container>
-          <HomeShowcase images={SHOWCASE_CANDIDATES} locale={locale} />
+          <HomeShowcaseLazy images={SHOWCASE_CANDIDATES} locale={locale} />
         </Container>
       </Section>
       <Section className="sec-spot ds-reveal">
@@ -106,7 +106,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             <div className="cta"><Link className={buttonClass({ variant: 'secondary' })} href="/explore">{t('mapOpen')}</Link></div>
           </div>
           <div>
-            <HeritageImageMap pins={pins} label={t('mapTitle')} locale={locale} stackAside mapSources={mapsResponsive('/maps/iran-vintage.jpg')} />
+            <LazyHeritageMap pins={pins} label={t('mapTitle')} locale={locale} stackAside mapSources={mapsResponsive('/maps/iran-vintage.jpg')} />
           </div>
         </Container>
       </Section>

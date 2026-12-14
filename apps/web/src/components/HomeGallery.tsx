@@ -1,11 +1,16 @@
 'use client';
 import { useState } from 'react';
+import dynamic from 'next/dynamic';
 import { useTranslations } from 'next-intl';
 import type { Locale } from '@persiana/shared-utils';
-import { Lightbox, type LightboxItem } from '@persiana/ui/components/Lightbox';
+import type { LightboxItem } from '@persiana/ui/components/Lightbox';
 import type { ResponsiveSources } from '@/lib/media';
 import { Link } from '@/i18n/navigation';
 import { Picture } from './Picture';
+
+// The viewer only mounts after a thumbnail is clicked, so its module is a lazy chunk and stays
+// out of the home page's first-render JS.
+const Lightbox = dynamic(() => import('@persiana/ui/components/Lightbox').then((m) => m.Lightbox), { ssr: false });
 
 /**
  * The home page's ten-image strip with a zoomable, comparable lightbox. The
@@ -38,7 +43,9 @@ export function HomeGallery({ items, sources, slugs, locale }: { items: Lightbox
           </li>
         ))}
       </ul>
-      <Lightbox open={open} items={items} index={index} onIndexChange={setIndex} onClose={() => setOpen(false)} labels={labels} locale={locale} />
+      {open ? (
+        <Lightbox open={open} items={items} index={index} onIndexChange={setIndex} onClose={() => setOpen(false)} labels={labels} locale={locale} />
+      ) : null}
     </>
   );
 }
