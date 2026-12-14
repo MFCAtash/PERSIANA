@@ -49,6 +49,12 @@ timeline:
   - year: ۲۸۷ هجری قمری
     title: در نهایت، عمرو لیث در سال ۲۸۷ هجری قمری، برابر با ۹۰۰ میلادی، در نبرد با
       اسماعیل سامانی شکست خورد و اسیر شد
+cover:
+  src: /royal/empires/saffarid/gallery-1.jpg
+  alt_fa: "بازآفرینی هنری یعقوب لیث صفاری زیر پرچم صفاریان"
+  credit_fa: "بازآفرینی هنری دیجیتال"
+  width: 1080
+  height: 1003
 gallery:
   - src: /royal/empires/saffarid/gallery-1.jpg
     alt_fa: بازآفرینی هنری یعقوب لیث صفاری زیر پرچم صفاریان

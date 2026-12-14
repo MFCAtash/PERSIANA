@@ -38,3 +38,9 @@ Each record lives in `content/kings/{slug}/` or `content/empires/{slug}/` with a
 - English: `en.md` — same priority (`en.mdx` → `en.draft.md` → `en.md`).
 
 A locale with no file renders the "translation pending" note and its page stays `noindex`; it is not listed in the sitemap. YAML frontmatter at the top of a body is stripped and ignored. English pages show only the English fields from `meta.yaml` — never mix the Persian `facts` or `timeline` into them.
+
+Imagery and covers:
+
+- `cover:` is the record's identity image (`src`, `alt_fa`, optional `credit_fa`, `width`, `height`). It is also the face used by the archive card, the hero, the comparison view and the share card. A record with no cover shows the designed monogram tile (never a broken image).
+- A government/dynasty cover may reuse a portrait already mirrored into its own `images/` folder, so a cover can be added without new imagery. Never borrow a portrait of a different person for a king — that misattributes the face.
+- `gallery:` items use the same shape. Every `src` under `/royal/…` must exist in `apps/web/public`; `tests/royal-covers.test.ts` enforces this for all covers and gallery images.

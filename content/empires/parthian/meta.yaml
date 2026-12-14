@@ -47,6 +47,12 @@ timeline:
   - year: ۲۲۴ میلادی
     title: اردشیر با شکست نیروهای اشکانی در نبرد هرمزدگان در سال ۲۲۴ میلادی، اردوان
       چهارم را از میان برداشت
+cover:
+  src: /royal/empires/parthian/gallery-1.jpg
+  alt_fa: "لوح تصویری شاهان اشکانی با نام و دورهٔ حکومت هر یک"
+  credit_fa: "از مجموعهٔ مالک پروژه"
+  width: 1080
+  height: 735
 gallery:
   - src: /royal/empires/parthian/gallery-1.jpg
     alt_fa: لوح تصویری شاهان اشکانی با نام و دورهٔ حکومت هر یک

@@ -60,6 +60,12 @@ timeline:
       قدرتمند سلجوقی بود
   - year: ۱۱۴۱ میلادی
     title: جنگ با قراختاییان و شکست در نبرد قطوان در سال ۱۱۴۱ میلادی
+cover:
+  src: /royal/empires/seljuk/gallery-1.jpg
+  alt_fa: "بازآفرینی هنری آلپ ارسلان سلجوقی در میدان نبرد"
+  credit_fa: "بازآفرینی هنری دیجیتال"
+  width: 1080
+  height: 863
 gallery:
   - src: /royal/empires/seljuk/gallery-1.jpg
     alt_fa: بازآفرینی هنری آلپ ارسلان سلجوقی در میدان نبرد

@@ -54,6 +54,12 @@ timeline:
       ۴۲۰ تا ۴۳۸ میلادی حکومت کرد
   - year: ۴۳۸ تا ۴۵۷ میلادی
     title: "یزدگرد دوم: از سال ۴۳۸ تا ۴۵۷ میلادی حکومت کرد"
+cover:
+  src: /royal/empires/sasanian/gallery-1.jpg
+  alt_fa: "لوح تصویری چهار شاه ساسانی: اردشیر بابکان، شاپور اول، خسرو پرویز و خسرو انوشیروان"
+  credit_fa: "از مجموعهٔ مالک پروژه"
+  width: 1080
+  height: 747
 gallery:
   - src: /royal/empires/sasanian/gallery-1.jpg
     alt_fa: "لوح تصویری چهار شاه ساسانی: اردشیر بابکان، شاپور اول، خسرو پرویز و خسرو

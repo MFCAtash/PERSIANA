@@ -61,6 +61,12 @@ timeline:
   - year: ۱۸۵۱ میلادی
     title: "تأسیس دارالفنون: در سال ۱۸۵۱ میلادی مدرسه دارالفنون را برای آموزش علوم و
       فنون جدید تأسیس کرد"
+cover:
+  src: /royal/empires/qajar/gallery-1.jpg
+  alt_fa: "نگارهٔ قاجاری آقامحمدخان قاجار، بنیان‌گذار سلسلهٔ قاجار"
+  credit_fa: "از مجموعهٔ مالک پروژه"
+  width: 1080
+  height: 1515
 gallery:
   - src: /royal/empires/qajar/gallery-1.jpg
     alt_fa: نگارهٔ قاجاری آقامحمدخان قاجار، بنیان‌گذار سلسلهٔ قاجار

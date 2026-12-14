@@ -53,6 +53,12 @@ timeline:
   - year: ۱۹۵۱ میلادی
     title: یکی از مهم‌ترین رویدادهای تاریخ معاصر ایران، ملی شدن صنعت نفت در سال ۱۹۵۱
       میلادی بود
+cover:
+  src: /royal/empires/pahlavi/gallery-1.jpg
+  alt_fa: "رضاشاه، بنیان‌گذار سلسلهٔ پهلوی"
+  credit_fa: "از مجموعهٔ مالک پروژه"
+  width: 1080
+  height: 1078
 gallery:
   - src: /royal/empires/pahlavi/gallery-1.jpg
     alt_fa: رضاشاه، بنیان‌گذار سلسلهٔ پهلوی
