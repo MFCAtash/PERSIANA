@@ -32,3 +32,9 @@ facts:
     value: ۱۸۳۱ تا ۱۸۹۶ میلادی
 status: published
 verified: true
+cover:
+  src: /royal/kings/naser-al-din-shah/cover.jpg
+  alt_fa: بازآفرینی هنری پرترهٔ ناصرالدین‌شاه قاجار با لباس و نشان‌های سلطنتی
+  credit_fa: بازآفرینی هنری دیجیتال
+  width: 1080
+  height: 1231
