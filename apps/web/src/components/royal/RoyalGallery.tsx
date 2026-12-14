@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { Lightbox, Note } from '@persiana/ui';
 import type { RoyalImage } from '@/lib/royal';
+import { RoyalPicture } from './RoyalPicture';
 
 /**
  * Detail-page gallery. Thumbnails open the shared full-screen viewer (arrow keys,
@@ -24,8 +25,7 @@ export function RoyalGallery({ images, title, emptyNote }: { images: RoyalImage[
             <li key={`${im.src}-${i}`}>
               <figure>
                 <button type="button" className="royal-gallery-btn" onClick={() => { setIndex(i); setOpen(true); }} aria-label={im.alt_fa}>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={im.src} alt={im.alt_fa} width={im.width} height={im.height} loading="lazy" decoding="async" />
+                  <RoyalPicture image={im} alt={im.alt_fa} sizes="(min-width: 1024px) 220px, (min-width: 640px) 30vw, 45vw" />
                 </button>
                 {im.credit_fa ? <figcaption className="cap">{im.credit_fa}</figcaption> : null}
               </figure>

@@ -9,6 +9,7 @@ import { routing } from '@/i18n/routing';
 import { CARAVAN_ROUTES } from '@/lib/caravan-routes';
 import { getWork, getWorks, workName } from '@/lib/content';
 import { pageMetadata } from '@/lib/seo';
+import { mapsResponsive } from '@/lib/responsive';
 import { provinceLine } from '@/lib/taxonomy';
 
 export function generateStaticParams() {
@@ -47,7 +48,7 @@ export default async function ExplorePage({ params }: { params: Promise<{ locale
         <h1 className="t-h1">{t('title')}</h1>
         <p className="lead">{t('lead')}</p>
         <div style={{ marginBlockStart: 'var(--space-8)' }}>
-          <HeritageImageMap pins={pins} label={t('mapLabel')} locale={locale} />
+          <HeritageImageMap pins={pins} label={t('mapLabel')} locale={locale} mapSources={mapsResponsive('/maps/iran-vintage.jpg')} />
         </div>
         {caravanItems.length > 0 ? (
           <section aria-labelledby="caravan-h" style={{ marginBlockStart: 'var(--space-12)' }}>

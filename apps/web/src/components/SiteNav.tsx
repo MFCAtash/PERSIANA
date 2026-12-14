@@ -2,7 +2,9 @@
 
 import { useTranslations } from 'next-intl';
 import { cn } from '@persiana/shared-utils';
+import type { ResponsiveSources } from '@/lib/media';
 import { Link, usePathname } from '@/i18n/navigation';
+import { Picture } from './Picture';
 
 export const NAV_ITEMS = [
   { key: 'home', href: '/' },
@@ -19,6 +21,8 @@ export interface NavWork {
   slug: string;
   name: string;
   image?: string;
+  /** AVIF/WebP/JPEG srcsets for the thumbnail; absent before the first `sync`. */
+  responsive?: ResponsiveSources;
 }
 
 /**
@@ -66,8 +70,7 @@ export function SiteNav({
                 <Link className="he-mega-card" href={`/works/${work.slug}`} onClick={onNavigate}>
                   <span className="he-mega-media">
                     {work.image ? (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img src={work.image} alt="" loading="lazy" decoding="async" width={4} height={5} />
+                      <Picture sources={work.responsive} src={work.image} alt="" width={4} height={5} sizes="120px" />
                     ) : (
                       <span className="he-mega-arch" />
                     )}

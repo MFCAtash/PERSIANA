@@ -1,9 +1,10 @@
 'use client';
-/* eslint-disable @next/next/no-img-element */
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import type { Locale } from '@persiana/shared-utils';
+import type { ResponsiveSources } from '@/lib/media';
 import { Link } from '@/i18n/navigation';
+import { Picture } from './Picture';
 import { MAP_VIEWBOX, project } from '@/lib/map';
 import { declutterPins } from '@/lib/pin-layout';
 
@@ -13,6 +14,10 @@ export interface HeritagePin { slug: string; name: string; lng: number; lat: num
  * A self-hosted heritage map: the supplied antique map of Iran with the works'
  * locations projected on top of it. No tiles, no third-party service, no CDN.
  * The pin list is the accessible equivalent of the visual markers.
+ *
+ * `mapSources` (resolved on the server) lets the map be served through the
+ * responsive pipeline; without it the component falls back to the committed
+ * original.
  */
 export function HeritageImageMap({
   pins,
@@ -21,6 +26,7 @@ export function HeritageImageMap({
   highlight,
   compact = false,
   stackAside = false,
+  mapSources,
 }: {
   pins: HeritagePin[];
   label: string;
@@ -28,6 +34,7 @@ export function HeritageImageMap({
   highlight?: string;
   compact?: boolean;
   stackAside?: boolean;
+  mapSources?: ResponsiveSources;
 }) {
   const t = useTranslations('Explore');
   const [selected, setSelected] = useState<string | undefined>(highlight ?? pins[0]?.slug);
@@ -71,7 +78,7 @@ export function HeritageImageMap({
     <div className={`he-heritage-map${compact ? ' he-heritage-map-compact' : ''}${stackAside ? ' he-heritage-map-stack' : ''}`}>
       <div className="he-heritage-stage" ref={stageRef}>
         <div className="he-heritage-zoom" style={{ transform: `scale(${zoom})` }}>
-          <img src="/maps/iran-vintage.jpg" alt={label} loading="lazy" decoding="async" width={1080} height={1088} />
+          <Picture sources={mapSources} src="/maps/iran-vintage.jpg" alt={label} width={1080} height={1088} sizes="(min-width: 1024px) 760px, 92vw" />
           {pins.map((p) => {
             const active = p.slug === selected;
             return (

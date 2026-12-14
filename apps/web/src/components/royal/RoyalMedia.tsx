@@ -1,4 +1,5 @@
 import type { RoyalImage } from '@/lib/royal';
+import { RoyalPicture } from './RoyalPicture';
 
 /**
  * A royal portrait/cover with a designed monogram fallback. The fallback is
@@ -27,17 +28,7 @@ export function RoyalMedia({
   return (
     <div className={`royal-media ${className}`.trim()}>
       {image?.src ? (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
-          src={image.src}
-          alt={image.alt_fa || name}
-          width={image.width}
-          height={image.height}
-          sizes={sizes}
-          loading={priority ? 'eager' : 'lazy'}
-          decoding="async"
-          fetchPriority={priority ? 'high' : undefined}
-        />
+        <RoyalPicture image={image} alt={name} sizes={sizes} priority={priority} />
       ) : (
         <span className="royal-monogram" aria-hidden="true">
           <span className="royal-monogram-halo" />

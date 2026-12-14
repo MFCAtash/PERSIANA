@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { pictureData, type ManifestEntry } from '@/lib/media';
+import { pictureData, responsiveFrom, type ManifestEntry } from '@/lib/media';
 
 const v = (w: number, ext: string) => ({ w, src: `p-${w}.${ext}`, bytes: w * 10 });
 const entry: ManifestEntry = { width: 1700, height: 1000, blur: 'data:image/webp;base64,AAA', variants: { avif: [v(960, 'avif'), v(480, 'avif')], webp: [v(480, 'webp'), v(960, 'webp')], jpeg: [v(960, 'jpg'), v(480, 'jpg'), v(1600, 'jpg')] } };
@@ -16,5 +16,21 @@ describe('pictureData', () => {
   });
   it('needs at least one jpeg', () => {
     expect(() => pictureData({ ...entry, variants: { ...entry.variants, jpeg: [] } }, '/x')).toThrow('no JPEG');
+  });
+});
+
+describe('responsiveFrom', () => {
+  it('builds the picture sources from a manifest entry, keyed by original file name', () => {
+    const r = responsiveFrom({ 'cover.jpg': entry }, 'cover.jpg', '/media/royal/kings/cyrus-the-great');
+    expect(r?.avif).toBe('/media/royal/kings/cyrus-the-great/p-480.avif 480w, /media/royal/kings/cyrus-the-great/p-960.avif 960w');
+    expect(r?.jpeg.split(', ')).toHaveLength(3);
+    expect(r?.blur).toBe('data:image/webp;base64,AAA');
+  });
+
+  it('returns undefined when the manifest, the file or the jpeg variants are missing', () => {
+    expect(responsiveFrom(undefined, 'cover.jpg', '/x')).toBeUndefined();
+    expect(responsiveFrom({}, 'cover.jpg', '/x')).toBeUndefined();
+    expect(responsiveFrom({ 'cover.jpg': entry }, 'other.jpg', '/x')).toBeUndefined();
+    expect(responsiveFrom({ 'cover.jpg': { ...entry, variants: { ...entry.variants, jpeg: [] } } }, 'cover.jpg', '/x')).toBeUndefined();
   });
 });

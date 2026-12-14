@@ -131,6 +131,7 @@ textarea.ui-control{resize:vertical;min-height:calc(var(--control-md) * 2)}
 a.ui-gallery-btn{cursor:pointer}
 .ui-gallery-btn:hover{border-color:var(--color-border-accent)}
 .ui-gallery-btn img{display:block;inline-size:100%;block-size:100%;object-fit:cover}
+.ui-gallery-btn picture{display:contents}
 .ui-gallery figcaption{font:var(--text-caption-size)/1.5 var(--font-ui);color:var(--color-text-primary);overflow-wrap:anywhere}
 .ui-gallery-work{color:var(--color-text-primary)}
 .ui-gallery-strip{grid-template-columns:repeat(2,minmax(0,1fr))}

@@ -1,5 +1,6 @@
 /** Types for the royal-archive sections (kings and governments/empires). */
 import type { Locale } from '@persiana/shared-utils';
+import type { ResponsiveSources } from '../media';
 
 export interface RoyalImage {
   src: string;
@@ -7,6 +8,8 @@ export interface RoyalImage {
   credit_fa?: string;
   width?: number;
   height?: number;
+  /** AVIF/WebP/JPEG srcsets from the build pipeline; absent until `sync` has run (falls back to `src`). */
+  responsive?: ResponsiveSources;
 }
 
 export interface RoyalFact {

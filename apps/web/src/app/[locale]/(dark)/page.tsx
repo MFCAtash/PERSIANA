@@ -7,10 +7,12 @@ import { HeroTriptych } from '@/components/HeroTriptych';
 import { HeritageImageMap } from '@/components/HeritageImageMap';
 import { HomeGallery } from '@/components/HomeGallery';
 import { HomeShowcase } from '@/components/HomeShowcase';
+import { Picture } from '@/components/Picture';
 import { SHOWCASE_CANDIDATES } from '@/lib/stories/showcase';
 import { Link } from '@/i18n/navigation';
 import { routing } from '@/i18n/routing';
-import { lightboxItem } from '@/lib/gallery';
+import { gallerySources, lightboxItem } from '@/lib/gallery';
+import { mapsResponsive } from '@/lib/responsive';
 import { getWorks, heroImage, workName } from '@/lib/content';
 import { getEmpires, getKings } from '@/lib/royal';
 import { pageMetadata } from '@/lib/seo';
@@ -42,6 +44,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
     return image ? [{ id: `${work.slug}/${image.file_name}`, work, image }] : [];
   }).slice(0, 10);
   const galleryItems = strip.map((ref) => lightboxItem(ref, locale));
+  const galleryItemsSources = strip.map((ref) => gallerySources(ref));
   const gallerySlugs = strip.map((ref) => ref.work.slug);
   const pins = works.flatMap((w) => (w.coordinates ? [{ slug: w.slug, name: workName(w, locale), lng: w.coordinates[0], lat: w.coordinates[1], category: w.meta.category }] : []));
   return (
@@ -103,7 +106,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             <div className="cta"><Link className={buttonClass({ variant: 'secondary' })} href="/explore">{t('mapOpen')}</Link></div>
           </div>
           <div>
-            <HeritageImageMap pins={pins} label={t('mapTitle')} locale={locale} stackAside />
+            <HeritageImageMap pins={pins} label={t('mapTitle')} locale={locale} stackAside mapSources={mapsResponsive('/maps/iran-vintage.jpg')} />
           </div>
         </Container>
       </Section>
@@ -127,7 +130,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               </div>
               <Link className={buttonClass({ variant: 'ghost' })} href="/gallery">{t('galleryAll')}</Link>
             </div>
-            <HomeGallery items={galleryItems} slugs={gallerySlugs} locale={locale} />
+            <HomeGallery items={galleryItems} sources={galleryItemsSources} slugs={gallerySlugs} locale={locale} />
           </Container>
         </Section>
       ) : null}
@@ -135,8 +138,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         <Section>
           <Container>
             <Link className="he-video-banner" href="/stories">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={galleryItems[0].src} alt="" width={galleryItems[0].width} height={galleryItems[0].height} loading="lazy" decoding="async" />
+              <Picture sources={galleryItemsSources[0]} src={galleryItems[0].src} alt="" width={galleryItems[0].width} height={galleryItems[0].height} sizes="(min-width: 1024px) 1108px, 92vw" />
               <span className="he-video-banner-body">
                 <span className="he-video-banner-play" aria-hidden="true">
                   <svg viewBox="0 0 24 24" width="24" height="24" focusable="false">

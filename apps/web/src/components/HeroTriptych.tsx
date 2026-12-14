@@ -1,4 +1,5 @@
 import type { Locale } from '@persiana/shared-utils';
+import { heroResponsive } from '@/lib/responsive';
 import { BrandMark } from './BrandMark';
 
 /**
@@ -9,13 +10,16 @@ import { BrandMark } from './BrandMark';
  * Plain <img> (not next/image) because the site is a static export with the image
  * optimizer disabled; width/height keep the layout stable. All three frames sit
  * above the fold, and the wide panorama wins LCP on desktop, so all three are
- * fetched eagerly (main + panorama at high priority) instead of lazily.
+ * fetched eagerly (main + panorama at high priority) instead of lazily. When the
+ * build pipeline has produced AVIF/WebP renditions they are served through a
+ * <picture> with the original committed JPEG as the fallback.
  */
 const IMAGES = [
   {
     src: '/hero/gate-of-all-nations-sunset.jpg',
     width: 567,
     height: 790,
+    sizes: '(min-width: 1024px) 360px, 46vw',
     alt: {
       fa: 'دروازهٔ ملل تخت جمشید در نور غروب',
       en: 'The Gate of All Nations at Persepolis in sunset light',
@@ -25,6 +29,7 @@ const IMAGES = [
     src: '/hero/gate-of-all-nations-night.jpg',
     width: 371,
     height: 539,
+    sizes: '(min-width: 1024px) 260px, 34vw',
     alt: {
       fa: 'دروازهٔ ملل تخت جمشید در شب و زیر آسمان پرستاره',
       en: 'The Gate of All Nations at Persepolis at night under a starry sky',
@@ -34,12 +39,46 @@ const IMAGES = [
     src: '/hero/persepolis-terrace-panorama.jpg',
     width: 544,
     height: 367,
+    sizes: '(min-width: 1024px) 640px, 92vw',
     alt: {
-      fa: 'چشمانداز گستردهٔ تخت جمشید و نقش‌برجسته‌های آن',
+      fa: 'چشم‌انداز گستردهٔ تخت جمشید و نقش‌برجسته‌های آن',
       en: 'A wide view of the Persepolis terrace and its reliefs',
     },
   },
 ] as const;
+
+type HeroImage = (typeof IMAGES)[number];
+
+/** Eager AVIF→WebP→JPEG frame; the committed JPEG stays the fallback and reserves the box. */
+function HeroFrameImage({ image, locale, priority = false }: { image: HeroImage; locale: Locale; priority?: boolean }) {
+  const r = heroResponsive(image.src);
+  const common = {
+    alt: image.alt[locale],
+    width: image.width,
+    height: image.height,
+    loading: 'eager' as const,
+    decoding: 'async' as const,
+    fetchPriority: priority ? ('high' as const) : undefined,
+  };
+  if (!r) {
+    // eslint-disable-next-line @next/next/no-img-element
+    return <img src={image.src} {...common} />;
+  }
+  return (
+    <picture>
+      <source type="image/avif" srcSet={r.avif} sizes={image.sizes} />
+      <source type="image/webp" srcSet={r.webp} sizes={image.sizes} />
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={image.src}
+        srcSet={r.jpeg}
+        sizes={image.sizes}
+        style={{ backgroundImage: `url(${r.blur})`, backgroundSize: 'cover' }}
+        {...common}
+      />
+    </picture>
+  );
+}
 
 export function HeroTriptych({ locale }: { locale: Locale }) {
   const [main, night, panorama] = IMAGES;
@@ -51,21 +90,14 @@ export function HeroTriptych({ locale }: { locale: Locale }) {
       aria-label={locale === 'fa' ? 'نگارخانهٔ تخت جمشید' : 'Persepolis image gallery'}
     >
       <figure className="he-hero-frame he-hero-frame-main">
-        <img
-          src={main.src}
-          alt={main.alt[locale]}
-          width={main.width}
-          height={main.height}
-          fetchPriority="high"
-          decoding="async"
-        />
+        <HeroFrameImage image={main} locale={locale} priority />
         <span className="he-hero-frame-glow" aria-hidden="true" />
       </figure>
       <figure className="he-hero-frame he-hero-frame-night">
-        <img src={night.src} alt={night.alt[locale]} width={night.width} height={night.height} loading="eager" decoding="async" />
+        <HeroFrameImage image={night} locale={locale} />
       </figure>
       <figure className="he-hero-frame he-hero-frame-panorama">
-        <img src={panorama.src} alt={panorama.alt[locale]} width={panorama.width} height={panorama.height} loading="eager" fetchPriority="high" decoding="async" />
+        <HeroFrameImage image={panorama} locale={locale} priority />
       </figure>
       <span className="he-hero-rosette" aria-hidden="true">
         <BrandMark />

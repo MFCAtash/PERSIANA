@@ -28,10 +28,15 @@ export async function LocaleShell({ locale, theme, maqam, mode, children }: { lo
   const clientMessages = Object.fromEntries(CLIENT_NAMESPACES.map((ns) => [ns, (messages as Record<string, unknown>)[ns]]));
   const navWorks = getWorks().map((work) => {
     const image = heroImage(work);
+    if (!image) return { slug: work.slug, name: workName(work, locale), image: undefined, responsive: undefined };
+    // The mega-menu thumbnails render at ~120 px; ship them the smallest rendition
+    // (240 px) instead of the full-size JPEG the <img> used to name.
+    const p = pictureData(getManifestEntry(work.slug, image.file_name), `/media/${work.slug}`);
     return {
       slug: work.slug,
       name: workName(work, locale),
-      image: image ? pictureData(getManifestEntry(work.slug, image.file_name), `/media/${work.slug}`).fallback : undefined,
+      image: p.fallback,
+      responsive: { avif: p.avif, webp: p.webp, jpeg: p.jpeg, blur: p.blur },
     };
   });
   const initialMaqam = maqam ?? defaultMaqamForTheme(theme);

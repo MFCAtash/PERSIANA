@@ -1933,6 +1933,11 @@ a.royal-tl-row:focus-visible { outline: 2px solid var(--color-border-accent); ou
   display: block;
   transition: transform 700ms var(--ease-standard);
 }
+/* The <picture> wrapper is layout-transparent so the img keeps its old box model. */
+.royal-media picture,
+.royal-gallery-grid picture { display: contents; }
+/* The <picture> wrapper is layout-transparent so the img keeps its box. */
+.he-map-banner picture { display: contents; }
 .royal-card:hover .royal-media img { transform: scale(1.03); }
 .royal-media::after {
   content: '';

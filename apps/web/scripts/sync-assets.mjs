@@ -6,7 +6,7 @@ import { closeSync, cpSync, existsSync, mkdirSync, openSync, readFileSync, readd
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parse } from 'yaml';
-import { processImage } from './lib/images.mjs';
+import { buildMediaDir, processImage } from './lib/images.mjs';
 
 const web = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const repo = resolve(web, '..', '..');
@@ -128,6 +128,27 @@ for (const w of pilot) {
     vids++;
   }
 }
+
+// Royal archive (kings/empires covers + galleries) and the homepage hero:
+// build AVIF/WebP/JPEG renditions from the committed originals under `public/`
+// into the git-ignored `public/media`, so a 300px card never downloads a
+// full-size JPEG and the hero can pick a modern, correctly sized file.
+let royalImgs = 0;
+for (const kind of ['kings', 'empires']) {
+  const kindDir = join(pub, 'royal', kind);
+  if (!existsSync(kindDir)) continue;
+  for (const entry of readdirSync(kindDir, { withFileTypes: true })) {
+    if (!entry.isDirectory()) continue;
+    royalImgs += await buildMediaDir(join(kindDir, entry.name), join(pub, 'media', 'royal', kind, entry.name));
+  }
+}
+const heroImgs = await buildMediaDir(join(pub, 'hero'), join(pub, 'media', 'hero'));
+
+// The antique map (footer banner, explore stage) is a 334 KB JPEG at 1080 px.
+// Its own ladder tops out at 960 so the 691 px footer banner can name a 720 px
+// candidate instead of downloading the full-size original.
+const mapImgs = await buildMediaDir(join(pub, 'maps'), join(pub, 'media', 'maps'), { widths: [480, 720, 960] });
+
 for (const locale of ['fa', 'en']) {
   const fc = {
     type: 'FeatureCollection',
@@ -139,4 +160,4 @@ for (const locale of ['fa', 'en']) {
   };
   writeFileSync(join(pub, 'data', `works.${locale}.geojson`), JSON.stringify(fc));
 }
-console.log(`sync-assets: ${imgs} images processed (${skipped} not approved), ${vids} videos copied, ornaments, brand, og, css, geojson`);
+console.log(`sync-assets: ${imgs} images processed (${skipped} not approved), ${royalImgs} royal renditions, ${heroImgs} hero renditions, ${mapImgs} map renditions, ${vids} videos copied, ornaments, brand, og, css, geojson`);

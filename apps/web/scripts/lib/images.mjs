@@ -1,10 +1,13 @@
-// Responsive image pipeline (sharp): AVIF + WebP + JPEG at 480/960/1600 px (never upscaled) and a 16 px blur placeholder.
+// Responsive image pipeline (sharp): AVIF + WebP + JPEG at 240/480/960/1600 px (never upscaled) and a 16 px blur placeholder.
 // Used by sync-assets.mjs; testable on its own (see docs/phase-3/README.md). Output names: <stem>-<w>.<ext>.
-import { existsSync, mkdirSync, statSync } from 'node:fs';
+// 240 exists so the small UI chrome (the header mega-menu's ~120 px thumbnails, gallery cards) can name a candidate
+// that is actually near the display size, instead of the browser being forced up to the 480 step.
+import { existsSync, mkdirSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { join, parse } from 'node:path';
 import sharp from 'sharp';
 
-export const WIDTHS = [480, 960, 1600];
+export const WIDTHS = [240, 480, 960, 1600];
+const RASTER_RE = /\.(jpe?g|png|webp)$/i;
 const FORMATS = [
   ['avif', (p) => p.avif({ quality: 62, effort: 5 })],
   ['webp', (p) => p.webp({ quality: 84 })],
@@ -40,4 +43,29 @@ export async function processImage(srcFile, outDir, { widths = WIDTHS } = {}) {
   }
   const blurBuf = await sharp(srcFile).rotate().resize({ width: 16 }).webp({ quality: 40 }).toBuffer();
   return { width, height, blur: `data:image/webp;base64,${blurBuf.toString('base64')}`, variants };
+}
+
+/**
+ * Builds the responsive renditions for every raster image sitting directly in
+ * `srcDir` into `outDir`, then writes `outDir/manifest.json` keyed by the
+ * original file name. This is the generic form of what sync-assets.mjs does for
+ * heritage media, reused for the royal archive and the homepage hero so those
+ * viewers can ship AVIF/WebP srcsets instead of a single full-size JPEG.
+ *
+ * Idempotent: `processImage` only re-encodes a variant whose source is newer, so
+ * `public/media` can be regenerated on every sync without churn.
+ *
+ * @returns the number of source images processed (0 when the directory is absent or empty).
+ */
+export async function buildMediaDir(srcDir, outDir, options = {}) {
+  if (!existsSync(srcDir)) return 0;
+  const files = readdirSync(srcDir, { withFileTypes: true })
+    .filter((e) => e.isFile() && RASTER_RE.test(e.name))
+    .map((e) => e.name);
+  if (files.length === 0) return 0;
+  mkdirSync(outDir, { recursive: true });
+  const manifest = {};
+  for (const name of files) manifest[name] = await processImage(join(srcDir, name), outDir, options);
+  writeFileSync(join(outDir, 'manifest.json'), JSON.stringify(manifest));
+  return files.length;
 }
