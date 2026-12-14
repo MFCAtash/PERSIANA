@@ -89,7 +89,10 @@ export default async function TimelinePage({ params }: { params: Promise<{ local
       />
 
       <div className="royal-tl-actions">
-        <Link className={buttonClass({ variant: 'secondary', size: 'sm' })} href="/kings">
+        <Link className={buttonClass({ variant: 'secondary', size: 'sm' })} href="/dynasties">
+          {t('openLineage')}
+        </Link>
+        <Link className={buttonClass({ variant: 'ghost', size: 'sm' })} href="/kings">
           {t('openKings')}
         </Link>
         <Link className={buttonClass({ variant: 'ghost', size: 'sm' })} href="/empires">

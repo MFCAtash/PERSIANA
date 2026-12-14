@@ -15,7 +15,7 @@ Targets: Lighthouse Performance ≥ 90 · Accessibility ≥ 95 · SEO ≥ 95 · 
 
 The bytes gate (`npm run perf:budget`, CI build job) enforces the **ratchet**: budgets sit ~8% above the
 measured export so any regression fails while the long-term target is approached incrementally. Measured
-2026-12-14 (9 pages, fa/en, incl. kings/empires/timeline): JS ≤ 225 KB, CSS ≤ 61.5 KB, HTML ≤ 33 KB, hero 20.5 KB.
+2026-12-14 (10 pages, fa/en, incl. timeline/dynasties/kings/empires): JS ≤ 225 KB, CSS ≤ 61.7 KB, HTML ≤ 33 KB, hero 20.5 KB.
 The typed API client and its zod schemas were moved off the initial bundle (dynamic import in
 `apps/web/src/lib/data/source.ts`) — about 32 KB gzip shaved off the default static build.
 

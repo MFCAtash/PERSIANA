@@ -31,6 +31,7 @@
     "kings": "Kings of Iran",
     "empires": "Governments",
     "timeline": "Timeline",
+    "dynasties": "Lineage",
     "explore": "Explore Iran",
     "gallery": "Gallery",
     "journal": "Journal",
@@ -398,7 +399,19 @@
     "emptyFilter": "Nothing is recorded for this era.",
     "openKings": "All kings",
     "openEmpires": "All governments",
-    "openTimeline": "Unified timeline"
+    "openTimeline": "Unified timeline",
+    "openLineage": "Dynasty lineage"
+  },
+  "Lineage": {
+    "overline": "Dynasties",
+    "title": "Lineage of Iran's dynasties",
+    "lead": "Twenty-two kings, grouped by the dynasty recorded for them in this archive: from the Achaemenids to the Pahlavi. Each row is a dynasty and each node a king; open a node for the king and the row title for the government.",
+    "listLabel": "Dynasties and their kings",
+    "note": "Rows follow this archive's order and each king's reign; the chart makes no claim about blood relations between the kings.",
+    "empty": "No dynasty is recorded for display yet.",
+    "openTimeline": "Unified timeline",
+    "openKings": "All kings",
+    "openEmpires": "All governments"
   },
   "Search": {
     "open": "Search",
