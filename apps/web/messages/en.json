@@ -30,6 +30,7 @@
     "works": "Heritage",
     "kings": "Kings of Iran",
     "empires": "Governments",
+    "timeline": "Timeline",
     "explore": "Explore Iran",
     "gallery": "Gallery",
     "journal": "Journal",
@@ -379,6 +380,20 @@
     "retry": "Try again",
     "home": "Back to home",
     "code": "Error code: {code}"
+  },
+  "Timeline": {
+    "overline": "Timeline",
+    "title": "Timeline of kings and governments",
+    "lead": "One continuous chronological view: nine governments and twenty-two kings, from the Achaemenids to the Pahlavi. Each bar is a government's span and each marker a king; open one to visit its page.",
+    "filterLabel": "Era",
+    "allEras": "All eras",
+    "legendEmpire": "Government span",
+    "legendKing": "King",
+    "axisNote": "The axis is built from the dates held in this archive; BCE marks years before the common era and CE the years after.",
+    "emptyFilter": "Nothing is recorded for this era.",
+    "openKings": "All kings",
+    "openEmpires": "All governments",
+    "openTimeline": "Unified timeline"
   },
   "Search": {
     "open": "Search",

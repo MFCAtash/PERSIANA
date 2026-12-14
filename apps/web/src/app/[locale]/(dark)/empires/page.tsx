@@ -2,11 +2,12 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { isLocale } from '@persiana/shared-utils';
-import { Container, Overline } from '@persiana/ui';
+import { Container, Overline, buttonClass } from '@persiana/ui';
 import { FaravaharDivider } from '@/components/FaravaharDivider';
 import { EmpireCard } from '@/components/royal/EmpireCard';
 import { RoyalBrowser } from '@/components/royal/RoyalBrowser';
 import { RoyalRail } from '@/components/royal/RoyalRail';
+import { Link } from '@/i18n/navigation';
 import { routing } from '@/i18n/routing';
 import { empireName, empireSpan, empireType, getEmpires } from '@/lib/royal';
 import { pageMetadata } from '@/lib/seo';
@@ -27,6 +28,7 @@ export default async function EmpiresPage({ params }: { params: Promise<{ locale
   if (!isLocale(locale)) notFound();
   setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: 'Empires' });
+  const tt = await getTranslations({ locale, namespace: 'Timeline' });
   const empires = getEmpires();
   const draftLabel = t('draft');
 
@@ -75,6 +77,11 @@ export default async function EmpiresPage({ params }: { params: Promise<{ locale
             meta: empireType(e, locale),
           }))}
         />
+        <p className="royal-tl-actions">
+          <Link className={buttonClass({ variant: 'secondary', size: 'sm' })} href="/timeline">
+            {tt('openTimeline')}
+          </Link>
+        </p>
       </section>
 
       <RoyalBrowser

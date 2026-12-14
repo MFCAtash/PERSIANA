@@ -20,6 +20,11 @@
     "indexable": true
   },
   {
+    "path": "/timeline/",
+    "theme": "dark",
+    "indexable": true
+  },
+  {
     "path": "/explore/",
     "theme": "dark",
     "indexable": true
