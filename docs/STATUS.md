@@ -415,3 +415,33 @@ the site renders.
 Files: `packages/fonts/scripts/build-fonts.py`, regenerated `packages/fonts/web/*` + `font-manifest.json`,
 synced `apps/web/public/fonts/web/*`. Reports: `docs/performance-budget.md` (font pass),
 `docs/phase-7/LCP-REPORT.md` (remaining cost #1).
+
+## Update 2026-12-15 (j) — claims verification queue: all 84 claims ranked, H-first, nothing verified by tooling
+
+The content blocker is owner source work; this update makes it executable in the cheapest order without
+inventing or verifying a single claim.
+
+- **New `scripts/claims-queue.py` (`npm run content:claims`)** writes `docs/phase-5/CLAIMS-QUEUE.md`:
+  every unresolved `facts.md` claim verbatim (**84 of 84 unresolved, 56 high-priority H** — same
+  unresolved definition as `content-queue.py` READY), ranked by (H unresolved, unresolved total,
+  unlicensed images, slug). Order: persepolis (11, H2) → pasargadae (8, H4) → bisotun (7, H5) →
+  takht-e-soleyman (7, H5) → armenian (8, H6) → shushtar (8, H6) → chogha-zanbil (9, H6) →
+  naqsh-e-jahan (9, H6) → hyrcanian (8, H8) → persian-garden (9, H8); 109 approved images still without a
+  verified licence. Inside each work, H claims come first; Source/Confidence columns are left blank for
+  the owner, with the `kind()` need-hint from `content-brief.py` (UNESCO identity / number-date /
+  attribution / descriptive) so each row says what kind of source settles it.
+- **Cheapest trio vs roadmap trio, costed side by side:** persepolis + pasargadae + bisotun =
+  **26 claims (11 H), 38 unlicensed images**; the OWNER-DECISIONS trio (persepolis, persian-garden,
+  takht-e-soleyman) = **27 claims (15 H), 44 unlicensed images**. The choice stays the owner's.
+- **Briefs for all ten works:** `content-brief.py --all` generated the seven missing work orders in
+  `docs/content-work/` (previously only the roadmap three existed).
+- **Cross-linked:** `CONTENT-QUEUE.md` now points at the claims queue; no READY logic changed
+  (`content:mvp` still exits 1 by design).
+- **Guard verified + encoding fix:** `content-promote.py bisotun` refuses cleanly (lists the open claims,
+  exit 1, no `fa.mdx` written) — after fixing the same cp1256 stdout crash as pilot-status/phase0-check
+  (its refusal message quotes Persian claim text).
+
+Files: `scripts/claims-queue.py` (new), `scripts/content-queue.py` (pointer line),
+`scripts/content-promote.py` (stdout fix), `package.json` (`content:claims`),
+`docs/phase-5/CLAIMS-QUEUE.md` (new), `docs/phase-5/CONTENT-QUEUE.md`,
+`docs/content-work/<slug>.md` ×10. No claim, source or confidence value was changed anywhere.

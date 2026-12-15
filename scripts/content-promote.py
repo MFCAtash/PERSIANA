@@ -6,6 +6,14 @@ yourself, set `status: published` and `verified: true` in meta.yaml and in the f
 """
 import shutil, sys
 from pathlib import Path
+
+# Refusal messages quote Persian claim text; a legacy Windows console codepage
+# (cp1256) would crash the print instead of refusing cleanly (same fix as
+# pilot-status.py / phase0-check.py).
+try:
+    sys.stdout.reconfigure(encoding='utf-8')
+except Exception:
+    pass
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import importlib.util
 spec = importlib.util.spec_from_file_location('cq', Path(__file__).resolve().parent / 'content-queue.py')

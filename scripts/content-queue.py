@@ -59,6 +59,7 @@ def main():
     ready = [r for r in rows if r['ready']]
     out = ['# Content queue (generated; do not edit)', '',
            f'READY works: **{len(ready)}** of {len(rows)} (phase-5 exit criterion: >= 3)', '',
+           'Per-claim verification order (every unresolved facts.md claim, H-priority first): `docs/phase-5/CLAIMS-QUEUE.md` — regenerate with `npm run content:claims`.', '',
            '| # | Work | Claims open | Images unlicensed | fa.mdx | en | Ready |', '|---|---|---|---|---|---|---|']
     for i, r in enumerate(rows, 1):
         out.append(f"| {i} | {r['slug']} | {r['unresolved']}/{r['claims']} | {r['unlicensed']}/{r['images']} | {'yes' if r['fa_mdx'] else 'no'} | {'yes' if r['en'] else 'no'} | {'YES' if r['ready'] else 'no'} |")

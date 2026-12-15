@@ -75,6 +75,7 @@
     "csp:audit": "node scripts/csp.mjs",
     "csp:write": "node scripts/csp.mjs --write",
     "content:queue": "python3 scripts/content-queue.py --md",
+    "content:claims": "python3 scripts/claims-queue.py --md",
     "content:mvp": "python3 scripts/content-queue.py --mvp",
     "content:promote": "python3 scripts/content-promote.py",
     "royal:en": "npm run royal:en -w @persiana/web --",

@@ -2,6 +2,8 @@
 
 READY works: **0** of 10 (phase-5 exit criterion: >= 3)
 
+Per-claim verification order (every unresolved facts.md claim, H-priority first): `docs/phase-5/CLAIMS-QUEUE.md` — regenerate with `npm run content:claims`.
+
 | # | Work | Claims open | Images unlicensed | fa.mdx | en | Ready |
 |---|---|---|---|---|---|---|
 | 1 | persepolis | 11/11 | 17/17 | no | no | no |
