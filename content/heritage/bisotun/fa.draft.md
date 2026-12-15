@@ -5,6 +5,8 @@ name_fa: بیستون
 name_en: Bisotun
 category: cultural
 unesco_year: 2006
+unesco_id: 1222
+coordinates: [47.4367, 34.3883]
 criteria: [ii, iii]
 serial: false
 province: کرمانشاه
@@ -13,7 +15,7 @@ status: draft
 verified: false
 confidence: unverified
 sources: []   # TODO (متن دریافتی فقط می‌گوید «منبع اصلی: پرونده رسمی بیستون»، بدون پیوند)
-# TODO: unesco_id، coordinates، voice، area_ha، buffer_ha، nearest_city
+# TODO: voice، area_ha، buffer_ha، nearest_city   # unesco_id/coordinates verified 2026-12-15 vs https://whc.unesco.org/en/list/1222/
 ---
 
 # بیستون؛ سند ماندگار تاریخ هخامنشی و یکی از مهم‌ترین کتیبه‌های جهان باستان

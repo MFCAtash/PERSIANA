@@ -5,6 +5,7 @@ name_fa: جنگل‌های هیرکانی
 name_en: Hyrcanian Forests
 category: natural
 unesco_year: 2019
+unesco_id: 1584
 criteria: [ix]
 serial: true
 transboundary: [ایران, جمهوری آذربایجان]
@@ -14,7 +15,7 @@ status: draft
 verified: false
 confidence: unverified
 sources: []   # TODO
-# TODO: unesco_id، coordinates (به‌ازای هر جزء)، voice
+# TODO: voice   # unesco_id verified 2026-12-15 vs https://whc.unesco.org/en/list/1584/; coordinates per component still TODO
 # بازبینی لازم: تعداد اجزا (۱۵ در ۲۰۱۹ و ۱۷ پس از گسترش ۲۰۲۳) و آمار گونه‌ها (۳۲۰۰، ۱۸۰، ۵۸) با صفحه رسمی یونسکو
 # توجه: شماره «۱۲» در متن دریافتی تکراری است (باغ ایرانی هم ۱۲ بود)
 ---

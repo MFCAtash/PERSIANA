@@ -1,16 +1,19 @@
-# Approximate map positions [lng, lat] for the pilot works (Phase 3 slice).
-# NOT VERIFIED: rounded by hand for layout/schematic map only. Replace per work with checked coordinates
-# (UNESCO page / official GIS) and set verified: true. Serial works: one representative point; components later.
+# Map positions [lng, lat] for the pilot works.
+# Seven single-site properties carry the official coordinates printed on their UNESCO list pages
+# (whc.unesco.org/en/list/<id> sidebar, DMS converted 2026-12-15). The three serial properties
+# (armenian-monastic-ensembles, persian-garden, hyrcanian-forests) keep their approximate
+# representative point below until per-component coordinates are taken from the official Maps
+# pages, so the file-level `verified` stays false.
 version: 1
 verified: false
 works:
-  persepolis: [52.89, 29.93]
-  pasargadae: [53.17, 30.2]
-  chogha-zanbil: [48.52, 32.01]
-  bisotun: [47.44, 34.39]
-  takht-e-soleyman: [47.23, 36.6]
-  naqsh-e-jahan: [51.68, 32.66]
+  persepolis: [52.8903, 29.9344]
+  pasargadae: [53.1673, 30.1938]
+  chogha-zanbil: [48.5221, 32.0086]
+  bisotun: [47.4367, 34.3883]
+  takht-e-soleyman: [47.235, 36.6039]
+  naqsh-e-jahan: [51.6778, 32.6574]
   armenian-monastic-ensembles: [45.06, 38.97]
-  shushtar-hydraulic-system: [48.85, 32.05]
+  shushtar-hydraulic-system: [48.8358, 32.0186]
   persian-garden: [53.0, 30.9]
   hyrcanian-forests: [53.6, 36.7]

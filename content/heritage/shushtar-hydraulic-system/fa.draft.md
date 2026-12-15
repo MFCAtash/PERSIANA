@@ -5,6 +5,8 @@ name_fa: سازه‌های آبی تاریخی شوشتر
 name_en: Shushtar Historical Hydraulic System
 category: cultural
 unesco_year: 2009
+unesco_id: 1315
+coordinates: [48.8358, 32.0186]
 criteria: [i, ii, v]
 serial: false
 province: خوزستان
@@ -13,7 +15,7 @@ status: draft
 verified: false
 confidence: unverified
 sources: []   # TODO
-# TODO: unesco_id، coordinates، voice، area_ha، buffer_ha
+# TODO: voice، area_ha، buffer_ha   # unesco_id/coordinates verified 2026-12-15 vs https://whc.unesco.org/en/list/1315/
 ---
 
 # سازه‌های آبی تاریخی شوشتر؛ شاهکار مهندسی آب و نبوغ تمدن ایرانی

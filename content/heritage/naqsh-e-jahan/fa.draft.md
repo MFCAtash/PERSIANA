@@ -6,6 +6,8 @@ name_en: Meidan Emam, Esfahan
 other_names: [میدان امام, میدان شاه]
 category: cultural
 unesco_year: 1979
+unesco_id: 115
+coordinates: [51.6778, 32.6574]
 criteria: [i, v, vi]
 serial: false
 province: اصفهان
@@ -15,7 +17,7 @@ status: draft
 verified: false
 confidence: unverified
 sources: []   # TODO
-# TODO: unesco_id، coordinates، voice، area_ha، buffer_ha، nearest_city
+# TODO: voice، area_ha، buffer_ha، nearest_city   # unesco_id/coordinates verified 2026-12-15 vs https://whc.unesco.org/en/list/115/
 ---
 
 # میدان نقش جهان؛ قلب تپنده اصفهان و شاهکار شهرسازی دوره صفوی

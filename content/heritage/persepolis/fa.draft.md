@@ -6,6 +6,8 @@ name_en: Persepolis
 other_names: [پارسه, Parsa]
 category: cultural
 unesco_year: 1979
+unesco_id: 114
+coordinates: [52.8903, 29.9344]
 criteria: [i, iii, vi]
 serial: false
 province: فارس
@@ -15,7 +17,7 @@ status: draft
 verified: false
 confidence: unverified
 sources: []   # TODO
-# TODO: unesco_id، coordinates، voice، area_ha، buffer_ha، nearest_city
+# TODO: voice، area_ha، buffer_ha، nearest_city   # unesco_id/coordinates verified 2026-12-15 vs https://whc.unesco.org/en/list/114/
 # توجه: الگوی نگارش‌شده persepolis.fa.mdx (نسخه v3) در بسته نبود؛ این فایل «متن دریافتی» است و جایگزین آن نیست.
 ---
 

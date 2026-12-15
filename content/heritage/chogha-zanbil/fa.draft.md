@@ -6,6 +6,8 @@ name_en: Tchogha Zanbil
 other_names: [دوراونتاش, Dur-Untash]
 category: cultural
 unesco_year: 1979
+unesco_id: 113
+coordinates: [48.5221, 32.0086]
 criteria: [iii, iv]
 serial: false
 province: خوزستان
@@ -15,7 +17,7 @@ status: draft
 verified: false
 confidence: unverified
 sources: []   # TODO: حداقل یک منبع (schema)
-# TODO: unesco_id، coordinates، voice، area_ha، buffer_ha، nearest_city
+# TODO: voice، area_ha، buffer_ha، nearest_city   # unesco_id/coordinates verified 2026-12-15 vs https://whc.unesco.org/en/list/113/
 ---
 
 # چغازنبیل؛ شاهکار تمدن ایلام و یکی از کهن‌ترین نیایشگاه‌های جهان

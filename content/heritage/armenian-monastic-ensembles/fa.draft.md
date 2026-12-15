@@ -5,6 +5,7 @@ name_fa: مجموعه کلیساهای ارامنه ایران
 name_en: Armenian Monastic Ensembles of Iran
 category: cultural
 unesco_year: 2008
+unesco_id: 1262
 criteria: [ii, iii, vi]
 serial: true
 components: [قره‌کلیسا (St. Thaddeus Monastery), کلیسای سنت استپانوس (St. Stepanos Monastery), نمازخانه زورزور (Chapel of Dzordzor)]
@@ -14,7 +15,7 @@ status: draft
 verified: false
 confidence: unverified
 sources: []   # TODO
-# TODO: unesco_id، coordinates (به‌ازای هر جزء)، voice
+# TODO: voice   # unesco_id verified 2026-12-15 vs https://whc.unesco.org/en/list/1262/; coordinates per component still TODO
 ---
 
 # مجموعه کلیساهای ارامنه ایران؛ میراث هزارساله مسیحیت و شاهکار معماری ارمنی

@@ -445,3 +445,38 @@ Files: `scripts/claims-queue.py` (new), `scripts/content-queue.py` (pointer line
 `scripts/content-promote.py` (stdout fix), `package.json` (`content:claims`),
 `docs/phase-5/CLAIMS-QUEUE.md` (new), `docs/phase-5/CONTENT-QUEUE.md`,
 `docs/content-work/<slug>.md` ×10. No claim, source or confidence value was changed anywhere.
+
+## Update 2026-12-15 (k) — UNESCO identity verified for all ten works against the official list pages
+
+The ten `unesco_id_candidate` values in `_pilot.yaml` came from memory. Each official page
+(`whc.unesco.org/en/list/<id>`) was read and matched on property name + inscription year + criteria —
+**all ten matched exactly**: persepolis 114 (1979, i/iii/vi), pasargadae 1106 (2004, i/ii/iii/iv),
+chogha-zanbil 113 (1979, iii/iv), bisotun 1222 (2006, ii/iii), takht-e-soleyman 1077 (2003,
+i/ii/iii/iv/vi), naqsh-e-jahan 115 (1979, i/v/vi — official name "Meidan Emam, Esfahan"),
+armenian-monastic-ensembles 1262 (2008, ii/iii/vi), shushtar-hydraulic-system 1315 (2009, i/ii/v),
+persian-garden 1372 (2011, i/ii/iii/iv/vi), hyrcanian-forests 1584 (2019, ix; dossier 1584bis after the
+2023 boundary modification).
+
+- **`unesco_id` recorded** in every `fa.draft.md` frontmatter; `_pilot.yaml` flags flipped
+  (`unesco_id_verified: true`, candidates kept as history); each `facts.md` هویت یونسکو table now marks
+  شناسه/سال/معیارها **بله** with the official URL.
+- **Official coordinates for the seven single-site works** (sidebar DMS → decimal, 4 dp) in both
+  frontmatter and `content/heritage/_geo.yaml`: persepolis [52.8903, 29.9344], pasargadae
+  [53.1673, 30.1938], chogha-zanbil [48.5221, 32.0086], bisotun [47.4367, 34.3883],
+  takht-e-soleyman [47.235, 36.6039], naqsh-e-jahan [51.6778, 32.6574], shushtar [48.8358, 32.0186].
+  The three serial properties keep their approximate representative point (`_geo.yaml` file-level
+  `verified` stays false) until per-component points are taken from the official Maps pages.
+- **Registration claim rows resolved from the same opened pages (11):** every pure identity claim
+  («ثبت …؛ معیارها …») plus hyrcanian #2/#3 (15 Iranian components in 3 provinces at inscription;
+  2023 extension, 17 parts) now carry the official URL + `confirmed`. Persian-garden #1 stays open —
+  its «۶ استان» element is not enumerated on the official page text. Descriptive claims were **not**
+  touched, even where a fetched page states them; they stay in the owner queue.
+- **Regenerated status:** pilot-status missing required fields **40 → 23** (voice ×10, sources ×10,
+  serial coordinates ×3 remain); phase-0 exit check P0-1b now **10/10 شناسه تأییدشده** (PASS 6 · OWNER 8);
+  claims queue **84 → 73 unresolved (56 → 52 H)** with hyrcanian entering the cheapest trio
+  (persepolis + pasargadae + hyrcanian-forests: 22 claims, 11 H); READY still **0/10** (fa.mdx,
+  licences and meta gates untouched). ADR-0007 amendment records the confirmed table.
+
+Files: `content/heritage/_pilot.yaml`, `_geo.yaml`, `<slug>/fa.draft.md` ×10, `<slug>/facts.md` ×10;
+regenerated `docs/phase-0/pilot-status.md`, `phase0-exit-check.md`, `docs/phase-5/CLAIMS-QUEUE.md`,
+`CONTENT-QUEUE.md`.

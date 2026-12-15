@@ -5,6 +5,7 @@ name_fa: باغ ایرانی
 name_en: The Persian Garden
 category: cultural
 unesco_year: 2011
+unesco_id: 1372
 criteria: [i, ii, iii, iv, vi]
 serial: true
 components: [باغ پاسارگاد, باغ چهلستون, باغ فین کاشان, باغ ارم شیراز, باغ شاهزاده ماهان, باغ دولت‌آباد یزد, باغ عباس‌آباد بهشهر, باغ اکبریه بیرجند, باغ پهلوان‌پور مهریز]
@@ -14,7 +15,7 @@ status: draft
 verified: false
 confidence: unverified
 sources: []   # TODO
-# TODO: unesco_id، coordinates (به‌ازای هر باغ)، voice
+# TODO: voice   # unesco_id verified 2026-12-15 vs https://whc.unesco.org/en/list/1372/; coordinates per component still TODO
 # توجه: در متن دریافتی شماره «۱۲» هم برای این اثر و هم برای جنگل‌های هیرکانی آمده؛ شماره‌گذاری اطلس باید یکتا شود
 ---
 

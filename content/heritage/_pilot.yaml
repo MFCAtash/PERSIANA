@@ -1,7 +1,8 @@
 pilot_version: v6
 decision: 'D1 closed 2026-11-02 (owner): the 10 supplied works are the final pilot list'
 note: unesco_id_candidate values come from assistant memory and are NOT verified; confirm each on whc.unesco.org/en/list/<id>
-  before moving to unesco_id. Year/criteria/provinces come from the supplied texts. slug_fa/slug_en are
+  before moving to unesco_id. Confirmed 2026-12-15 against the official list pages
+  (name + year + criteria all matched); see the هویت یونسکو tables in each facts.md. Year/criteria/provinces come from the supplied texts. slug_fa/slug_en are
   proposals.
 works:
 - order: 1
@@ -25,7 +26,7 @@ works:
   components: null
   role: Hero صفحه اصلی و Vertical Slice
   unesco_id_candidate: 114
-  unesco_id_verified: false
+  unesco_id_verified: true
   status: draft
   verified: false
   confidence: unverified
@@ -56,7 +57,7 @@ works:
   - باغ سلطنتی
   role: اثر دوم؛ Voice «آغازگر، ساده و متین»
   unesco_id_candidate: 1106
-  unesco_id_verified: false
+  unesco_id_verified: true
   status: draft
   verified: false
   confidence: unverified
@@ -80,7 +81,7 @@ works:
   components: null
   role: ایران باستان؛ عنصر «زیگورات»
   unesco_id_candidate: 113
-  unesco_id_verified: false
+  unesco_id_verified: true
   status: draft
   verified: false
   confidence: unverified
@@ -104,7 +105,7 @@ works:
   components: null
   role: کتیبه و زبان‌شناسی
   unesco_id_candidate: 1222
-  unesco_id_verified: false
+  unesco_id_verified: true
   status: draft
   verified: false
   confidence: unverified
@@ -131,7 +132,7 @@ works:
   components: null
   role: ساسانی؛ آب و آتش
   unesco_id_candidate: 1077
-  unesco_id_verified: false
+  unesco_id_verified: true
   status: draft
   verified: false
   confidence: unverified
@@ -160,7 +161,7 @@ works:
   - سردر قیصریه
   role: اثر اسلامی/صفوی؛ شهرسازی؛ تم تیره-طلایی
   unesco_id_candidate: 115
-  unesco_id_verified: false
+  unesco_id_verified: true
   status: draft
   verified: false
   confidence: unverified
@@ -189,7 +190,7 @@ works:
   - نمازخانه زورزور — ماکو، آذربایجان غربی
   role: سریالی (۳ جزء)
   unesco_id_candidate: 1262
-  unesco_id_verified: false
+  unesco_id_verified: true
   status: draft
   verified: false
   confidence: unverified
@@ -220,7 +221,7 @@ works:
   - تونل‌ها و کانال‌ها
   role: مهندسی آب؛ عنصر «سازه آبی»
   unesco_id_candidate: 1315
-  unesco_id_verified: false
+  unesco_id_verified: true
   status: draft
   verified: false
   confidence: unverified
@@ -261,7 +262,7 @@ works:
   - باغ پهلوان‌پور مهریز (یزد)
   role: سریالی (۹ جزء)؛ Slice دوم (الگوی سریالی)
   unesco_id_candidate: 1372
-  unesco_id_verified: false
+  unesco_id_verified: true
   status: draft
   verified: false
   confidence: unverified
@@ -288,7 +289,7 @@ works:
     شود)
   role: تنها اثر طبیعی؛ فرامرزی (ایران و جمهوری آذربایجان)
   unesco_id_candidate: 1584
-  unesco_id_verified: false
+  unesco_id_verified: true
   status: draft
   verified: false
   confidence: unverified

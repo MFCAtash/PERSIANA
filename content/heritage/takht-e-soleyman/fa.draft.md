@@ -5,6 +5,8 @@ name_fa: تخت سلیمان
 name_en: Takht-e Soleyman
 category: cultural
 unesco_year: 2003
+unesco_id: 1077
+coordinates: [47.235, 36.6039]
 criteria: [i, ii, iii, iv, vi]
 serial: false
 province: آذربایجان غربی
@@ -13,7 +15,7 @@ status: draft
 verified: false
 confidence: unverified
 sources: []   # TODO
-# TODO: unesco_id، coordinates، voice، area_ha، buffer_ha، nearest_city
+# TODO: voice، area_ha، buffer_ha، nearest_city   # unesco_id/coordinates verified 2026-12-15 vs https://whc.unesco.org/en/list/1077/
 # بازبینی لازم: «معبد آناهیتا» در فهرست راستی‌آزمایی نقشه راه (بخش ۲۲) ادعای محل‌بحث است
 ---
 
