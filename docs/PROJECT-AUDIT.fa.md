@@ -19,8 +19,8 @@
 | `npm run build` | **۱۶۷** صفحهٔ استاتیک + `404.html` (fa/en) | ✅ |
 | `npm run typecheck` | ۰ خطا (همهٔ workspaceها) | ✅ |
 | `npm run lint` | ۰ خطا، **۰ هشدار** | ✅ |
-| تست JS (مجموع) | **۵۱۶** تست / ۷۰ فایل | ✅ |
-| — `@persiana/web` | ۳۴۷ / ۵۶ فایل | ✅ |
+| تست JS (مجموع) | **۵۲۰** تست / ۷۱ فایل | ✅ |
+| — `@persiana/web` | ۳۵۱ / ۵۷ فایل | ✅ |
 | — `@persiana/ui` | ۱۳۴ / ۱۰ فایل | ✅ |
 | — `@persiana/api-client` | ۱۴ / ۲ فایل | ✅ |
 | — `@persiana/shared-utils` | ۱۲ / ۱ فایل | ✅ |

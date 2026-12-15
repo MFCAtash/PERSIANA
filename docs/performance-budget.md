@@ -8,6 +8,7 @@ Targets: Lighthouse Performance ≥ 90 · Accessibility ≥ 95 · SEO ≥ 95 · 
 | Initial CSS per page (gzip) | ≤ 45 KB | ≤ 65 KB |
 | HTML per page (gzip) | ≤ 60 KB | ≤ 60 KB |
 | Preloaded font | ≤ 175 KB | ≤ 175 KB |
+| Preloaded image (brand mark, 2× of its `sizes`) | ≤ 40 KB | ≤ 40 KB |
 | Hero image, mobile | ≈ 150 KB (AVIF/WebP) | ≤ 150 KB |
 | Hero video, desktop | a few MB, lazy, poster mandatory | — |
 | Fonts | subset fa+latin, font-display: swap, preload main font only | — |
@@ -15,7 +16,7 @@ Targets: Lighthouse Performance ≥ 90 · Accessibility ≥ 95 · SEO ≥ 95 · 
 
 The bytes gate (`npm run perf:budget`, CI build job) enforces the **ratchet**: budgets sit above the
 measured export so any regression fails while the long-term target is approached incrementally. Measured
-2026-12-15 (13 pages, fa/en, incl. timeline/dynasties/compare/kings/empires): JS ≤ 176 KB, CSS ≤ 63 KB, HTML ≤ 45 KB, hero 7.3 KB.
+2026-12-15 (13 pages, fa/en, incl. timeline/dynasties/compare/kings/empires): JS ≤ 176 KB, CSS ≤ 63 KB, HTML ≤ 45 KB, hero 7.3 KB, preloaded image 12.2 KB.
 The typed API client and its zod schemas were moved off the initial bundle (dynamic import in
 `apps/web/src/lib/data/source.ts`) — about 32 KB gzip shaved off the default static build.
 A2 (2026-12-14): `apps/web/scripts/perf-budget.mjs` now measures first-render transfer weight, so
@@ -43,6 +44,15 @@ interactive island with a bare runtime `import()` on the first toolbar interacti
 already has a query). The island chunk is **not referenced by the page HTML** (no `<script src>`, no
 preload), so a reader who only browses downloads none of it. Measured: `/fa/works/` **177.0 → 172.6 KB gz** —
 the page is now at/below the site floor. JS ratchet tightened **185 → 180 KB**.
+LCP pass (2026-12-15): `perf-budget` now also counts the **preloaded image** — React hoists the first
+server-rendered `<img>` (the brand mark) into `<link rel="preload" as="image">`, and at 880 px / 89 KB it
+had slipped past the report while sitting on the LCP critical path. `scripts/build-brand-mark.mjs` now
+emits 240/480 px WebP renditions (12.2 / 34.1 KB) and `BrandMark` uses a `srcSet`/`sizes` pair so the header
+fetches the 240 px file (~12 KB at 1×/2×) instead of 89 KB; a per-use `sizes` keeps the design-page 192 px
+stage sharp. The new `image_preload_kb` ratchet is 40 KB. `npm run perf:lcp`
+(`apps/web/scripts/measure-lcp.mjs`) is the companion instrument: a Playwright run of the static export
+under Lighthouse-mobile (Slow-4G, 4× CPU) and desktop conditions that prints the LCP element, the
+resources still in flight at paint, and the per-`<img>` chosen rendition; it serves gzip/brotli like the host.
 
 Protocol: Lighthouse CI = mean of 3 runs in Docker with fixed throttling; soft threshold in PR (warn < 85),
 hard threshold on main/staging. History is stored; the trend goes into the Case Study.

@@ -81,7 +81,7 @@ export default async function DesignPage({ params }: { params: Promise<{ locale:
           <ul className={s.grid} role="list">
             <li className={s.card}>
               <div className={s.stage}>
-                <BrandMark className={s.iwanP} />
+                <BrandMark className={s.iwanP} sizes="192px" />
               </div>
               <span className={s.tag}>{t('optionA')}</span>
               <h3>{t('logoA')}</h3>

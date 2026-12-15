@@ -50,6 +50,7 @@
     "e2e": "npm run test:e2e -w @persiana/web",
     "e2e:docker": "sh scripts/e2e-docker.sh",
     "perf": "npm run perf:budget -w @persiana/web",
+    "perf:lcp": "npm run perf:lcp -w @persiana/web --",
     "coverage:ratchet": "node scripts/coverage-ratchet.mjs",
     "first-run": "node scripts/first-run.mjs",
     "first-run:b": "node scripts/first-run.mjs --b",
