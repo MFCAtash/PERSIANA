@@ -247,7 +247,7 @@ describe('HeroShowcase data layer', () => {
     expect(new Set(ids).size).toBe(ids.length);
     for (const image of SHOWCASE_CANDIDATES) {
       expect(image.src).toMatch(/^\/media\/.+\/.+-\d+\.jpg$/);
-      expect(image.thumb).toMatch(/^\/media\/.+\/.+-\d+\.jpg$/);
+      expect(image.thumb).toMatch(/^\/media\/.+\/.+(?:-\d+|-thumb)\.jpg$/);
       expect(image.avifSet).toMatch(/\d+w/);
       expect(image.webpSet).toMatch(/\d+w/);
       expect(image.jpegSet).toMatch(/\d+w/);

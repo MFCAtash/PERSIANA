@@ -62,6 +62,19 @@ frame (a single ~500 ms task) — the rotation is dropped and the mark is static
 (`apps/web/scripts/profile-main-thread.mjs`) is the companion instrument: a CDP `Tracing` capture of the
 static export that reports main-thread busy time, the longest tasks and their inner events, the hottest JS
 call sites, and a TBT proxy, with `--mutate`/`--nofonts`/`--animations`/`--save` for bisecting a cause.
+Image pass (2026-12-15): the heritage ladder gained **1080 and 1280px** steps (`[240, 480, 960, 1080, 1280,
+1600]`); 1080 is a Pixel 7 at DPR 2.625 and 1280 a 1366 desktop showcase. Two `sizes` claims were false and are
+now truthful — the works hero is `calc(100vw - 32px)` (it sits inside the gutter) and the showcase is
+`(min-width: 1200px) 1104px, (min-width: 768px) calc(100vw - 64px), calc(100vw - 32px)`. The works hero now
+selects the **1080 AVIF (62 KB)** instead of 1600 (84 KB); the showcase preloader fetches **only the next
+frame, AVIF-first, at the real slot** (it used to pull the next *and previous* at 1200px in WebP: a 347 KB night
+panorama and a 270 KB miniature); and the slide thumbnails use the **240px** heritage step or the dedicated
+**320px** editorial thumb instead of a 480px JPEG (30 candidates **1.5 MB → 497 KB**; a phone requests 10
+files / 150 KB, desktop 22 / 325 KB). The real LCP win was not an image size: the secondary works hero — the
+mobile LCP element — was `loading="lazy"`; it is now `priority`. Mobile `/fa/works/persepolis/` **3508 → 2248–2408
+ms**, `/fa/` **2252 → 1560 ms**, `/en/` **1528 → 1688 ms** (all PASS; the homepage movement also includes the
+homepage TBT/island pass above, so it is not attributable to images alone), desktop detail 208–300 ms. The bytes
+budget is unmoved: `/fa/` JS **173.2/180 KB**, CSS **63.2/65 KB**, preloaded image **12.2/40 KB**.
 
 Protocol: Lighthouse CI = mean of 3 runs in Docker with fixed throttling; soft threshold in PR (warn < 85),
 hard threshold on main/staging. History is stored; the trend goes into the Case Study.

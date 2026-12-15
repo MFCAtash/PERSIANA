@@ -91,12 +91,19 @@ function chapterFor(input: ImageInput): ShowcaseChapter {
 
 function image(input: ImageInput): ShowcaseImage {
   const widest = input.widths[input.widths.length - 1] ?? input.width;
+  // The rail/sidebar draws a thumb at 80–120 px (≈240–320 device px at DPR 2–3), so
+  // it must not use the 480 px first srcset step: thirty candidates at 480 JPEG
+  // weighed 1.5 MB. The editorial frames ship a dedicated 320 px thumb; heritage
+  // frames use the pipeline's 240 px step.
+  const thumb = input.base.startsWith('/media/showcase/')
+    ? `${input.base}-thumb.jpg`
+    : url(input.base, Math.min(240, input.width), 'jpg');
   return {
     id: input.id,
     category: input.category,
     chapter: chapterFor(input),
     src: url(input.base, widest, 'jpg'),
-    thumb: url(input.base, input.widths[0] ?? input.width, 'jpg'),
+    thumb,
     avifSet: srcSet(input.base, input.widths, 'avif'),
     webpSet: srcSet(input.base, input.widths, 'webp'),
     jpegSet: srcSet(input.base, input.widths, 'jpg'),
@@ -120,7 +127,7 @@ export const SHOWCASE_CANDIDATES: ShowcaseImage[] = [
     base: '/media/persepolis/persepolis-11-dramatic-sky-hero',
     width: 2000,
     height: 1327,
-    widths: [480, 960, 1600, 2000],
+    widths: [480, 960, 1080, 1280, 1600, 2000],
     title: { fa: 'تخت جمشید زیر آسمان', en: 'Persepolis Under the Sky' },
     alt: {
       fa: 'ستون‌های تخت جمشید در برابر آسمانی با ابرهای Dramatic',
@@ -137,7 +144,7 @@ export const SHOWCASE_CANDIDATES: ShowcaseImage[] = [
     base: '/media/persepolis/persepolis-10-night-panorama-doorways',
     width: 1920,
     height: 1080,
-    widths: [480, 960, 1600, 1920],
+    widths: [480, 960, 1080, 1280, 1600, 1920],
     title: { fa: 'شب در تخت جمشید', en: 'Persepolis at Night' },
     alt: {
       fa: 'نمای شبانهٔ درگاه‌های سنگی تخت جمشید',
@@ -154,7 +161,7 @@ export const SHOWCASE_CANDIDATES: ShowcaseImage[] = [
     base: '/media/persepolis/persepolis-12-sunset-colonnade',
     width: 2000,
     height: 1349,
-    widths: [480, 960, 1600, 2000],
+    widths: [480, 960, 1080, 1280, 1600, 2000],
     title: { fa: 'ستون‌های غروب', en: 'Columns at Sunset' },
     alt: {
       fa: 'ردیف ستون‌های تخت جمشید در نور غروب',
@@ -171,7 +178,7 @@ export const SHOWCASE_CANDIDATES: ShowcaseImage[] = [
     base: '/media/persepolis/persepolis-06-reliefs-guards-and-winged-disc',
     width: 2212,
     height: 1659,
-    widths: [480, 960, 1600, 2212],
+    widths: [480, 960, 1080, 1280, 1600, 2212],
     title: { fa: 'نگهبانان و نشان بالدار', en: 'Guards and the Winged Disc' },
     alt: {
       fa: 'نقش‌برجستهٔ نگهبانان و نشان بالدار در تخت جمشید',
@@ -206,7 +213,7 @@ export const SHOWCASE_CANDIDATES: ShowcaseImage[] = [
     base: '/media/naqsh-e-jahan/naqsh-e-jahan__hero__01',
     width: 1400,
     height: 800,
-    widths: [480, 960, 1400],
+    widths: [480, 960, 1080, 1280, 1400],
     title: { fa: 'میدان نقش جهان', en: 'Naqsh-e Jahan Square' },
     alt: {
       fa: 'نمای باز میدان نقش جهان و کاشی‌های آبی اصفهان',
@@ -223,7 +230,7 @@ export const SHOWCASE_CANDIDATES: ShowcaseImage[] = [
     base: '/media/naqsh-e-jahan/naqsh-e-jahan__hero__02-square',
     width: 1600,
     height: 2000,
-    widths: [480, 960, 1600],
+    widths: [480, 960, 1080, 1280, 1600],
     title: { fa: 'میدان در قاب ایستاده', en: 'The Square in a Vertical Frame' },
     alt: {
       fa: 'نمای عمودی از میدان نقش جهان و ایوان‌های دو طرف',
@@ -327,7 +334,7 @@ export const SHOWCASE_CANDIDATES: ShowcaseImage[] = [
     base: '/media/shushtar-hydraulic-system/shushtar-hydraulic-system__hero-secondary__01-sunset',
     width: 1600,
     height: 1207,
-    widths: [480, 960, 1600],
+    widths: [480, 960, 1080, 1280, 1600],
     title: { fa: 'آب در غروب شوشتر', en: 'Water at Dusk in Shushtar' },
     alt: {
       fa: 'جریان آب و سازهٔ آبی شوشتر در نور غروب',
@@ -378,7 +385,7 @@ export const SHOWCASE_CANDIDATES: ShowcaseImage[] = [
     base: '/media/hyrcanian-forests/hyrcanian-forests__hero__02-misty-valley',
     width: 1600,
     height: 855,
-    widths: [480, 960, 1600],
+    widths: [480, 960, 1080, 1280, 1600],
     title: { fa: 'مه جنگل هیرکانی', en: 'Mist in the Hyrcanian Forest' },
     alt: {
       fa: 'مه صبحگاهی بر دره‌های جنگل هیرکانی',

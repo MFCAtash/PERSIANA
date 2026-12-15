@@ -109,7 +109,7 @@ export function HeroShowcase({
   const thumbsRef = useRef<HTMLDivElement>(null);
   const engine = useShowcaseEngine({ count, durationMs: intervalMs, autoplay, ref: stageRef });
   useShowcasePause(stageRef, engine.pause, engine.resume);
-  useShowcasePreloader(usable, engine.index);
+  useShowcasePreloader(usable, engine.index, SIZES);
 
   // Deep link: a link like #frame=<id> opens the showcase on that exact frame.
   useEffect(() => {

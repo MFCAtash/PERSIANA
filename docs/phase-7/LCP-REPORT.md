@@ -5,6 +5,8 @@ plainly what is met, what is not, and what the remaining cost is. Nothing here i
 
 It also records the **Total Blocking Time** pass that followed: it was not LCP that failed the homepage gate
 but TBT, and both of its causes are now named and removed (see [TBT](#tbt--the-homepage-brought-to-zero)).
+A final **image pass** then closed the two remaining image items and the works-detail mobile FAIL; the LCP
+element there had simply been `loading="lazy"` (see [the image pass](#image-pass--the-lcp-element-was-lazy)).
 
 ## Instruments
 
@@ -37,15 +39,24 @@ failed the gate on **TBT**, not LCP: a single ~850 ms main-thread long task at ~
 sample (the after row is the median of 3 runs each on `/fa/` and `/en/`); the CI mean-of-3 still runs only
 with a remote.
 
-## Mobile lab (`npm run perf:lcp`) — home now passes, works detail does not
+## Mobile lab (`npm run perf:lcp`) — both pages now pass
 
-| Page | LCP | FCP | CLS | LCP element | In flight at LCP |
+| Page | Previously reported | After | CLS | LCP element (after) | In flight at LCP (after) |
 |---|---|---|---|---|---|
-| `/fa/` | **2252 ms ✅** | 2216 ms | 0.039 | hero panorama AVIF 480w (29 KB) | Gulzar 171 KB, logo 240w 12 KB, boot JS 67 KB |
-| `/en/` | **1528 ms ✅** | 1492 ms | 0.000 | hero panorama AVIF 480w | boot JS 67 KB |
-| `/fa/works/persepolis/` | **3508 ms ❌** | 1560 ms | 0.003 | hero AVIF **1600w** (84 KB) | Gulzar 171 KB, **Amiri-Bold 104 KB, Lateef-Medium 88 KB, Lateef-SemiBold 87 KB** |
-| desktop `/fa/` | 368 ms ✅ | 368 ms | 0.000 | hero panorama | — |
-| desktop `/fa/works/persepolis/` | 184 ms ✅ | 184 ms | 0.000 | hero AVIF 960w | — |
+| `/fa/` | 2252 ms ✅ | **1560 ms ✅** | 0.039 | hero panorama AVIF 480w (29 KB) | Gulzar 171 KB, boot JS 67 KB |
+| `/en/` | 1528 ms ✅ | **1688 ms ✅** | 0.000 | hero panorama AVIF 480w | boot JS 67 KB |
+| `/fa/works/persepolis/` | **3508 ms ❌** | **2248–2408 ms ✅** | 0.003 | sunset-colonnade AVIF **1080w** (62 KB) | Gulzar 171 KB |
+| `/en/works/persepolis/` | — | **2304 ms ✅** | 0.000 | sunset-colonnade AVIF 1080w | Gulzar 171 KB |
+| desktop `/fa/` | 368 ms ✅ | **1080–1088 ms ✅** | 0.000 | hero panorama | — |
+| desktop `/fa/works/persepolis/` | 184 ms ✅ | **208–300 ms ✅** | 0.000 | dramatic-sky AVIF 960w | — |
+
+(The desktop profile is deliberately **unthrottled**, so its absolute number varies run to run between ~200
+and ~1100 ms depending on machine load; every sampled run is far inside the 2.5 s budget. The mobile numbers
+are the throttled, comparable ones.)
+
+The mobile homepage and the works detail page both **pass** now. The works fix was not typography: the
+**LCP element itself was lazy** (see [the image pass](#image-pass--the-lcp-element-was-lazy)), so the earlier
+"font-bound" reading described the payload, not what delayed the paint.
 
 Honest reading of the "before" numbers: earlier this instrument served **uncompressed** text assets, which
 reported `/fa/` mobile at 5.5 s. With host-like compression the same build measures 2.25 s. The *site*
@@ -71,6 +82,45 @@ for the mobile-fa `.lead` (nastaliq always shown, ~44 px extra whitespace), or *
 `font-display` to `optional` (no shift, but a cold slow load may show the fallback face). **Decision (owner,
 2026-12-15): accept 0.039** — it is inside the "good" CLS band (< 0.1), the desktop gate is 0.000, and
 neither trade-off was wanted now. Re-open from this section if the mobile budget ever tightens to zero shift.
+
+## Image pass — the LCP element was lazy
+
+The LCP report above left two image items "for the next pass": the showcase pulling 1600/1080 files for
+below-the-fold slots, and the works hero picking 1600w on phones. Both are now fixed, and chasing the second
+one found the real reason the works page failed mobile LCP.
+
+- **The ladder gained 1080 and 1280.** `WIDTHS` is `[240, 480, 960, 1080, 1280, 1600]`
+  (`scripts/lib/images.mjs`). 1080 is a phone at DPR 2.625 (380 px content → 997 device px); 1280 is a 1366
+  desktop showcase (1104 px content). Before, both jumped 960 → 1600. The new files are build artefacts in the
+  git-ignored `public/media`, so the repository does not grow.
+- **The works hero claimed a viewport it did not have.** Its mobile `sizes` was `100vw`; the frame sits inside
+  the page gutter, so it is `calc(100vw - 32px)`. With the corrected claim and the 1080 step, a Pixel 7
+  fetches `persepolis-12-sunset-colonnade-1080.avif` (**62.1 KB**) instead of the 1600 file (84 KB). The
+  Showcase `sizes` was corrected the same way: `(min-width: 1200px) 1104px, (min-width: 768px)
+  calc(100vw - 64px), calc(100vw - 32px)`.
+- **But the LCP element was `loading="lazy"`.** The sunset-colonnade frame is the **secondary** hero image, and
+  only the primary carried `priority`; on the stacked mobile layout the secondary is the largest painted
+  element. Marking it `priority` (eager, high) is what moved the page from **3508 ms ❌ to 2248–2408 ms ✅**.
+  The fonts (~450 KB) still download and still finish after paint, but they no longer decide LCP. That makes
+  the font item below a **payload/typography decision**, not an LCP blocker.
+- **The showcase preloader fetched two full frames per step.** It requested the **next and previous** slide at a
+  hard-coded 1200 px slot in WebP, which on the homepage pulled the night panorama (**347 KB**) and the
+  miniature-garden frame (**270 KB**) for below-the-fold slides. It now preloads **only the next frame**,
+  **AVIF first** (the same order as the `<picture>`), at the **real slot width**, and skips outright on
+  `save-data` or `2g`. A failed preload can only fall back to the 240/320 px thumb, never a full-size JPEG.
+- **The slide-rail thumbnail was a 480 px JPEG.** Thirty candidates at 480 weighed **1.5 MB** in total. Heritage
+  slides now name the pipeline's **240** step and editorial slides their dedicated **320** thumb; the full set
+  is **497 KB**, and an actual phone visit requests 10 files / **150 KB** (desktop 22 / 325 KB). No `-480.jpg`
+  showcase request remains in either profile.
+
+Measured after the pass (mobile lab, 3–5 runs): `/fa/` **1560 ms**, `/en/` **1688 ms**,
+`/fa/works/persepolis/` **2248–2408 ms** (5-run median **2248**), `/en/works/persepolis/` **2304 ms** — all PASS; desktop stays
+208–300 ms on the detail page. `perf:budget` is unchanged where it matters: `/fa/` JS **173.2/180 KB**, CSS
+**63.2/65 KB**, preloaded image **12.2/40 KB**.
+
+Guards: `tests/showcase-preload.test.ts` (4) pins the next-frame wrap, the empty/single-reel cases, the
+connection opt-outs and the exact `SHOWCASE_SIZES`; `tests/showcase-thumbs.test.ts` pins the 240/320 thumbs;
+`tests/stories.test.ts` accepts the `-thumb` suffix.
 
 ## TBT — the homepage brought to zero
 
@@ -123,24 +173,26 @@ changed. A node-env test (`tests/lazy-islands.test.ts`) guards that the static H
 
 ## Remaining cost (not fixed here — quantified for the next work order)
 
-1. **Fonts are the mobile bottleneck on the works detail page.** That page downloads ~450 KB of text faces
-   before paint: Gulzar 171 KB (primary nastaliq) + Amiri-Bold 104 KB + Amiri-Regular 104 KB +
-   Lateef-Medium 88 KB + Lateef-SemiBold 87 KB. Amiri/Lateef are fallbacks for glyphs Gulzar lacks; Amiri is
-   already subset, but **Lateef cannot be subset** (its Reserved Font Name forbids modification, see
-   `packages/fonts/scripts/build-fonts.py`), and the header never preloads them. Options that need owner
+1. **Fonts are still the heaviest mobile download on the works detail page.** That page fetches ~450 KB of text
+   faces: Gulzar 171 KB (primary nastaliq) + Amiri-Bold 104 KB + Amiri-Regular 104 KB + Lateef-Medium 88 KB +
+   Lateef-SemiBold 87 KB. Since the image pass they no longer decide LCP (the page passes at 2248–2408 ms),
+   but they are ~450 KB on a phone and still finish after paint. Amiri/Lateef are fallbacks for glyphs Gulzar
+   lacks; Amiri is already subset, but **Lateef cannot be subset** (its Reserved Font Name forbids modification,
+   see `packages/fonts/scripts/build-fonts.py`), and the header never preloads them. Options that need owner
    design sign-off: (a) put a system Latin face before Lateef/Amiri so Latin runs stop pulling the Arabic
    faces; (b) subset the fallbacks to the glyphs actually used (Amiri only; Lateef is licence-blocked);
    (c) renegotiate which UI weights need the fallback at all. None is a silent change to typography.
 2. **Homepage TBT — resolved.** It was 629 ms; the two causes above are removed and it now measures 0–64 ms on
    desktop (see [TBT](#tbt--the-homepage-brought-to-zero)). If it ever regresses, `perf:profile` names the task
    in one run.
-3. **Oversized showcase images.** The homepage also loads `persepolis-10-night-panorama-doorways-1600.webp`
-   (**347 KB**) and `persian-garden-miniature-garden-1080.webp` (**270 KB**) via the showcase island. They are
-   below the fold and do not win LCP, but they are the "full-size image for a thumbnail" case worth trimming
-   in the image pass.
-4. **Works hero picks 1600w on phones.** `sizes` is legitimately `100vw`; at DPR 2.625 the pipeline's
-   (240/480/960/1600/2000) ladder jumps from 960 to 1600 (84 KB vs 55 KB). Adding a ~1080 step needs an
-   image-pipeline regeneration, so it is left for the image pass.
+3. **Oversized showcase images — resolved.** The old preloader requested the next *and previous* frame at a
+   hard-coded 1200 px slot in WebP, which pulled the night panorama (347 KB) and the miniature-garden frame
+   (270 KB). It now preloads only the next frame, AVIF-first, at the real slot, with a save-data/2g opt-out; the
+   slide rail uses 240/320 px thumbs. See [the image pass](#image-pass--the-lcp-element-was-lazy).
+4. **Works hero picked 1600w on phones — resolved.** `sizes` was `100vw` for a frame inside the page gutter;
+   the truthful `calc(100vw - 32px)` plus the new 1080 step selects the 1080 AVIF (62 KB) instead of 1600
+   (84 KB). The deeper cause of the FAIL was the secondary hero image being `loading="lazy"` while it was the
+   mobile LCP element; it is now `priority`. Mobile works LCP **3508 → 2248–2408 ms ✅**.
 
 ## Reproduce
 

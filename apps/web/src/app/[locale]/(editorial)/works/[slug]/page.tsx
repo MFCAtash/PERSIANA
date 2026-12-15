@@ -119,12 +119,12 @@ export default async function WorkPage({ params }: { params: Promise<Params> }) 
           <div className="hero-ed-pair">
             {hero ? (
               <figure className="hero-ed-frame hero-ed-frame-main">
-                <ResponsiveImage work={work} image={hero} alt={imageAlt(hero, work, locale)} priority sizes="(min-width: 768px) 58vw, 100vw" className="hero-ed-photo" />
+                <ResponsiveImage work={work} image={hero} alt={imageAlt(hero, work, locale)} priority sizes="(min-width: 768px) 58vw, calc(100vw - 32px)" className="hero-ed-photo" />
               </figure>
             ) : null}
             {secondary ? (
               <figure className="hero-ed-frame hero-ed-frame-side">
-                <ResponsiveImage work={work} image={secondary} alt={imageAlt(secondary, work, locale)} sizes="(min-width: 768px) 38vw, 100vw" className="hero-ed-photo" />
+                <ResponsiveImage work={work} image={secondary} alt={imageAlt(secondary, work, locale)} priority sizes="(min-width: 768px) 38vw, calc(100vw - 32px)" className="hero-ed-photo" />
               </figure>
             ) : null}
           </div>

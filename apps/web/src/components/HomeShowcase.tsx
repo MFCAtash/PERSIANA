@@ -5,12 +5,11 @@ import { useTranslations } from 'next-intl';
 import { localizeDigits, type Locale } from '@persiana/shared-utils';
 import type { ShowcaseImage } from '@/lib/stories/showcase';
 import type { ShowcaseCaption, ShowcaseTransition } from './stories/hero-showcase/HeroShowcase';
-import { useEffectsTier, useShowcasePause, useShowcasePreloader, type TierPreference } from './stories/hero-showcase/useShowcaseEffects';
+import { useEffectsTier, useShowcasePause, useShowcasePreloader, SHOWCASE_SIZES, type TierPreference } from './stories/hero-showcase/useShowcaseEffects';
 import type { PauseReason } from './stories/hero-showcase/useShowcaseEngine';
 import { slideshowConfig, slideDurationMs, nextSlideIndex, type SlideshowPlaybackMode } from '@/lib/stories/slideshow';
 import { IconNext, IconPause, IconPlay, IconPrev } from './stories/icons';
 
-const SIZES = '(max-width: 767px) 100vw, (max-width: 1499px) 92vw, 1600px';
 type Chapter = ShowcaseImage['chapter'];
 const TRANSITIONS: ShowcaseTransition[] = ['kenburns', 'crossfade', 'mask', 'blur'];
 const INTERVALS = [3000, 4000, 5000, 7000, 9000];
@@ -359,7 +358,7 @@ export function HomeShowcase({ images, locale, className, variant = 'xl-cinema' 
                   const active = slideIndex === cur; const leaving = !active && slideIndex === previous;
                   return (
                     <div key={image.id} className={`hw-slide${active ? ' is-active' : ''}${leaving ? ' is-leaving' : ''}`} data-kb={slideIndex % 2} role="group" aria-roledescription={t('hsSlideRole')} aria-label={t('hsSlide', { current: localizeDigits(slideIndex + 1, locale), total: localizeDigits(count, locale) })} aria-hidden={!active}>
-                      <SourceSet image={image} sizes={SIZES} locale={locale} active={active} onLoad={() => setReady(true)} onError={() => onImageError(image.id)} />
+                      <SourceSet image={image} sizes={SHOWCASE_SIZES} locale={locale} active={active} onLoad={() => setReady(true)} onError={() => onImageError(image.id)} />
                       {/* Decorative, aria-hidden compare thumbnail on a fixed-ratio stage; <Picture> would add a layout box for no benefit. */}
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       {compare ? <span className="hw-compare" aria-hidden="true"><img src={image.thumb} alt="" /></span> : null}

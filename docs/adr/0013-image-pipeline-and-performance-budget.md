@@ -7,3 +7,6 @@ Status: accepted · Date: 2026-11-04 · Phase 3 (roadmap 3.11; full pipeline in 
 Pipeline on a real photo (495×619): AVIF 19 KB, WebP 28 KB, JPEG 38 KB at 480 px in 2.5 s. The budget script is tested on a synthetic export (pass and fail paths). Real numbers come from the first `npm run build`.
 ## Caveat
 Source photos are small (e.g. 495–720 px): they are never enlarged, so heroes will look soft on desktop until ≥ 2400 px licensed photos are supplied (Phase 0 register).
+
+## Amendments
+- 2026-12-15: the ladder is now **240/480/960/1080/1280/1600 px** (A1 added the 240 step; the image pass added 1080/1280 so a phone at DPR 2.625 and a 1366 desktop showcase can name a candidate near their display size). The `480/960/1600` wording above is the original decision, kept as history.

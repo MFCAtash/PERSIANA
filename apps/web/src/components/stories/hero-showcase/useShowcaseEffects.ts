@@ -57,22 +57,57 @@ export function useShowcasePause(
   }, [ref, pause, resume]);
 }
 
-/** Preload the next and previous frames only; failed requests never stop the show. */
-export function useShowcasePreloader(images: readonly ShowcaseImage[], index: number) {
+/**
+ * The viewer's slot width, shared with the preloader so the preload asks for the
+ * same candidate the <picture> will use instead of a second rendition.
+ *
+ * The home showcase sits inside a `.wrap` (max 1200px, gutter 32/40/48px
+ * depending on the breakpoint), so the old `100vw / 92vw / 1600px` over-stated
+ * the slot and made the browser download a larger rendition. These values track
+ * the real content box.
+ */
+export const SHOWCASE_SIZES = '(min-width: 1200px) 1104px, (min-width: 768px) calc(100vw - 64px), calc(100vw - 32px)';
+
+export interface PreloadConnection {
+  saveData?: boolean;
+  effectiveType?: string;
+}
+
+/**
+ * Only the frame the show will advance to is worth preloading. The previous
+ * frame is not needed until the visitor steps back, and on the first mount it
+ * is the *last* frame of the reel — preloading it downloaded a full-size image
+ * the visitor had not asked for.
+ */
+export function preloadTarget<T>(images: readonly T[], index: number): T | null {
+  if (images.length < 2) return null;
+  return images[(index + 1) % images.length] ?? null;
+}
+
+/** A preload is an enhancement: save-data and 2g/slow-2g connections opt out. */
+export function shouldPreload(connection?: PreloadConnection): boolean {
+  if (!connection) return true;
+  if (connection.saveData) return false;
+  return connection.effectiveType !== 'slow-2g' && connection.effectiveType !== '2g';
+}
+
+/** Preload the next frame at the caller's slot width; failed preloads never stop the show. */
+export function useShowcasePreloader(images: readonly ShowcaseImage[], index: number, sizes: string = SHOWCASE_SIZES) {
   useEffect(() => {
-    if (images.length < 2) return;
-    const wanted = [images[(index + 1) % images.length], images[(index - 1 + images.length) % images.length]];
-    for (const item of wanted) {
-      if (!item) continue;
-      const image = new Image();
-      image.decoding = 'async';
-      // Let srcset pick a modern, correctly sized file instead of the widest JPEG.
-      image.sizes = '(max-width: 767px) 100vw, (max-width: 1199px) 92vw, 1200px';
-      image.srcset = item.webpSet;
-      image.src = item.src;
-      if (typeof image.decode === 'function') image.decode().catch(() => undefined);
-    }
-  }, [images, index]);
+    const next = preloadTarget(images, index);
+    if (!next) return;
+    const connection = (navigator as Navigator & { connection?: PreloadConnection }).connection;
+    if (!shouldPreload(connection)) return;
+    const image = new Image();
+    image.decoding = 'async';
+    image.sizes = sizes;
+    // AVIF first, exactly like the <picture>. The 240/320 px thumb is only the fallback
+    // for a browser that cannot take an AVIF srcset, so a failed preload can never
+    // pull a full-size JPEG.
+    image.srcset = next.avifSet;
+    image.src = next.thumb;
+    if (typeof image.decode === 'function') image.decode().catch(() => undefined);
+  }, [images, index, sizes]);
 }
 
 export type EffectsTier = 'low' | 'medium' | 'high';

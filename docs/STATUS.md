@@ -1,8 +1,8 @@
 # PERSIANA project status (rebuilt 2026-12-14; the roadmap-v6 snapshot below is kept as history)
 
-**Current — verified on the owner machine (`release/p0-hygiene`, 2026-12-15).** The site is built and green: `typecheck` 0 errors; 522 JS tests (web 353, ui 134, api-client 14, shared-utils 12, search 9) + the Python API suite 121 run / 8 skip (the database-gated ones run in CI's PostGIS service; pytest collects 113 of them); web unit coverage **99.8% lines** (ratchet locked); `a11y:audit` 166 pages / 0 axe violations at every impact; `links:audit` 167/0; `smoke` 62 pages / 402 refs / 0; `static:check` 253/0; `ds:audit` 188/0; `headers:audit` 2/0; `csp:test` 8/8; `security-txt:test` 5/5; `lint` 0 errors / **0 warnings**; `build` OK (167 static fa/en pages); `perf:budget` PASS against the tightened 180 KB JS ratchet (`/fa/` 172.9; the works listing is now a deferred island, `/fa/works/` **177.0 → 172.6**). Royal archive complete: **22/22 king covers, 9/9 government covers, 71 royal images**. Security: CSP enforced with `frame-src 'none'` / `script-src-attr 'none'`; the API is read-only (single POST = vitals) with its own hardened headers; disclosure policy `SECURITY.md` + `security.txt` template in place (ADR-0020). Tests (A7 + A7b): sensitive paths have unit + e2e guards — gallery/lightbox, restoration pair, poetry, seo, narration, listing rows, royal facts, the slideshow engine, flip, story-variant, responsive resolvers, caravan routes, rehype ids, the journal/work loaders, the listing engine, favourites/story store, the royal accessors and loader guards, the monitoring client defaults, plus e2e for the royal archive and monitoring fail-closed.
+**Current — verified on the owner machine (`release/p0-hygiene`, 2026-12-15).** The site is built and green: `typecheck` 0 errors; 527 JS tests (web 358, ui 134, api-client 14, shared-utils 12, search 9) + the Python API suite 121 run / 8 skip (the database-gated ones run in CI's PostGIS service; pytest collects 113 of them); web unit coverage **99.8% lines** (ratchet locked); `a11y:audit` 166 pages / 0 axe violations at every impact; `links:audit` 167/0; `smoke` 62 pages / 402 refs / 0; `static:check` 253/0; `ds:audit` 188/0; `headers:audit` 2/0; `csp:test` 8/8; `security-txt:test` 5/5; `lint` 0 errors / **0 warnings**; `build` OK (167 static fa/en pages); `perf:budget` PASS against the tightened 180 KB JS ratchet (`/fa/` 173.2; the works listing is now a deferred island, `/fa/works/` **177.0 → 172.6**). Mobile lab LCP (`perf:lcp`, Pixel 7 / Slow-4G / 4× CPU): `/fa/` **1560 ms**, `/en/` **1688 ms**, `/fa/works/persepolis/` **2248–2408 ms**, `/en/works/persepolis/` **2304 ms** — **all PASS** (≤ 2500 ms). Royal archive complete: **22/22 king covers, 9/9 government covers, 71 royal images**. Security: CSP enforced with `frame-src 'none'` / `script-src-attr 'none'`; the API is read-only (single POST = vitals) with its own hardened headers; disclosure policy `SECURITY.md` + `security.txt` template in place (ADR-0020). Tests (A7 + A7b): sensitive paths have unit + e2e guards — gallery/lightbox, restoration pair, poetry, seo, narration, listing rows, royal facts, the slideshow engine, flip, story-variant, responsive resolvers, caravan routes, rehype ids, the journal/work loaders, the listing engine, favourites/story store, the royal accessors and loader guards, the monitoring client defaults, plus e2e for the royal archive and monitoring fail-closed.
 
-| Phase | Name | Status (2026-12-14) |
+| Phase | Name | Status (2026-12-15) |
 |---|---|---|
 | 0 | Prerequisites | Partly done: ten works + texts received. **Open (owner): photo licences (0/81 verified), host/domain, F1/F2 files, `env:check`** |
 | 1 | PRD, IA, data model, API contract | Draft pack delivered; contract checker passes; exit criteria not owner-approved |
@@ -169,7 +169,7 @@ A1. The heritage `<work>` media already had an AVIF/WebP/JPEG pipeline; the roya
 
 - **`<Picture>` (`src/components/Picture.tsx`)** is the single responsive primitive: AVIF → WebP → JPEG `<picture>` with intrinsic `width`/`height`, a blur placeholder and a graceful fallback to the committed original when no manifest exists. `RoyalPicture` delegates to it; `ResponsiveImage` (heritage) is unchanged. It is presentational and hook-free, so server pages and client components share it.
 - **Royal archive & hero**: the committed originals under `public/royal/…` and `public/hero/` are rendered to the git-ignored `public/media/…` by `sync-assets.mjs` (inside the existing cross-process lock) with a `manifest.json` each; `src/lib/responsive.ts` (`royalResponsive`, `heroResponsive`, `mapsResponsive`) resolves them server-side and `RoyalImage.responsive` carries the plain-string srcsets through the serialized archive data, so client components (compare, gallery) stay serializable.
-- **Ladder**: the pipeline gained a **240 px** step (`[240, 480, 960, 1600]`) so the ~120 px mega-menu thumbnails and ~200 px gallery cards can name a candidate near their display size instead of being forced up to 480; the antique map (1080 px) gets its own ladder `[480, 720, 960]`.
+- **Ladder**: the pipeline gained a **240 px** step so the ~120 px mega-menu thumbnails and ~200 px gallery cards can name a candidate near their display size instead of being forced up to 480; the antique map (1080 px) gets its own ladder `[480, 720, 960]`. The heritage ladder is now **`[240, 480, 960, 1080, 1280, 1600]`** (see update (g): 1080/1280 close the 960 → 1600 jump on phones and a 1366 desktop).
 - **Site-wide chrome**: the header mega-menu thumbnails (117×159 — previously 1.4–2 KB→ **453 KB** waste each) and the footer map banner (691×696, 202 KB waste) now render `<picture>`, on **every** page; the homepage gallery strip, video banner and the explore/heritage map stage followed. `<picture>` wrappers are `display: contents` in every affected context so the existing descendant / `> img` rules keep their boxes.
 
 Measured (this machine): the Qajar gallery image 353.8 KB → 50.4 KB (480 AVIF); royal page heroes ~49 KB (was 300–350 KB); the homepage mega-menu/map/gallery/video flags cleared outright in `uses-responsive-images`; `perf-budget` hero 24.9 → 7.3 KB (the smallest hero AVIF is now the 240 step).
@@ -237,7 +237,7 @@ The phase-7 "open half" was LCP < 2.5 s. It is now **measured twice** rather tha
 - **Fixed — the brand mark was the only oversized critical-path image.** `persiana-faravahar.webp` is 880 px / **89 KB** for a mark drawn at 96–192 px, and React hoists the first server-rendered `<img>` into `<link rel="preload" as="image">`, so it sat on the LCP path. New `scripts/build-brand-mark.mjs` emits 240/34.1 px renditions (12.2 / 34.1 KB); `BrandMark` gains a `srcSet`/`sizes` pair so the header fetches **12.2 KB** (`sizes="(min-width: 1024px) 112px, 78px"`) and the design page passes `sizes="192px"`. Preloaded image **89 → 12.2 KB** on every page (−77 KB), verified by the tool's new per-`<img>` probe.
 - **Fixed — the preloaded image is now budgeted.** `perf-budget.mjs` reads `rel="preload" as="image"` (including React's `imageSrcSet`/`imageSizes`, resolved at 2× the declared `sizes`) and `perf-budget.json` adds `image_preload_kb: 40`. The 89 KB logo had been invisible to the bytes report, which is why it survived.
 - **New instrument:** `apps/web/scripts/measure-lcp.mjs` (`npm run perf:lcp`) serves the export gzip/brotli like the host and reports the LCP element, the resources still in flight at paint, and each image's chosen rendition, under Lighthouse-mobile and desktop conditions.
-- **Honest residual, quantified (not hidden):** (1) the works detail page is font-bound — Gulzar 171 KB + Amiri-Bold/Regular 104+104 KB + Lateef-Medium/SemiBold 88+87 KB; Lateef **cannot be subset** (Reserved Font Name), so the fix needs an owner-approved typography decision; (2) homepage **TBT** is layout, likely the Gulzar `swap` reflow; (3) the showcase loads `…-1600.webp` 347 KB + `…-1080.webp` 270 KB below the fold; (4) the works hero picks 1600w on phones (84 KB vs 55 KB) because the ladder has no ~1080 step. Details and options: `docs/phase-7/LCP-REPORT.md`.
+- **Honest residual, quantified (not hidden):** (1) the works detail page is font-bound — Gulzar 171 KB + Amiri-Bold/Regular 104+104 KB + Lateef-Medium/SemiBold 88+87 KB; Lateef **cannot be subset** (Reserved Font Name), so the fix needs an owner-approved typography decision; (2) homepage **TBT** is layout, likely the Gulzar `swap` reflow; (3) the showcase loads `…-1600.webp` 347 KB + `…-1080.webp` 270 KB below the fold and (4) the works hero picks 1600w on phones (84 KB vs 55 KB) because the ladder has no ~1080 step — **both resolved in update (g)** (next-frame-only/AVIF-first preload, 240/320 px thumbs, 1080/1280 ladder steps). Details and options: `docs/phase-7/LCP-REPORT.md`.
 
 Gates (this machine): `typecheck` 0; web tests **351/351** (+4 `tests/brand-mark.test.ts`); `lint` 0; `build` OK (167 pages); `perf:budget` PASS with the new preloaded-image column (`/fa/` JS 172.9/180, CSS 63.2/65, preloaded image 12.2/40); `npm run perf:lcp` reproducible. Lighthouse is local single-run (the CI mean-of-3 still only runs with a remote); no visual change (the mark's box is unchanged).
 
@@ -281,7 +281,8 @@ Gates (this machine): `typecheck` 0; web tests **353/353** (+2 `tests/lazy-islan
 `build` OK (167 pages); `perf:budget` PASS (`/fa/` JS 173.2/180, preloaded image 12.2/40). Lighthouse remains
 a local single-run sample (the CI mean-of-3 needs a remote). Residual for the next work order is unchanged:
 the works-detail page is font-bound on mobile (Lateef cannot be subset) and two below-the-fold showcase
-images are oversized — see `docs/phase-7/LCP-REPORT.md`.
+images are oversized — see `docs/phase-7/LCP-REPORT.md`. **(Both image items, and the works-detail mobile
+FAIL, are resolved in update (g); the font weight remains a payload/typography decision, not an LCP blocker.)**
 
 ## Update 2026-12-15 (f) — mobile homepage CLS attributed; accepted at 0.039 (tool + docs only)
 
@@ -303,3 +304,48 @@ shift, but a cold slow load may show the fallback). **The owner accepted 0.039**
 band (< 0.1), with the desktop gate at 0.000 — so no product code changed. The throwaway diff script was
 removed; the attribution stays in the committed instrument. Report: `docs/phase-7/LCP-REPORT.md` (mobile CLS
 section).
+
+## Update 2026-12-15 (g) — image pass: the ladder, two false `sizes`, the double preload, and a lazy LCP element
+
+The LCP pass left two image items open and one mobile FAIL. This pass closed all three, and the FAIL had a
+different cause than the first report assumed: **the LCP image itself was `loading="lazy"`**.
+
+- **Ladder `[240, 480, 960, 1080, 1280, 1600]`.** `scripts/lib/images.mjs` gained 1080/1280: 1080 is a Pixel 7
+  at DPR 2.625 (380 px content → 997 device px), 1280 a 1366 desktop showcase (1104 px content). Before, both
+  jumped 960 → 1600. The heritage-derived showcase entries name both steps; the editorial frames keep their own
+  480/720/960/1080 ladder. The new files are build artefacts in the git-ignored `public/media` — no repo growth.
+- **Two `sizes` claims were false.** The works hero said `100vw` for a frame inside the page gutter; the truthful
+  mobile claim is `calc(100vw - 32px)`, which with the 1080 step selects `persepolis-12-sunset-colonnade-1080.avif`
+  (**62.1 KB**) instead of the 1600 file (84 KB). `SHOWCASE_SIZES` (shared by the island and its preloader) is now
+  `(min-width: 1200px) 1104px, (min-width: 768px) calc(100vw - 64px), calc(100vw - 32px)` instead of the old
+  `100vw / 92vw / 1600px`.
+- **The preloader fetched two full frames per step.** It requested the next **and previous** slide at a
+  hard-coded 1200 px slot in WebP, which pulled the night panorama (**347 KB**) and the miniature-garden frame
+  (**270 KB**) for below-the-fold slides. It now preloads **only the next frame**, **AVIF first** (the same order
+  as the `<picture>`), at the caller's real slot, and opts out on `save-data` / `2g` / `slow-2g`. A failed
+  preload can only fall back to the 240/320 px thumb, never a full-size JPEG.
+- **The rail thumbnail was a 480 px JPEG.** Thirty showcase candidates at 480 weighed **1.5 MB**; heritage
+  slides now name the pipeline's **240** step and editorial slides their dedicated **320** thumb — **497 KB** for
+  all thirty, **150 KB** actually requested by a phone (10 files; desktop 22 / 325 KB), and no `-480.jpg`
+  showcase request in either profile.
+- **The mobile works LCP element was the secondary hero, and it was lazy.** The sunset-colonnade frame is the
+  *second* hero image; only the primary carried `priority`. On the stacked mobile layout the secondary is the
+  largest painted box, so it gated LCP. Marking it `priority` (eager, high) is what moved the page from
+  **3508 ms ❌ to 2248–2408 ms ✅ (5-run median 2248)**. `/en/works/persepolis/` measures **2304 ms ✅**. The
+  ~450 KB of text faces still download and still finish after paint, but they no longer decide LCP — that
+  remains a **payload/typography decision for the owner**, not an LCP blocker.
+- **Measured (mobile lab, Pixel 7 / Slow-4G / 4× CPU):** `/fa/` **1560 ms**, `/en/` **1688 ms** (the homepage
+  movement also includes the TBT/island pass above, so it is not attributable to images alone); desktop
+  `/fa/works/persepolis/` **208–300 ms**. The detail page's rendition choice is 1080w on mobile and 960w on
+  desktop; the homepage showcase picks 1080w mobile / 1280w desktop.
+- **Guards:** `tests/showcase-preload.test.ts` (4: next-frame wrap, empty/single reel, connection opt-outs,
+  exact `SHOWCASE_SIZES`), `tests/showcase-thumbs.test.ts` (1: every candidate ends `-240.jpg` or `-thumb.jpg`),
+  and `tests/stories.test.ts` now accepts the `-thumb` suffix.
+
+Files: `apps/web/scripts/lib/images.mjs`, `src/lib/stories/showcase.ts`, `src/components/stories/hero-showcase/
+useShowcaseEffects.ts`, `HeroShowcase.tsx`, `src/components/HomeShowcase.tsx`,
+`src/app/[locale]/(editorial)/works/[slug]/page.tsx`. Report: `docs/phase-7/LCP-REPORT.md` (image pass).
+
+Gates (this machine): `typecheck` 0; web tests **358/358** (+5: `showcase-preload` 4, `showcase-thumbs` 1);
+`lint` 0 errors / 0 warnings; `build` OK (167 static pages); `perf:budget` PASS (`/fa/` JS 173.2/180, CSS
+63.2/65, preloaded image 12.2/40).

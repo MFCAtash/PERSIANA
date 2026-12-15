@@ -1,12 +1,16 @@
-// Responsive image pipeline (sharp): AVIF + WebP + JPEG at 240/480/960/1600 px (never upscaled) and a 16 px blur placeholder.
+// Responsive image pipeline (sharp): AVIF + WebP + JPEG at 240/480/960/1080/1280/1600 px (never upscaled) and a 16 px blur placeholder.
 // Used by sync-assets.mjs; testable on its own (see docs/phase-3/README.md). Output names: <stem>-<w>.<ext>.
 // 240 exists so the small UI chrome (the header mega-menu's ~120 px thumbnails, gallery cards) can name a candidate
 // that is actually near the display size, instead of the browser being forced up to the 480 step.
+// 1080/1280 exist so a phone (Pixel 7: 412 px viewport, 16 px gutters -> 380 px x 2.625 = 997 px) and a
+// 1366 desktop (the home showcase content box is 1104 px) can name a candidate near the display size instead
+// of jumping 960 -> 1600; the works hero was downloading 1600 on phones and the showcase night frame 1600 on
+// desktop for exactly this reason.
 import { existsSync, mkdirSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { join, parse } from 'node:path';
 import sharp from 'sharp';
 
-export const WIDTHS = [240, 480, 960, 1600];
+export const WIDTHS = [240, 480, 960, 1080, 1280, 1600];
 const RASTER_RE = /\.(jpe?g|png|webp)$/i;
 const FORMATS = [
   ['avif', (p) => p.avif({ quality: 62, effort: 5 })],
