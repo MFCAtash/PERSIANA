@@ -4,8 +4,8 @@ Targets: Lighthouse Performance ≥ 90 · Accessibility ≥ 95 · SEO ≥ 95 · 
 
 | Item | Long-term target | Regression ratchet (`perf-budget.json`) |
 |---|---|---|
-| Initial JS per page (gzip) | ≈ 150–170 KB | ≤ 180 KB |
-| Initial CSS per page (gzip) | ≤ 45 KB | ≤ 65 KB |
+| Initial JS per page (gzip) | ≈ 150–170 KB | ≤ 178 KB |
+| Initial CSS per page (gzip) | ≤ 45 KB | ≤ 54 KB |
 | HTML per page (gzip) | ≤ 60 KB | ≤ 60 KB |
 | Preloaded font | ≤ 175 KB | ≤ 175 KB |
 | Preloaded image (brand mark, 2× of its `sizes`) | ≤ 40 KB | ≤ 40 KB |
@@ -16,7 +16,7 @@ Targets: Lighthouse Performance ≥ 90 · Accessibility ≥ 95 · SEO ≥ 95 · 
 
 The bytes gate (`npm run perf:budget`, CI build job) enforces the **ratchet**: budgets sit above the
 measured export so any regression fails while the long-term target is approached incrementally. Measured
-2026-12-15 (13 pages, fa/en, incl. timeline/dynasties/compare/kings/empires): JS ≤ 176 KB, CSS ≤ 63 KB, HTML ≤ 45 KB, hero 7.3 KB, preloaded image 12.2 KB.
+2026-12-15 (13 pages, fa/en, incl. timeline/dynasties/compare/kings/empires): JS ≤ 176.5 KB, CSS ≤ 52.3 KB, HTML ≤ 45 KB, hero 7.3 KB, preloaded image 12.2 KB.
 The typed API client and its zod schemas were moved off the initial bundle (dynamic import in
 `apps/web/src/lib/data/source.ts`) — about 32 KB gzip shaved off the default static build.
 A2 (2026-12-14): `apps/web/scripts/perf-budget.mjs` now measures first-render transfer weight, so
@@ -75,6 +75,27 @@ mobile LCP element — was `loading="lazy"`; it is now `priority`. Mobile `/fa/w
 ms**, `/fa/` **2252 → 1560 ms**, `/en/` **1528 → 1688 ms** (all PASS; the homepage movement also includes the
 homepage TBT/island pass above, so it is not attributable to images alone), desktop detail 208–300 ms. The bytes
 budget is unmoved: `/fa/` JS **173.2/180 KB**, CSS **63.2/65 KB**, preloaded image **12.2/40 KB**.
+CSS/JS diet pass (2026-12-15): `stories.css` (10.7 KB gz, the `.st-*` sheet) was imported by the whole
+(dark) layout, so home/listings/explore/timeline/compare/kings/empires listing pages downloaded it without
+rendering a single `.st-*` class. It now lives in a `stories` segment layout (plus a page-level import on the
+legacy `/video/` stub, which renders `.st-library-page`): every sampled page drops **63.2 → 52.3 KB CSS**,
+while `/stories/*` and `/video/` still load the chunk (63.0 KB total there, legitimately). Royal detail
+pages now load the Lightbox on click (`RoyalGallery`, dynamic — the same pattern as `GalleryGrid`):
+`/fa/kings/cyrus-the-great/` JS **176.1 → 175.0 KB**. Two verifiably dead app rules were removed
+(`.ds-magnetic`/`.ds-ripple` in `globals.css`, `.st-topbar`/`.st-badge` in `stories.css` — no TSX, HTML or
+chunk anywhere references them; `.journal-*` only *looked* dead in the audit because the journal is empty
+today, and stays). Ratchets tightened: **CSS 65 → 54 KB, JS 180 → 178 KB** (max sampled now JS 176.5 on
+works detail, CSS 52.3).
+Honest residual: the 52.3 KB CSS baseline is dominated by the design-system sheets imported by both layouts
+(`haft-eghlim.css` 122 KB raw + `globals.css` 119 KB raw). A class-presence audit over all built HTML/JS
+flags ~34 KB raw of `haft-eghlim` rules (cinema/film/tazhib/sangab/gelim families) and ~6 KB in
+`components.css` (`ui-card`, `ui-pullquote`, `ui-cite`, accordion…) for components the app never renders —
+but those sheets are the `@persiana/ui` package contract (and pullquote/cite/accordion are reserved for the
+upcoming MDX content), so they are **not deleted**; the structural fix is per-component CSS sheets imported
+by their components, tracked as the next CSS step toward the 45 KB target. JS floor likewise: framework
+119 KB (React DOM 70.2 + router 44.5 + Turbopack runtime 4.3) + `intl-messageformat` 12.3 + navigation/
+favorites/shared app code; home at 173.7 KB needs a header/providers restructure to reach 170, not another
+island deferral.
 
 Protocol: Lighthouse CI = mean of 3 runs in Docker with fixed throttling; soft threshold in PR (warn < 85),
 hard threshold on main/staging. History is stored; the trend goes into the Case Study.

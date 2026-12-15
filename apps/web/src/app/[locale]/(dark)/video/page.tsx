@@ -5,6 +5,9 @@ import { isLocale } from '@persiana/shared-utils';
 import { Container, Overline } from '@persiana/ui/components/primitives';
 import { LegacyVideoRedirect } from '@/components/stories/LegacyVideoRedirect';
 import { pageMetadata } from '@/lib/seo';
+// This legacy stub renders `.st-library-page` / `.st-page-title`; stories.css
+// moved to the stories segment layout in the CSS diet, so import it here.
+import '../../../stories.css';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;

@@ -1,6 +1,6 @@
 # PERSIANA project status (rebuilt 2026-12-14; the roadmap-v6 snapshot below is kept as history)
 
-**Current — verified on the owner machine (`release/p0-hygiene`, 2026-12-15).** The site is built and green: `typecheck` 0 errors; 527 JS tests (web 358, ui 134, api-client 14, shared-utils 12, search 9) + the Python API suite 121 run / 8 skip (the database-gated ones run in CI's PostGIS service; pytest collects 113 of them); web unit coverage **99.8% lines** (ratchet locked); `a11y:audit` 166 pages / 0 axe violations at every impact; `links:audit` 167/0; `smoke` 62 pages / 402 refs / 0; `static:check` 253/0; `ds:audit` 188/0; `headers:audit` 2/0; `csp:test` 8/8; `security-txt:test` 5/5; `lint` 0 errors / **0 warnings**; `build` OK (167 static fa/en pages); `perf:budget` PASS against the tightened 180 KB JS ratchet (`/fa/` 173.2; the works listing is now a deferred island, `/fa/works/` **177.0 → 172.6**). Mobile lab LCP (`perf:lcp`, Pixel 7 / Slow-4G / 4× CPU): `/fa/` **1560 ms**, `/en/` **1688 ms**, `/fa/works/persepolis/` **2248–2408 ms**, `/en/works/persepolis/` **2304 ms** — **all PASS** (≤ 2500 ms). Royal archive complete: **22/22 king covers, 9/9 government covers, 71 royal images**. Security: CSP enforced with `frame-src 'none'` / `script-src-attr 'none'`; the API is read-only (single POST = vitals) with its own hardened headers; disclosure policy `SECURITY.md` + `security.txt` template in place (ADR-0020). Tests (A7 + A7b): sensitive paths have unit + e2e guards — gallery/lightbox, restoration pair, poetry, seo, narration, listing rows, royal facts, the slideshow engine, flip, story-variant, responsive resolvers, caravan routes, rehype ids, the journal/work loaders, the listing engine, favourites/story store, the royal accessors and loader guards, the monitoring client defaults, plus e2e for the royal archive and monitoring fail-closed.
+**Current — verified on the owner machine (`release/p0-hygiene`, 2026-12-15).** The site is built and green: `typecheck` 0 errors; 527 JS tests (web 358, ui 134, api-client 14, shared-utils 12, search 9) + the Python API suite 121 run / 8 skip (the database-gated ones run in CI's PostGIS service; pytest collects 113 of them); web unit coverage **99.8% lines** (ratchet locked); `a11y:audit` 166 pages / 0 axe violations at every impact; `links:audit` 167/0; `smoke` 62 pages / 402 refs / 0; `static:check` 253/0; `ds:audit` 188/0; `headers:audit` 2/0; `csp:test` 8/8; `security-txt:test` 5/5; `lint` 0 errors / **0 warnings**; `build` OK (167 static fa/en pages); `perf:budget` PASS against the tightened ratchets (JS 178 / CSS 54 KB; `/fa/` JS 173.7, CSS 52.3; the works listing is now a deferred island, `/fa/works/` **177.0 → 172.6**). Mobile lab LCP (`perf:lcp`, Pixel 7 / Slow-4G / 4× CPU): `/fa/` **1560 ms**, `/en/` **1688 ms**, `/fa/works/persepolis/` **2248–2408 ms**, `/en/works/persepolis/` **2304 ms** — **all PASS** (≤ 2500 ms). Royal archive complete: **22/22 king covers, 9/9 government covers, 71 royal images**. Security: CSP enforced with `frame-src 'none'` / `script-src-attr 'none'`; the API is read-only (single POST = vitals) with its own hardened headers; disclosure policy `SECURITY.md` + `security.txt` template in place (ADR-0020). Tests (A7 + A7b): sensitive paths have unit + e2e guards — gallery/lightbox, restoration pair, poetry, seo, narration, listing rows, royal facts, the slideshow engine, flip, story-variant, responsive resolvers, caravan routes, rehype ids, the journal/work loaders, the listing engine, favourites/story store, the royal accessors and loader guards, the monitoring client defaults, plus e2e for the royal archive and monitoring fail-closed.
 
 | Phase | Name | Status (2026-12-15) |
 |---|---|---|
@@ -349,3 +349,38 @@ useShowcaseEffects.ts`, `HeroShowcase.tsx`, `src/components/HomeShowcase.tsx`,
 Gates (this machine): `typecheck` 0; web tests **358/358** (+5: `showcase-preload` 4, `showcase-thumbs` 1);
 `lint` 0 errors / 0 warnings; `build` OK (167 static pages); `perf:budget` PASS (`/fa/` JS 173.2/180, CSS
 63.2/65, preloaded image 12.2/40).
+
+## Update 2026-12-15 (h) — JS/CSS diet: stories.css out of the dark layout, royal Lightbox on click, ratchets tightened
+
+Measured first (per-file gzip over the 13 sampled pages): every sampled page carried the same ~52.4 KB CSS
+baseline, and the nine (dark)-layout pages carried an extra 10.7 KB chunk. That chunk was `stories.css`
+(the `.st-*` sheet, 89 KB raw), imported by the whole `(dark)` layout — yet a scan of all built HTML shows
+`.st-*` classes only under `/stories/*` plus the legacy `/video/` stub.
+
+- **`stories.css` moved to the segment.** Removed from `(dark)/layout.tsx`; new `(dark)/stories/layout.tsx`
+  imports it for the stories subtree, and `(dark)/video/page.tsx` imports it for its two `.st-*` wrapper
+  classes. Verified in the export: `/fa/stories/`, `/fa/stories/showcase/` and `/fa/video/` still link the
+  chunk (63.0 KB total CSS there); home/listings/explore/timeline/compare/kings/empires listings drop it.
+  **Sampled CSS 63.2 → 52.3 KB on every page.**
+- **Royal Lightbox deferred.** `RoyalGallery` imported `Lightbox` statically and rendered it always (closed).
+  It now mirrors `GalleryGrid`: `next/dynamic` (`ssr: false`) rendered only on first open.
+  `/fa/kings/cyrus-the-great/` JS **176.1 → 175.0 KB**.
+- **Dead app CSS removed (verified, not guessed):** `.ds-magnetic`/`.ds-ripple` (`globals.css`) and
+  `.st-topbar`/`.st-badge` (`stories.css`) appear in no TSX, no built HTML and no JS chunk. `.journal-*`
+  looked dead in the same audit only because the journal is empty today — the journal page renders those
+  classes, so they stay.
+- **Ratchets tightened to the new measurement:** JS **180 → 178 KB** (max sampled 176.5, works detail),
+  CSS **65 → 54 KB** (max sampled 52.3). Stories routes (63.0 KB, legitimately carrying their sheet) are
+  not in the sampled list and are unchanged.
+- **Honest residual (next structural step, not hidden):** the 52.3 KB baseline is the design-system sheets
+  (`haft-eghlim.css` 122 KB raw, `globals.css` 119 KB raw). A class-presence audit over all built HTML/JS
+  flags ~34 KB raw of `haft-eghlim` rules (cinema/film/tazhib/sangab/gelim) and ~6 KB of `components.css`
+  for components the app never renders — but those sheets are the `@persiana/ui` package contract, and
+  `ui-pullquote`/`ui-cite`/accordion are reserved for upcoming MDX content, so nothing library-owned was
+  deleted. Reaching the 45 KB target needs per-component CSS sheets imported by their components. On JS:
+  framework 119 KB (React DOM 70.2 + router 44.5 + Turbopack 4.3) + `intl-messageformat` 12.3 KB +
+  navigation/favorites/shared app code puts home at 173.7 KB; 170 needs a header/providers restructure.
+
+Files: `src/app/[locale]/(dark)/layout.tsx`, `(dark)/stories/layout.tsx` (new), `(dark)/video/page.tsx`,
+`src/components/royal/RoyalGallery.tsx`, `src/app/globals.css`, `src/app/stories.css`, `perf-budget.json`.
+Report: `docs/performance-budget.md` (CSS/JS diet pass).

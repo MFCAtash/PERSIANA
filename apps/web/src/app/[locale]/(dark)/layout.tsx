@@ -12,7 +12,10 @@ import '@persiana/ui/haft-eghlim.css';
 import '@persiana/ui/light.css';
 import '@persiana/ui/motion.css';
 import '../../globals.css';
-import '../../stories.css';
+// NOTE: stories.css is NOT imported here any more. Its `.st-*` rules are used only
+// under /stories/* (plus the legacy /video/ stub, which imports it itself), so it
+// lives in the stories segment layout instead of taxing every dark-group page
+// (~10.7 KB gz on home/listings that never render a `.st-*` class).
 import { LocaleShell } from '@/components/LocaleShell';
 import { GlobalEffects } from '@/components/GlobalEffects';
 import { routing } from '@/i18n/routing';

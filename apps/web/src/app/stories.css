@@ -1350,33 +1350,6 @@
   color: var(--persiana-ds-88);
 }
 
-.st-topbar {
-  position: absolute;
-  inset-block-start: 0;
-  inset-inline: 0;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-3);
-  padding: var(--space-4);
-  pointer-events: none;
-}
-
-.st-topbar > * {
-  pointer-events: auto;
-}
-
-.st-badge {
-  padding: 2px var(--space-2);
-  border: var(--border-hairline) solid var(--persiana-ds-82);
-  border-radius: var(--radius-xs);
-  background: var(--persiana-ds-89);
-  color: var(--persiana-ds-48);
-  font-size: var(--text-caption-size);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
-
 .st-player .st-round {
   inline-size: 40px;
   block-size: 40px;
@@ -1385,10 +1358,6 @@
 .st-player .st-round:hover,
 .st-player .st-round.is-on {
   background: var(--persiana-ds-90);
-}
-
-.st-player .st-topbar .st-round {
-  background: var(--persiana-ds-77);
 }
 
 .st-controls {

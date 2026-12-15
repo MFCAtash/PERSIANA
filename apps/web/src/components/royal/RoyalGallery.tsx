@@ -1,10 +1,14 @@
 'use client';
 import { useState } from 'react';
+import dynamic from 'next/dynamic';
 import { useTranslations } from 'next-intl';
-import { Lightbox } from '@persiana/ui/components/Lightbox';
 import { Note } from '@persiana/ui/components/primitives';
 import type { RoyalImage } from '@/lib/royal';
 import { RoyalPicture } from './RoyalPicture';
+
+// Open-on-click only (same pattern as GalleryGrid/HomeGallery): the viewer is
+// a lazy chunk and never part of a royal detail page's first-render JS.
+const Lightbox = dynamic(() => import('@persiana/ui/components/Lightbox').then((m) => m.Lightbox), { ssr: false });
 
 /**
  * Detail-page gallery. Thumbnails open the shared full-screen viewer (arrow keys,
@@ -36,27 +40,29 @@ export function RoyalGallery({ images, title, emptyNote }: { images: RoyalImage[
       ) : (
         <Note>{emptyNote}</Note>
       )}
-      <Lightbox
-        open={open}
-        items={items}
-        index={index}
-        onIndexChange={setIndex}
-        onClose={() => setOpen(false)}
-        labels={{
-          close: t('close'),
-          next: t('next'),
-          prev: t('prev'),
-          dialog: t('dialog'),
-          creditMissing: t('creditMissing'),
-          creditPrefix: t('creditPrefix'),
-          licensePrefix: t('licensePrefix'),
-          source: t('source'),
-          zoom: t('zoom'),
-          compare: t('compare'),
-          download: t('download'),
-          exit: t('exit'),
-        }}
-      />
+      {open ? (
+        <Lightbox
+          open={open}
+          items={items}
+          index={index}
+          onIndexChange={setIndex}
+          onClose={() => setOpen(false)}
+          labels={{
+            close: t('close'),
+            next: t('next'),
+            prev: t('prev'),
+            dialog: t('dialog'),
+            creditMissing: t('creditMissing'),
+            creditPrefix: t('creditPrefix'),
+            licensePrefix: t('licensePrefix'),
+            source: t('source'),
+            zoom: t('zoom'),
+            compare: t('compare'),
+            download: t('download'),
+            exit: t('exit'),
+          }}
+        />
+      ) : null}
     </section>
   );
 }

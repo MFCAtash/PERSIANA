@@ -1433,20 +1433,10 @@ picture{display:contents}
 .ds-reveal{ animation: ds-reveal linear both; animation-timeline: view(); animation-range: entry 0% cover 38%; }
 @keyframes ds-reveal{ from{ opacity: 0; transform: translateY(16px); } to{ opacity: 1; transform: none; } }
 
-/* magnetic hover + click ripple (interaction) */
-.ds-magnetic{ transition: transform .18s ease; }
-.ds-magnetic:hover{ transform: translateY(-3px); }
-.ds-ripple{ position: relative; overflow: hidden; }
-.ds-ripple::after{ content: ""; position: absolute; inset: 50%; inline-size: 0; block-size: 0; border-radius: 50%; background: var(--persiana-ds-38); transform: translate(-50%, -50%); transition: inline-size .4s ease, block-size .4s ease, opacity .5s ease; opacity: 0; pointer-events: none; }
-.ds-ripple:active::after{ inline-size: 240%; block-size: 240%; opacity: 0; }
-
 @media (prefers-reduced-motion: reduce){
   .hero--cinema::after{ }
   ::view-transition-old(root), ::view-transition-new(root){ animation: none; }
   .ds-reveal{ animation: none; }
-  .ds-magnetic{ transition: none; }
-  .ds-magnetic:hover{ transform: none; }
-  .ds-ripple::after{ transition: none; }
 }
 
 /* ---- ReadingComfort (accessibility) ---- */
