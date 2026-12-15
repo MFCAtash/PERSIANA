@@ -1,6 +1,8 @@
 #!/usr/bin/env node
 // Measures Largest Contentful Paint on the STATIC export (apps/web/out) under Lighthouse-style
 // throttling, and reports WHICH element wins LCP and what was still downloading when it painted.
+// It also accumulates CLS and, above 0.005, names the boxes that moved (selector, text, y before→after),
+// so a layout shift can be attributed to the font/image/interaction that caused it.
 //   node scripts/measure-lcp.mjs [--pages=/fa/,/en/] [--profile=all|mobile|desktop] [--runs=1] [--json]
 // Profiles: mobile = Pixel 7 viewport + Slow-4G network + 4x CPU (Lighthouse mobile);
 //           desktop = 1366x900, no throttling (local numbers, not CI numbers).
@@ -75,7 +77,21 @@ const INIT = `(() => {
   window.__fcp = 0;
   try { new PerformanceObserver((l) => { for (const e of l.getEntries()) if (e.name === 'first-contentful-paint') window.__fcp = e.startTime; }).observe({ type: 'paint', buffered: true }); } catch {}
   window.__cls = 0;
-  try { new PerformanceObserver((l) => { for (const e of l.getEntries()) if (!e.hadRecentInput) window.__cls += e.value; }).observe({ type: 'layout-shift', buffered: true }); } catch {}
+  window.__shifts = [];
+  const describe = (node) => {
+    if (!node || node.nodeType !== 1) return '(non-element source)';
+    const cls = node.className && typeof node.className === 'string' ? '.' + node.className.trim().split(/\\s+/).slice(0, 2).join('.') : '';
+    return (node.tagName || '?') + (node.id ? '#' + node.id : '') + cls;
+  };
+  try { new PerformanceObserver((l) => { for (const e of l.getEntries()) {
+    if (e.hadRecentInput) continue;
+    window.__cls += e.value;
+    // A layout-shift entry names the element(s) that moved and where they moved from/to.
+    window.__shifts.push({ t: e.startTime, v: e.value, sources: (e.sources || []).map((s) => ({
+      sel: describe(s.node), txt: s.node && s.node.nodeType === 1 ? String(s.node.textContent || '').trim().slice(0, 55) : '',
+      prev: s.previousRect ? { x: Math.round(s.previousRect.x), y: Math.round(s.previousRect.y), w: Math.round(s.previousRect.width), h: Math.round(s.previousRect.height) } : null,
+      cur: s.currentRect ? { x: Math.round(s.currentRect.x), y: Math.round(s.currentRect.y), w: Math.round(s.currentRect.width), h: Math.round(s.currentRect.height) } : null })) });
+  } }).observe({ type: 'layout-shift', buffered: true }); } catch {}
 })();`;
 
 const PROFILES = {
@@ -111,7 +127,7 @@ async function measure(browser, pagePath, profileName) {
     const resources = performance.getEntriesByType('resource').map((r) => ({ name: r.name, initiatorType: r.initiatorType, start: r.startTime, end: r.responseEnd, transfer: r.transferSize }));
     const lcp = (window.__lcp || []).slice().sort((a, b) => a.startTime - b.startTime);
     const imgs = [...document.images].map((i) => ({ src: i.currentSrc || i.src, natural: i.naturalWidth, client: Math.round(i.clientWidth), sizes: i.getAttribute('sizes') }));
-    return { lcp, fcp: window.__fcp || 0, cls: window.__cls || 0, ttfb: nav.responseStart || 0, resources, imgs };
+    return { lcp, fcp: window.__fcp || 0, cls: window.__cls || 0, shifts: (window.__shifts || []).slice().sort((a, b) => b.v - a.v).slice(0, 6), ttfb: nav.responseStart || 0, resources, imgs };
   });
   await context.close();
   const winner = data.lcp.length ? data.lcp[data.lcp.length - 1] : null;
@@ -149,7 +165,7 @@ async function main() {
       // Median by LCP startTime across runs.
       runs.sort((a, b) => (a.winner?.startTime ?? 0) - (b.winner?.startTime ?? 0));
       const r = runs[Math.floor(runs.length / 2)];
-      rows.push({ path: pagePath, profile: profileName, lcp: r.winner?.startTime ?? 0, fcp: r.fcp, ttfb: r.ttfb, cls: r.cls, winner: r.winner, imgs: r.imgs, resources: r.resources, blocking: blocking(r.resources, r.winner?.startTime ?? 0) });
+      rows.push({ path: pagePath, profile: profileName, lcp: r.winner?.startTime ?? 0, fcp: r.fcp, ttfb: r.ttfb, cls: r.cls, shifts: r.shifts, winner: r.winner, imgs: r.imgs, resources: r.resources, blocking: blocking(r.resources, r.winner?.startTime ?? 0) });
     }
   }
   await browser.close();
@@ -171,6 +187,13 @@ async function main() {
     const ok = r.lcp <= LCP_BUDGET ? 'PASS' : 'FAIL';
     console.log(`[${ok}] ${r.profile.padEnd(7)} ${r.path}`);
     console.log(`        LCP ${Math.round(r.lcp)}ms · FCP ${Math.round(r.fcp)}ms · TTFB ${Math.round(r.ttfb)}ms · CLS ${r.cls.toFixed(3)}`);
+    if (r.cls >= 0.005 && r.shifts?.length) {
+      console.log('        CLS sources (largest first):');
+      for (const s of r.shifts) {
+        const src = (s.sources || []).map((x) => `${x.sel}${x.txt ? ` "${x.txt}"` : ''}${x.prev && x.cur ? ` y ${x.prev.y}→${x.cur.y}` : ''}`).join(' + ') || '(no source — injected content)';
+        console.log(`          ${s.v.toFixed(4)}  @${Math.round(s.t)}ms  ${src}`);
+      }
+    }
     console.log(`        winner: ${label(r.winner)}`);
     if (r.blocking.length) console.log(`        in flight at LCP: ${r.blocking.join(', ')}`);
   }

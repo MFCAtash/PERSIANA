@@ -51,6 +51,27 @@ Honest reading of the "before" numbers: earlier this instrument served **uncompr
 reported `/fa/` mobile at 5.5 s. With host-like compression the same build measures 2.25 s. The *site*
 change that moved real bytes is the brand mark (below); the compression fixed the *measurement*, not the site.
 
+### Homepage mobile CLS — attributed; decision: accepted (0.039)
+
+`perf:lcp` now prints the largest layout-shift sources (element, text, previous→current `y`) next to the
+score, which turned the 0.039 into one named box instead of a number:
+
+- `/fa/` mobile, ~3198 ms: `.he-hero-triptych` y 494→450 and `.cta` y 482→438 (both −44 px), CLS **0.0388**.
+  `/en/` has no nastaliq and measures **0.000**. The timestamp matches the Gulzar swap (171 KB finishes
+  ~2965 ms on Slow-4G).
+- The mechanism is a **re-wrap, not a metric change**: the hero `.lead` occupies **2 lines / 88 px** in the
+  fallback face and **1 line / 44 px** once Gulzar lands, so everything below it moves up 44 px. The H1 is
+  stable (137 px in both faces).
+- Gulzar is the only `swap` face in `fonts.css` (Amiri/Lateef are `optional`), and a metric-matched fallback
+  is not viable: the fallback's single-line width is **569 px** against Gulzar's **380 px** (1.50×; a ~33 %
+  shrink would be needed to fit the 380 px column).
+
+Two fixes were scoped, each trading something the owner has to choose: **(a)** reserve two lines of height
+for the mobile-fa `.lead` (nastaliq always shown, ~44 px extra whitespace), or **(b)** flip Gulzar
+`font-display` to `optional` (no shift, but a cold slow load may show the fallback face). **Decision (owner,
+2026-12-15): accept 0.039** — it is inside the "good" CLS band (< 0.1), the desktop gate is 0.000, and
+neither trade-off was wanted now. Re-open from this section if the mobile budget ever tightens to zero shift.
+
 ## TBT — the homepage brought to zero
 
 The homepage gate failed on TBT (629 ms > 200 ms). A new trace tool — **`npm run perf:profile`**

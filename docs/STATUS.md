@@ -282,3 +282,24 @@ Gates (this machine): `typecheck` 0; web tests **353/353** (+2 `tests/lazy-islan
 a local single-run sample (the CI mean-of-3 needs a remote). Residual for the next work order is unchanged:
 the works-detail page is font-bound on mobile (Lateef cannot be subset) and two below-the-fold showcase
 images are oversized — see `docs/phase-7/LCP-REPORT.md`.
+
+## Update 2026-12-15 (f) — mobile homepage CLS attributed; accepted at 0.039 (tool + docs only)
+
+The mobile lab left one number unexplained: `/fa/` CLS **0.039** (desktop 0.000). `perf:lcp`
+(`apps/web/scripts/measure-lcp.mjs`) now reads `layout-shift` **sources** and prints, for each of the largest
+shifts, the element, its text and its `previousRect → currentRect`:
+
+- `/fa/` mobile: `.he-hero-triptych` and `.cta` move up **44 px** at ~3198 ms (CLS **0.0388**); `/en/` (no
+  nastaliq) is 0.000. The timestamp is the Gulzar swap (171 KB, done ~2965 ms on Slow-4G).
+- The cause is a **re-wrap**: the hero `.lead` is **2 lines / 88 px** in the fallback face and **1 line /
+  44 px** with Gulzar. The H1 is stable (137 px in both).
+- Gulzar is the only `swap` face in `fonts.css` (Amiri/Lateef are `optional`), and a metric-matched fallback
+  is not viable (fallback single-line width **569 px** vs Gulzar **380 px**; ~33 % shrink needed for the
+  380 px column).
+
+Two fixes were scoped, each with an owner-visible trade-off: reserve two lines of height for the mobile-fa
+`.lead` (nastaliq always shown, ~44 px extra whitespace), or flip Gulzar to `font-display: optional` (no
+shift, but a cold slow load may show the fallback). **The owner accepted 0.039** — inside the "good" CLS
+band (< 0.1), with the desktop gate at 0.000 — so no product code changed. The throwaway diff script was
+removed; the attribution stays in the committed instrument. Report: `docs/phase-7/LCP-REPORT.md` (mobile CLS
+section).
