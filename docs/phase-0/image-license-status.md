@@ -2,6 +2,8 @@
 
 اجرا: `python3 scripts/license-register.py report`  ·  ثبت و ویرایش: `docs/phase-0/image-license-register.csv`
 
+صف اجرایی اقدام‌ها (رتبه‌بندی ارزان‌ترین شروع و فهرست هر تصویر): `docs/phase-0/LICENSE-QUEUE.md` — اجرا: `npm run license:queue`
+
 **معیار آمادگی انتشار هر اثر:** دست‌کم `required_minimum` (پیش‌فرض ۵) تصویر با `status=approved` **و** `license_verified=yes` (منبع، عکاس، مجوز مجاز، ثبت‌شده)، بدون واترمارک/متن روی عکس/تصویر غیرعکاسی؛ و دست‌کم یک Hero آماده.
 
 > «approved» فعلی تصمیم مالک (override) است و **مجوز را تأیید نمی‌کند**. تا verified نشدن، انتشار عمومی مجاز نیست.

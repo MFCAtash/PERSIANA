@@ -480,3 +480,29 @@ persian-garden 1372 (2011, i/ii/iii/iv/vi), hyrcanian-forests 1584 (2019, ix; do
 Files: `content/heritage/_pilot.yaml`, `_geo.yaml`, `<slug>/fa.draft.md` ×10, `<slug>/facts.md` ×10;
 regenerated `docs/phase-0/pilot-status.md`, `phase0-exit-check.md`, `docs/phase-5/CLAIMS-QUEUE.md`,
 `CONTENT-QUEUE.md`.
+
+## Update 2026-12-15 (l) — licence & replacement queue: 109 images ranked by register action
+
+New **`scripts/license-queue.py` (`npm run license:queue`)** writes `docs/phase-0/LICENSE-QUEUE.md`,
+reusing `license-register.py` `stats()/issues()/action()` verbatim — the same definitions as the release
+gate. Works are ranked cheapest-to-ready first by (blocked, still-to-verify, slug): armenian (6 imgs,
+1 blocked) → shushtar (7, 1) → chogha-zanbil (8, 1) → persepolis (17, 1) → takht-e-soleyman (8, 2) →
+pasargadae (13, 2) → naqsh-e-jahan (15, 2) → bisotun (8, 3) → hyrcanian-forests (8, 3) →
+persian-garden (19, 8). Per work, all 109 images are listed with role, dimensions, every auto-issue and
+the register action, sorted replace → find-licence → find-larger, plus missing visual roles
+(portrait-crop ×4 works; overview/detail for armenian) and hero readiness (no hero is ready anywhere).
+
+- **Totals (unchanged truth, now actionable):** 109 registered, **0 licence-verified, 0 release-ready,
+  24 blocked**; actions replace 24, find-licence 85, find-larger 0, ok 0 — find-larger shows 0 only
+  because register precedence puts find-licence first; **81 images carry the low-res tag** in their
+  Issues column (short side <800px), all 10 heroes are <1600w, 23 watermarked + 1 non-photo.
+- **Register refreshed:** `license:export` regenerated the owner CSV at the current 109 images
+  (typed values preserved); `image-license-status.md` regenerated with a pointer to the queue;
+  `license:gate` still FAILs 10/10 by design (exit 1).
+- Nothing was licensed, replaced or marked verified by tooling; replacements still enter only via
+  `media-inbox` + `media:intake` (new heroes >=2400w; register flags <1600w — both thresholds stated
+  in the queue header).
+
+Files: `scripts/license-queue.py` (new), `scripts/license-register.py` (report pointer),
+`package.json` (`license:queue`), `docs/phase-0/LICENSE-QUEUE.md` (new),
+`image-license-register.csv` (refreshed), `image-license-status.md` (regenerated).

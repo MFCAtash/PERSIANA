@@ -24,6 +24,7 @@
     "license:apply": "python3 scripts/license-register.py apply",
     "license:report": "python3 scripts/license-register.py report",
     "license:gate": "python3 scripts/license-register.py gate",
+    "license:queue": "python3 scripts/license-queue.py --md",
     "phase0:check": "python3 scripts/phase0-check.py",
     "pages:build": "node design/pages/build-pages.mjs",
     "wireframes:build": "node design/wireframes/build.mjs",
