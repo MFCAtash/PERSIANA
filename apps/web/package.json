@@ -24,6 +24,7 @@
     "test:visual:docker": "sh ../../scripts/e2e-docker.sh",
     "perf:budget": "node scripts/perf-budget.mjs",
     "perf:lcp": "node scripts/measure-lcp.mjs",
+    "perf:profile": "node scripts/profile-main-thread.mjs",
     "images": "node scripts/build-images.mjs",
     "og:generate": "node scripts/generate-og.mjs",
     "og:royal": "node scripts/generate-royal-og.mjs",

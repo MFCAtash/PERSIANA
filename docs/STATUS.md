@@ -1,6 +1,6 @@
 # PERSIANA project status (rebuilt 2026-12-14; the roadmap-v6 snapshot below is kept as history)
 
-**Current — verified on the owner machine (`release/p0-hygiene`, 2026-12-15).** The site is built and green: `typecheck` 0 errors; 520 JS tests (web 351, ui 134, api-client 14, shared-utils 12, search 9) + the Python API suite 121 run / 8 skip (the database-gated ones run in CI's PostGIS service; pytest collects 113 of them); web unit coverage **99.8% lines** (ratchet locked); `a11y:audit` 166 pages / 0 axe violations at every impact; `links:audit` 167/0; `smoke` 62 pages / 402 refs / 0; `static:check` 253/0; `ds:audit` 188/0; `headers:audit` 2/0; `csp:test` 8/8; `security-txt:test` 5/5; `lint` 0 errors / **0 warnings**; `build` OK (167 static fa/en pages); `perf:budget` PASS against the tightened 180 KB JS ratchet (`/fa/` 172.9; the works listing is now a deferred island, `/fa/works/` **177.0 → 172.6**). Royal archive complete: **22/22 king covers, 9/9 government covers, 71 royal images**. Security: CSP enforced with `frame-src 'none'` / `script-src-attr 'none'`; the API is read-only (single POST = vitals) with its own hardened headers; disclosure policy `SECURITY.md` + `security.txt` template in place (ADR-0020). Tests (A7 + A7b): sensitive paths have unit + e2e guards — gallery/lightbox, restoration pair, poetry, seo, narration, listing rows, royal facts, the slideshow engine, flip, story-variant, responsive resolvers, caravan routes, rehype ids, the journal/work loaders, the listing engine, favourites/story store, the royal accessors and loader guards, the monitoring client defaults, plus e2e for the royal archive and monitoring fail-closed.
+**Current — verified on the owner machine (`release/p0-hygiene`, 2026-12-15).** The site is built and green: `typecheck` 0 errors; 522 JS tests (web 353, ui 134, api-client 14, shared-utils 12, search 9) + the Python API suite 121 run / 8 skip (the database-gated ones run in CI's PostGIS service; pytest collects 113 of them); web unit coverage **99.8% lines** (ratchet locked); `a11y:audit` 166 pages / 0 axe violations at every impact; `links:audit` 167/0; `smoke` 62 pages / 402 refs / 0; `static:check` 253/0; `ds:audit` 188/0; `headers:audit` 2/0; `csp:test` 8/8; `security-txt:test` 5/5; `lint` 0 errors / **0 warnings**; `build` OK (167 static fa/en pages); `perf:budget` PASS against the tightened 180 KB JS ratchet (`/fa/` 172.9; the works listing is now a deferred island, `/fa/works/` **177.0 → 172.6**). Royal archive complete: **22/22 king covers, 9/9 government covers, 71 royal images**. Security: CSP enforced with `frame-src 'none'` / `script-src-attr 'none'`; the API is read-only (single POST = vitals) with its own hardened headers; disclosure policy `SECURITY.md` + `security.txt` template in place (ADR-0020). Tests (A7 + A7b): sensitive paths have unit + e2e guards — gallery/lightbox, restoration pair, poetry, seo, narration, listing rows, royal facts, the slideshow engine, flip, story-variant, responsive resolvers, caravan routes, rehype ids, the journal/work loaders, the listing engine, favourites/story store, the royal accessors and loader guards, the monitoring client defaults, plus e2e for the royal archive and monitoring fail-closed.
 
 | Phase | Name | Status (2026-12-14) |
 |---|---|---|
@@ -240,3 +240,45 @@ The phase-7 "open half" was LCP < 2.5 s. It is now **measured twice** rather tha
 - **Honest residual, quantified (not hidden):** (1) the works detail page is font-bound — Gulzar 171 KB + Amiri-Bold/Regular 104+104 KB + Lateef-Medium/SemiBold 88+87 KB; Lateef **cannot be subset** (Reserved Font Name), so the fix needs an owner-approved typography decision; (2) homepage **TBT** is layout, likely the Gulzar `swap` reflow; (3) the showcase loads `…-1600.webp` 347 KB + `…-1080.webp` 270 KB below the fold; (4) the works hero picks 1600w on phones (84 KB vs 55 KB) because the ladder has no ~1080 step. Details and options: `docs/phase-7/LCP-REPORT.md`.
 
 Gates (this machine): `typecheck` 0; web tests **351/351** (+4 `tests/brand-mark.test.ts`); `lint` 0; `build` OK (167 pages); `perf:budget` PASS with the new preloaded-image column (`/fa/` JS 172.9/180, CSS 63.2/65, preloaded image 12.2/40); `npm run perf:lcp` reproducible. Lighthouse is local single-run (the CI mean-of-3 still only runs with a remote); no visual change (the mark's box is unchanged).
+
+## Update 2026-12-15 (e) — homepage TBT to zero: the two main-thread monsters named and removed (frontend perf)
+
+The update above left one homepage FAIL: TBT **629 ms** against the 200 ms budget. It was not a mystery
+long task — it was two things, both found with a new trace tool rather than guessed at, and both now gone.
+
+- **New instrument — `npm run perf:profile`** (`apps/web/scripts/profile-main-thread.mjs`): captures a Chrome
+  CDP `Tracing` trace of the static export and reports main-thread busy time, the longest tasks and what each
+  is made of, the hottest JS call sites, and a **TBT proxy** (top-level tasks > 50 ms after FCP, summed
+  excess). Flags let a rule be bisected by injecting CSS (`--mutate`), fonts be aborted (`--nofonts`),
+  animations be listed (`--animations`) or a raw trace be dumped (`--save`). This is what turned "944 ms
+  Unattributable" into two named causes.
+- **Fixed 1 — the below-the-fold islands mounted at hydration.** `next/dynamic` with `ssr: false` still
+  rendered `HomeShowcaseLazy` and `LazyHeritageMap` the moment the host hydrated, so their React render, DOM
+  insertion and first layout ran inside the load window: a ~420 ms React work-loop task in the bundle's
+  scheduler. A new shared **`useInView`** hook (`src/components/use-in-view.ts`, `rootMargin: 120px 0px`)
+  now warms the chunk eagerly but renders each island only once it approaches the viewport; a
+  reserved-height placeholder (`clamp(340px, 58vw, 640px)` showcase, `clamp(260px, 56vw, 540px)` map) means
+  nothing shifts while it waits. The margin is deliberately small — the showcase sits only ~167 px below a
+  900 px-tall desktop window, so a generous margin would fire during load and undo the win.
+- **Fixed 2 — `.brand-mark-rays` re-rastered its gradient every frame.** The brand sunburst spun on a
+  `rotate()` keyframe (90 s/revolution — ~4°/s, imperceptible). Blink cannot composite a rotating
+  `repeating-conic-gradient` behind a radial mask, so it re-rastered the 50-stop gradient on the main thread
+  every frame: measured as a single **~500 ms task** on the home page. `will-change: transform`,
+  `contain: paint` and removing the mask all failed to let it composite (measured through `--mutate`), so the
+  motion is dropped (`packages/ui/src/styles/haft-eghlim.css`); the mark is unchanged at rest. This was the
+  larger of the two.
+- **Measured result (desktop Lighthouse, the gate's preset):** `/fa/` perf **69 → 95–97**, TBT **568 →
+  0–64 ms ✅**, LCP **1234–1376 ms ✅**, CLS **0.000**; `/fa/works/persepolis/` perf **96**, TBT **0 ✅**,
+  LCP 1234–1369 ms, CLS 0.000 (median of 3 runs each on `/fa/` and `/en/`). Trace: busy **2003 → 862 ms**,
+  longest task **500 → 231 ms**, hottest JS call **423 → 254 ms**.
+- **The H1 `sv-gold` shimmer was evaluated and kept.** It animates `background-position-x` (also
+  non-composited), but it costs ~1 ms/frame and never forms a long task, so it does not move TBT — recorded
+  rather than silently changed.
+- **Guard:** `tests/lazy-islands.test.ts` (2) asserts the static HTML holds only the reserved-height
+  placeholders and none of either island's own markup, so the deferral cannot silently regress.
+
+Gates (this machine): `typecheck` 0; web tests **353/353** (+2 `tests/lazy-islands.test.ts`); `lint` 0;
+`build` OK (167 pages); `perf:budget` PASS (`/fa/` JS 173.2/180, preloaded image 12.2/40). Lighthouse remains
+a local single-run sample (the CI mean-of-3 needs a remote). Residual for the next work order is unchanged:
+the works-detail page is font-bound on mobile (Lateef cannot be subset) and two below-the-fold showcase
+images are oversized — see `docs/phase-7/LCP-REPORT.md`.

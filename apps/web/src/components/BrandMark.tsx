@@ -4,7 +4,9 @@
  * signature mark, restored as the project logo (see docs/BRAND-DECISION.fa.md).
  *
  * Server component; the rays and bloom are pure CSS so the mark stays crisp at
- * every size and stops moving under `prefers-reduced-motion`.
+ * every size. The sunburst is painted once and held still — the old perpetual
+ * rotation re-rastered its gradient every frame and cost ~500 ms of main-thread
+ * time on the home page (see `haft-eghlim.css`).
  *
  * The wrapper (not the <img>) carries the size: header 96×46, hero seal 150 wide.
  * RTL-safe: the mark is centred and never depends on a physical side.

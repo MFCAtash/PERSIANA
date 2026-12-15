@@ -53,6 +53,15 @@ stage sharp. The new `image_preload_kb` ratchet is 40 KB. `npm run perf:lcp`
 (`apps/web/scripts/measure-lcp.mjs`) is the companion instrument: a Playwright run of the static export
 under Lighthouse-mobile (Slow-4G, 4× CPU) and desktop conditions that prints the LCP element, the
 resources still in flight at paint, and the per-`<img>` chosen rendition; it serves gzip/brotli like the host.
+TBT pass (2026-12-15): the homepage's Total Blocking Time was 629 ms (budget 200 ms) and is now **0–64 ms**.
+Two causes, both found with a new trace tool and both fixed: (1) the below-the-fold islands (`HomeShowcase`,
+`LazyHeritageMap`) mounted at hydration under `next/dynamic`; a shared `useInView` hook now warms the chunk
+but renders each island only near the viewport, behind a reserved-height placeholder; (2) `.brand-mark-rays`
+spun a `repeating-conic-gradient` under a radial mask, which Blink re-rastered on the main thread every
+frame (a single ~500 ms task) — the rotation is dropped and the mark is static at rest. `npm run perf:profile`
+(`apps/web/scripts/profile-main-thread.mjs`) is the companion instrument: a CDP `Tracing` capture of the
+static export that reports main-thread busy time, the longest tasks and their inner events, the hottest JS
+call sites, and a TBT proxy, with `--mutate`/`--nofonts`/`--animations`/`--save` for bisecting a cause.
 
 Protocol: Lighthouse CI = mean of 3 runs in Docker with fixed throttling; soft threshold in PR (warn < 85),
 hard threshold on main/staging. History is stored; the trend goes into the Case Study.

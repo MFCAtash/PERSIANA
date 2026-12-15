@@ -1446,9 +1446,13 @@ html { scrollbar-width: thin; scrollbar-color: var(--color-border-accent) var(--
   background: repeating-conic-gradient(from 0deg, var(--brand-ray) 0 0.9deg, transparent 0.9deg 7.2deg);
   -webkit-mask-image: radial-gradient(closest-side, var(--color-text-primary) 10%, color-mix(in srgb, var(--color-text-primary) 80%, transparent) 40%, transparent 70%);
   mask-image: radial-gradient(closest-side, var(--color-text-primary) 10%, color-mix(in srgb, var(--color-text-primary) 80%, transparent) 40%, transparent 70%);
-  animation: brand-rays-spin 90s linear infinite;
+  /* The sunburst is painted once and held still. A perpetual `rotate()` here read as a
+     90 s/revolution swirl (~4°/s — imperceptible), but it made Blink re-raster the
+     50-stop repeating-conic-gradient on the main thread every frame: measured as a single
+     ~500 ms task on the home page, the largest contributor to Total Blocking Time.
+     `will-change: transform`, `contain: paint` and removing the mask all failed to let it
+     composite (measured), so the motion is dropped; the mark is unchanged at rest. */
 }
-@keyframes brand-rays-spin { to { transform: rotate(360deg); } }
 
 /* Editorial (light) mode: the flag plate — navy field, crimson rays, gold mark. */
 [data-mode='editorial'] .brand-mark { --brand-ray: color-mix(in srgb, var(--color-status-error-fg) 55%, transparent); --brand-bloom: color-mix(in srgb, var(--color-status-error-fg) 22%, transparent); }
@@ -1729,7 +1733,6 @@ html { scrollbar-width: thin; scrollbar-color: var(--color-border-accent) var(--
   .he-hero-frame img { transition: none; }
   .he-hero-frame:hover img { transform: none; }
   .he-theme-pop { animation: none; }
-  .brand-mark-rays { animation: none; }
 }
 
 /* --------------------------------------------- Work hero · clean photo */

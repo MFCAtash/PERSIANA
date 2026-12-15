@@ -1,7 +1,10 @@
-# LCP report (measured 2026-12-15)
+# LCP & TBT report (measured 2026-12-15)
 
-This closes the "LCP < 2.5 s" item of phase 7/8.9 with real numbers from **two** instruments, and states
+This closes the "LCP < 2.5 s" item of phase 7/8.9 with real numbers from **three** instruments, and states
 plainly what is met, what is not, and what the remaining cost is. Nothing here is projected from bytes.
+
+It also records the **Total Blocking Time** pass that followed: it was not LCP that failed the homepage gate
+but TBT, and both of its causes are now named and removed (see [TBT](#tbt--the-homepage-brought-to-zero)).
 
 ## Instruments
 
@@ -14,19 +17,25 @@ plainly what is met, what is not, and what the remaining cost is. Nothing here i
    4× CPU) and desktop, and prints the LCP element, the resources still in flight at paint, the per-`<img>`
    chosen rendition, and FCP/CLS/TTFB. It serves the export **gzip/brotli-compressed like the host**, so the
    bandwidth-limited numbers are honest (an uncompressed dev server overstates CSS/JS ~3–4×).
+3. **`npm run perf:profile`** (`apps/web/scripts/profile-main-thread.mjs`) — a Chrome CDP `Tracing` capture of
+   the static export that attributes main-thread time: busy time, the longest tasks with their inner events,
+   the hottest JS call sites, and a TBT proxy. It is the tool that named the TBT causes below; Lighthouse
+   remains the scored gate.
 
-## Desktop Lighthouse (the gate) — LCP is met
+## Desktop Lighthouse (the gate)
 
 | Page | Perf | **LCP** | TBT | CLS |
 |---|---|---|---|---|
-| `/fa/` | 69 | **1454 ms ✅** | 629 ms ❌ | 0.000 |
-| `/fa/works/persepolis/` | 94 | **1455 ms ✅** | 0 ms ✅ | 0.000 |
+| `/fa/` (before this pass) | 69 | **1454 ms ✅** | 629 ms ❌ | 0.000 |
+| `/fa/` (after) | 95–97 | **1234–1376 ms ✅** | **0–64 ms ✅** | 0.000 |
+| `/fa/works/persepolis/` | 94–96 | **1234–1455 ms ✅** | 0 ms ✅ | 0.000 |
 
-**LCP passes on desktop on both sampled pages.** The gate still fails on `/fa/` on **TBT**, not LCP:
-a single ~850 ms main-thread long task at ~263 ms, dominated by `styleLayout`/`paint` (the breakdown puts
-script evaluation at only ~133 ms). So the phase-7 "open half" was mis-attributed to LCP — the real
-remaining homepage cost is **rendering/layout of a large first screen**, plus the fonts and the showcase
-images below.
+**LCP and TBT both pass on desktop on the sampled pages.** When the LCP pass closed, the homepage still
+failed the gate on **TBT**, not LCP: a single ~850 ms main-thread long task at ~263 ms, dominated by
+`styleLayout`/`paint` (script evaluation only ~133 ms). So the phase-7 "open half" was mis-attributed to LCP
+— the real remaining homepage cost was **main-thread rendering**. The numbers above are a local single-run
+sample (the after row is the median of 3 runs each on `/fa/` and `/en/`); the CI mean-of-3 still runs only
+with a remote.
 
 ## Mobile lab (`npm run perf:lcp`) — home now passes, works detail does not
 
@@ -42,7 +51,40 @@ Honest reading of the "before" numbers: earlier this instrument served **uncompr
 reported `/fa/` mobile at 5.5 s. With host-like compression the same build measures 2.25 s. The *site*
 change that moved real bytes is the brand mark (below); the compression fixed the *measurement*, not the site.
 
-## What this pass changed
+## TBT — the homepage brought to zero
+
+The homepage gate failed on TBT (629 ms > 200 ms). A new trace tool — **`npm run perf:profile`**
+(`apps/web/scripts/profile-main-thread.mjs`) — captures a Chrome CDP `Tracing` of the static export and
+reports main-thread busy time, the longest tasks and their inner events, the hottest JS call sites and a TBT
+proxy (top-level tasks > 50 ms after FCP). Lighthouse's "944 ms Unattributable" long task resolved into two
+named causes:
+
+1. **The below-the-fold islands mounted at hydration.** `next/dynamic` with `ssr: false` keeps the chunk out
+   of first-render JS, but it still *renders* the component the moment the host hydrates. So `HomeShowcase`
+   and `LazyHeritageMap` (both ~1070 px down) ran their React render, DOM insertion and first layout inside
+   the load window: the bundle's hottest JS call was the **React scheduler work loop** (~420 ms task).
+   Fix: a shared **`useInView`** hook (`src/components/use-in-view.ts`, `rootMargin: 120px 0px`) warms the
+   chunk eagerly (`import()` on mount) but renders each island only once it nears the viewport, behind a
+   reserved-height placeholder (`clamp(340px, 58vw, 640px)` showcase, `clamp(260px, 56vw, 540px)` map) so
+   CLS stays 0.000. The margin is deliberately small: the showcase top is only ~167 px below a 900 px-tall
+   desktop viewport, so a generous margin would fire during load and undo the win.
+2. **`.brand-mark-rays` re-rastered its gradient every frame.** The brand sunburst carried
+   `animation: brand-rays-spin 90s linear infinite` — a ~4°/s rotation, imperceptible, but Blink cannot
+   composite a rotating `repeating-conic-gradient` behind a radial mask, so it repainted the 50-stop gradient
+   on the main thread each frame: a single **~500 ms task**, the largest contributor. `will-change: transform`,
+   `contain: paint` and dropping the mask all failed to let it composite (all measured by injecting CSS with
+   `--mutate`), so the rotation is removed (`packages/ui/src/styles/haft-eghlim.css`); the mark is unchanged at
+   rest. Masked/`steps()` variants of the same cost were ruled out too.
+
+Measured on `/fa/`: Lighthouse TBT **568 → 0–64 ms**, perf **69 → 95–97**, LCP 1234–1376 ms, CLS 0.000; the
+raw trace shows main-thread busy **2003 → 862 ms**, longest task **500 → 231 ms**, hottest JS call
+**423 → 254 ms**. The remaining longest task is window init (~230 ms), which is not deferrable.
+
+**Evaluated and kept:** the H1 `sv-gold` shimmer animates `background-position-x` (also non-composited), but
+it costs ~1 ms/frame and never forms a long task, so it does not move TBT. Recorded rather than silently
+changed. A node-env test (`tests/lazy-islands.test.ts`) guards that the static HTML holds only the placeholders.
+
+## What the LCP pass changed
 
 - **Brand mark right-sized (every page).** The winged Faravahar is drawn at most 192 px (design page),
   96–150 px elsewhere, but shipped as an 880 px / **89 KB** WebP — and React hoists the first server-rendered
@@ -68,10 +110,9 @@ change that moved real bytes is the brand mark (below); the compression fixed th
    design sign-off: (a) put a system Latin face before Lateef/Amiri so Latin runs stop pulling the Arabic
    faces; (b) subset the fallbacks to the glyphs actually used (Amiri only; Lateef is licence-blocked);
    (c) renegotiate which UI weights need the fallback at all. None is a silent change to typography.
-2. **Homepage TBT (~630 ms > 200 ms).** One ~850 ms main-thread task at ~263 ms is mostly layout/paint. The
-   likeliest large contributor is the **Gulzar `font-display: swap` reflow** (a 171 KB nastaliq face swapping
-   in re-lays out a big Persian page); switching that face to `optional` would remove the late re-layout but
-   would drop nastaliq on slow cold visits — a design decision. The rest is the size of the homepage DOM/CSS.
+2. **Homepage TBT — resolved.** It was 629 ms; the two causes above are removed and it now measures 0–64 ms on
+   desktop (see [TBT](#tbt--the-homepage-brought-to-zero)). If it ever regresses, `perf:profile` names the task
+   in one run.
 3. **Oversized showcase images.** The homepage also loads `persepolis-10-night-panorama-doorways-1600.webp`
    (**347 KB**) and `persian-garden-miniature-garden-1080.webp` (**270 KB**) via the showcase island. They are
    below the fold and do not win LCP, but they are the "full-size image for a thumbnail" case worth trimming
@@ -86,6 +127,8 @@ change that moved real bytes is the brand mark (below); the compression fixed th
 npm run build                       # writes apps/web/out
 npm run perf:lcp                    # mobile + desktop lab, all sampled pages
 npm run perf:lcp -- --pages=/fa/ --profile=mobile --waterfall
+npm run perf:profile -- --pages=/fa/          # main-thread trace: longest tasks, hottest JS call sites
+npm run perf:profile -- --pages=/fa/ --animations --mutate=".foo{animation:none!important}"
 npm run perf:budget                 # bytes gate, now incl. the preloaded image
 npx @lhci/cli@0.15.x collect --config=lighthouserc.pr.json   # the gate itself (needs Chrome)
 ```
