@@ -37,7 +37,7 @@ export interface NormalizeFaOptions {
  */
 export function normalizeFa(input: string, opts: NormalizeFaOptions = {}): string {
   const { foldAlef = true, stripJoiners = true, lowerLatin = true } = opts;
-  let s = input.normalize('NFC');
+  let s = input.normalize('NFC').replace(/\u0000/g, ''); // NUL is stripped: PostgreSQL text parameters reject 0x00
   s = s
     .replace(/[يى]/g, 'ی')
     .replace(/ك/g, 'ک')

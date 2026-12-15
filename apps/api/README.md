@@ -6,37 +6,49 @@ A FastAPI service over a **derived index of `content/`** (ADR-0001, ADR-0018). C
 | Part | Status |
 |---|---|
 | `persiana_api/{textfa,geo,content,queries,seed(build_rows,parity,statement),dbutil}.py` | **Run and tested** (stdlib + PyYAML): outputs validated against the OpenAPI schemas, mutation-checked |
-| `persiana_api/postgres.py` (`PostgresRepository`) | Written, compiles; the row→`Site` reconstruction is proven identical to the file loader without a database (tests/test_postgres_map.py). **The SQL itself runs only against a real server** (tests/test_db_integration.py) |
-| `persiana_api/reports.py` (report sinks + roll-up) | **Run and tested without a database**: the JSONL sink, size rotation, `summarize`/`percentile` and the CLI are covered by tests/test_reports.py. The PostgreSQL sink's SQL is checked statically and runs in CI |
-| `app.py`, `settings.py`, `repository.py` (FastAPI layer) | Written, compiles, route set equals the contract's paths (tested). Served by `FileRepository` by default, `PostgresRepository` when asked; monitoring reports are stored only when `PERSIANA_REPORTS_SINK` is set |
-| `db/schema.sql`, `db/monitoring.sql`, `migrations/` (Alembic), `seed.sync`, `Dockerfile`, `.github/workflows/api.yml` | Written; schema/seed/migration consistency checked statically. **Never run against PostgreSQL in the authoring environment** |
+| `persiana_api/postgres.py` (`PostgresRepository`) | **Run and tested against PostgreSQL 18.7 + PostGIS 3.7.0** (`tests/test_db_integration.py`: seed idempotency, delete-removal, PostGIS distance, CHECK constraint, GIN/trigram indexes, read/search/list/nearby parity with the file index, NUL safety; skipped when `PERSIANA_TEST_DATABASE_URL` is unset). Row→`Site` parity vs the file loader is also proven without a database (`tests/test_postgres_map.py`) |
+| `persiana_api/reports.py` (report sinks + roll-up) | **Run and tested**, including the PostgreSQL sink and `rollup --database-url`/`prune` against a real server (`tests/test_db_integration.py`): JSONL sink, size rotation, `summarize`/`percentile`, CLI (tests/test_reports.py) |
+| `app.py`, `settings.py`, `repository.py` (FastAPI layer) | **Run and tested**: 127 pytest with dev extras and a reachable PostGIS; 117 passed / 10 skipped without a database server. Route set equals the contract; served by `FileRepository` by default, `PostgresRepository` when asked; monitoring reports are stored only when `PERSIANA_REPORTS_SINK` is set. Contract fuzzed with Schemathesis 4.34.4: **0 failures** across seeds 42/7/1/123 (~7.7k cases) on the Postgres repository and seed 42 on the file repository |
+| `db/schema.sql`, `db/monitoring.sql`, `migrations/` (Alembic), `seed.sync`, `Dockerfile`, `.github/workflows/api.yml` | Schema, migrations and seed **run against real PostgreSQL 18.7 + PostGIS 3.7.0**: `alembic upgrade head` → `downgrade base` → `upgrade head` (19 tables, version 0002), seed from `content/` and from a synthetic 3-site fixture both verified. Dockerfile and CI workflow written; CI has not run in this environment (no remote) |
 
 ## Run it
 ```bash
 cd apps/api
-python3 -m unittest discover -s tests -t .          # stdlib only except PyYAML: 121 run, the HTTP/DB ones skipped without their libraries
-pip install -e ".[dev]"                             # fastapi, uvicorn, httpx, pytest, psycopg, alembic, schemathesis
-python -m pytest                                    # + HTTP tests
+python -m pytest                                    # 117 passed / 10 DB-gated skipped; with PERSIANA_TEST_DATABASE_URL: 127 passed
+pip install -e ".[dev]"                             # fastapi, uvicorn, httpx, pytest, psycopg, alembic, schemathesis>=4
 uvicorn persiana_api.app:app --reload               # http://127.0.0.1:8000/docs  (reads ../../content)
 python -m persiana_api.seed --dry-run               # rows + parity check, no database
 python -m persiana_api.reports rollup --json        # summarise a JSONL report file (0 reports if none)
 ```
 From the repo root: `npm run api:test`, `npm run api:seed:dry`, `npm run api:reports`.
 
-### Database (first real run)
+### Database (verified against PostgreSQL 18.7 + PostGIS 3.7.0)
 ```bash
-export PERSIANA_DATABASE_URL=postgresql+psycopg://user:pass@localhost/persiana   # PostgreSQL 16 + PostGIS 3
-alembic upgrade head                                                              # the 14 content tables of docs/data-model.md + monitoring_reports (0002)
-python -m persiana_api.seed --database-url postgresql://user:pass@localhost/persiana
-PERSIANA_TEST_DATABASE_URL=postgresql://user:pass@localhost/persiana_test python -m unittest tests.test_db_integration   # EMPTY throw-away db
+export PERSIANA_DATABASE_URL=postgresql+psycopg://postgres@127.0.0.1:55433/persiana_mig
+alembic upgrade head                                                              # 14 content tables of docs/data-model.md + monitoring_reports (0002)
+python -m persiana_api.seed --database-url postgresql://postgres@127.0.0.1:55433/persiana
+PERSIANA_TEST_DATABASE_URL=postgresql://postgres@127.0.0.1:55433/persiana_test python -m unittest tests.test_db_integration   # EMPTY throw-away db
 ```
+Migrations run through `dbutil.run_script`, which escapes `%` for psycopg's `format`/`pyformat` paramstyles (a real bug found on the first live run: `monitoring.sql`'s `LIKE '/%'` raised `ProgrammingError`). `alembic upgrade head` → `downgrade base` → `upgrade head` was verified on a throw-away database.
 
 ### Serving from the database instead of the files
 The API has one `Repository` interface with two implementations, chosen by a setting (ADR-0001: the database is a *derived index* of `content/`):
 ```bash
 PERSIANA_REPOSITORY=postgres PERSIANA_DATABASE_URL=postgresql://user:pass@localhost/persiana uvicorn persiana_api.app:app
 ```
-`FileRepository` (the content files in memory) is the default and always works. With `PERSIANA_REPOSITORY=postgres` the server opens a psycopg pool and probes it at start-up; **if the database is unset or unreachable it logs a warning and falls back to the files** — the site is never left unservable. Both repositories return byte-identical responses (the shaping and ranking rules live only in `queries.Index`; the database is used for what it is good at: PostGIS distance/`ST_DWithin`, the `search_vector` GIN index and `pg_trgm` candidate narrowing, taxonomy FKs). `/health/ready` reports 503 when the chosen store is not reachable.
+`FileRepository` (the content files in memory) is the default and always works. With `PERSIANA_REPOSITORY=postgres` the server opens a psycopg pool and probes it at start-up; **if the database is unset or unreachable it logs a warning and falls back to the files** — the site is never left unservable. Both repositories return byte-identical responses (the shaping and ranking rules live only in `queries.Index`; the database is used for what it is good at: PostGIS distance/`ST_DWithin`, the `search_vector` GIN index and `pg_trgm` candidate narrowing, taxonomy FKs). `/health/ready` reports 503 when the chosen store is not reachable. Verified live with the synthetic 3-site fixture: `/health`, `/health/ready`, `/api/v1/heritage`, `/provinces`, `/map/sites`, `/map/nearby` and `/search` all served from PostGIS, then the database was re-synced to the real content state (0 published works → empty lists by design).
+
+### Connecting the web app (`NEXT_PUBLIC_USE_API`)
+```bash
+# API with CORS for the static site origin:
+PERSIANA_CORS_ORIGINS=http://127.0.0.1:4173,http://localhost:4173 \
+PERSIANA_REPOSITORY=postgres PERSIANA_DATABASE_URL=postgresql://user:pass@localhost/persiana \
+uvicorn persiana_api.app:app --host 127.0.0.1 --port 8000
+
+# Web build with the API source enabled (inlined at build time):
+NEXT_PUBLIC_USE_API=true NEXT_PUBLIC_API_BASE_URL=http://127.0.0.1:8000 npm run build
+```
+Browser-verified against the live Postgres-backed API: with the API up, site search renders API results with `Access-Control-Allow-Origin: http://127.0.0.1:4173` and never fetches `/data/search.*`; with the API stopped, the same build falls back to the static index (works search + site search) and shows the degraded-mode notice. Without `NEXT_PUBLIC_USE_API` the API client is never requested or bundled.
 
 ### Storing monitoring reports (opt-in, off by default)
 `POST /api/v1/vitals` validates a report and hands it to a `ReportSink` (`persiana_api/reports.py`); with no sink configured it is only logged. Three sinks, chosen by `PERSIANA_REPORTS_SINK`:
@@ -60,4 +72,4 @@ PERSIANA_REPORTS_SINK=postgres PERSIANA_DATABASE_URL=postgresql://… uvicorn pe
 1. Rate limiting and an access log format (needs the final host).
 2. Structured fact notes, architecture elements/periods and journal articles (need content).
 3. Ranking-parity test against `packages/search`.
-4. Run `PostgresRepository` and the `postgres` report sink against a real PostGIS in this repository's own environment (needs a reachable PostgreSQL + PostGIS; the SQL runs in CI's `api.yml` service container).
+4. Staging deploy + turning on `NEXT_PUBLIC_USE_API` on the real host (needs domain/secrets); the Schemathesis fuzz job in `.github/workflows/api.yml` uses the 4.x flags and runs once the repository has a remote.

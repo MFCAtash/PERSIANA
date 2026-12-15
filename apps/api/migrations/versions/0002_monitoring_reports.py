@@ -7,7 +7,7 @@ from pathlib import Path
 
 from alembic import op
 
-from persiana_api.dbutil import statements
+from persiana_api.dbutil import run_script
 
 revision = "0002"
 down_revision = "0001"
@@ -18,8 +18,7 @@ MONITORING = Path(__file__).resolve().parents[2] / "db" / "monitoring.sql"
 
 
 def upgrade() -> None:
-    for stmt in statements(MONITORING.read_text(encoding="utf-8")):
-        op.get_bind().exec_driver_sql(stmt)  # raw driver call: no bind-parameter parsing of the SQL
+    run_script(op.get_bind(), MONITORING.read_text(encoding="utf-8"))  # raw driver call: no bind-parameter parsing of the SQL
 
 
 def downgrade() -> None:

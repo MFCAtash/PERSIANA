@@ -312,9 +312,12 @@ def _read_postgres(dsn: str) -> list[dict[str, Any]]:
     from psycopg_pool import ConnectionPool
 
     pool = ConnectionPool(dsn, min_size=0, max_size=1, open=False, timeout=10, kwargs={"row_factory": dict_row})
-    with pool.connection() as conn:
-        rows = conn.execute("SELECT kind, path, metrics, message, stack, digest FROM monitoring_reports ORDER BY id").fetchall()
-    pool.close()
+    try:
+        pool.open(wait=True, timeout=10)
+        with pool.connection() as conn:
+            rows = conn.execute("SELECT kind, path, metrics, message, stack, digest FROM monitoring_reports ORDER BY id").fetchall()
+    finally:
+        pool.close()
     return list(rows)
 
 

@@ -3,7 +3,8 @@
   python -m persiana_api.seed --dry-run                      # build rows, run the parity check, print counts (no database needed)
   python -m persiana_api.seed --database-url postgresql://...  # upsert + delete rows that are no longer in the files
 
-`build_rows` and `parity` are pure and unit-tested. `sync` needs psycopg and a real server and has NOT been run where it was written."""
+`build_rows` and `parity` are pure and unit-tested. `sync` needs psycopg and a real server (verified by
+`tests/test_db_integration.py` against PostgreSQL + PostGIS; skipped when PERSIANA_TEST_DATABASE_URL is unset)."""
 from __future__ import annotations
 
 import argparse
@@ -100,7 +101,7 @@ def parity(sites: list[Site], rows: dict[str, list[dict[str, Any]]]) -> list[str
     return problems
 
 
-# ---- PostgreSQL sync (needs psycopg; not run where written) --------------------------------------
+# ---- PostgreSQL sync (needs psycopg) ------------------------------------------------------------
 _PK = {"site_criteria": ("site_id", "criterion_id"), "site_sources": ("site_id", "source_id")}  # link tables: composite key, no id column
 
 

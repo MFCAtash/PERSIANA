@@ -62,7 +62,12 @@ def create_app(settings: Settings | None = None, repo: Repository | None = None,
     # ---- errors always have the contract's { code, message } shape ----------------
     @app.exception_handler(StarletteHTTPException)
     async def _http(_: Request, exc: StarletteHTTPException):
-        return error(exc.status_code, "not_found" if exc.status_code == 404 else "http_error", str(exc.detail))
+        resp = error(exc.status_code, "not_found" if exc.status_code == 404 else "http_error", str(exc.detail))
+        # Forward headers the framework set on the exception (notably `Allow` on 405, RFC 9110). The
+        # custom { code, message } body must not drop them.
+        for name, value in (exc.headers or {}).items():
+            resp.headers.setdefault(name, value)
+        return resp
 
     @app.exception_handler(RequestValidationError)
     async def _invalid(_: Request, exc: RequestValidationError):

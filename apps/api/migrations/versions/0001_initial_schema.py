@@ -7,7 +7,7 @@ from pathlib import Path
 
 from alembic import op
 
-from persiana_api.dbutil import statements
+from persiana_api.dbutil import run_script
 
 revision = "0001"
 down_revision = None
@@ -21,8 +21,7 @@ TYPES = ["media_type_t", "fact_kind_t", "confidence_t", "status_t", "category_t"
 
 
 def upgrade() -> None:
-    for stmt in statements(SCHEMA.read_text(encoding="utf-8")):
-        op.get_bind().exec_driver_sql(stmt)  # raw driver call: no bind-parameter parsing of '?' / ':' in the SQL
+    run_script(op.get_bind(), SCHEMA.read_text(encoding="utf-8"))  # raw driver call: no bind-parameter parsing of '?' / ':' in the SQL
 
 
 def downgrade() -> None:

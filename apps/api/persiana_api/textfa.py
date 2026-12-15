@@ -19,7 +19,8 @@ def to_en_digits(s: str) -> str:
 
 
 def normalize_fa(text: str, *, fold_alef: bool = True, strip_joiners: bool = True, lower_latin: bool = True) -> str:
-    s = unicodedata.normalize("NFC", text).translate(_LETTERS)
+    # NUL is stripped: PostgreSQL text parameters reject 0x00 (psycopg DataError). Client and server normalisers must agree.
+    s = unicodedata.normalize("NFC", text).replace("\x00", "").translate(_LETTERS)
     s = _MARKS.sub("", s)
     if fold_alef:
         s = s.translate(_ALEF)

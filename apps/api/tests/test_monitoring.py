@@ -41,6 +41,11 @@ class ValidateReport(unittest.TestCase):
         self.bad({"type": "vitals", "path": "/fa/", "metrics": {"lcp": 1}, "userAgent": "spoof"})
         self.bad({"type": "error", "path": "/fa/", "message": "x", "metrics": {}})
 
+    def test_rejects_bad_ratings(self):
+        base = {"type": "vitals", "path": "/fa/", "metrics": {"lcp": 1}}
+        for ratings in (None, [], "good", {"lcp": "great"}, {"lcp": 1}):
+            self.bad({**base, "ratings": ratings})
+
     def test_rejects_bad_error_fields(self):
         base = {"type": "error", "path": "/fa/"}
         for extra in ({"message": ""}, {"message": "   "}, {"message": "x" * 1001}, {"message": 7},

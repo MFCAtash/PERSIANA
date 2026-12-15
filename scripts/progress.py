@@ -56,8 +56,16 @@ def slugs():
     return got or sorted(d.name for d in HER.iterdir() if d.is_dir() and not d.name.startswith('_'))
 
 
+def unesco_verified():
+    """slug -> True when the pilot file records the identity checked against the official UNESCO page."""
+    p = HER / '_pilot.yaml'
+    data = yaml.safe_load(p.read_text(encoding='utf8')) if p.exists() else {}
+    works = data.get('works') or data.get('pilot') or []
+    return {w['slug']: bool(w.get('unesco_id_verified')) for w in works if isinstance(w, dict) and 'slug' in w}
+
+
 def content_line():
-    per_work, lic = [], licence_counts()
+    per_work, lic, unesco = [], licence_counts(), unesco_verified()
     for s in slugs():
         d = HER / s
         rows = claim_rows(s)
@@ -67,7 +75,7 @@ def content_line():
         st = {
             STAGES[0][0]: 1.0 if (d / 'fa.draft.md').exists() or (d / 'fa.mdx').exists() else 0.0,
             STAGES[1][0]: 1.0 if rows else 0.0,
-            STAGES[2][0]: 0.0,  # needs the owner's check against the UNESCO page (facts.md identity table)
+            STAGES[2][0]: 1.0 if unesco.get(s) else 0.0,  # _pilot.yaml unesco_id_verified: checked against whc.unesco.org/en/list/<id>
             STAGES[3][0]: (sourced / len(rows)) if rows else 0.0,
             STAGES[4][0]: min(1.0, appr / MIN_IMAGES),
             STAGES[5][0]: min(1.0, ver / max(appr, MIN_IMAGES)),
@@ -112,7 +120,7 @@ def render(rows, tracks, overall, c):
     L += [f"| {r['id']} {r['name']} | {r['weight']} | {round(r['written'])}% | {round(r['verified'])}% | {r['basis']} |" for r in rows]
     L += ['', f"## Content stages (average over {c['works']} works)", '', '| Stage | Done |', '|---|---|']
     L += [f"| {k} | {round(v * 100)}% |" for k, v in c['stages'].items()]
-    L += ['', 'Stage C2 stays 0% until a person checks each identity table against the UNESCO page; nothing here marks a fact verified.']
+    L += ['', 'C2 counts works whose `unesco_id_verified` is true in `content/heritage/_pilot.yaml` (identity checked against the official UNESCO page); C3 counts claims with a real source and confidence other than `unverified`; nothing here marks a fact verified.']
     return '\n'.join(L) + '\n'
 
 

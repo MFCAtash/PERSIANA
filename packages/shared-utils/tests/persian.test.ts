@@ -36,6 +36,10 @@ describe('normalizeFa', () => {
     const once = normalizeFa('تَخت‌ِ جَمشيد ۱۹۷۹');
     expect(normalizeFa(once)).toBe(once);
   });
+  it('strips NUL bytes (PostgreSQL text parameters reject 0x00)', () => {
+    expect(normalizeFa('a\u0000b')).toBe('ab');
+    expect(normalizeFa('\u0000')).toBe('');
+  });
 });
 
 describe('locale + cn', () => {

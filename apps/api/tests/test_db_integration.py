@@ -1,4 +1,4 @@
-"""Runs ONLY against a real PostgreSQL+PostGIS server (skipped otherwise, e.g. in the environment where this was written):
+"""Runs ONLY against a real PostgreSQL+PostGIS server (skipped when PERSIANA_TEST_DATABASE_URL is unset):
     PERSIANA_TEST_DATABASE_URL=postgresql://user:pass@localhost/persiana_test python -m unittest tests.test_db_integration
 Use an EMPTY throw-away database: the test creates the schema and drops it again."""
 import os
@@ -110,6 +110,40 @@ class Database(unittest.TestCase):
         self.assertEqual([x["slug"] for x in got], ["test-site-alpha", "test-site-beta"])
         want = haversine_km(52.0, 30.0, 52.5, 30.4)
         self.assertAlmostEqual(got[1]["distance_km"], round(want, 1), delta=0.5)  # geography spheroid vs haversine sphere
+
+    def test_9_nul_bytes_match_the_file_index_and_never_reach_postgres(self):
+        # PostgreSQL text parameters reject 0x00 (psycopg DataError -> HTTP 500), so normalization strips it first.
+        from persiana_api.queries import QueryError
+
+        repo, ix = self.repo_and_index()
+        self.assertEqual(repo.search("a\x00b"), ix.search("a\x00b"))
+        self.assertEqual(repo.list_heritage(q="\x00"), ix.list_heritage(q="\x00"))  # list filter: no query, not an error
+        with self.assertRaises(QueryError):
+            ix.search("\x00")
+        with self.assertRaises(QueryError):
+            repo.search("\x00")
+
+    def test_10_postgres_report_sink_records_aggregates_and_prunes(self):
+        from persiana_api.reports import PostgresReportSink, _read_postgres, summarize
+
+        monitoring_sql = (Path(__file__).resolve().parents[1] / "db" / "monitoring.sql").read_text(encoding="utf-8")
+        for stmt in statements(monitoring_sql):
+            self.conn.execute(stmt)
+        try:
+            sink = PostgresReportSink(URL)
+            self.addCleanup(sink.close)
+            sink.probe()
+            sink.record({"type": "vitals", "path": "/fa/", "metrics": {"lcp": 1800, "cls": 0.02}})
+            sink.record({"type": "vitals", "path": "/fa/", "metrics": {"lcp": 2200, "cls": 0.01}})
+            sink.record({"type": "error", "path": "/fa/works/", "message": "boom"})
+            self.assertEqual(self.count("monitoring_reports"), 3)
+            summary = summarize(_read_postgres(URL))
+            self.assertEqual(summary["totals"], {"reports": 3, "vitals": 2, "errors": 1, "paths": 2})
+            self.assertEqual(summary["paths"]["/fa/"]["metrics"]["lcp"]["n"], 2)
+            self.assertEqual(sink.prune(2), 1)
+            self.assertEqual(self.count("monitoring_reports"), 2)
+        finally:
+            self.conn.execute("DROP TABLE IF EXISTS monitoring_reports CASCADE")
 
 
 if __name__ == "__main__":

@@ -39,9 +39,8 @@ jobs:
           psql -h localhost -U postgres -c 'CREATE DATABASE persiana_mig'
           alembic upgrade head && alembic downgrade base && alembic upgrade head
   contract-fuzz:
-    name: schemathesis against the running API (advisory until it has passed once)
+    name: schemathesis against the running API
     runs-on: ubuntu-latest
-    continue-on-error: true
     defaults: { run: { working-directory: apps/api } }
     steps:
       - uses: actions/checkout@v4
@@ -51,4 +50,4 @@ jobs:
       - run: |
           uvicorn persiana_api.app:app --port 8000 &
           sleep 3
-          schemathesis run ../../api/openapi.yaml --base-url http://127.0.0.1:8000 --checks all --hypothesis-max-examples 50
+          schemathesis run ../../api/openapi.yaml --url http://127.0.0.1:8000 --checks all --max-examples 50

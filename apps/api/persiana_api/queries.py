@@ -147,7 +147,7 @@ class Index:
         if category:
             items = [s for s in items if s.category == category]
         scores: dict[str, float] = {}
-        if q and q.strip():
+        if q and normalize_fa(q):  # empty/whitespace/NUL-only is "no query", not an error in the list filter
             ranked = self._ranked(q)
             scores = {s.slug: sc for sc, s in ranked}
             items = [s for s in items if s.slug in scores]
@@ -220,6 +220,7 @@ class Index:
 
 VITAL_METRICS = ("ttfb", "fcp", "lcp", "cls", "inp")
 _METRIC_LIMITS = {"ttfb": 60_000, "fcp": 60_000, "lcp": 60_000, "cls": 10, "inp": 60_000}
+_RATING_VALUES = ("good", "needs-improvement", "poor")
 REPORT_MAX_BODY_BYTES = 16_384
 
 
@@ -248,6 +249,10 @@ def validate_report(payload: object) -> dict[str, Any]:
             if value < 0 or value > _METRIC_LIMITS[name]:
                 raise QueryError(f"metric {name} out of range")
             clean[name] = value
+        if "ratings" in payload:  # optional; the spec types it, so validate it (it is not stored)
+            ratings = payload.get("ratings")
+            if not isinstance(ratings, dict) or any(v not in _RATING_VALUES for v in ratings.values()):
+                raise QueryError("ratings must map metric names to good, needs-improvement or poor")
         return {"type": "vitals", "path": path, "metrics": clean}
     if set(payload) - {"type", "path", "message", "stack", "digest"}:
         raise QueryError("unknown field in error report")

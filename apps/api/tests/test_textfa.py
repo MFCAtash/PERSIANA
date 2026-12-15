@@ -31,6 +31,11 @@ class NormalizeFa(unittest.TestCase):
         once = normalize_fa("\u062a\u064e\u062e\u062a\u200c\u0650 \u062c\u064e\u0645\u0634\u064a\u062f \u06f1\u06f9\u06f7\u06f9")
         self.assertEqual(normalize_fa(once), once)
 
+    def test_strips_nul_bytes(self):
+        # PostgreSQL text parameters cannot contain 0x00; an all-NUL query must normalise to empty (HTTP 422), not 500.
+        self.assertEqual(normalize_fa("a\x00b"), "ab")
+        self.assertEqual(normalize_fa("\x00"), "")
+
 
 class Geo(unittest.TestCase):
     def test_zero_and_known_distance(self):

@@ -97,6 +97,7 @@ paths:
             application/json:
               schema: { $ref: "#/components/schemas/HeritageDetail" }
         "404": { $ref: "#/components/responses/NotFound" }
+        "422": { $ref: "#/components/responses/ValidationError" }
   /api/v1/heritage/{slug}/components:
     get:
       operationId: listHeritageComponents
@@ -113,6 +114,7 @@ paths:
                 type: array
                 items: { $ref: "#/components/schemas/HeritageComponent" }
         "404": { $ref: "#/components/responses/NotFound" }
+        "422": { $ref: "#/components/responses/ValidationError" }
   /api/v1/provinces:
     get:
       operationId: listProvinces
@@ -125,6 +127,7 @@ paths:
               schema:
                 type: array
                 items: { $ref: "#/components/schemas/Taxon" }
+        "422": { $ref: "#/components/responses/ValidationError" }
   /api/v1/periods:
     get:
       operationId: listPeriods
@@ -137,6 +140,7 @@ paths:
               schema:
                 type: array
                 items: { $ref: "#/components/schemas/Taxon" }
+        "422": { $ref: "#/components/responses/ValidationError" }
   /api/v1/styles:
     get:
       operationId: listStyles
@@ -149,6 +153,7 @@ paths:
               schema:
                 type: array
                 items: { $ref: "#/components/schemas/Taxon" }
+        "422": { $ref: "#/components/responses/ValidationError" }
   /api/v1/elements:
     get:
       operationId: listElements
@@ -161,6 +166,7 @@ paths:
               schema:
                 type: array
                 items: { $ref: "#/components/schemas/Taxon" }
+        "422": { $ref: "#/components/responses/ValidationError" }
   /api/v1/architecture/{type}/{slug}:
     get:
       operationId: getArchitecture
@@ -178,6 +184,7 @@ paths:
             application/json:
               schema: { $ref: "#/components/schemas/ArchitecturePage" }
         "404": { $ref: "#/components/responses/NotFound" }
+        "422": { $ref: "#/components/responses/ValidationError" }
   /api/v1/articles:
     get:
       operationId: listArticles
@@ -191,6 +198,7 @@ paths:
           content:
             application/json:
               schema: { $ref: "#/components/schemas/ArticlePage" }
+        "422": { $ref: "#/components/responses/ValidationError" }
   /api/v1/articles/{slug}:
     get:
       operationId: getArticle
@@ -204,6 +212,7 @@ paths:
             application/json:
               schema: { $ref: "#/components/schemas/Article" }
         "404": { $ref: "#/components/responses/NotFound" }
+        "422": { $ref: "#/components/responses/ValidationError" }
   /api/v1/map/sites:
     get:
       operationId: getMapSites
@@ -215,6 +224,7 @@ paths:
           content:
             application/geo+json:
               schema: { $ref: "#/components/schemas/GeoJsonFeatureCollection" }
+        "422": { $ref: "#/components/responses/ValidationError" }
   /api/v1/map/nearby:
     get:
       operationId: getNearbySites
@@ -240,7 +250,7 @@ paths:
       summary: Persian-aware search (normalizeFa, FTS + pg_trgm)
       parameters:
         - { $ref: "#/components/parameters/Locale" }
-        - { name: q, in: query, required: true, schema: { type: string, minLength: 1, maxLength: 100 } }
+        - { name: q, in: query, required: true, schema: { type: string, minLength: 1, maxLength: 100, pattern: '[^\x00\s]' } }
         - { name: limit, in: query, schema: { type: integer, minimum: 1, maximum: 50, default: 10 } }
       responses:
         "200":
@@ -300,20 +310,39 @@ components:
       properties:
         accepted: { type: boolean }
     MonitoringReport:
+      oneOf:
+        - $ref: "#/components/schemas/VitalsReport"
+        - $ref: "#/components/schemas/ErrorReport"
+    VitalsReport:
       type: object
-      required: [type, path]
+      required: [type, path, metrics]
       properties:
-        type: { type: string, enum: [vitals, error] }
-        path: { type: string, maxLength: 200 }
+        type: { type: string, enum: [vitals] }
+        path: { type: string, maxLength: 200, pattern: "^/[^?#]*$" }
         metrics:
           type: object
-          additionalProperties: { type: number, minimum: 0 }
+          minProperties: 1
+          additionalProperties: false
+          properties:
+            ttfb: { type: number, minimum: 0, maximum: 60000 }
+            fcp: { type: number, minimum: 0, maximum: 60000 }
+            lcp: { type: number, minimum: 0, maximum: 60000 }
+            cls: { type: number, minimum: 0, maximum: 10 }
+            inp: { type: number, minimum: 0, maximum: 60000 }
         ratings:
           type: object
           additionalProperties: { type: string, enum: [good, needs-improvement, poor] }
-        message: { type: string, maxLength: 1000 }
-        stack: { type: string, maxLength: 4000 }
-        digest: { type: string, maxLength: 64 }
+      additionalProperties: false
+    ErrorReport:
+      type: object
+      required: [type, path, message]
+      properties:
+        type: { type: string, enum: [error] }
+        path: { type: string, maxLength: 200, pattern: "^/[^?#]*$" }
+        message: { type: string, minLength: 1, maxLength: 1000, pattern: '\S' }
+        stack: { type: [string, "null"], maxLength: 4000 }
+        digest: { type: [string, "null"], maxLength: 64 }
+      additionalProperties: false
     Category:
       type: string
       enum: [cultural, natural, intangible, tentative]
