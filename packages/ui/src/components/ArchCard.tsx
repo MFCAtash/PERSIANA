@@ -1,5 +1,6 @@
 import type { ElementType, ReactNode } from 'react';
 import { cn } from '@persiana/shared-utils';
+import '../styles/parts/arch-card.css';
 
 export interface ArchCardProps {
   title: ReactNode;

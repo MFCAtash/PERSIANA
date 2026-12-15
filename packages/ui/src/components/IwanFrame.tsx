@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { cn } from '@persiana/shared-utils';
 import { Shamsa, KuficNumber, InscriptionBand } from '../signature/HaftEghlim';
+import '../styles/parts/iwan-frame.css';
 
 export interface IwanFrameProps {
   children: ReactNode;

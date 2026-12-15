@@ -1,0 +1,30 @@
+/* Extracted from haft-eghlim.css (7 rules) — imported by its component. */
+/* ------------------------------------------------------------- ChaharBagh */
+.he-chahar {
+  position: relative;
+  display: grid;
+  gap: var(--space-6);
+  padding-block: var(--space-6);
+}
+.he-chahar[data-variant='four'] { grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
+.he-chahar[data-variant='two'] { grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
+.he-chahar[data-variant='auto'] { grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); }
+.he-chahar[data-channels='true']::before {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 50%;
+  inline-size: 2px;
+  background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--color-accent-secondary) 42%, transparent), transparent);
+  pointer-events: none;
+}
+.he-chahar[data-channels='true']::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: 50%;
+  block-size: 2px;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--color-accent-secondary) 42%, transparent), transparent);
+  pointer-events: none;
+}
+.he-chahar > * { position: relative; z-index: 1; }

@@ -1,0 +1,45 @@
+/* Extracted from haft-eghlim.css (11 rules) — imported by its component. */
+/* --------------------------------------------------------------- Sangab */
+.he-sangab {
+  position: relative;
+  overflow: hidden;
+  margin-block: var(--space-8);
+  padding: var(--space-8) var(--space-6);
+  border: var(--border-hairline) solid var(--color-border-subtle);
+  border-radius: var(--radius-sm);
+  background:
+    radial-gradient(120% 100% at 50% 0%, color-mix(in srgb, var(--color-accent-secondary) 12%, transparent), transparent 62%),
+    var(--color-bg-surface1);
+}
+.he-sangab-title { margin: 0; font: var(--weight-semibold) var(--text-h3-size) / 1.5 var(--font-display); color: var(--color-text-primary); }
+.he-sangab-note { margin: var(--space-2) 0 0; max-inline-size: 56ch; color: var(--color-text-secondary); font-size: var(--text-body-sm-size); line-height: 1.7; }
+.he-sangab-form { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-block-start: var(--space-5); }
+.he-sangab-input {
+  flex: 1 1 16rem;
+  min-inline-size: 0;
+  min-block-size: var(--tap-target);
+  padding: var(--space-2) var(--space-4);
+  border: var(--border-hairline) solid var(--color-border-strong);
+  border-radius: var(--radius-xs);
+  background: var(--color-bg-canvas);
+  color: var(--color-text-primary);
+  font: var(--weight-regular) var(--text-body-size) / 1.5 var(--font-ui);
+}
+.he-sangab-input::placeholder { color: var(--color-text-secondary); }
+.he-sangab-input:focus-visible { outline: none; box-shadow: 0 0 0 var(--focus-ring-offset) var(--color-focus-offset), 0 0 0 calc(var(--focus-ring-offset) + var(--focus-ring-width)) var(--color-focus-ring); }
+.he-sangab-btn { position: relative; overflow: hidden; }
+.he-sangab-btn::after {
+  content: '';
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  inline-size: 0;
+  block-size: 0;
+  translate: -50% -50%;
+  border-radius: var(--radius-round);
+  background: color-mix(in srgb, var(--color-text-on-accent) 22%, transparent);
+  opacity: 0;
+  transition: inline-size var(--he-ripple-duration) var(--ease-standard), block-size var(--he-ripple-duration) var(--ease-standard), opacity var(--he-ripple-duration) var(--ease-standard);
+}
+.he-sangab-btn:active::after { inline-size: 220%; block-size: 220%; opacity: 0; }
+.he-sangab-status { min-block-size: 1.6em; margin: var(--space-3) 0 0; color: var(--color-status-success-fg); font: var(--weight-medium) var(--text-body-sm-size) / 1.5 var(--font-ui); }

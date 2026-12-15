@@ -1,6 +1,7 @@
 'use client';
 import { cloneElement, useCallback, useEffect, useId, useRef, useState, type ReactElement } from 'react';
 import { cn } from '@persiana/shared-utils';
+import '../styles/parts/tooltip.css';
 
 export interface TooltipProps {
   content: string;

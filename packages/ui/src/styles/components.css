@@ -78,11 +78,6 @@ textarea.ui-control{resize:vertical;min-height:calc(var(--control-md) * 2)}
 .ui-lb-credit a{color:inherit}
 @media (prefers-reduced-motion:no-preference){.ui-dialog,.ui-lb-img{animation:ui-in var(--duration-base) var(--ease-standard)}}
 @keyframes ui-in{from{opacity:0;transform:translateY(var(--distance-reveal))}to{opacity:1;transform:none}}
-
-/* Tooltip */
-.ui-tip{position:relative;display:inline-flex}
-.ui-tip-bubble{position:absolute;z-index:var(--z-dropdown);inset-inline-start:50%;translate:-50% 0;width:max-content;max-width:min(20rem,80vw);padding:var(--space-1) var(--space-3);background:var(--color-bg-surface3);color:var(--color-text-primary);border:var(--border-hairline) solid var(--color-border-accent);border-radius:var(--radius-xs);font:var(--weight-regular) var(--text-body-sm-size)/var(--text-body-sm-lh) var(--font-ui);box-shadow:var(--shadow-md)}
-[dir='rtl'] .ui-tip-bubble{translate:50% 0}
 .ui-tip-bubble.is-top{inset-block-end:calc(100% + var(--space-2))}
 .ui-tip-bubble.is-bottom{inset-block-start:calc(100% + var(--space-2))}
 
@@ -135,10 +130,6 @@ a.ui-gallery-btn{cursor:pointer}
 .ui-gallery figcaption{font:var(--text-caption-size)/1.5 var(--font-ui);color:var(--color-text-primary);overflow-wrap:anywhere}
 .ui-gallery-work{color:var(--color-text-primary)}
 .ui-gallery-strip{grid-template-columns:repeat(2,minmax(0,1fr))}
-
-/* Architecture elements, centred loader, listing pager */
-.ui-terms{list-style:none;margin:var(--space-4) 0 0;padding:0;display:grid;gap:var(--space-3);grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr))}
-.ui-terms li{display:flex;align-items:center;justify-content:space-between;gap:var(--space-3);padding:var(--space-3) var(--space-4);border:var(--border-hairline) solid var(--color-border-subtle);border-radius:var(--radius-xs);background:var(--color-bg-surface1)}
 .ui-center{display:flex;justify-content:center}
 .ui-listing-pages{margin-block-start:var(--space-8)}
 .toolbar .ui-field{min-inline-size:min(100%,180px)}
@@ -152,7 +143,7 @@ a.ui-gallery-btn{cursor:pointer}
 /* touch targets: at least 44px wherever the pointer is coarse */
 @media (pointer:coarse){.chip,.chip.lang,.btn-sm,.nl,.ui-page,.ui-fav,.ui-fav-nav{min-block-size:var(--tap-target);min-inline-size:var(--tap-target)}}
 /* narrow phones: nothing may force horizontal scroll */
-@media (max-width:389px){.toolbar{gap:var(--space-2)}.ui-terms{grid-template-columns:1fr}}
+@media (max-width:389px){.toolbar{gap:var(--space-2)}}
 @media (prefers-reduced-motion:reduce){.ui-gallery-btn,.ui-fav{transition:none}}
 
 /* ===== Phase 6: timeline, video facade, motion (tokens only; motion is opt-in via prefers-reduced-motion: no-preference) ===== */

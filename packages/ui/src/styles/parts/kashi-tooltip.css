@@ -1,0 +1,15 @@
+/* Extracted from haft-eghlim.css (3 rules) — imported by its component. */
+/* ---------------------------------------------------------------- Kashi */
+.he-kashi { display: inline-flex; }
+.he-term {
+  appearance: none;
+  padding: 0 0.1em;
+  border: 0;
+  border-block-end: var(--border-hairline) dashed var(--color-border-accent);
+  border-radius: var(--radius-xs);
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: help;
+}
+.he-term:focus-visible { outline: none; box-shadow: 0 0 0 var(--focus-ring-offset) var(--color-focus-offset), 0 0 0 calc(var(--focus-ring-offset) + var(--focus-ring-width)) var(--color-focus-ring); }

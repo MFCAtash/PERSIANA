@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useRef } from 'react';
 import { cn } from '@persiana/shared-utils';
+import '../styles/parts/badgir-progress.css';
 
 export interface BadgirProgressProps {
   className?: string;

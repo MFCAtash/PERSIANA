@@ -1,0 +1,22 @@
+/* Extracted from haft-eghlim.css (21 rules) — imported by its component. */
+.he-hotspot { position: relative; margin: var(--space-6) 0; }
+.he-hotspot img { display: block; inline-size: 100%; block-size: auto; border-radius: var(--radius-xs); }
+.he-hotspot-dot { position: absolute; inline-size: var(--tap-target); block-size: var(--tap-target); translate: -50% -50%; border: var(--border-regular) solid var(--color-accent-primary); border-radius: var(--radius-round); background: color-mix(in srgb, var(--color-bg-canvas) 70%, transparent); cursor: pointer; }
+.he-hotspot-dot::after { content: ''; position: absolute; inset: 30%; border-radius: var(--radius-round); background: var(--color-accent-primary); }
+.he-hotspot-dot:focus-visible { outline: none; box-shadow: 0 0 0 var(--focus-ring-offset) var(--color-focus-offset), 0 0 0 calc(var(--focus-ring-offset) + var(--focus-ring-width)) var(--color-focus-ring); }
+.he-hotspot-card { position: absolute; inset-block-end: var(--space-3); inset-inline-start: var(--space-3); display: grid; gap: var(--space-1); max-inline-size: min(24rem, 80%); padding: var(--space-4); border: var(--border-hairline) solid var(--color-border-accent); border-radius: var(--radius-xs); background: var(--color-bg-surface1); box-shadow: var(--shadow-md); font: var(--text-body-sm-size) / 1.6 var(--font-ui); color: var(--color-text-secondary); }
+.he-hotspot-card b { color: var(--color-text-primary); }
+.he-hotspot-card button { position: absolute; inset-block-start: var(--space-1); inset-inline-end: var(--space-1); inline-size: var(--tap-target); block-size: var(--tap-target); border: 0; background: transparent; color: var(--color-text-secondary); cursor: pointer; }
+.he-slideshow, .he-negargar { position: fixed; inset: 0; z-index: var(--z-lightbox); display: grid; place-items: center; background: var(--color-bg-scrim); color: var(--color-text-on-overlay); }
+.he-slideshow img { max-inline-size: 92vw; max-block-size: 78vh; object-fit: contain; }
+.he-slideshow figcaption { display: grid; gap: var(--space-1); padding: var(--space-3); text-align: center; font-size: var(--text-body-sm-size); }
+.he-slideshow-close, .he-negargar-tools button { min-inline-size: var(--tap-target); min-block-size: var(--tap-target); border: var(--border-hairline) solid var(--color-border-subtle); border-radius: var(--radius-round); background: var(--color-bg-scrim); color: inherit; cursor: pointer; }
+.he-slideshow-close { position: absolute; inset-block-start: var(--space-4); inset-inline-end: var(--space-4); }
+.he-slideshow-nav { position: absolute; inset-block-start: 50%; inline-size: var(--tap-target); block-size: var(--tap-target); border: var(--border-hairline) solid var(--color-border-subtle); border-radius: var(--radius-round); background: var(--color-bg-scrim); color: inherit; font-size: var(--text-h3-size); cursor: pointer; }
+.he-negargar { grid-template-rows: minmax(0, 1fr) auto auto; gap: var(--space-3); padding: var(--space-4); }
+.he-negargar-stage { overflow: hidden; display: grid; place-items: center; min-block-size: 0; touch-action: none; }
+.he-negargar-stage img { max-inline-size: 92vw; max-block-size: 74vh; object-fit: contain; transition: transform var(--duration-fast) var(--ease-standard); }
+.he-negargar-tools { display: flex; justify-content: center; gap: var(--space-2); }
+.he-negargar-meta { text-align: center; font: var(--text-caption-size) / 1.6 var(--font-ui); }
+.he-negargar-meta p { margin: 0; }
+.he-negargar-meta a { color: inherit; }

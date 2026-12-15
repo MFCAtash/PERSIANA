@@ -2,6 +2,7 @@
 import type { ReactNode } from 'react';
 import { cn, localizeDigits } from '@persiana/shared-utils';
 import { useControllable } from '../hooks';
+import '../styles/parts/gelim-chips.css';
 
 export interface GelimOption {
   value: string;

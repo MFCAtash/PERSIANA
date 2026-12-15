@@ -1,6 +1,7 @@
 'use client';
 import { useId, useState, type FormEvent, type ReactNode } from 'react';
 import { cn } from '@persiana/shared-utils';
+import '../styles/parts/sangab-newsletter.css';
 
 export interface SangabNewsletterProps {
   heading: ReactNode;

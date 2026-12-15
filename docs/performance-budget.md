@@ -5,7 +5,7 @@ Targets: Lighthouse Performance ≥ 90 · Accessibility ≥ 95 · SEO ≥ 95 · 
 | Item | Long-term target | Regression ratchet (`perf-budget.json`) |
 |---|---|---|
 | Initial JS per page (gzip) | ≈ 150–170 KB | ≤ 178 KB |
-| Initial CSS per page (gzip) | ≤ 45 KB | ≤ 54 KB |
+| Initial CSS per page (gzip) | ≤ 45 KB | ≤ 51 KB |
 | HTML per page (gzip) | ≤ 60 KB | ≤ 60 KB |
 | Preloaded font | ≤ 175 KB | ≤ 175 KB |
 | Preloaded image (brand mark, 2× of its `sizes`) | ≤ 40 KB | ≤ 40 KB |
@@ -16,7 +16,7 @@ Targets: Lighthouse Performance ≥ 90 · Accessibility ≥ 95 · SEO ≥ 95 · 
 
 The bytes gate (`npm run perf:budget`, CI build job) enforces the **ratchet**: budgets sit above the
 measured export so any regression fails while the long-term target is approached incrementally. Measured
-2026-12-15 (13 pages, fa/en, incl. timeline/dynasties/compare/kings/empires): JS ≤ 176.5 KB, CSS ≤ 52.3 KB, HTML ≤ 45 KB, hero 7.3 KB, preloaded image 12.2 KB.
+2026-12-15 (13 pages, fa/en, incl. timeline/dynasties/compare/kings/empires): JS ≤ 176.5 KB, CSS ≤ 49.7 KB, HTML ≤ 45 KB, hero 7.3 KB, preloaded image 12.2 KB.
 The typed API client and its zod schemas were moved off the initial bundle (dynamic import in
 `apps/web/src/lib/data/source.ts`) — about 32 KB gzip shaved off the default static build.
 A2 (2026-12-14): `apps/web/scripts/perf-budget.mjs` now measures first-render transfer weight, so
@@ -108,6 +108,20 @@ subset; only container conversion): its Medium/SemiBold faces (~175 KB on works/
 explicit owner typography decision, quantified in `docs/phase-7/LCP-REPORT.md`. Operational note recorded
 in `packages/fonts/README.md`: re-run `fonts:build` + `fonts:sync` after promoting new content or adding
 pages/messages, or new glyphs fall back to system fonts.
+Per-component CSS extraction (2026-12-15): the unused-component families flagged by the diet audit were
+*extracted, not deleted* — `he-sangab` (SangabNewsletter), `he-archcard` (ArchCard), `he-gelim`
+(GelimChips), `he-hotspot`/`he-slideshow`/`he-negargar` (MediaClient), `he-chahar` (ChaharBaghGrid),
+`he-opener` (IwanFrame), `he-badgir` (BadgirProgress), `he-term`/`he-kashi` (KashiTooltip) out of
+`haft-eghlim.css`, plus `ui-tip` (Tooltip) out of `components.css`, now live in
+`packages/ui/src/styles/parts/<component>.css` side-effect-imported by their components (13,597 B raw
+moved; mixed-selector rules stay in the monoliths). Truly orphaned families with no owner anywhere in
+`apps/` or `packages/ui` (`he-cinema`, `he-film`, `cards-featured`, `ui-terms`, `arch-cap`; 7,620 B raw)
+were deleted. Sampled CSS **52.3 → 49.7 KB** on every page; CSS ratchet tightened **54 → 51 KB**.
+Verified safe: desktop screenshots of works/kings pages are pixel-identical before/after; home/stories/lab
+differences are autoplay/ken-burns animation phases only (layout identical); ui tests 134/134 pass with the
+new side-effect imports (plus `src/css.d.ts` for the package typecheck). Remaining gap to 45 KB is the
+used-component families (Tazhib/Identity/Editorial/MediaExperience…) whose sheets legitimately ship with
+their components — extracting those is the same mechanism, file by file, as the library grows into them.
 
 Protocol: Lighthouse CI = mean of 3 runs in Docker with fixed throttling; soft threshold in PR (warn < 85),
 hard threshold on main/staging. History is stored; the trend goes into the Case Study.

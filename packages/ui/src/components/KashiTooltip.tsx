@@ -2,6 +2,7 @@
 import type { ReactElement } from 'react';
 import { cn } from '@persiana/shared-utils';
 import { Tooltip } from './Tooltip';
+import '../styles/parts/kashi-tooltip.css';
 
 export interface KashiTooltipProps {
   /** The glossary term (used as the trigger label when no child is given). */

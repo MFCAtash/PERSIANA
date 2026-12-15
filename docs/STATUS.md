@@ -1,6 +1,6 @@
 # PERSIANA project status (rebuilt 2026-12-14; the roadmap-v6 snapshot below is kept as history)
 
-**Current — verified on the owner machine (`release/p0-hygiene`, 2026-12-15).** The site is built and green: `typecheck` 0 errors; 527 JS tests (web 358, ui 134, api-client 14, shared-utils 12, search 9) + the Python API suite 121 run / 8 skip (the database-gated ones run in CI's PostGIS service; pytest collects 113 of them); web unit coverage **99.8% lines** (ratchet locked); `a11y:audit` 166 pages / 0 axe violations at every impact; `links:audit` 167/0; `smoke` 62 pages / 402 refs / 0; `static:check` 253/0; `ds:audit` 188/0; `headers:audit` 2/0; `csp:test` 8/8; `security-txt:test` 5/5; `lint` 0 errors / **0 warnings**; `build` OK (167 static fa/en pages); `perf:budget` PASS against the tightened ratchets (JS 178 / CSS 54 KB; `/fa/` JS 173.7, CSS 52.3; the works listing is now a deferred island, `/fa/works/` **177.0 → 172.6**). Mobile lab LCP (`perf:lcp`, Pixel 7 / Slow-4G / 4× CPU): `/fa/` **1560 ms**, `/en/` **1688 ms**, `/fa/works/persepolis/` **2248–2408 ms**, `/en/works/persepolis/` **2304 ms** — **all PASS** (≤ 2500 ms). Royal archive complete: **22/22 king covers, 9/9 government covers, 71 royal images**. Security: CSP enforced with `frame-src 'none'` / `script-src-attr 'none'`; the API is read-only (single POST = vitals) with its own hardened headers; disclosure policy `SECURITY.md` + `security.txt` template in place (ADR-0020). Tests (A7 + A7b): sensitive paths have unit + e2e guards — gallery/lightbox, restoration pair, poetry, seo, narration, listing rows, royal facts, the slideshow engine, flip, story-variant, responsive resolvers, caravan routes, rehype ids, the journal/work loaders, the listing engine, favourites/story store, the royal accessors and loader guards, the monitoring client defaults, plus e2e for the royal archive and monitoring fail-closed.
+**Current — verified on the owner machine (`release/p0-hygiene`, 2026-12-15).** The site is built and green: `typecheck` 0 errors; 527 JS tests (web 358, ui 134, api-client 14, shared-utils 12, search 9) + the Python API suite 121 run / 8 skip (the database-gated ones run in CI's PostGIS service; pytest collects 113 of them); web unit coverage **99.8% lines** (ratchet locked); `a11y:audit` 166 pages / 0 axe violations at every impact; `links:audit` 167/0; `smoke` 62 pages / 402 refs / 0; `static:check` 253/0; `ds:audit` 188/0; `headers:audit` 2/0; `csp:test` 8/8; `security-txt:test` 5/5; `lint` 0 errors / **0 warnings**; `build` OK (167 static fa/en pages); `perf:budget` PASS against the tightened ratchets (JS 178 / CSS 51 KB; `/fa/` JS 173.7, CSS 49.7; the works listing is now a deferred island, `/fa/works/` **177.0 → 172.6**). Mobile lab LCP (`perf:lcp`, Pixel 7 / Slow-4G / 4× CPU): `/fa/` **1560 ms**, `/en/` **1688 ms**, `/fa/works/persepolis/` **2248–2408 ms**, `/en/works/persepolis/` **2304 ms** — **all PASS** (≤ 2500 ms). Royal archive complete: **22/22 king covers, 9/9 government covers, 71 royal images**. Security: CSP enforced with `frame-src 'none'` / `script-src-attr 'none'`; the API is read-only (single POST = vitals) with its own hardened headers; disclosure policy `SECURITY.md` + `security.txt` template in place (ADR-0020). Tests (A7 + A7b): sensitive paths have unit + e2e guards — gallery/lightbox, restoration pair, poetry, seo, narration, listing rows, royal facts, the slideshow engine, flip, story-variant, responsive resolvers, caravan routes, rehype ids, the journal/work loaders, the listing engine, favourites/story store, the royal accessors and loader guards, the monitoring client defaults, plus e2e for the royal archive and monitoring fail-closed.
 
 | Phase | Name | Status (2026-12-15) |
 |---|---|---|
@@ -506,3 +506,32 @@ the register action, sorted replace → find-licence → find-larger, plus missi
 Files: `scripts/license-queue.py` (new), `scripts/license-register.py` (report pointer),
 `package.json` (`license:queue`), `docs/phase-0/LICENSE-QUEUE.md` (new),
 `image-license-register.csv` (refreshed), `image-license-status.md` (regenerated).
+
+## Update 2026-12-15 (m) — per-component CSS extraction: unused families out of the monoliths, orphans deleted
+
+The diet audit (update (h)) flagged ~34 KB raw of `haft-eghlim` rules for components the app never
+renders. Deleting library CSS would break the `@persiana/ui` contract, so the rules moved instead:
+
+- **Extracted to `packages/ui/src/styles/parts/<component>.css`, side-effect-imported by their
+  component** (13,597 B raw): `he-sangab`→SangabNewsletter, `he-archcard`→ArchCard, `he-gelim`→
+  GelimChips, `he-hotspot`/`he-slideshow`/`he-negargar`→MediaClient, `he-chahar`→ChaharBaghGrid,
+  `he-opener`→IwanFrame, `he-badgir`→BadgirProgress, `he-term`/`he-kashi`→KashiTooltip (all out of
+  `haft-eghlim.css`), `ui-tip`→Tooltip (out of `components.css`). Extraction is byte-exact text surgery
+  (brace-matched spans); mixed-selector rules (e.g. grouped media-query rules shared with kept families)
+  stay in the monoliths. Each owning component was verified unimported anywhere in `apps/web/src`, and
+  the mechanism is fail-safe regardless: styles now follow the component wherever it is used.
+- **Deleted as true orphans** (no `.tsx` in `apps/` or `packages/ui` references them, template-literal
+  construction checked): `he-cinema`, `he-film`, `cards-featured` (haft-eghlim), `ui-terms`
+  (components.css), `arch-cap` (ui.css) — 7,620 B raw.
+- **Measured:** sampled CSS **52.3 → 49.7 KB gz on every sampled page**; CSS ratchet **54 → 51 KB**.
+  JS unchanged (173.7 home / 176.5 max).
+- **Verified safe:** build OK; ui tests **134/134** (new `src/css.d.ts` keeps the package typecheck
+  adopting the side-effect imports); desktop screenshots pixel-identical before/after (works detail,
+  kings detail); home/stories/lab/mobile deltas are autoplay/ken-burns animation phases only.
+- **Residual:** used-component families in Tazhib/Identity/Editorial/MediaExperience still ship globally
+  (~2.6 KB gz above the 45 KB long-term target, plus `globals.css`); extracting those is the same
+  mechanism file-by-file as the library grows into them — deliberately not forced in this pass.
+
+Files: `packages/ui/src/styles/parts/*.css` (9 new), `haft-eghlim.css`/`components.css`/`ui.css`
+(trimmed), 9 component `.tsx` side-effect imports, `packages/ui/src/css.d.ts`, `apps/web/perf-budget.json`.
+Report: `docs/performance-budget.md` (per-component extraction).

@@ -1,0 +1,36 @@
+/* Extracted from haft-eghlim.css (7 rules) — imported by its component. */
+/* ------------------------------------------------------------------ Gelim */
+.he-gelim { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.he-gelim-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-block-size: var(--tap-target);
+  padding: var(--space-2) var(--space-4);
+  border: var(--border-hairline) solid var(--color-border-strong);
+  border-radius: var(--radius-xs);
+  background-color: var(--color-bg-surface1);
+  background-image: repeating-linear-gradient(90deg, transparent 0 5px, color-mix(in srgb, var(--color-border-subtle) 60%, transparent) 5px 6px);
+  color: var(--color-text-primary);
+  font: var(--weight-medium) var(--text-body-sm-size) / 1.5 var(--font-ui);
+  cursor: pointer;
+  transition: background-color var(--duration-fast) var(--ease-standard), border-color var(--duration-fast) var(--ease-standard), color var(--duration-fast) var(--ease-standard);
+}
+.he-gelim-btn:hover { border-color: var(--color-border-accent); background-color: var(--color-bg-surface2); }
+.he-gelim-btn[aria-pressed='true'] {
+  border-color: var(--color-border-accent);
+  background-color: var(--color-state-selected);
+  color: var(--color-text-accent);
+  box-shadow: inset 0 0 0 var(--border-hairline) var(--color-border-accent);
+}
+.he-gelim-btn:disabled { color: var(--color-text-disabled); background-color: var(--color-state-disabled-bg); border-color: transparent; cursor: not-allowed; }
+.he-gelim-count {
+  min-inline-size: 2ch;
+  padding-inline: var(--space-1);
+  border-radius: var(--radius-pill);
+  background: var(--color-state-hover);
+  color: var(--color-text-secondary);
+  font: var(--weight-medium) var(--text-caption-size) / 1.5 var(--font-ui);
+  text-align: center;
+}
+.he-gelim-btn:focus-visible { outline: none; box-shadow: 0 0 0 var(--focus-ring-offset) var(--color-focus-offset), 0 0 0 calc(var(--focus-ring-offset) + var(--focus-ring-width)) var(--color-focus-ring); }

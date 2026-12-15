@@ -1,5 +1,6 @@
 import type { ComponentPropsWithoutRef, ReactNode } from 'react';
 import { cn } from '@persiana/shared-utils';
+import '../styles/parts/chahar-bagh-grid.css';
 
 export interface ChaharBaghGridProps extends ComponentPropsWithoutRef<'div'> {
   /** four = Persian garden quadrants; two = twin axes; auto = fluid cards. */

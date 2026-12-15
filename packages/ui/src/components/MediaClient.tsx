@@ -3,6 +3,7 @@ import { useEffect, useId, useRef, useState, type PointerEvent, type ReactNode }
 import { cn } from '@persiana/shared-utils';
 import { useModal, getDir } from '../hooks';
 import { safeHref } from '../lib/safeUrl';
+import '../styles/parts/media-client.css';
 
 /* -------------------------------------------------------------- HotspotImage */
 export interface Hotspot { id: string; x: number; y: number; label: string; body?: ReactNode }

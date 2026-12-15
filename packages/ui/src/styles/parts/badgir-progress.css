@@ -1,0 +1,19 @@
+/* Extracted from haft-eghlim.css (3 rules) — imported by its component. */
+/* ---------------------------------------------------------------- Badgir */
+.he-badgir {
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline: 0;
+  z-index: var(--z-dropdown);
+  block-size: 3px;
+  background: color-mix(in srgb, var(--color-bg-canvas) 40%, transparent);
+  pointer-events: none;
+}
+.he-badgir-fill {
+  display: block;
+  block-size: 100%;
+  background: linear-gradient(90deg, var(--color-accent-primary), var(--color-accent-secondary));
+  transform: scaleX(var(--he-progress, 0));
+  transform-origin: 0 50%;
+}
+[dir='rtl'] .he-badgir-fill { transform-origin: 100% 50%; }

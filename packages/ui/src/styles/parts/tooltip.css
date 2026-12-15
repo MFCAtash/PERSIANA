@@ -1,0 +1,5 @@
+/* Extracted from components.css (3 rules) — imported by its component. */
+/* Tooltip */
+.ui-tip{position:relative;display:inline-flex}
+.ui-tip-bubble{position:absolute;z-index:var(--z-dropdown);inset-inline-start:50%;translate:-50% 0;width:max-content;max-width:min(20rem,80vw);padding:var(--space-1) var(--space-3);background:var(--color-bg-surface3);color:var(--color-text-primary);border:var(--border-hairline) solid var(--color-border-accent);border-radius:var(--radius-xs);font:var(--weight-regular) var(--text-body-sm-size)/var(--text-body-sm-lh) var(--font-ui);box-shadow:var(--shadow-md)}
+[dir='rtl'] .ui-tip-bubble{translate:50% 0}
