@@ -16,7 +16,7 @@ Targets: Lighthouse Performance ≥ 90 · Accessibility ≥ 95 · SEO ≥ 95 · 
 
 The bytes gate (`npm run perf:budget`, CI build job) enforces the **ratchet**: budgets sit above the
 measured export so any regression fails while the long-term target is approached incrementally. Measured
-2026-12-15 (13 pages, fa/en, incl. timeline/dynasties/compare/kings/empires): JS ≤ 174.9 KB, CSS ≤ 49.7 KB, HTML ≤ 45 KB, hero 7.3 KB, preloaded image 12.2 KB.
+2026-12-15 (13 pages, fa/en, incl. timeline/dynasties/compare/kings/empires): JS ≤ 174.9 KB, CSS ≤ 49.9 KB (49.0 typical), HTML ≤ 45 KB, hero 7.3 KB, preloaded image 12.2 KB.
 The typed API client and its zod schemas were moved off the initial bundle (dynamic import in
 `apps/web/src/lib/data/source.ts`) — about 32 KB gzip shaved off the default static build.
 A2 (2026-12-14): `apps/web/scripts/perf-budget.mjs` now measures first-render transfer weight, so
@@ -122,6 +122,20 @@ differences are autoplay/ken-burns animation phases only (layout identical); ui 
 new side-effect imports (plus `src/css.d.ts` for the package typecheck). Remaining gap to 45 KB is the
 used-component families (Tazhib/Identity/Editorial/MediaExperience…) whose sheets legitimately ship with
 their components — extracting those is the same mechanism, file by file, as the library grows into them.
+Per-component CSS round 2 (2026-12-15): the used-component families were extracted with the same
+byte-exact mechanism — `he-footer`/`he-bottomnav`/`he-dcrumb`/`he-header` → `identity.css` (Identity),
+`ui-card` → `ui-card.css` (Card + Skeleton + ArchCard, the three renderers of those classes), `ui-skel`
+(+ its keyframes) → `ui-skel.css` (Skeleton), `ui-tablist`/`ui-tabpanel` → `ui-tabs.css` (Tabs) — 5,866 B
+raw moved. Measured: typical sampled page **49.7 → 49.0 KB**, works list/detail **49.7 → 49.9 KB** (they
+consume card/identity styles, and separate part chunks compress slightly worse than monolith-embedded
+rules); ratchet stays **51 KB** (max headroom 1.1 KB). Screenshot pixel-diff vs pre-extraction build:
+works/kings/stories/lab desktop identical, remaining deltas are autoplay/ken-burns phases only.
+**Tazhib and Editorial extractions were built, measured, and reverted:** shipping `tazhib.css` +
+`editorial.css` as separate chunks made works detail *heavier* (49.7 → 50.9 KB — fragmentation overhead
+on the heaviest consumer outweighs the monolith shrink), so `he-tazhib`/`he-qanat`/`he-minaret`/`he-mihrab`/
+`he-mirror` and `ui-acc`/`ui-pullquote`/`ui-cite` stay in the global sheets until their consumers spread
+beyond works detail. (First extraction attempt also produced a mid-comment span in the parser; fixed with
+comment/string-aware scanning + postcss validation of every emitted file — all parts parse clean.)
 Header JS diet (2026-12-15): `experimental.turbopackChunking.minChunkSize` raised 50000 → 200000 (raw bytes)
 merges the small app chunks Turbopack left separate — every sampled page drops ~0.9 KB gz and the worst
 page (works detail) 176.5 → 175.6 KB before panel splits. `priorityRoutes` and `maxChunkCountPerGroup`

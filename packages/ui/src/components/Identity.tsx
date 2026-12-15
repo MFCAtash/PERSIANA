@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { cn } from '@persiana/shared-utils';
+import '../styles/parts/identity.css';
 import { starPath } from '../lib/geometry';
 
 /* ------------------------------------------------------------------ WorkMark */

@@ -1,6 +1,7 @@
 'use client';
 import { useId, useRef, type KeyboardEvent, type ReactNode } from 'react';
 import { cn } from '@persiana/shared-utils';
+import '../styles/parts/ui-tabs.css';
 import { getDir, useControllable } from '../hooks';
 
 export interface TabItem { id: string; label: ReactNode; panel: ReactNode; disabled?: boolean }

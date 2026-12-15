@@ -1,5 +1,7 @@
 import type { CSSProperties, ReactNode } from 'react';
 import { cn } from '@persiana/shared-utils';
+import '../styles/parts/ui-skel.css';
+import '../styles/parts/ui-card.css';
 
 export interface SkeletonProps { variant?: 'line' | 'block' | 'circle'; width?: CSSProperties['width']; height?: CSSProperties['height']; className?: string }
 /** Placeholder shape. Decorative: wrap groups in <SkeletonGroup label="…"> so assistive tech hears one "loading" status. */

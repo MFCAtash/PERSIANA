@@ -1,0 +1,4 @@
+/* Extracted from components.css (2 rules) — imported by its component. */
+/* Tabs */
+.ui-tablist{display:flex;gap:var(--space-1);overflow-x:auto;border-block-end:var(--border-hairline) solid var(--color-border-subtle);scrollbar-width:none}
+.ui-tabpanel{padding-block:var(--space-5)}
