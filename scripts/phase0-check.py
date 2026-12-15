@@ -10,6 +10,13 @@ import json, re, subprocess, sys
 from pathlib import Path
 import yaml
 
+# Persian/emoji output crashes on a legacy Windows console codepage (cp1256)
+# after the file is written; force UTF-8 stdout like pilot-status.py.
+try:
+    sys.stdout.reconfigure(encoding='utf-8')
+except Exception:
+    pass
+
 ROOT = Path(__file__).resolve().parents[1]
 rows = []
 def add(id_, title, status, detail): rows.append((id_, title, status, detail))

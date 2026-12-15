@@ -1,8 +1,15 @@
 #!/usr/bin/env python3
 """PERSIANA pilot status: one table for the 10 works (content, facts, media). Writes docs/phase-0/pilot-status.md"""
-import json, re
+import json, re, sys
 from pathlib import Path
 import yaml
+
+# The report table is Persian; on a Windows console with a legacy codepage
+# (e.g. cp1256) print() would raise UnicodeEncodeError after writing the file.
+try:
+    sys.stdout.reconfigure(encoding='utf-8')
+except Exception:
+    pass
 
 ROOT = Path(__file__).resolve().parents[1]
 H = ROOT/'content'/'heritage'

@@ -8,29 +8,29 @@
 
 | اثر | کل | approved | مجوزِ تأییدشده | آمادهٔ انتشار | مسدودکننده (واترمارک/…) | لازم | Hero آماده | وضعیت |
 |---|---|---|---|---|---|---|---|---|
-| persepolis | 10 | 10 | 0 | 0 | 0 | 5 | ✘ | ⛔ ناکافی |
-| pasargadae | 7 | 7 | 0 | 0 | 2 | 5 | ✘ | ⛔ ناکافی |
-| chogha-zanbil | 5 | 5 | 0 | 0 | 0 | 5 | ✘ | ⛔ ناکافی |
-| bisotun | 7 | 7 | 0 | 0 | 3 | 5 | ✘ | ⛔ ناکافی |
+| persepolis | 17 | 17 | 0 | 0 | 1 | 5 | ✘ | ⛔ ناکافی |
+| pasargadae | 13 | 13 | 0 | 0 | 2 | 5 | ✘ | ⛔ ناکافی |
+| chogha-zanbil | 8 | 8 | 0 | 0 | 1 | 5 | ✘ | ⛔ ناکافی |
+| bisotun | 8 | 8 | 0 | 0 | 3 | 5 | ✘ | ⛔ ناکافی |
 | takht-e-soleyman | 8 | 8 | 0 | 0 | 2 | 5 | ✘ | ⛔ ناکافی |
-| naqsh-e-jahan | 8 | 8 | 0 | 0 | 1 | 5 | ✘ | ⛔ ناکافی |
+| naqsh-e-jahan | 15 | 15 | 0 | 0 | 2 | 5 | ✘ | ⛔ ناکافی |
 | armenian-monastic-ensembles | 6 | 6 | 0 | 0 | 1 | 5 | ✘ | ⛔ ناکافی |
-| shushtar-hydraulic-system | 4 | 4 | 0 | 0 | 1 | 5 | ✘ | ⛔ ناکافی |
+| shushtar-hydraulic-system | 7 | 7 | 0 | 0 | 1 | 5 | ✘ | ⛔ ناکافی |
 | persian-garden | 19 | 19 | 0 | 0 | 8 | 5 | ✘ | ⛔ ناکافی |
-| hyrcanian-forests | 7 | 7 | 0 | 0 | 3 | 5 | ✘ | ⛔ ناکافی |
+| hyrcanian-forests | 8 | 8 | 0 | 0 | 3 | 5 | ✘ | ⛔ ناکافی |
 
-**جمع:** 81 تصویر؛ approved 81؛ مجوز تأییدشده 0؛ آمادهٔ انتشار 0؛ مسدودکننده 21.
+**جمع:** 109 تصویر؛ approved 109؛ مجوز تأییدشده 0؛ آمادهٔ انتشار 0؛ مسدودکننده 24.
 
 ## مشکلات خودکار (تعداد تصویر)
 
 | مشکل | تعداد |
 |---|---|
-| no-source | 81 |
-| no-author | 81 |
-| licence-missing-or-not-allowed | 81 |
-| low-res | 74 |
-| WATERMARK | 20 |
-| hero<1600w | 11 |
+| no-source | 109 |
+| no-author | 109 |
+| licence-missing-or-not-allowed | 109 |
+| low-res | 81 |
+| WATERMARK | 23 |
+| hero<1600w | 10 |
 | non-photo? | 1 |
 
 ## ‌اقدام پیشنهادی

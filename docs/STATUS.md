@@ -4,7 +4,7 @@
 
 | Phase | Name | Status (2026-12-15) |
 |---|---|---|
-| 0 | Prerequisites | Partly done: ten works + texts received. **Open (owner): photo licences (0/81 verified), host/domain, F1/F2 files, `env:check`** |
+| 0 | Prerequisites | Partly done: ten works + texts received. **Open (owner): photo licences (0/109 verified), host/domain, F1/F2 files, `env:check`** |
 | 1 | PRD, IA, data model, API contract | Draft pack delivered; contract checker passes; exit criteria not owner-approved |
 | 2 | Visual identity and UI/UX | 2.1-2.5, 2.7-2.11 delivered. **Open (owner): Figma file (2.6), second user test** |
 | 3 | Frontend infrastructure and slice | **Built and verified** (build, type-check, tests and audits above) |
@@ -14,7 +14,7 @@
 | 7 | QA, performance, SEO, a11y, release v1 | Tooling and gates **run and green** locally; the release itself is blocked on content/licences/domain |
 | 8 | Backend and data connection | Query core + thin FastAPI layer + Alembic **written**; a `PostgresRepository` (PostgreSQL + PostGIS) is now **written** and its row→response parity is proven without a database. PostgreSQL/PostGIS itself has not run in this environment (it runs in CI) |
 | 9 | Full DevOps, hardening, v2 | CI/security/deploy workflows, nginx and Cloudflare configs written; **no remote/tags, so no workflow has run** |
-| Content line | 10 pilot works | C0/C1 done; C2 onward open; **0/10 published, 0/81 licences verified** |
+| Content line | 10 pilot works | C0/C1 done; C2 onward open; **0/10 published, 0/109 licences verified** |
 
 Tools: `npm run progress` (written vs verified), `python3 scripts/pilot-status.py`, `python3 scripts/media-intake.py`. The dated updates below are the chronological log and are kept as written (some numbers in them predate the first successful build).
 
