@@ -20,6 +20,14 @@ const config: NextConfig = {
   // must not be emitted as a config option (it only produced a build warning).
   // Multiple root layouts ([locale] groups) need the global 404 convention
   // (src/app/global-not-found.tsx) so unmatched URLs get a titled, styled page.
-  experimental: { globalNotFound: true },
+  experimental: {
+    globalNotFound: true,
+    // JS diet (2026-12-15): the default minChunkSize (50 KB raw) left a 5-module
+    // subset of the Link graph duplicated in its own chunk on every page
+    // (~3.2 KB gz wasted). Raising the merge floor folds small duplicate
+    // chunks into their shared neighbours; measured across all sampled pages
+    // in docs/performance-budget.md before keeping.
+    turbopackChunking: { minChunkSize: 200000 },
+  },
 };
 export default withNextIntl(config);

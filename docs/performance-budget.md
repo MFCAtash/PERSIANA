@@ -4,7 +4,7 @@ Targets: Lighthouse Performance ≥ 90 · Accessibility ≥ 95 · SEO ≥ 95 · 
 
 | Item | Long-term target | Regression ratchet (`perf-budget.json`) |
 |---|---|---|
-| Initial JS per page (gzip) | ≈ 150–170 KB | ≤ 178 KB |
+| Initial JS per page (gzip) | ≈ 150–170 KB | ≤ 176 KB |
 | Initial CSS per page (gzip) | ≤ 45 KB | ≤ 51 KB |
 | HTML per page (gzip) | ≤ 60 KB | ≤ 60 KB |
 | Preloaded font | ≤ 175 KB | ≤ 175 KB |
@@ -16,7 +16,7 @@ Targets: Lighthouse Performance ≥ 90 · Accessibility ≥ 95 · SEO ≥ 95 · 
 
 The bytes gate (`npm run perf:budget`, CI build job) enforces the **ratchet**: budgets sit above the
 measured export so any regression fails while the long-term target is approached incrementally. Measured
-2026-12-15 (13 pages, fa/en, incl. timeline/dynasties/compare/kings/empires): JS ≤ 176.5 KB, CSS ≤ 49.7 KB, HTML ≤ 45 KB, hero 7.3 KB, preloaded image 12.2 KB.
+2026-12-15 (13 pages, fa/en, incl. timeline/dynasties/compare/kings/empires): JS ≤ 174.9 KB, CSS ≤ 49.7 KB, HTML ≤ 45 KB, hero 7.3 KB, preloaded image 12.2 KB.
 The typed API client and its zod schemas were moved off the initial bundle (dynamic import in
 `apps/web/src/lib/data/source.ts`) — about 32 KB gzip shaved off the default static build.
 A2 (2026-12-14): `apps/web/scripts/perf-budget.mjs` now measures first-render transfer weight, so
@@ -122,6 +122,22 @@ differences are autoplay/ken-burns animation phases only (layout identical); ui 
 new side-effect imports (plus `src/css.d.ts` for the package typecheck). Remaining gap to 45 KB is the
 used-component families (Tazhib/Identity/Editorial/MediaExperience…) whose sheets legitimately ship with
 their components — extracting those is the same mechanism, file by file, as the library grows into them.
+Header JS diet (2026-12-15): `experimental.turbopackChunking.minChunkSize` raised 50000 → 200000 (raw bytes)
+merges the small app chunks Turbopack left separate — every sampled page drops ~0.9 KB gz and the worst
+page (works detail) 176.5 → 175.6 KB before panel splits. `priorityRoutes` and `maxChunkCountPerGroup`
+were measured and had **no effect**, so they are not kept. The two click-only header panels are now lazy:
+`ReadingComfort`’s settings panel (`next/dynamic`, `ssr: false`, new `ReadingComfortPanel.tsx`) and
+`ThemeSwitcher`’s popover (`React.lazy`, new `ThemeSwitcherPanel.tsx` in `@persiana/ui`; its two tests now
+`await findByRole`). Combined measured result: home **173.7 → 172.1 KB**, worst sampled page **176.5 → 174.9
+KB**; JS ratchet tightened **178 → 176 KB**. Rejected on measurement: lazy `FavoritesNavLink` (twice) —
+home gains only ~0.5–0.9 KB while pages that also render `FavoriteButton` duplicate the favorites module
+across the static/dynamic boundary (**works detail +1.2…1.6 KB**), so it was reverted both times; the
+counter box is already shift-proof (`.ui-fav-count` min-width), the blocker is bundler duplication, not
+layout. Honest residual to the 170 KB long-term line: framework 119 KB (React DOM 70.2 + router 44.5 +
+Turbopack runtime 4.3) + `intl-messageformat` 12.3 KB + router-error runtime 10.3 KB + a duplicated
+5-module Link subset (3.2 KB) that Turbopack keeps in separate layout/page chunk copies despite every
+chunking knob measured — reaching ≤170 on home needs that dedupe (or a framework upgrade), not more
+islands. CLS/LCP verified unchanged (mobile home CLS 0.039 accepted baseline, desktop 0.000; LCP PASS).
 
 Protocol: Lighthouse CI = mean of 3 runs in Docker with fixed throttling; soft threshold in PR (warn < 85),
 hard threshold on main/staging. History is stored; the trend goes into the Case Study.

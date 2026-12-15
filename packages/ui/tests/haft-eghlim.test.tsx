@@ -565,20 +565,20 @@ describe('identity, navigation and media (all phases)', () => {
 });
 
 describe('global theme switcher', () => {
-  it('applies a chosen family to <html> and persists it locally', () => {
+  it('applies a chosen family to <html> and persists it locally', async () => {
     render(<ThemeSwitcher locale="fa" pageTheme="dark" />);
     fireEvent.click(screen.getByRole('button', { expanded: false }));
-    fireEvent.click(screen.getByRole('button', { name: /آب و آسیاب/ }));
+    fireEvent.click(await screen.findByRole('button', { name: /آب و آسیاب/ }));
     expect(document.documentElement.getAttribute('data-maqam')).toBe('shushtar-water');
     // An explicit choice marks the whole project as governed by one family.
     expect(document.documentElement.getAttribute('data-maqam-scope')).toBe('user');
     expect(JSON.parse(localStorage.getItem('persiana-theme') as string).maqam).toBe('shushtar-water');
   });
 
-  it('switches mode and resets to the page default', () => {
+  it('switches mode and resets to the page default', async () => {
     render(<ThemeSwitcher locale="fa" pageTheme="editorial" />);
     fireEvent.click(screen.getByRole('button', { expanded: false }));
-    fireEvent.click(screen.getByRole('button', { name: 'سینمایی' }));
+    fireEvent.click(await screen.findByRole('button', { name: 'سینمایی' }));
     expect(document.documentElement.getAttribute('data-mode')).toBe('cinematic');
     expect(document.documentElement.getAttribute('data-maqam-scope')).toBe('user');
     fireEvent.click(screen.getByRole('button', { name: 'پیشفرض' }));

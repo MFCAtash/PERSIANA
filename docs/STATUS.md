@@ -1,6 +1,6 @@
 # PERSIANA project status (rebuilt 2026-12-14; the roadmap-v6 snapshot below is kept as history)
 
-**Current — verified on the owner machine (`release/p0-hygiene`, 2026-12-15).** The site is built and green: `typecheck` 0 errors; 527 JS tests (web 358, ui 134, api-client 14, shared-utils 12, search 9) + the Python API suite 121 run / 8 skip (the database-gated ones run in CI's PostGIS service; pytest collects 113 of them); web unit coverage **99.8% lines** (ratchet locked); `a11y:audit` 166 pages / 0 axe violations at every impact; `links:audit` 167/0; `smoke` 62 pages / 402 refs / 0; `static:check` 253/0; `ds:audit` 188/0; `headers:audit` 2/0; `csp:test` 8/8; `security-txt:test` 5/5; `lint` 0 errors / **0 warnings**; `build` OK (167 static fa/en pages); `perf:budget` PASS against the tightened ratchets (JS 178 / CSS 51 KB; `/fa/` JS 173.7, CSS 49.7; the works listing is now a deferred island, `/fa/works/` **177.0 → 172.6**). Mobile lab LCP (`perf:lcp`, Pixel 7 / Slow-4G / 4× CPU): `/fa/` **1560 ms**, `/en/` **1688 ms**, `/fa/works/persepolis/` **2248–2408 ms**, `/en/works/persepolis/` **2304 ms** — **all PASS** (≤ 2500 ms). Royal archive complete: **22/22 king covers, 9/9 government covers, 71 royal images**. Security: CSP enforced with `frame-src 'none'` / `script-src-attr 'none'`; the API is read-only (single POST = vitals) with its own hardened headers; disclosure policy `SECURITY.md` + `security.txt` template in place (ADR-0020). Tests (A7 + A7b): sensitive paths have unit + e2e guards — gallery/lightbox, restoration pair, poetry, seo, narration, listing rows, royal facts, the slideshow engine, flip, story-variant, responsive resolvers, caravan routes, rehype ids, the journal/work loaders, the listing engine, favourites/story store, the royal accessors and loader guards, the monitoring client defaults, plus e2e for the royal archive and monitoring fail-closed.
+**Current — verified on the owner machine (`release/p0-hygiene`, 2026-12-15).** The site is built and green: `typecheck` 0 errors; 527 JS tests (web 358, ui 134, api-client 14, shared-utils 12, search 9) + the Python API suite 121 run / 8 skip (the database-gated ones run in CI's PostGIS service; pytest collects 113 of them); web unit coverage **99.8% lines** (ratchet locked); `a11y:audit` 166 pages / 0 axe violations at every impact; `links:audit` 167/0; `smoke` 62 pages / 402 refs / 0; `static:check` 253/0; `ds:audit` 188/0; `headers:audit` 2/0; `csp:test` 8/8; `security-txt:test` 5/5; `lint` 0 errors / **0 warnings**; `build` OK (167 static fa/en pages); `perf:budget` PASS against the tightened ratchets (JS 176 / CSS 51 KB; `/fa/` JS 172.1, CSS 49.7; the works listing is now a deferred island, `/fa/works/` **177.0 → 172.6**). Mobile lab LCP (`perf:lcp`, Pixel 7 / Slow-4G / 4× CPU): `/fa/` **1560 ms**, `/en/` **1688 ms**, `/fa/works/persepolis/` **2248–2408 ms**, `/en/works/persepolis/` **2304 ms** — **all PASS** (≤ 2500 ms). Royal archive complete: **22/22 king covers, 9/9 government covers, 71 royal images**. Security: CSP enforced with `frame-src 'none'` / `script-src-attr 'none'`; the API is read-only (single POST = vitals) with its own hardened headers; disclosure policy `SECURITY.md` + `security.txt` template in place (ADR-0020). Tests (A7 + A7b): sensitive paths have unit + e2e guards — gallery/lightbox, restoration pair, poetry, seo, narration, listing rows, royal facts, the slideshow engine, flip, story-variant, responsive resolvers, caravan routes, rehype ids, the journal/work loaders, the listing engine, favourites/story store, the royal accessors and loader guards, the monitoring client defaults, plus e2e for the royal archive and monitoring fail-closed.
 
 | Phase | Name | Status (2026-12-15) |
 |---|---|---|
@@ -535,3 +535,35 @@ renders. Deleting library CSS would break the `@persiana/ui` contract, so the ru
 Files: `packages/ui/src/styles/parts/*.css` (9 new), `haft-eghlim.css`/`components.css`/`ui.css`
 (trimmed), 9 component `.tsx` side-effect imports, `packages/ui/src/css.d.ts`, `apps/web/perf-budget.json`.
 Report: `docs/performance-budget.md` (per-component extraction).
+
+## Update 2026-12-15 (n) — header JS diet: chunker merge + lazy panels; favorites deferral measured and rejected
+
+All values measured per page (gzip, first-render scripts) across five controlled builds; only wins kept.
+
+- **Turbopack chunking (`next.config.ts`): `minChunkSize` 50000 → 200000 raw.** Merges the small app
+  chunks the default left separate: every sampled page **−0.9 KB**, worst page (works detail)
+  176.5 → 175.6 KB before panel splits. `priorityRoutes` and `maxChunkCountPerGroup: 8` were built and
+  measured — **identical numbers**, so neither is kept.
+- **Lazy panels:** `ReadingComfort` settings panel → new `ReadingComfortPanel.tsx` via `next/dynamic`
+  (`ssr: false`, loads on first open); `ThemeSwitcher` popover → new `ThemeSwitcherPanel.tsx` in
+  `@persiana/ui` via `React.lazy` (its two tests now `await findByRole`, still asserting the same
+  behavior; ui suite 134/134). Combined with chunking: **home 173.7 → 172.1 KB, worst sampled page
+  176.5 → 174.9 KB**; JS ratchet **178 → 176 KB**.
+- **Rejected on measurement (twice): lazy `FavoritesNavLink`.** Home gains only 0.5–0.9 KB, but pages
+  that also render `FavoriteButton` (works/royal detail, listings) get **heavier by 1.2–1.8 KB** — the
+  favorites module duplicates across the static/dynamic boundary under Turbopack. Reverted both times;
+  the counter box was already shift-proof (`.ui-fav-count` min-width 2ch), so the blocker is bundler
+  duplication, not layout.
+- **Residual to 170 KB (honest):** framework 119 KB (React DOM 70.2 + router 44.5 + Turbopack runtime
+  4.3) + `intl-messageformat` 12.3 + router-error runtime 10.3 (identified by chunk strings) + a
+  duplicated 5-module Link subset (3.2 KB; both copies' module-id sets verified overlapping) that
+  survives every chunking knob tried. Home sits at 172.1 KB (dynasties 170.7); closing the last ~2 KB
+  needs that dedupe or a framework upgrade, not more islands.
+- **CLS/LCP unchanged:** mobile home CLS 0.039 (accepted baseline), desktop 0.000, works detail CLS
+  0.003; mobile LCP PASS (home 1596 ms, works detail 2324 ms in the final configuration's lab runs —
+  same lab, ±run variance).
+
+Files: `apps/web/next.config.ts`, `src/components/ReadingComfort.tsx` + `ReadingComfortPanel.tsx` (new),
+`packages/ui/src/components/ThemeSwitcher.tsx` + `ThemeSwitcherPanel.tsx` (new),
+`packages/ui/tests/haft-eghlim.test.tsx`, `apps/web/perf-budget.json`. Report:
+`docs/performance-budget.md` (header JS diet).

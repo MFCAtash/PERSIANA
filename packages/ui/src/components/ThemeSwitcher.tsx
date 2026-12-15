@@ -1,13 +1,13 @@
 'use client';
-import { useEffect, useRef, useState } from 'react';
+import { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import { cn } from '@persiana/shared-utils';
-import { defaultMaqamForTheme, MAQAM_META, THEME_FAMILY_NAMES, type MaqamName, type ThemeFamilyMode, type ThemeFamilyName } from './Maqam';
+import { defaultMaqamForTheme, MAQAM_META, type MaqamName, type ThemeFamilyMode, type ThemeFamilyName } from './Maqam';
 import type { Theme } from './primitives';
 
 const KEY = 'persiana-theme';
 
 /** Accent of each family — used only for the selector's little swatches. */
-const SWATCH: Record<ThemeFamilyName, string> = {
+export const SWATCH: Record<ThemeFamilyName, string> = {
   'persepolis-stone': '#C5A15B',
   'naqsh-tile': '#E0A526',
   'chogha-adobe': '#B7835A',
@@ -23,7 +23,7 @@ const SWATCH: Record<ThemeFamilyName, string> = {
 };
 
 /** Short labels for the compact dropdown. Full names remain in MAQAM_META. */
-const SHORT: Record<ThemeFamilyName, { fa: string; en: string }> = {
+export const SHORT: Record<ThemeFamilyName, { fa: string; en: string }> = {
   'persepolis-stone': { fa: 'سنگ و زر', en: 'Gold' },
   'naqsh-tile': { fa: 'فیروزه و کاشی', en: 'Turquoise' },
   'chogha-adobe': { fa: 'گل و آفتاب', en: 'Adobe' },
@@ -39,6 +39,11 @@ const SHORT: Record<ThemeFamilyName, { fa: string; en: string }> = {
 };
 
 const SHORT_NAME = (name: MaqamName, locale: 'fa' | 'en') => SHORT[name as ThemeFamilyName]?.[locale] ?? MAQAM_META[name][locale];
+
+// The popover body loads on first open only; the trigger stays in the shell chunk.
+const ThemeSwitcherPanel = lazy(() =>
+  import('./ThemeSwitcherPanel').then((m) => ({ default: m.ThemeSwitcherPanel })),
+);
 
 export interface ThemeSwitcherProps {
   locale?: 'fa' | 'en';
@@ -144,37 +149,16 @@ export function ThemeSwitcher({ locale = 'fa', pageTheme = 'dark', className }: 
       </button>
 
       {open ? (
-        <div className="he-theme-pop" role="dialog" aria-label={locale === 'fa' ? 'انتخاب تم' : 'Choose theme'}>
-          <div className="he-theme-pop-head">
-            <strong>{locale === 'fa' ? 'تم‌های هنری ایران' : 'Iranian art themes'}</strong>
-            <button type="button" className="he-theme-reset" onClick={reset}>
-              {locale === 'fa' ? 'پیشفرض' : 'Default'}
-            </button>
-          </div>
-          <div className="he-theme-modes" role="group" aria-label={locale === 'fa' ? 'حالت نور' : 'Light mode'}>
-            {(['cinematic', 'editorial'] as const).map((m) => (
-              <button key={m} type="button" aria-pressed={mode === m} onClick={() => apply(current, m)}>
-                {m === 'cinematic' ? (locale === 'fa' ? 'سینمایی' : 'Cinematic') : (locale === 'fa' ? 'تحریریه' : 'Editorial')}
-              </button>
-            ))}
-          </div>
-          <div className="he-theme-grid" role="group" aria-label={locale === 'fa' ? 'تم‌ها' : 'Themes'}>
-            {THEME_FAMILY_NAMES.map((name) => (
-              <button
-                key={name}
-                type="button"
-                className="he-theme-option"
-                aria-pressed={current === name}
-                title={MAQAM_META[name][locale]}
-                onClick={() => { apply(name, mode); setOpen(false); }}
-              >
-                <span className="he-theme-swatch" style={{ background: SWATCH[name] }} aria-hidden="true" />
-                <span className="he-theme-name">{SHORT[name][locale]}</span>
-                <span className="he-theme-check" aria-hidden="true">✓</span>
-              </button>
-            ))}
-          </div>
-        </div>
+        <Suspense fallback={null}>
+          <ThemeSwitcherPanel
+            locale={locale}
+            mode={mode}
+            current={current}
+            onApply={apply}
+            onPick={(name) => { apply(name, mode); setOpen(false); }}
+            onReset={reset}
+          />
+        </Suspense>
       ) : null}
     </div>
   );

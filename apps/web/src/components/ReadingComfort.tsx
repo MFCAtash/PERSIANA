@@ -1,13 +1,20 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import dynamic from 'next/dynamic';
 
-type RcTheme = 'auto' | 'light' | 'sepia' | 'dark' | 'contrast';
-interface RcState {
+export type RcTheme = 'auto' | 'light' | 'sepia' | 'dark' | 'contrast';
+export interface RcState {
   size: number; // em multiplier
   space: number; // line-height
   theme: RcTheme;
 }
+
+// The settings panel is an enhancement: its code loads on first open only.
+const ReadingComfortPanel = dynamic(
+  () => import('./ReadingComfortPanel').then((m) => m.ReadingComfortPanel),
+  { ssr: false },
+);
 
 const KEY = 'persiana.rc';
 const DEFAULTS: RcState = { size: 1, space: 1.75, theme: 'auto' };
@@ -45,27 +52,14 @@ export function ReadingComfort({ locale }: { locale?: string }) {
         Aa
       </button>
       {open ? (
-        <div className="rc-panel" role="group" aria-label={fa ? 'تنظیمات مطالعه' : 'Reading settings'}>
-          <label className="rc-row">
-            <span>{fa ? 'اندازه متن' : 'Text size'}</span>
-            <input type="range" min={0.85} max={1.5} step={0.05} value={state.size} onChange={(e) => setState((s) => ({ ...s, size: Number(e.target.value) }))} />
-          </label>
-          <label className="rc-row">
-            <span>{fa ? 'فاصلهٔ خط' : 'Line spacing'}</span>
-            <input type="range" min={1.4} max={2.4} step={0.05} value={state.space} onChange={(e) => setState((s) => ({ ...s, space: Number(e.target.value) }))} />
-          </label>
-          <div className="rc-row">
-            <span>{fa ? 'تم متن' : 'Text theme'}</span>
-            <select value={state.theme} onChange={(e) => setState((s) => ({ ...s, theme: e.target.value as RcTheme }))}>
-              <option value="auto">{fa ? 'خودکار' : 'Auto'}</option>
-              <option value="light">{fa ? 'روشن' : 'Light'}</option>
-              <option value="sepia">{fa ? 'طومار' : 'Sepia'}</option>
-              <option value="dark">{fa ? 'تیره' : 'Dark'}</option>
-              <option value="contrast">{fa ? 'کنتراست بالا' : 'High contrast'}</option>
-            </select>
-          </div>
-          <button type="button" className="rc-reset" onClick={() => setState(DEFAULTS)}>{fa ? 'بازنشانی' : 'Reset'}</button>
-        </div>
+        <ReadingComfortPanel
+          fa={fa}
+          state={state}
+          onSize={(v) => setState((s) => ({ ...s, size: v }))}
+          onSpace={(v) => setState((s) => ({ ...s, space: v }))}
+          onTheme={(v) => setState((s) => ({ ...s, theme: v }))}
+          onReset={() => setState(DEFAULTS)}
+        />
       ) : null}
     </div>
   );
