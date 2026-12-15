@@ -173,15 +173,17 @@ changed. A node-env test (`tests/lazy-islands.test.ts`) guards that the static H
 
 ## Remaining cost (not fixed here — quantified for the next work order)
 
-1. **Fonts are still the heaviest mobile download on the works detail page.** That page fetches ~450 KB of text
-   faces: Gulzar 171 KB (primary nastaliq) + Amiri-Bold 104 KB + Amiri-Regular 104 KB + Lateef-Medium 88 KB +
-   Lateef-SemiBold 87 KB. Since the image pass they no longer decide LCP (the page passes at 2248–2408 ms),
-   but they are ~450 KB on a phone and still finish after paint. Amiri/Lateef are fallbacks for glyphs Gulzar
-   lacks; Amiri is already subset, but **Lateef cannot be subset** (its Reserved Font Name forbids modification,
-   see `packages/fonts/scripts/build-fonts.py`), and the header never preloads them. Options that need owner
-   design sign-off: (a) put a system Latin face before Lateef/Amiri so Latin runs stop pulling the Arabic
-   faces; (b) subset the fallbacks to the glyphs actually used (Amiri only; Lateef is licence-blocked);
-   (c) renegotiate which UI weights need the fallback at all. None is a silent change to typography.
+1. **Fonts: Amiri/Gulzar now inventory-subset; Lateef weights remain the owner decision.** Measured before
+   the font pass, the fa works detail page downloaded **553 KB** of text faces (Gulzar 171 + Amiri 104+104 +
+   Lateef-Medium 88 + Lateef-SemiBold 87). `build-fonts.py` now subsets Amiri and Gulzar to the codepoints
+   the site actually uses (202 in the built HTML + messages + content + src; Lateef untouched — Reserved
+   Font Name), with **no visual change** for existing content: `/fa/works/persepolis/` **553 → 408 KB**,
+   `/fa/` **379 → 233 KB**, fa font preload **170.7 → 131.4 KB**; screenshots confirm identical rendering
+   and mobile LCP still passes (works 2252 ms, home 1524 ms). Re-run `fonts:build` + `fonts:sync` after
+   promoting new content. The remaining ~175 KB on works/kings detail is Lateef at weights 500/600, which
+   the UI stack reaches for weight steps (500/600) that Gulzar (400 only) cannot serve; dropping those two
+   faces (UI 500/600 text renders in Lateef 400/700) is a visible typography change and stays an explicit
+   owner decision, not a silent optimization.
 2. **Homepage TBT — resolved.** It was 629 ms; the two causes above are removed and it now measures 0–64 ms on
    desktop (see [TBT](#tbt--the-homepage-brought-to-zero)). If it ever regresses, `perf:profile` names the task
    in one run.

@@ -96,6 +96,18 @@ by their components, tracked as the next CSS step toward the 45 KB target. JS fl
 119 KB (React DOM 70.2 + router 44.5 + Turbopack runtime 4.3) + `intl-messageformat` 12.3 + navigation/
 favorites/shared app code; home at 173.7 KB needs a header/providers restructure to reach 170, not another
 island deferral.
+Font pass (2026-12-15): Amiri and Gulzar are now subset by `build-fonts.py` to the codepoints the site
+actually uses (202 across built HTML + `messages/*.json` + `content/heritage/**` + `apps/web/src`), instead
+of the wide Persian/Arabic blocks. Measured downloads (Playwright, mobile viewport): `/fa/works/persepolis/`
+**553 → 408 KB** of fonts, `/fa/` **379 → 233 KB**; woff2 files Amiri-Regular/Bold **103/104 → 50/51 KB**,
+Gulzar **171 → 132 KB**; fa preloaded font **170.7 → 131.4 KB** (`perf:budget` fonts column). No visual
+change for existing content — verified by screenshots of the fa home and works pages (nastaliq hero, Amiri
+body and Lateef UI text all render identically, no missing-glyph fallbacks) — and mobile LCP still passes
+(works detail 2252 ms, home 1524 ms by `perf:lcp`). Lateef is untouched (Reserved Font Names forbid
+subset; only container conversion): its Medium/SemiBold faces (~175 KB on works/kings detail) remain as an
+explicit owner typography decision, quantified in `docs/phase-7/LCP-REPORT.md`. Operational note recorded
+in `packages/fonts/README.md`: re-run `fonts:build` + `fonts:sync` after promoting new content or adding
+pages/messages, or new glyphs fall back to system fonts.
 
 Protocol: Lighthouse CI = mean of 3 runs in Docker with fixed throttling; soft threshold in PR (warn < 85),
 hard threshold on main/staging. History is stored; the trend goes into the Case Study.

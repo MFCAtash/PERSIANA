@@ -384,3 +384,34 @@ baseline, and the nine (dark)-layout pages carried an extra 10.7 KB chunk. That 
 Files: `src/app/[locale]/(dark)/layout.tsx`, `(dark)/stories/layout.tsx` (new), `(dark)/video/page.tsx`,
 `src/components/royal/RoyalGallery.tsx`, `src/app/globals.css`, `src/app/stories.css`, `perf-budget.json`.
 Report: `docs/performance-budget.md` (CSS/JS diet pass).
+
+## Update 2026-12-15 (i) — font pass: Amiri/Gulzar inventory subset, no visual change
+
+Measured first (Playwright resource timing, mobile viewport): `/fa/works/persepolis/` downloaded **553 KB**
+of fonts — Gulzar 171 + Amiri-Regular 103 + Amiri-Bold 104 + Lateef-Medium 88 + Lateef-SemiBold 87 — and
+`/fa/kings/cyrus-the-great/` the same five faces (554 KB); `/fa/` 379 KB, `/en/works/persepolis/` 260 KB
+(incl. Gulzar 171 for its few Persian glyphs). The fa pages were subset to wide script blocks, not to what
+the site renders.
+
+- **Inventory subset in the generator.** `packages/fonts/scripts/build-fonts.py` now collects the
+  codepoints actually used — built HTML (`apps/web/out/**/*.html`) + `apps/web/messages/*.json` +
+  `content/heritage/**` (md/mdx/yaml, so unpublished drafts count) + `apps/web/src` ts/tsx — **202
+  codepoints** on this export, and subsets Amiri + Gulzar to exactly that (same shaping-feature options;
+  baseline reproduction matched shipped sizes byte-for-byte before the switch). Falls back to the wide
+  blocks if the inventory is unavailable (<50 codepoints). Lateef untouched (Reserved Font Names).
+- **Measured after:** Amiri-Regular **103 → 50 KB**, Amiri-Bold **104 → 51 KB**, Gulzar **171 → 132 KB**
+  (woff2); downloads `/fa/works/persepolis/` **553 → 408 KB**, `/fa/` **379 → 233 KB**; fa font preload
+  **170.7 → 131.4 KB** in `perf:budget` (budget 175 unchanged). EB Garamond/Cormorant variable faces were
+  rebuilt in the same run at essentially identical sizes.
+- **No visual change, verified:** mobile + desktop screenshots of `/fa/` and `/fa/works/persepolis/`
+  after the pass render Gulzar nastaliq, Amiri body and Lateef UI text identically (no missing-glyph
+  fallbacks); mobile lab LCP still PASS (works detail **2252 ms**, home **1524 ms**, CLS unchanged).
+- **Residual (owner decision, unchanged):** Lateef Medium/SemiBold (~175 KB on works/kings detail) serve
+  UI weights 500/600 that Gulzar (400 only) cannot; dropping them changes UI weight rendering and was
+  scoped in `docs/phase-7/LCP-REPORT.md` — not taken silently.
+- **Operational duty recorded** in `packages/fonts/README.md`: re-run `fonts:build` + `fonts:sync` after
+  promoting new content (fa.mdx), adding pages, or changing messages.
+
+Files: `packages/fonts/scripts/build-fonts.py`, regenerated `packages/fonts/web/*` + `font-manifest.json`,
+synced `apps/web/public/fonts/web/*`. Reports: `docs/performance-budget.md` (font pass),
+`docs/phase-7/LCP-REPORT.md` (remaining cost #1).

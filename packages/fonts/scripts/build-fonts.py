@@ -5,7 +5,9 @@ Inputs : src/Amiri/*.ttf, src/Lateef/*.ttf   (unmodified upstream files, SIL OFL
 Outputs: web/*.woff2 (only when the `brotli` module is installed), web/*.woff, fonts.css, font-manifest.json
 
 Licence handling (see LICENSES.md):
-  * Amiri declares no Reserved Font Name  -> subset to Persian/Arabic/Latin, keep the name.
+  * Amiri declares no Reserved Font Name  -> subset to the codepoints the site
+    actually uses (collect_inventory below; blocks fallback), keep the name.
+    Gulzar is subset the same way.
   * Lateef declares Reserved Font Names "Lateef" and "SIL" -> NOT subset (glyph data untouched);
     only the container is converted (TTF -> WOFF/WOFF2). The original TTFs stay in src/ and are also
     referenced as the last @font-face source.
@@ -44,6 +46,50 @@ LATIN_UNICODES = (
      0x2190, 0x2191, 0x2192, 0x2193, 0x25CC]
 )
 
+def collect_inventory():
+    """Codepoints actually used by the built site + its sources (deep subset).
+
+    Amiri and Gulzar are subset to this inventory instead of the wide UNICODES
+    blocks above: every glyph the current site renders stays, everything else
+    goes. Measured on the 2026-12-15 export (202 codepoints): Amiri-Regular
+    103 -> 50 KB, Amiri-Bold 104 -> 51 KB, Gulzar 171 -> 132 KB woff2, with no
+    visual change for existing content. Sources include content/heritage, so
+    unpublished drafts already count; re-run fonts:build after promoting new
+    content (fa.mdx), adding pages, or changing messages. Falls back to the
+    UNICODES blocks when the export/sources are unavailable (<50 codepoints).
+    """
+    repo = ROOT.parent.parent
+    chars = set()
+
+    def feed(p):
+        try:
+            chars.update(ord(c) for c in p.read_text(encoding='utf-8', errors='ignore'))
+        except Exception:
+            pass
+
+    out = repo / 'apps' / 'web' / 'out'
+    if out.exists():
+        for p in out.rglob('*.html'):
+            feed(p)
+    for p in (repo / 'apps' / 'web' / 'messages').glob('*.json'):
+        feed(p)
+    heritage = repo / 'content' / 'heritage'
+    if heritage.exists():
+        for p in heritage.rglob('*'):
+            if p.suffix in ('.md', '.mdx', '.yaml'):
+                feed(p)
+    src = repo / 'apps' / 'web' / 'src'
+    if src.exists():
+        for p in src.rglob('*'):
+            if p.suffix in ('.ts', '.tsx'):
+                feed(p)
+    return sorted(chars)
+
+
+INVENTORY = collect_inventory()
+USE_INVENTORY = len(INVENTORY) >= 50
+SUBSET_UNICODES = INVENTORY if USE_INVENTORY else UNICODES
+
 def sha(p: Path) -> str:
     return hashlib.sha256(p.read_bytes()).hexdigest()
 
@@ -74,13 +120,14 @@ def emit(family: str, files, subset_it: bool):
     entries = []
     for ttf in files:
         stem = ttf.stem
-        font = make_subset(ttf) if subset_it else TTFont(ttf)
+        font = make_subset(ttf, SUBSET_UNICODES) if subset_it else TTFont(ttf)
         row = {'file': stem, 'source_sha256': sha(ttf), 'ttf_bytes': ttf.stat().st_size,
                'weight': TTFont(ttf)['OS/2'].usWeightClass, 'italic': 'Italic' in stem,
-               'version': TTFont(ttf)['name'].getDebugName(5), 'subset': subset_it}
+               'version': TTFont(ttf)['name'].getDebugName(5), 'subset': subset_it,
+               'subset_by': ('inventory' if USE_INVENTORY else 'blocks') if subset_it else 'none'}
         if HAVE_WOFF2:
             d = WEB / f'{stem}.woff2'; save(font, d, 'woff2'); row['woff2_bytes'] = d.stat().st_size
-        font = make_subset(ttf) if subset_it else TTFont(ttf)
+        font = make_subset(ttf, SUBSET_UNICODES) if subset_it else TTFont(ttf)
         d = WEB / f'{stem}.woff'; save(font, d, 'woff'); row['woff_bytes'] = d.stat().st_size
         entries.append(row)
     manifest['families'][family] = entries
@@ -157,6 +204,7 @@ for family, files in (('EB Garamond', ebg), ('Cormorant Garamond', corm)):
 (ROOT / 'font-manifest.json').write_text(json.dumps(manifest, indent=2, ensure_ascii=False), encoding='utf-8')
 tot = sum(r.get('woff2_bytes', r['woff_bytes']) for fam in manifest['families'].values() for r in fam)
 print(f"fonts built (woff2={'yes' if HAVE_WOFF2 else 'no: install brotli for smaller files'}); total web bytes (all faces): {tot}")
+print(f"subset unicodes: {'site inventory' if USE_INVENTORY else 'blocks'} ({len(SUBSET_UNICODES)} codepoints)")
 for fam, rows in manifest['families'].items():
     for r in rows:
         print(f"  {r['file']:<22} ttf {r['ttf_bytes']:>7}  woff {r['woff_bytes']:>7}" + (f"  woff2 {r['woff2_bytes']:>7}" if 'woff2_bytes' in r else ''))

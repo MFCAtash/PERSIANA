@@ -24,6 +24,16 @@ npm run fonts:sync                              # copies to apps/web/public/font
 ```
 `woff2` files are produced only if `brotli` is installed (`pip install fonttools brotli`). Without it you get `.woff` (about 30 % larger). Install brotli before Phase 3 and commit the `.woff2` files.
 
+Amiri and Gulzar are subset to the codepoints the site actually uses
+(`collect_inventory()` in `build-fonts.py`: built HTML + `messages/*.json` +
+`content/heritage/**` + `apps/web/src` ts/tsx; 202 codepoints on the
+2026-12-15 export → Amiri ≈51 KB, Gulzar ≈131 KB woff2, no visual change).
+**Re-run `fonts:build` + `fonts:sync` after promoting new content (fa.mdx),
+adding pages/routes, or changing messages** — otherwise new glyphs fall back
+to system fonts. If the inventory comes back empty (<50 codepoints, e.g. no
+`out/` yet) the builder falls back to the wide Persian/Arabic/Latin blocks.
+Lateef is never subset (Reserved Font Names) — only container-converted.
+
 ## Notes
 - Amiri weights: 400/700 (+ italics). Token weights 500/600 map to 400/700 (CSS font matching), so headings (600) render in Amiri Bold.
 - Lateef is drawn smaller than Amiri at the same `font-size`; `fonts.css` defines the alias **'Lateef Persiana'** with `size-adjust: 130%`. Never use plain `Lateef` next to Amiri.
