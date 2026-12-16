@@ -18,6 +18,19 @@
 
 Tools: `npm run progress` (written vs verified), `python3 scripts/pilot-status.py`, `python3 scripts/media-intake.py`. The dated updates below are the chronological log and are kept as written (some numbers in them predate the first successful build).
 
+## Update 2026-12-16 (command palette: grouped results + quick links)
+
+The header search (`SiteSearch`) now behaves as a real command palette instead of a flat result list.
+
+- `SearchDialog` (`@persiana/ui`) accepts an optional `group` per result and prints one section
+  header per group (`Works` / `Kings` / `Governments`), with the safe-href guard unchanged.
+- `SiteSearch` sorts hits by kind (stable within a kind, preserving relevance) and groups them, so a
+  query such as «تخت» shows a **اثر** section and then a **حکومت** section. The empty state now offers
+  **میان‌بُرها**: پادشاهان / حکومت‌ها / نقشهٔ کاوش / روایت‌ها.
+- New i18n keys (`quickTitle`, `quickKings`, `quickEmpires`, `quickMap`, `quickStories`) in fa/en.
+- Verified: `ui` 136 tests (incl. new `command-palette.test.tsx`), `web` 403, lint 0, typecheck 0,
+  build OK. The palette was exercised in the in-app browser (empty-state links + grouped «تخت» results).
+
 ## Update 2026-12-16 (a11y across viewports: mobile / tablet / desktop)
 
 The `a11y:audit` tool now sweeps **every viewport**, not just the default desktop width, because axe

@@ -78,11 +78,15 @@ export function SiteSearch({ locale }: { locale: Locale }) {
     architecture: '',
     article: '',
   };
-  const results = (hits ?? []).map((h) => ({
+  // A command palette reads best grouped by kind, so sort by kind first (stable within a
+  // kind keeps relevance order) and let SearchDialog print one header per section.
+  const kindOrder: Hit['kind'][] = ['heritage', 'king', 'empire', 'article', 'architecture'];
+  const ordered = [...(hits ?? [])].sort((a, b) => kindOrder.indexOf(a.kind) - kindOrder.indexOf(b.kind));
+  const results = ordered.map((h) => ({
     id: `${h.kind}:${h.slug}`,
     title: h.title,
     href: hitHref(h),
-    ...(kindLabel[h.kind] ? { kind: kindLabel[h.kind] } : {}),
+    ...(kindLabel[h.kind] ? { kind: kindLabel[h.kind], group: kindLabel[h.kind] } : {}),
     ...(h.snippet ? { snippet: h.snippet } : {}),
   }));
 
@@ -116,7 +120,19 @@ export function SiteSearch({ locale }: { locale: Locale }) {
           placeholder={t('placeholder')}
           linkAs={Link}
           onResultClick={close}
-        />
+        >
+          {!query ? (
+            <nav className="ui-search-quick" aria-label={t('quickTitle')}>
+              <p className="ui-search-quick-title">{t('quickTitle')}</p>
+              <ul role="list" className="ui-search-quick-list">
+                <li><Link href="/kings">{t('quickKings')}</Link></li>
+                <li><Link href="/empires">{t('quickEmpires')}</Link></li>
+                <li><Link href="/explore">{t('quickMap')}</Link></li>
+                <li><Link href="/stories">{t('quickStories')}</Link></li>
+              </ul>
+            </nav>
+          ) : null}
+        </SearchDialog>
       ) : null}
     </>
   );

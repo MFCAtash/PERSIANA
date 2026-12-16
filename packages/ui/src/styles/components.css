@@ -335,6 +335,8 @@ a.skip.ui-skip-link,a.ui-skip-link.skip{display:inline-block}
 /* SearchDialog extras */
 .ui-sr-kind{display:inline-block;margin-inline-end:var(--space-1);padding-inline:var(--space-1);border-radius:var(--radius-xs);background:var(--color-state-selected);color:var(--color-text-accent);font-size:var(--text-caption-size)}
 .ui-sr-meta{color:var(--color-text-secondary);font-size:var(--text-caption-size)}
+.ui-sr-group{margin-block-start:var(--space-2);padding-inline:var(--space-1);color:var(--color-text-secondary);font:var(--weight-semibold) var(--text-caption-size)/1.4 var(--font-ui);letter-spacing:.08em;text-transform:uppercase;list-style:none}
+.ui-sr-group:first-child{margin-block-start:0}
 .ui-search-dialog-foot{margin-block-start:var(--space-3);border-block-start:var(--border-hairline) solid var(--color-border-subtle);padding-block-start:var(--space-3)}
 
 /* Print */

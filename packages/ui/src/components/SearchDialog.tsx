@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useRef, type ElementType, type KeyboardEvent, type ReactNode } from 'react';
+import { Fragment, useMemo, useRef, type ElementType, type KeyboardEvent, type ReactNode } from 'react';
 import { cn } from '@persiana/shared-utils';
 import { Dialog } from './Dialog';
 import { safeHref } from '../lib/safeUrl';
@@ -18,6 +18,11 @@ export interface SearchDialogResult {
   meta?: ReactNode;
   /** Kind label shown before the title. */
   kind?: string;
+  /**
+   * Section header. Consecutive results that share a `group` are rendered under one
+   * header, turning the dialog into a command palette with works / kings / governments.
+   */
+  group?: string;
 }
 
 export interface SearchDialogProps {
@@ -145,24 +150,29 @@ export function SearchDialog({
       <p className="cap" aria-live="polite">{statusNode}</p>
       {!failed && safeResults.length > 0 ? (
         <ul ref={list} className="ui-sr-list" role="list" onKeyDown={onListKey}>
-          {safeResults.map((r) => (
-            <li key={r.id}>
-              <A
-                className="ui-sr-link"
-                href={r.href}
-                onClick={(e: { preventDefault: () => void }) => {
-                  onResultClick?.();
-                  if (onNavigate) { e.preventDefault(); onNavigate(r.href); }
-                }}
-              >
-                <span className="ui-sr-title">
-                  {r.kind ? <span className="ui-sr-kind">{r.kind}</span> : null}
-                  {r.title}
-                </span>
-                {r.snippet ? <span className="ui-sr-snippet">{r.snippet}</span> : null}
-                {r.meta ? <span className="ui-sr-meta">{r.meta}</span> : null}
-              </A>
-            </li>
+          {safeResults.map((r, i) => (
+            <Fragment key={r.id}>
+              {r.group && r.group !== safeResults[i - 1]?.group ? (
+                <li className="ui-sr-group" role="presentation">{r.group}</li>
+              ) : null}
+              <li>
+                <A
+                  className="ui-sr-link"
+                  href={r.href}
+                  onClick={(e: { preventDefault: () => void }) => {
+                    onResultClick?.();
+                    if (onNavigate) { e.preventDefault(); onNavigate(r.href); }
+                  }}
+                >
+                  <span className="ui-sr-title">
+                    {r.kind ? <span className="ui-sr-kind">{r.kind}</span> : null}
+                    {r.title}
+                  </span>
+                  {r.snippet ? <span className="ui-sr-snippet">{r.snippet}</span> : null}
+                  {r.meta ? <span className="ui-sr-meta">{r.meta}</span> : null}
+                </A>
+              </li>
+            </Fragment>
           ))}
         </ul>
       ) : null}

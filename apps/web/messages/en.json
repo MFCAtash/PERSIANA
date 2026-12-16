@@ -472,7 +472,12 @@
     "hint": "Type to see results. Press / to open search.",
     "noResults": "No results found.",
     "count": "{count} results",
-    "error": "The search index could not be loaded."
+    "error": "The search index could not be loaded.",
+    "quickTitle": "Quick links",
+    "quickKings": "Kings",
+    "quickEmpires": "Governments",
+    "quickMap": "Explore map",
+    "quickStories": "Stories"
   },
   "Sources": {
     "title": "Sources",
