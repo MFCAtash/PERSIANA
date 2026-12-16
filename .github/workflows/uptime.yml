@@ -10,6 +10,7 @@ env:
   NODE_VERSION: 22
   UPTIME_SITE_URL: ${{ vars.UPTIME_SITE_URL }}
   UPTIME_API_URL: ${{ vars.UPTIME_API_URL }}
+  ALERT_WEBHOOK_URL: ${{ secrets.ALERT_WEBHOOK_URL }}
 
 jobs:
   check:
@@ -26,3 +27,11 @@ jobs:
           else
             node scripts/uptime-check.mjs --timeout=10000 --retries=2
           fi
+      - name: Send an out-of-band alert on failure (Slack/Discord/generic webhook)
+        if: failure() && env.ALERT_WEBHOOK_URL != ''
+        run: |
+          body=$(printf '{"event":"persiana.uptime","ok":false,"source":"github-actions","note":"uptime job failed; see %s/%s/actions/runs/%s"}' \
+            "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID")
+          code=$(curl -sS -o /dev/null -w '%{http_code}' -X POST -H 'content-type: application/json' \
+            --data "$body" -m 15 "$ALERT_WEBHOOK_URL" || echo 000)
+          echo "alert webhook responded $code (the probe job already failed; this step never masks it)"

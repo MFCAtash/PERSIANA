@@ -1,0 +1,38 @@
+name: container-scan
+# Builds the API image and scans it with Trivy for OS + Python (pip) advisories and leaked secrets, then
+# scans the Dockerfile/repository for misconfiguration. Ships a SARIF to code scanning so findings show up
+# on the Security tab. The static site is a set of files (no server process), so the API image is the whole
+# attack surface that is worth scanning. See docs/phase-9/DEVOPS.fa.md.
+on:
+  push: { branches: [main] }
+  schedule: [{ cron: '23 4 * * 1' }]   # weekly, an hour after `security`
+  workflow_dispatch:
+permissions: { contents: read, security-events: write }
+jobs:
+  trivy:
+    name: Trivy (image + config)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the API image with the PostgreSQL extras
+        run: docker build -f apps/api/Dockerfile --build-arg PERSIANA_INSTALL_DB=1 -t persiana-api:scan .
+      - name: Scan the image (HIGH/CRITICAL)
+        uses: aquasecurity/trivy-action@0.28.0
+        with:
+          image-ref: persiana-api:scan
+          format: sarif
+          output: trivy-image.sarif
+          severity: CRITICAL,HIGH
+          ignore-unfixed: true
+          exit-code: '1'
+      - name: Upload the image SARIF
+        if: always()
+        uses: github/codeql-action/upload-sarif@v3
+        with: { sarif_file: trivy-image.sarif }
+      - name: Scan the repository configuration (Dockerfile, compose, workflows)
+        uses: aquasecurity/trivy-action@0.28.0
+        with:
+          scan-type: config
+          scan-ref: .
+          severity: CRITICAL,HIGH
+          exit-code: '1'

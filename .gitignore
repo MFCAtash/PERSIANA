@@ -26,6 +26,8 @@ docs/phase-7/phase7-return-pack.zip
 
 # monitoring reports written by the API when PERSIANA_REPORTS_SINK=jsonl (docs/MONITORING.fa.md)
 var/
+# local backup snapshots (scripts/backup.mjs): never commit a content/database copy
+backups/
 
 # Python generated
 __pycache__/

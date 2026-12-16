@@ -72,7 +72,8 @@ node scripts/uptime-check.mjs --timeout=10000 --retries=2 --json
 - ترتیب هدف‌ها: `--url` (تکرارپذیر) ← `UPTIME_URLS` ← `UPTIME_SITE_URL`+`UPTIME_API_URL` ← پیش‌فرض محلی (`localhost:3000` ‏و ‎`:8000/health/ready`).
 - موفق = HTTP ‏2xx/3xx (ریدایرکت دنبال می‌شود). timeout با AbortController، retry با backoff خطی ۲۵۰ms. خروجی exit ‏1 اگر هدفی پایین باشد.
 - تست‌ها: `node scripts/test-uptime.mjs` (داخل `selftest:tools` و CI).
-- **زمان‌بندی:** `.github/workflows/uptime.yml` هر ۵ دقیقه (بهترین تلاش GitHub؛ SLA نیست) + دستی. تا وقتی متغیرهای `UPTIME_SITE_URL`/`UPTIME_API_URL` در Settings → Secrets and variables → Actions → Variables ست نشده‌اند، با notice تمیز skip می‌کند. هشدار = شکست خود job (ایمیل نوتیفیکیشن GitHub)؛ کانال هشدار خارجی در این پایه نیست.
+- **زمان‌بندی:** `.github/workflows/uptime.yml` هر ۵ دقیقه (بهترین تلاش GitHub؛ SLA نیست) + دستی. تا وقتی متغیرهای `UPTIME_SITE_URL`/`UPTIME_API_URL` در Settings → Secrets and variables → Actions → Variables ست نشده‌اند، با notice تمیز skip می‌کند. هشدار = شکست خود job (ایمیل نوتیفیکیشن GitHub).
+- **هشدار بیرونی (webhook):** با `--webhook=…` یا `$ALERT_WEBHOOK_URL` (Slack/Discord/عمومی). بدنه یک JSON فشرده است (`event: persiana.uptime`, `ok`, `down`, `failed[]`)؛ **آدرس webhook در پیام نمی‌آید** (Credential است) و شکست ارسال، exit code پروب را تغییر نمی‌دهد (fail-soft). `--alert-on=down` (پیش‌فرض) فقط هنگام قطعی و `--alert-on=always` برای Heartbeat روزانه. در CI، secret به‌نام `ALERT_WEBHOOK_URL` هنگام شکست job پیام بیرونی هم می‌فرستد.
 
 ## ۳. مرزها (صادقانه)
 
