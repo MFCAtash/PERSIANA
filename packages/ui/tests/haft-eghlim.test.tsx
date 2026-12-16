@@ -581,7 +581,7 @@ describe('global theme switcher', () => {
     fireEvent.click(await screen.findByRole('button', { name: 'سینمایی' }));
     expect(document.documentElement.getAttribute('data-mode')).toBe('cinematic');
     expect(document.documentElement.getAttribute('data-maqam-scope')).toBe('user');
-    fireEvent.click(screen.getByRole('button', { name: 'پیشفرض' }));
+    fireEvent.click(screen.getByRole('button', { name: 'پیش‌فرض' }));
     expect(document.documentElement.getAttribute('data-maqam')).toBe('ivory-gold');
     expect(document.documentElement.getAttribute('data-mode')).toBe('editorial');
     // Reset forgets the choice: no saved family, no global override, so

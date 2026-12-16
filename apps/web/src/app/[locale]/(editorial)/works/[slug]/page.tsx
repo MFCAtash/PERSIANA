@@ -50,7 +50,16 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   if (!isLocale(locale) || !work) return {};
   // indexable only when published AND a body exists in this language (a missing translation stays noindex, roadmap 5.13)
   const indexable = work.meta.status === 'published' && work.bodies[locale] !== null;
-  return pageMetadata({ locale, path: `/works/${slug}/`, title: workName(work, locale), description: locale === 'fa' ? work.meta.card_summary_fa : undefined, indexable, type: 'article' });
+  return pageMetadata({
+    locale,
+    path: `/works/${slug}/`,
+    title: workName(work, locale),
+    description: locale === 'fa' ? work.meta.card_summary_fa : undefined,
+    indexable,
+    type: 'article',
+    image: `/og/works/${slug}-${locale}.png`,
+    imageAlt: workName(work, locale),
+  });
 }
 
 function facts(work: Work, locale: Locale, t: Awaited<ReturnType<typeof getTranslations>>, categoryLabel: string): FactLine[] {

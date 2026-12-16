@@ -38,6 +38,23 @@ export const SHORT: Record<ThemeFamilyName, { fa: string; en: string }> = {
   'sasanian-silver': { fa: 'نقره', en: 'Silver' },
 };
 
+/** Accent swatch of each base maqam (from maqams.css) so the trigger dot and panel match. */
+export const CORE_SWATCH: Record<string, string> = {
+  'lapis-night': '#C9A24B',
+  'isfahan-turquoise': '#D4AF61',
+  'adobe-sun': '#7A5A22',
+  'garden-pomegranate': '#D9B36A',
+  'ivory-gold': '#7A5F2E',
+  'marble-cinnabar': '#7C5A24',
+  'carpet-lapis': '#D0A94F',
+  'kashi-turquoise': '#D4AF61',
+  'carpet-cinnabar': '#8A3326',
+};
+
+/** Swatch colour for any maqam (art family or base maqam). */
+export const swatchFor = (name: MaqamName): string =>
+  SWATCH[name as ThemeFamilyName] ?? CORE_SWATCH[name] ?? 'var(--color-accent-primary)';
+
 const SHORT_NAME = (name: MaqamName, locale: 'fa' | 'en') => SHORT[name as ThemeFamilyName]?.[locale] ?? MAQAM_META[name][locale];
 
 // The popover body loads on first open only; the trigger stays in the shell chunk.
@@ -141,7 +158,7 @@ export function ThemeSwitcher({ locale = 'fa', pageTheme = 'dark', className }: 
         title={currentFullName}
         onClick={() => setOpen((v) => !v)}
       >
-        <span className="he-theme-trigger-dot" style={{ background: SWATCH[current as ThemeFamilyName] ?? 'var(--color-accent-primary)' }} aria-hidden="true" />
+        <span className="he-theme-trigger-dot" style={{ background: swatchFor(current) }} aria-hidden="true" />
         <span className="he-theme-trigger-label">{SHORT_NAME(current, locale)}</span>
         <svg className="he-theme-trigger-chev" viewBox="0 0 12 12" aria-hidden="true" focusable="false">
           <path d="M2.6 4.4 6 7.8l3.4-3.4" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />

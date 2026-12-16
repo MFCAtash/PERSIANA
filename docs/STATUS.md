@@ -18,6 +18,28 @@
 
 Tools: `npm run progress` (written vs verified), `python3 scripts/pilot-status.py`, `python3 scripts/media-intake.py`. The dated updates below are the chronological log and are kept as written (some numbers in them predate the first successful build).
 
+## Update 2026-12-16 (dynamic identity: complete Haft-Eghlim theme switcher + per-work OG cards)
+
+Option ۶ — themes + OG — is complete.
+
+- **Complete Haft-Eghlim theme switcher**: the header panel now lists all twelve art-and-architecture
+  theme families and all nine base maqams in two named groups (12 + 9 buttons, accent swatch per
+  option via `swatchFor`/`CORE_SWATCH`), with the cinematic/editorial mode toggle and reset. The panel
+  scrolls inside a capped popover and stays lazy-loaded on first open. `ThemeSwitcher.tsx`,
+  `ThemeSwitcherPanel.tsx`, `haft-eghlim.css`; new `theme-switcher-complete.test.tsx` and the existing
+  switcher test label corrected to «پیش‌فرض». Browser-verified on `/fa/works/persepolis/` and
+  `/en/explore/` (desktop and mobile): picking a base maqam (`adobe-sun`, `lapis-night`), a family
+  (`persian-garden`, `shushtar-water`), switching mode to cinematic, restoring the saved choice on
+  another page via localStorage, and resetting.
+- **OG card for every work**: `apps/web/scripts/generate-work-og.mjs` draws 1200×630 cards for all
+  10 works × fa/en (20 PNGs) into git-ignored `public/og/works/`, wired as `og:works` and added to
+  `prebuild`. Work page metadata now emits `image: /og/works/<slug>-<locale>.png` with the work name
+  as alt. Together with the royal cards (22 kings × 2 = 44, 9 governments × 2 = 18) every
+  work/king/government page now has its own OG card.
+- Verified: every `/fa` and `/en` work page emits its own `og:image` and all 20 files exist in the
+  export; card dimensions and layout inspected; perf budget PASS (JS max 175.2/176 KB, CSS 50.6/51 KB);
+  `web` 422 tests, `ui` 138 tests, typecheck 0, lint 0, build OK (169 static pages).
+
 ## Update 2026-12-16 (explore map: clickable pin links, type + period filters, counts)
 
 Option ۲ — the explore map — is complete.
