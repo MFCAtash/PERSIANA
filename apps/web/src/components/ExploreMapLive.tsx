@@ -20,11 +20,13 @@ export function ExploreMapLive({
   label,
   locale,
   mapSources,
+  filterable,
 }: {
   pins: HeritagePin[];
   label: string;
   locale: Locale;
   mapSources?: ResponsiveSources;
+  filterable?: boolean;
 }) {
   const t = useTranslations('Explore');
   const [livePins, setLivePins] = useState(pins);
@@ -53,7 +55,7 @@ export function ExploreMapLive({
 
   return (
     <>
-      <HeritageImageMap pins={livePins} label={label} locale={locale} mapSources={mapSources} />
+      <HeritageImageMap pins={livePins} label={label} locale={locale} mapSources={mapSources} filterable={filterable} />
       {degraded ? (
         <p className="cap" role="status" style={{ marginBlockStart: 'var(--space-2)' }}>{t('degraded')}</p>
       ) : null}

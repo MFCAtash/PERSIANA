@@ -44,4 +44,16 @@ describe('pinsFromGeo', () => {
     expect(pinsFromGeo(geo([]), serverPins)).toBeNull();
     expect(pinsFromGeo(geo([point(undefined, 'x')]), serverPins)).toBeNull();
   });
+
+  it('preserves the server category/era and falls back to the feature category', () => {
+    const enriched = [{ ...serverPins[0]!, category: 'cultural', era: 'هخامنشیان' }];
+    const kept = pinsFromGeo(geo([point('persepolis', 'Persepolis')]), enriched);
+    expect(kept?.[0]).toMatchObject({ category: 'cultural', era: 'هخامنشیان' });
+
+    const fromFeature = pinsFromGeo(
+      geo([{ ...point('fresh', 'Fresh'), properties: { slug: 'fresh', name: 'Fresh', category: 'natural' } }]),
+      [],
+    );
+    expect(fromFeature?.[0]).toMatchObject({ slug: 'fresh', category: 'natural' });
+  });
 });

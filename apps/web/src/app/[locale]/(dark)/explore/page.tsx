@@ -29,7 +29,17 @@ export default async function ExplorePage({ params }: { params: Promise<{ locale
   setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: 'Explore' });
   const pins: HeritagePin[] = getWorks().flatMap((w) =>
-    w.coordinates ? [{ slug: w.slug, name: workName(w, locale), province: provinceLine(w.meta.province, locale), lng: w.coordinates[0], lat: w.coordinates[1] }] : [],
+    w.coordinates
+      ? [{
+          slug: w.slug,
+          name: workName(w, locale),
+          province: provinceLine(w.meta.province, locale),
+          lng: w.coordinates[0],
+          lat: w.coordinates[1],
+          category: w.meta.category,
+          ...(w.meta.civilization ? { era: w.meta.civilization } : {}),
+        }]
+      : [],
   );
   // Only the API-enabled build pulls in the live wrapper (and through it the data-source chunk);
   // the default static export keeps the server-rendered map and ships no extra client JS.
@@ -54,8 +64,8 @@ export default async function ExplorePage({ params }: { params: Promise<{ locale
         <p className="lead">{t('lead')}</p>
         <div style={{ marginBlockStart: 'var(--space-8)' }}>
           {LiveMap
-            ? <LiveMap pins={pins} label={t('mapLabel')} locale={locale} mapSources={mapsResponsive('/maps/iran-vintage.jpg')} />
-            : <HeritageImageMap pins={pins} label={t('mapLabel')} locale={locale} mapSources={mapsResponsive('/maps/iran-vintage.jpg')} />}
+            ? <LiveMap pins={pins} label={t('mapLabel')} locale={locale} mapSources={mapsResponsive('/maps/iran-vintage.jpg')} filterable />
+            : <HeritageImageMap pins={pins} label={t('mapLabel')} locale={locale} mapSources={mapsResponsive('/maps/iran-vintage.jpg')} filterable />}
         </div>
         {caravanItems.length > 0 ? (
           <section aria-labelledby="caravan-h" style={{ marginBlockStart: 'var(--space-12)' }}>

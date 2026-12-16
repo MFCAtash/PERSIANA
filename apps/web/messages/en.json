@@ -173,7 +173,20 @@
     "list": "Works",
     "approx": "Positions are approximate.",
     "clusterLabel": "{count} works in this area; open to show each one",
-    "degraded": "Live data is unavailable; showing the static map."
+    "degraded": "Live data is unavailable; showing the static map.",
+    "filterTypeLabel": "Work type",
+    "allTypes": "All types",
+    "typeCultural": "Cultural",
+    "typeNatural": "Natural",
+    "typeIntangible": "Intangible",
+    "typeTentative": "Tentative",
+    "filterEraLabel": "Period",
+    "allEras": "All periods",
+    "count": "{count} works",
+    "empty": "No works match these filters.",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out",
+    "zoomReset": "Reset"
   },
   "NotFound": {
     "title": "This page could not be found",

@@ -92,10 +92,25 @@ export function loadAll(): LoadResult {
       }
     }
 
+    // The pilot list carries the owner-supplied period/civilization text (from the supplied
+    // texts); meta.yaml wins when it fills the same fields itself. Nothing is inferred here.
+    const pilotEntry = entry as Record<string, unknown>;
+    const pilotString = (key: string): string | undefined => {
+      const value = pilotEntry[key];
+      return typeof value === 'string' && value.trim() ? value : undefined;
+    };
+    const period = meta.data.period ?? pilotString('period');
+    const civilization = meta.data.civilization ?? pilotString('civilization');
+    const metaWithPeriod = {
+      ...meta.data,
+      ...(period ? { period } : {}),
+      ...(civilization ? { civilization } : {}),
+    };
+
     works.push({
       slug,
       order: entry.order,
-      meta: meta.data,
+      meta: metaWithPeriod,
       media,
       coordinates: geo.works[slug] ?? null,
       coordinatesVerified: geo.verified,

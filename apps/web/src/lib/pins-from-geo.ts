@@ -20,7 +20,16 @@ export function pinsFromGeo(geo: GeoJson, serverPins: HeritagePin[]): HeritagePi
     seen.add(slug);
     const server = bySlug.get(slug);
     const name = feature.properties.name?.trim() || server?.name || slug;
-    pins.push({ slug, name, lng, lat, ...(server?.province ? { province: server.province } : {}) });
+    const category = server?.category ?? feature.properties.category;
+    pins.push({
+      slug,
+      name,
+      lng,
+      lat,
+      ...(server?.province ? { province: server.province } : {}),
+      ...(category ? { category } : {}),
+      ...(server?.era ? { era: server.era } : {}),
+    });
   }
   return pins.length > 0 ? pins : null;
 }

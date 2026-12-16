@@ -21,4 +21,12 @@ describe('real content loads and validates', () => {
   it('English bodies are absent until written (pages show a notice)', () => {
     expect(works.every((w) => w.bodies.en === null)).toBe(true);
   });
+  it('fills the owner-supplied period/civilization from the pilot list onto each work', () => {
+    const persepolis = works.find((w) => w.slug === 'persepolis');
+    expect(persepolis?.meta.period).toBe('هخامنشی');
+    expect(persepolis?.meta.civilization).toBe('هخامنشیان');
+    const hyrcanian = works.find((w) => w.slug === 'hyrcanian-forests');
+    expect(hyrcanian?.meta.period).toContain('زیست‌بوم');
+    expect(hyrcanian?.meta.civilization).toBeUndefined();
+  });
 });

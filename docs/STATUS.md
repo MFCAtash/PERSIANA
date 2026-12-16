@@ -18,6 +18,26 @@
 
 Tools: `npm run progress` (written vs verified), `python3 scripts/pilot-status.py`, `python3 scripts/media-intake.py`. The dated updates below are the chronological log and are kept as written (some numbers in them predate the first successful build).
 
+## Update 2026-12-16 (explore map: clickable pin links, type + period filters, counts)
+
+Option ۲ — the explore map — is complete.
+
+- **Pins are now real links** to `/works/<slug>` (every point opens its work; hover/focus previews the
+  pin in the selection card with name, province, period and the «خواندن اثر» link). The list beside
+  the map is also a list of direct links, and the compact/home variants keep their existing props.
+- **Type + period filters** on the full `/explore/` map (`filterable`): chips for work type
+  (`فرهنگی` / `طبیعی` from `category`) and recorded period (`هخامنشیان`, `ایلام`, `ساسانیان`,
+  `صفویان`, `ارمنی`, `ایرانی` from the owner's `civilization` text), with a live `aria-live` count
+  (`۱۰ اثر`) and an explicit empty state. Filtering narrows pins, list and selection card together.
+- **Period data comes from the owner's own intake**: `WorkMetaSchema` gained optional
+  `period`/`civilization`; `loadAll` copies them from `_pilot.yaml` when `meta.yaml` leaves them empty
+  (meta.yaml wins), and `buildGeoJson` carries them; `pinsFromGeo` preserves category/era across the
+  live API swap. No historical value is inferred.
+- New Explore i18n keys in fa/en; CSS for the filter block in `haft-eghlim.css`.
+- Verified in the browser at `/fa/explore/`: 10 pins / 10 list rows / «۱۰ اثر»; type = طبیعی →
+  1 pin, 1 row, «۱ اثر», card = جنگل‌های هیرکانی; adding دوره = هخامنشیان → 0 pins, «۰ اثر» and the
+  empty message. `web` 422 tests, typecheck 0, lint 0, build OK.
+
 ## Update 2026-12-16 (interactive timeline: linked nine-period ribbon, government filter, counts)
 
 Option ۳ — the interactive timeline — is complete.

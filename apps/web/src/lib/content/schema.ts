@@ -112,6 +112,9 @@ export const WorkMetaSchema = z
     unesco_year: z.number().int().min(1978).optional(),
     province: z.string().optional(),
     serial: z.boolean().optional(),
+    /** Owner-supplied period / civilization text (from `_pilot.yaml` unless filled in meta.yaml). */
+    period: z.string().optional(),
+    civilization: z.string().optional(),
     status: StatusSchema,
     verified: z.boolean(),
     confidence: ConfidenceSchema,
