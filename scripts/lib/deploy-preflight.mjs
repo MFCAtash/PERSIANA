@@ -61,7 +61,8 @@ const row = (id, group, name, status, note, fix = null, required = false) => ({ 
 
 /**
  * facts: {
- *   env, git, tools, compose, securityTxt, online
+ *   env, git, tools, compose, securityTxt, online,
+ *   remote: { variables: { NAME: value }, secrets: [NAME] }   // repository settings read via gh
  * }
  * Every field may be missing; a missing observation is reported as `skip`, never assumed to pass.
  */
@@ -111,34 +112,45 @@ export function evaluate(facts = {}) {
   );
 
   // ---- deploy target + Cloudflare ---------------------------------------------
-  const target = String(env.DEPLOY_TARGET ?? '').trim();
+  // A setting may live in the local environment *or* in the repository: variables are readable through
+  // `gh variable list --json name,value`, secrets only by name (`gh secret list`). Local env wins, then
+  // the repository fills the gaps. Without a remote/unauthenticated `gh`, `facts.remote` is empty and we
+  // fall back to the honest "missing" with the exact command to run.
+  const remoteVars = facts.remote?.variables ?? {};
+  const remoteSecrets = new Set(facts.remote?.secrets ?? []);
+  const cfg = { ...remoteVars, ...env };
+  const target = String(cfg.DEPLOY_TARGET ?? '').trim();
   rows.push(
     target === 'cloudflare'
       ? row('deploy-target', 'deploy', 'DEPLOY_TARGET', 'ok', 'cloudflare', null, true)
-      : row('deploy-target', 'deploy', 'DEPLOY_TARGET', 'fail', target ? `"${target}"` : 'unset', 'set the repository variable DEPLOY_TARGET=cloudflare (the deploy jobs only run then)', true),
+      : row('deploy-target', 'deploy', 'DEPLOY_TARGET', 'fail', target ? `"${target}"` : 'unset', 'gh variable set DEPLOY_TARGET --body cloudflare  (a repository variable; the deploy jobs only run then)', true),
   );
-  const secret = (id, name, value) =>
+  const secret = (id, name) =>
     rows.push(
-      value
-        ? row(id, 'deploy', name, 'ok', 'set', null, true)
+      env[name] || remoteSecrets.has(name)
+        ? row(id, 'deploy', name, 'ok', env[name] ? 'set (local env)' : 'set (GitHub secret)', null, true)
         : row(id, 'deploy', name, 'fail', 'missing', `gh secret set ${name}  (see docs/phase-9/DEPLOY-CONNECT.fa.md)`, true),
     );
-  secret('cf-token', 'CLOUDFLARE_API_TOKEN', env.CLOUDFLARE_API_TOKEN);
-  secret('cf-account', 'CLOUDFLARE_ACCOUNT_ID', env.CLOUDFLARE_ACCOUNT_ID);
-  secret('cf-project', 'CF_PAGES_PROJECT', env.CF_PAGES_PROJECT);
+  secret('cf-token', 'CLOUDFLARE_API_TOKEN');
+  secret('cf-account', 'CLOUDFLARE_ACCOUNT_ID');
+  rows.push(
+    cfg.CF_PAGES_PROJECT
+      ? row('cf-project', 'deploy', 'CF_PAGES_PROJECT', 'ok', 'set', null, true)
+      : row('cf-project', 'deploy', 'CF_PAGES_PROJECT', 'fail', 'missing', 'gh variable set CF_PAGES_PROJECT --body <pages-project>  (a repository *variable*, not a secret)', true),
+  );
 
   // ---- domain + contact --------------------------------------------------------
-  const site = validateSiteUrl(env.PRODUCTION_SITE_URL);
+  const site = validateSiteUrl(cfg.PRODUCTION_SITE_URL);
   rows.push(
     site.ok
       ? row('site-url', 'host', 'PRODUCTION_SITE_URL', 'ok', site.value, null, true)
-      : row('site-url', 'host', 'PRODUCTION_SITE_URL', 'fail', site.reason, 'set the repository variable to the final https origin, e.g. https://persiana.example  (not example.org)', true),
+      : row('site-url', 'host', 'PRODUCTION_SITE_URL', 'fail', site.reason, 'gh variable set PRODUCTION_SITE_URL --body https://your-domain  (the final https origin, not example.org)', true),
   );
-  const mail = validateEmail(env.CONTACT_EMAIL);
+  const mail = validateEmail(cfg.CONTACT_EMAIL);
   rows.push(
     mail.ok
       ? row('contact-email', 'host', 'CONTACT_EMAIL', 'ok', mail.value, null, true)
-      : row('contact-email', 'host', 'CONTACT_EMAIL', 'fail', mail.reason, 'set the repository variable to a monitored disclosure address (security.txt uses it)', true),
+      : row('contact-email', 'host', 'CONTACT_EMAIL', 'fail', mail.reason, 'gh variable set CONTACT_EMAIL --body security@your-domain  (a monitored disclosure address; security.txt uses it)', true),
   );
 
   // ---- deploy assets / security.txt -------------------------------------------

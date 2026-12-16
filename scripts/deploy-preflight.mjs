@@ -56,6 +56,26 @@ const composeFacts = dockerCli && compose ? { prod: composeCheck('compose.prod.y
 const securityTxtPath = join(root, 'deploy/well-known/security.txt');
 const securityTxt = existsSync(securityTxtPath) ? { hasPlaceholder: /example\.(org|com)/.test(readFileSync(securityTxtPath, 'utf8')) } : { hasPlaceholder: null };
 
+// ---- repository settings (variables readable; secrets by name only) -----------
+// Following the runbook stores most settings as repository *variables* (`gh variable set`), not in the
+// local shell. So when `gh` is authenticated and a remote exists, read them back: a variable's value
+// (public) and a secret's name (never its value). This is what makes "I ran the runbook" actually pass.
+const remoteConfig = { variables: {}, secrets: [] };
+if (ghAuth && remote) {
+  const vars = run('gh', ['variable', 'list', '--json', 'name,value'], { timeout: 20000 });
+  if (vars.ok) {
+    try {
+      for (const v of JSON.parse(vars.out)) remoteConfig.variables[v.name] = v.value;
+    } catch { /* gh printed a warning before the JSON; leave variables empty */ }
+  }
+  const secrets = run('gh', ['secret', 'list', '--json', 'name'], { timeout: 20000 });
+  if (secrets.ok) {
+    try {
+      remoteConfig.secrets = JSON.parse(secrets.out).map((s) => s.name);
+    } catch { /* ignore */ }
+  }
+}
+
 // ---- optional online checks ---------------------------------------------------
 const env = process.env;
 let online = null;
@@ -86,7 +106,7 @@ if (options.online) {
   online = { dns: dnsResult, api };
 }
 
-const report = evaluate({ env, git, tools, compose: composeFacts, securityTxt, online });
+const report = evaluate({ env, git, tools, compose: composeFacts, securityTxt, online, remote: remoteConfig });
 
 if (options.json) {
   console.log(JSON.stringify(report, null, 1));

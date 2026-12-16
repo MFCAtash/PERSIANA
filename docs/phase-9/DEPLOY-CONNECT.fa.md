@@ -56,6 +56,12 @@ gh variable set CONTACT_EMAIL       --body security@persiana.example
 gh variable set CONTENT_GATE        --body release   # یا mvp برای انتشار با معیار فاز ۵ (≥۳ اثر منتشرشده)
 ```
 
+**preflight از کجا می‌خواند:** ابزار `deploy:preflight` وقتی `gh` احراز هویت شده و remote وجود دارد، متغیرها را با
+`gh variable list --json name,value` و رازها را فقط با **نام** از `gh secret list` می‌خواند. پس اجرای دقیق همین
+دستورها کافی است و **نیازی نیست مقادیر را در shell export کنید**. مقدار محیطی محلی بر مقدار مخزن مقدم است. اگر
+`gh` در دسترس نباشد یا remote نباشد، هر تنظیم به‌صورت صریح «missing» گزارش می‌شود، با همان فرمان درست
+(برای متغیر `gh variable set` و برای راز `gh secret set`).
+
 **چرا `CONTENT_GATE` مهم است:** `deploy-production` دو گیت محتوا را اجرا می‌کند؛ `CONTENT_GATE` تعیین می‌کند
 دروازهٔ نهایی کدام باشد: `release` (پیش‌فرض؛ همهٔ ۱۰ اثر + `_geo.yaml` تأییدشده) یا `mvp` (فقط ≥۳ اثر
 منتشرشده READY — معیار خروجی فاز ۵). مقدار نامعتبر، job را با خطا متوقف می‌کند. جزئیات: `docs/content-work/README.fa.md`.

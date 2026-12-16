@@ -104,6 +104,45 @@ t('a missing cf token/account/project each fail', () => {
   for (const id of ['cf-token', 'cf-account', 'cf-project']) assert.equal(report.rows.find((r) => r.id === id).status, 'fail', id);
 });
 
+t('CF_PAGES_PROJECT is a repository variable, never a secret, in its fix', () => {
+  const facts = greenFacts();
+  delete facts.env.CF_PAGES_PROJECT;
+  const row = evaluate(facts).rows.find((r) => r.id === 'cf-project');
+  assert.equal(row.status, 'fail');
+  assert.match(row.fix, /gh variable set CF_PAGES_PROJECT/);
+  assert.doesNotMatch(row.fix, /gh secret set CF_PAGES_PROJECT/);
+  // The other two really are secrets.
+  const token = evaluate({ ...greenFacts(), env: { ...greenEnv, CLOUDFLARE_API_TOKEN: '' } }).rows.find((r) => r.id === 'cf-token');
+  assert.match(token.fix, /gh secret set CLOUDFLARE_API_TOKEN/);
+});
+
+t('repository variables and secrets satisfy the checks even when the local env is empty', () => {
+  const facts = greenFacts();
+  facts.env = {}; // nothing exported locally — everything lives in the repository
+  facts.remote = {
+    variables: { DEPLOY_TARGET: 'cloudflare', CF_PAGES_PROJECT: 'persiana', PRODUCTION_SITE_URL: 'https://persiana.example.net', CONTACT_EMAIL: 'security@persiana.example.net' },
+    secrets: ['CLOUDFLARE_API_TOKEN', 'CLOUDFLARE_ACCOUNT_ID'],
+  };
+  const report = evaluate(facts);
+  assert.equal(report.go, true, JSON.stringify(report.rows.filter((r) => r.status === 'fail')));
+  assert.equal(report.rows.find((r) => r.id === 'cf-token').note, 'set (GitHub secret)');
+  assert.equal(report.rows.find((r) => r.id === 'deploy-target').status, 'ok');
+});
+
+t('a repository variable is validated by value (a bad one still fails)', () => {
+  const facts = greenFacts();
+  facts.env = {};
+  facts.remote = { variables: { PRODUCTION_SITE_URL: 'https://example.org' }, secrets: [] };
+  assert.equal(evaluate(facts).rows.find((r) => r.id === 'site-url').status, 'fail');
+});
+
+t('a secret present only in the repository is enough (name, not value)', () => {
+  const facts = greenFacts();
+  delete facts.env.CLOUDFLARE_API_TOKEN;
+  facts.remote = { variables: {}, secrets: ['CLOUDFLARE_API_TOKEN'] };
+  assert.equal(evaluate(facts).rows.find((r) => r.id === 'cf-token').status, 'ok');
+});
+
 t('an unset deploy target fails (the deploy jobs would silently skip)', () => {
   const facts = greenFacts();
   facts.env.DEPLOY_TARGET = '';
