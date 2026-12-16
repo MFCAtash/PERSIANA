@@ -28,11 +28,14 @@ jobs:
       - name: Export audits (links, hreflang, sitemap, network, design system)
         run: node scripts/links-audit.mjs --indexing && node scripts/net-audit.mjs && node scripts/ds-audit.mjs && node scripts/smoke-routes.mjs
         env: { NEXT_PUBLIC_ALLOW_INDEXING: 'true' }
-      - name: Headers (CSP enforce) — no noindex line
+      - name: Headers (CSP enforce), redirects and security.txt — no noindex line
         run: |
-          cp deploy/cloudflare-pages/_redirects apps/web/out/_redirects
+          test -n "${{ vars.CONTACT_EMAIL }}" || { echo 'variable CONTACT_EMAIL is not set (real disclosure address)'; exit 1; }
+          test -n "${{ vars.PRODUCTION_SITE_URL }}" || { echo 'variable PRODUCTION_SITE_URL is not set (final https domain)'; exit 1; }
           node scripts/csp.mjs --write --mode=enforce
+          node scripts/deploy-assets.mjs --contact="${{ vars.CONTACT_EMAIL }}" --site-url="${{ vars.PRODUCTION_SITE_URL }}"
           if grep -q 'X-Robots-Tag' apps/web/out/_headers; then echo 'production must not send X-Robots-Tag'; exit 1; fi
+          if grep -q 'example.org' apps/web/out/.well-known/security.txt; then echo 'security.txt still has placeholder values'; exit 1; fi
       - run: node scripts/sbom.mjs --out=apps/web/out/sbom.cdx.json
       - uses: actions/upload-artifact@v4
         with: { name: production-site, path: apps/web/out, retention-days: 30 }

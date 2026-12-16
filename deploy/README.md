@@ -1,6 +1,8 @@
 # deploy/ — host templates (Phase 0 decision, ADR-0009)
-- `cloudflare-pages/_headers`, `_redirects` — also valid for Netlify. Copy into the exported site root.
+- `cloudflare-pages/_headers`, `_redirects` — also valid for Netlify. `scripts/deploy-assets.mjs` copies them into the exported site root, so the preview/staging/production jobs cannot drift.
 - `nginx/persiana.conf` — VPS fallback. Not used until a host is confirmed. `nginx/security-headers.conf` goes to `/etc/nginx/snippets/persiana-security-headers.conf` (it is included in the server block and in every location, because nginx drops inherited `add_header` in a location that sets its own).
 - Header values come from `scripts/lib/headers.mjs`; `npm run headers:audit` checks both files (ADR-0017).
-- `well-known/security.txt` — RFC 9116 disclosure template (placeholder `Contact`/`Canonical`). Copy it to `apps/web/out/.well-known/security.txt` before deploy so it is served at `/.well-known/security.txt`; `npm run security-txt:test` guards it (`SECURITY.md`, ADR-0020).
-These are templates, not tested against a live site (no site exists before Phase 3). They are versioned now so the host decision stays reversible.
+- `well-known/security.txt` — RFC 9116 disclosure template (placeholder `Contact`/`Canonical`). `scripts/deploy-assets.mjs` now writes the served `.well-known/security.txt` and, with `--contact`/`--site-url`, fills the real production values; the deploy job fails if production still ships `example.org`. `npm run security-txt:test` guards the template (`SECURITY.md`, ADR-0020).
+- `../compose.staging.yml` — a self-hosted API for staging (file repository, no database required); runbook in `docs/phase-8/STAGING.fa.md`.
+- `scripts/test-deploy-assets.mjs` checks the assembly (12 cases) and that all three deploy workflows call it; it runs in `npm run selftest:tools`.
+These are templates, not tested against a live site (no host is confirmed and no site is deployed yet). They are versioned now so the host decision stays reversible.

@@ -23,11 +23,8 @@ jobs:
         env:
           NEXT_PUBLIC_ALLOW_INDEXING: 'false'
           NEXT_PUBLIC_SITE_URL: https://pr-${{ github.event.number }}.${{ vars.CF_PAGES_PROJECT }}.pages.dev
-      - name: Headers, redirects, and NO indexing for previews
-        run: |
-          cp deploy/cloudflare-pages/_redirects apps/web/out/_redirects
-          cp deploy/cloudflare-pages/_headers apps/web/out/_headers
-          printf '\n/*\n  X-Robots-Tag: noindex, nofollow\n' >> apps/web/out/_headers
+      - name: Deploy assets (redirects, headers, security.txt) with NO indexing for previews
+        run: node scripts/deploy-assets.mjs --noindex
       - id: deploy
         uses: cloudflare/wrangler-action@v3
         with:

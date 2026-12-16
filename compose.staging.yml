@@ -1,0 +1,31 @@
+# Self-hosted API for staging / a VPS (ADR-0009 fallback; runbook: docs/phase-8/STAGING.fa.md).
+#
+# The static site is deployed separately (Cloudflare Pages / Netlify); this file runs only the
+# read-only API that the site calls when it is built with NEXT_PUBLIC_USE_API=true.
+#
+#   PERSIANA_CORS_ORIGINS=https://staging.example.org docker compose -f compose.staging.yml up -d --build
+#
+# The image serves the file-derived index (ADR-0018): content/ is baked in, so no database is
+# required and there is nothing to migrate. Port 8000 is bound to loopback only; the host's
+# reverse proxy (deploy/nginx/persiana.conf) is the sole public entry point, which is why
+# forwarded-for is trusted.
+#
+# Optional Postgres/PostGIS staging DB: add the Alembic files to apps/api/Dockerfile, then run
+# `alembic upgrade head` and `python -m persiana_api.seed` before starting the API and set
+# PERSIANA_REPOSITORY=postgres + PERSIANA_DATABASE_URL. Do not enable it against an empty database:
+# the Postgres repository reports the DB as reachable and would serve empty lists.
+name: persiana-staging
+services:
+  api:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    image: persiana-api:staging
+    environment:
+      PERSIANA_CORS_ORIGINS: ${PERSIANA_CORS_ORIGINS:?set PERSIANA_CORS_ORIGINS to the staging site origin}
+      PERSIANA_ACCESS_LOG: ${PERSIANA_ACCESS_LOG:-json}
+      PERSIANA_RATE_LIMIT: ${PERSIANA_RATE_LIMIT:-120}
+      PERSIANA_TRUST_PROXY: "1"
+    ports:
+      - "127.0.0.1:8000:8000"
+    restart: unless-stopped

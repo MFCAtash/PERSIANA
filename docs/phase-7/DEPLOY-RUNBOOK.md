@@ -12,11 +12,11 @@
 ## Release procedure
 1. `npm run phase7:check` and `docs/release/RELEASE-CHECKLIST.md` — every box ticked with evidence.
 2. Update `CHANGELOG.md`; set version `1.0.0` in `package.json`; commit.
-3. `git tag v1.0.0 && git push origin v1.0.0` → workflow **deploy-production**: content gate (`content-queue --mvp`, `content:release`), build with `NEXT_PUBLIC_ALLOW_INDEXING=true`, export audits (`links-audit --indexing`, `net-audit`, `ds-audit`, `smoke`), CSP **enforce**, refuses to publish if an `X-Robots-Tag` line is present, SBOM, then deploy (needs approval on the `production` environment).
+3. `git tag v1.0.0 && git push origin v1.0.0` → workflow **deploy-production**: content gate (`content-queue --mvp`, `content:release`), build with `NEXT_PUBLIC_ALLOW_INDEXING=true`, export audits (`links-audit --indexing`, `net-audit`, `ds-audit`, `smoke`), CSP **enforce**, refuses to publish if an `X-Robots-Tag` line is present or if `.well-known/security.txt` still has `example.org`, SBOM, then deploy (needs approval on the `production` environment). The `_redirects`/`_headers`/`security.txt` assembly is one step (`node scripts/deploy-assets.mjs`), shared with preview and staging.
 4. After deploy: `curl -I https://<domain>/fa/` shows CSP (enforce), nosniff, referrer-policy, frame-ancestors; open one page of each type; submit `sitemap.xml` in the search consoles.
 
 ## Rollback
 Cloudflare Pages keeps every deployment: promote the previous one in the dashboard (seconds), or re-run the workflow on the previous tag. A bad release is fixed forward with a new patch tag.
 
 ## What this does NOT cover (phase 9)
-Monitoring/alerting, backups, runner/registry replacement, back-end hosting. The static site has no state to back up beyond the git repository.
+Monitoring/alerting, backups, runner/registry replacement. The static site has no state to back up beyond the git repository. The read-only API can be self-hosted for staging with `compose.staging.yml` (file repository); the full local round-trip is already proven in `docs/phase-8/STAGING.fa.md`.

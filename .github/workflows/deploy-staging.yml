@@ -17,10 +17,8 @@ jobs:
       - run: pip install -r requirements.txt && npm ci
       - run: npm run build
         env: { NEXT_PUBLIC_ALLOW_INDEXING: 'false' }
-      - run: |
-          cp deploy/cloudflare-pages/_redirects apps/web/out/_redirects
-          cp deploy/cloudflare-pages/_headers apps/web/out/_headers
-          printf '\n/*\n  X-Robots-Tag: noindex, nofollow\n' >> apps/web/out/_headers
+      - name: Deploy assets (redirects, headers, security.txt) with NO indexing for staging
+        run: node scripts/deploy-assets.mjs --noindex
       - uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
