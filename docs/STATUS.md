@@ -13,10 +13,35 @@
 | 6 | Media and interaction | Components + the A1 responsive image pipeline **built and verified**; per-work media waits on verified dates / approved assets |
 | 7 | QA, performance, SEO, a11y, release v1 | Tooling and gates **run and green** locally; the release itself is blocked on content/licences/domain |
 | 8 | Backend and data connection | **Run and verified against PostgreSQL 18.7 + PostGIS 3.7.0**: Alembic 0001/0002 up→down→up (19 tables), seed, `PostgresRepository`, report sinks, 10 DB-gated parity/integration tests (pytest 144), Schemathesis 4.34.4 0 failures across 4 seeds, live server on the Postgres repository; `NEXT_PUBLIC_USE_API` live path and static fallback browser-verified for search, the explore map and work facts. Rate limiting + `X-Request-ID` + access log (38 tests) and ranking parity with `@persiana/search` (shared fixture) are done. **The full local staging round-trip is proven (file repo + Postgres, live then API-down): `docs/phase-8/STAGING.fa.md`.** Open: the hosted staging deploy (owner host/domain/credentials) |
-| 9 | Full DevOps, hardening, v2 | Operation tooling written **and tested offline**: content/DB backup + restore (SHA-256 manifest, 7 daily + 4 weekly retention) `scripts/{backup,restore}.mjs` + 12 tests; release rollback through the same production gate `scripts/rollback.mjs` + 6 tests; uptime **webhook alerting** (fail-soft); `compose.prod.yml` (postgis + api + nginx) with a Dockerfile `PERSIANA_INSTALL_DB` build arg and a migration/seed entrypoint, validated by `docker compose config` + 9 checks; Trivy image+config workflow; a workflow validator (9 tests across all 10 workflow files). **No remote/tokens/Docker daemon, so no workflow, image or compose stack has actually run.** |
+| 9 | Full DevOps, hardening, v2 | Operation tooling written **and tested offline**: content/DB backup + restore (SHA-256 manifest, 7 daily + 4 weekly retention) + 12 tests; a **backup/restore drill** that runs the real CLIs end-to-end (`scripts/backup-drill.mjs` + 7 tests, evidence in `docs/phase-9/BACKUP-DRILL.md`); server scheduled-backup assets (`deploy/systemd/persiana-backup.{service,timer}` + cron wrapper + optional age/rclone, 6 checks); release rollback + 6 tests; uptime webhook alerting; `compose.prod.yml` (+9 checks); Trivy workflow; workflow validator (9 tests); and a **read-only deploy preflight** (18 checks, 14 tests, `docs/phase-9/PREFLIGHT.md`) with the connect runbook `docs/phase-9/DEPLOY-CONNECT.fa.md`. **Preflight and drill actually ran here.** Still unverified: no remote/tokens/domain and no Docker daemon, so no workflow, image, compose stack or remote deploy has actually run |
 | Content line | 10 pilot works | C0/C1 done; C2 onward open; **0/10 published, 0/109 licences verified**. One honest go/no-go report: `docs/release/READINESS.md` (`npm run release:readiness`); owner playbook `docs/content-work/README.fa.md` |
 
 Tools: `npm run progress` (written vs verified), `python3 scripts/pilot-status.py`, `python3 scripts/media-intake.py`. The dated updates below are the chronological log and are kept as written (some numbers in them predate the first successful build).
+
+## Update 2026-12-16 (four owner options: connect, content, drill, phase-2-forward)
+
+All four were built and tested offline; nothing was published (still no remote/tokens/domain).
+
+- **Deploy connect + preflight.** `scripts/deploy-preflight.mjs` is a read-only 18-check GO/NO-GO (git
+  remote, tools, Docker daemon, `DEPLOY_TARGET`, Cloudflare secret/vars, `PRODUCTION_SITE_URL`,
+  `CONTACT_EMAIL`, compose validity, security.txt placeholders; `--online` adds DNS + API readiness).
+  14 tests. It runs here and honestly reports **NO-GO** (`docs/phase-9/PREFLIGHT.md`). The one-time connect
+  steps are in `docs/phase-9/DEPLOY-CONNECT.fa.md`.
+- **Content-line acceleration.** `scripts/content-accelerate.py` (`simulate` → `docs/phase-5/READY-SIM.md`
+  with an explicit cost model and the cheapest 3-work path to the MVP gate; `batch` → per-work checklists +
+  `docs/phase-0/licence-todo.csv`; `review` → `docs/phase-5/REVIEW-FLAGS.md`). 7 tests, including parity with
+  `content-queue.py` on the real repo. It is simulation, not verification: `0/10` READY, `73/84` claims open,
+  `109/109` images unverified.
+- **Real backup/restore drill.** `scripts/backup-drill.mjs` runs the real `backup.mjs`/`restore.mjs` against a
+  throwaway tree: backup → verify → restore → byte-compare → deliberately corrupt → prove refusal (exit 2) →
+  retention prune equals `selectRetention`. 7 tests; evidence in `docs/phase-9/BACKUP-DRILL.md` (8 passed,
+  1 DB step skipped). Plus server assets `deploy/systemd/persiana-backup.{service,timer}` and
+  `deploy/backup/persiana-backup.sh` (6 checks) and the `docs/phase-9/BACKUP-RESTORE.fa.md` runbook.
+- **Phase-2 forward.** A Figma handoff validator (`scripts/figma-handoff.mjs`, 14 tests) that proves token
+  integrity (no dangling alias, no mode gap, 6/8-digit hex, plugin is figma-only with no network) and writes
+  `design/figma/HANDOFF.md` with the human checklist; and a round-2 user-test kit (`docs/design/user-test-2/`:
+  tasks/protocol/script/consent/sessions) with `scripts/user-test-report.py` (aggregate + `--gate`, 9 tests).
+  No Figma file and no real participants yet, and the report says so.
 
 ## Update 2026-11-03 (v0.4.2)
 Photos received: Bisotun 7, Takht-e Soleyman 8 (all `needs-review`: no source/author/licence, below size minimums, several watermarked or with overlay text; no portrait crop for Takht-e Soleyman). Earlier intake: Persepolis 10 files, Chogha Zanbil 5 files (licences unknown). Four Taq-e Bostan photos kept separately in `content/media-extra/taq-e-bostan/` (not a pilot work). Works 1-5 have photos; 6-10 have none. Next: fill `credits.csv` (source, author, licence) and replace low-res/watermarked images; send photos for Naqsh-e Jahan (6).

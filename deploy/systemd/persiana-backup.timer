@@ -1,0 +1,23 @@
+# PERSIANA scheduled backup — systemd timer.
+#
+# Twice a day keeps the documented retention honest: over a normal week the newest snapshot of each
+# of the last 7 UTC days survives, and the newest of each of the last 4 ISO weeks is kept as well
+# (see scripts/lib/backup.mjs selectRetention). Persistent=true runs a missed backup after downtime.
+#
+# Install (server, as root):
+#   cp deploy/systemd/persiana-backup.timer /etc/systemd/system/
+#   systemctl daemon-reload && systemctl enable --now persiana-backup.timer
+#   systemctl list-timers persiana-backup.timer
+#
+# See docs/phase-9/BACKUP-RESTORE.fa.md.
+[Unit]
+Description=Run the PERSIANA backup twice a day
+
+[Timer]
+OnCalendar=*-*-* 02,14:00:00 UTC
+Persistent=true
+RandomizedDelaySec=300
+Unit=persiana-backup.service
+
+[Install]
+WantedBy=timers.target

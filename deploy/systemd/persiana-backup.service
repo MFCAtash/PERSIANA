@@ -1,0 +1,44 @@
+# PERSIANA scheduled backup — systemd service.
+#
+# The timer (persiana-backup.timer) starts this unit; it is also runnable by hand:
+#   sudo systemctl start persiana-backup.service
+#   journalctl -u persiana-backup.service -n 50 --no-pager
+#
+# Install (server, as root):
+#   cp deploy/systemd/persiana-backup.service /etc/systemd/system/
+#   cp deploy/systemd/persiana-backup.timer   /etc/systemd/system/
+#   install -d -o persiana -g persiana /etc/persiana
+#   cp deploy/backup/backup.env.example /etc/persiana/backup.env   # then edit it
+#   systemctl daemon-reload && systemctl enable --now persiana-backup.timer
+#
+# See docs/phase-9/BACKUP-RESTORE.fa.md.
+[Unit]
+Description=PERSIANA content + PostgreSQL backup
+Documentation=file:/opt/persiana/docs/phase-9/BACKUP-RESTORE.fa.md
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/persiana
+# Optional, missing file is not an error: PERSIANA_ROOT, PERSIANA_BACKUP_DIR, PERSIANA_DATABASE_URL, …
+EnvironmentFile=-/etc/persiana/backup.env
+ExecStart=/opt/persiana/deploy/backup/persiana-backup.sh
+User=persiana
+Group=persiana
+Nice=10
+IOSchedulingClass=best-effort
+IOSchedulingPriority=6
+# Hardening: read-only system, no new privileges, writable only where snapshots go.
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+ReadWritePaths=/opt/persiana/backups
+TimeoutStartSec=1800
+
+[Install]
+WantedBy=multi-user.target

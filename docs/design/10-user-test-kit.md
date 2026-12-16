@@ -8,3 +8,10 @@ Intro (2 min): "We test the site, not you. Think aloud." Consent to take notes (
 Success (yes/partial/no) · time · errors · quote · severity (0–4). Post-task: "How confident were you?" (1–5). End: 3 words that describe the site (compare with Monumental / Measured / Luminous).
 ## Log
 `docs/design/user-test/findings-template.csv`. Fix everything severity ≥3 before 2.11 closes; log the rest.
+
+---
+
+**Round 2** (after the round-1 fixes shipped) lives in `docs/design/user-test-2/`: a re-testable six-task plan
+with success criteria (`tasks.csv`), protocol/script/consent, and a report + gate:
+`python3 scripts/user-test-report.py [--gate]` → `docs/design/user-test-2/REPORT.md`. The gate refuses to pass
+while any severity ≥3 issue is still open. It needs real people — no round-2 session has been run here.

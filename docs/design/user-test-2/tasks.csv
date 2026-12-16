@@ -1,0 +1,7 @@
+task_id,title_fa,title_en,route,device,lang,theme,success_criteria,max_seconds
+t1-persepolis-period,پیدا کردن تخت جمشید و دورهٔ آن,"Find Persepolis and name its period",/fa/heritage/persepolis,phone,fa,Dark Luxury,"Opens the Persepolis page and states an Achaemenid (or plainly correct) period",150
+t2-gallery-credit,کپشن عکاس و مجوز و بستن با کیبورد,"Open image 3, read credit + licence, close with keyboard",/fa/gallery,desktop,fa,Editorial,"Opens the third image, reads the photographer credit and licence, closes with Esc",180
+t3-map-north,اثری در شمال ایران روی نقشه,"Find a northern work on the map and open it",/fa/explore,phone,fa,Dark Luxury,"Opens a northern work from the map (not a text list)",180
+t4-facts-confidence,ادعای تاریخی و سطح اطمینان آن,"Find a fact and say its confidence + source",/fa/heritage/persepolis,desktop,en,Editorial,"Reads a fact's confidence level and where it comes from",180
+t5-theme-and-lang,تغییر زبان و تم و باقی‌ماندن آن‌ها,"Switch language then theme; both persist",/fa/,phone,fa,Dark Luxury,"Both switches work and survive a navigation/reload",120
+t6-correction,مسیر ارسال اصلاح,"Find where to send a correction",/fa/about,phone,fa,Dark Luxury,"Reaches the disclosure/contact path",120

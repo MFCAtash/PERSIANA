@@ -95,7 +95,28 @@ npm run release:readiness:gate
 - [ ] About/Privacy/Contact بازبینی و `CONTACT_EMAIL` و `PRODUCTION_SITE_URL` ست شد
 - [ ] سپس (و فقط سپس) `npm run release:readiness:gate` سبز → انتشار با تگ `v1.0.0`
 
-## ۶. فایل‌های مرتبط
+## ۶. شتاب‌دهندهٔ محتوا — کم‌هزینه‌ترین مسیر (بدون تأیید خودکار)
+
+سه ابزار بالا «چه چیزی مانده» را می‌گویند؛ این ابزار «از کجا شروع کنیم تا زودتر به دروازه برسیم» را می‌گوید و
+بستهٔ کار هر اثر را می‌سازد. هیچ‌چیز را تأیید یا ویرایش نمی‌کند.
+
+```bash
+npm run content:accelerate -- simulate   # → docs/phase-5/READY-SIM.md : مدل هزینه + سه اثر ارزان تا MVP
+npm run content:accelerate -- batch      # → docs/content-work/batch/INDEX.md + <slug>.md برای هر ۱۰ اثر
+                                         #   + docs/phase-0/licence-todo.csv (همهٔ تصاویر بی‌مجوز، ارزان‌ترین اثر اول)
+npm run content:accelerate -- review     # → docs/phase-5/REVIEW-FLAGS.md : تناقض‌های داده‌ای (نه صحت تاریخی)
+npm run content:accelerate -- all        # هر سه
+```
+
+- **مدل هزینه صریح است** (هر ادعا ۳، هر مجوز ۱، promotion ۲، پرچم انتشار ۱ — در `scripts/content-accelerate.py`).
+  این اعداد قضاوت‌اند؛ اگر با آن‌ها موافق نیستید، همان ثابت‌ها را عوض کنید تا رتبه‌بندی هم عوض شود.
+- **همان قاعدهٔ READY** در `content:queue` استفاده می‌شود و `scripts/test-content-accelerate.py` ثابت می‌کند این
+  دو روی مخزن واقعی واگرا نمی‌شوند (یک منبع حقیقت، نه دو نظر).
+- `batch` فقط **چک‌لیست** است؛ پر کردنش کار شماست. `review` مثلاً «تأییدشده ولی بدون مجوز» را پیدا می‌کند که یک
+  خطای داده‌ای است، نه یک ادعای تاریخی.
+- خروجی `simulate` امروز ۰ از ۱۰ READY و هزینهٔ کل ۳۵۸ نقطه را نشان می‌دهد؛ عددها را به‌عنوان **برآورد** بخوانید.
+
+## ۷. فایل‌های مرتبط
 
 - گزارش واحد: `docs/release/READINESS.md` (`npm run release:readiness`)
 - صف محتوا: `docs/phase-5/CONTENT-QUEUE.md` (`npm run content:queue`)
@@ -103,4 +124,5 @@ npm run release:readiness:gate
 - ثبت مجوز: `docs/phase-0/image-license-register.csv`
 - چک‌لیست انتشار: `docs/release/RELEASE-CHECKLIST.md`
 - عمل مالک روی هر اثر: `docs/content-work/<slug>.md`
+- بستهٔ کاری و شبیه‌ساز: `docs/content-work/batch/INDEX.md` · `docs/phase-5/READY-SIM.md` · `docs/phase-5/REVIEW-FLAGS.md`
 - عملیات و آماده‌سازی: `docs/phase-9/DEVOPS.fa.md`

@@ -12,6 +12,9 @@
 | توانایی | وضعیت | شاهد |
 |---|---|---|
 | پشتیبان‌گیری از محتوا با مانیفست SHA-256 + نگه‌داشت ۷ روزانه/۴ هفتگی | ساخته و تست‌شده | `npm run backup` · `npm run ops:test` |
+| دریل کامل پشتیبان/بازیابی (روی درخت موقت، شاهد خودکار) | اجرا و تست‌شده | `npm run backup:drill` · `docs/phase-9/BACKUP-DRILL.md` |
+| دارایی‌های سرور (systemd timer + cron wrapper + رمزنگاری/انتقال اختیاری) | ساخته و تست‌شده | `deploy/systemd/` · `deploy/backup/` · `npm run deploy-backup:test` |
+| پیش‌بینی استقرار (۱۸ بررسی فقط‌خواندنی، GO/NO-GO) | اجرا و تست‌شده | `npm run deploy:preflight` · `docs/phase-9/PREFLIGHT.md` |
 | بازیابی امن (verify-only، نگه‌داشت درخت قبلی، `--force`) | ساخته و تست‌شده | `npm run restore` · `npm run ops:test` |
 | هشدار uptime با webhook (Slack/Discord/عمومی) | ساخته و تست‌شده | `node scripts/uptime-check.mjs --webhook=…` |
 | بازگردانی انتشار (redeploy تگ قبلی) | ساخته و تست‌شده | `npm run rollback` |
@@ -52,6 +55,12 @@ npm run restore -- --from=backups/20261216T120000Z --restore-db --db-url=postgre
   یا `PERSIANA_BACKUP_KEEP_DAILY` / `PERSIANA_BACKUP_KEEP_WEEKLY`.
 - **RPO/RTO:** RPO هدف ≤ ۲۴ ساعت (یک بار در روز)، RTO هدف ≤ ۲ ساعت. **دریل بازیابی پیش از راه‌اندازی الزامی است:**
   یک بار `backup` بزنید، `--verify-only` بگیرید، بعد در یک مسیر موقت بازیابی کنید و سایت را از آن serve/بسازید.
+- **دریل خودکار:** `npm run backup:drill` همین چرخه را روی یک درخت موقت اجرا می‌کند (پشتیبان → verify → بازیابی →
+  مقایسهٔ SHA-256 → خراب‌کردن عمدی → اثبات رد شدن → نگه‌داشت)، و شاهدش را در `docs/phase-9/BACKUP-DRILL.md`
+  می‌نویسد. گام دیتابیس فقط با `--restore-db` اجرا می‌شود (چون مخرب است).
+- **زمان‌بندی روی سرور:** `deploy/systemd/persiana-backup.{service,timer}` (دوبار در روز) یا معادل cron؛ پوستهٔ
+  `deploy/backup/persiana-backup.sh` قفل/لاگ/verify دارد و رمزنگاری (age) و انتقال (rclone) را اختیاری اضافه می‌کند.
+  گام‌به‌گام: `docs/phase-9/BACKUP-RESTORE.fa.md`.
 - پوشهٔ `backups/` در `.gitignore` است؛ **هرگز** یک نسخهٔ پشتیبان را کامیت نکنید.
 
 ### نگه‌داشت خارج از سایت
@@ -141,12 +150,17 @@ CRITICAL/HIGH fail می‌کند.
 ## ۶. تست‌ها
 
 ```bash
-npm run ops:test             # backup + rollback + compose
+npm run ops:test             # backup + rollback + compose + backup-drill + deploy-backup
 npm run compose:test         # فقط استک کانتینر
+npm run backup:drill          # دریل واقعی و شاهد در docs/phase-9/BACKUP-DRILL.md
+npm run deploy:preflight      # ۱۸ بررسی فقط‌خواندنی؛ --online برای DNS/API
 npm run workflows:test       # همهٔ فایل‌های .github/workflows
 npm run release-readiness:test
-npm run selftest:tools       # همهٔ ۱۲ ابزار بالا (بدون داتابیس/شبکه)
+npm run selftest:tools       # همهٔ ابزارهای آفلاین (بدون داتابیس/شبکه)
 ```
+
+اتصال استقرار (remote → Cloudflare → دامنه) یک‌بار برای همیشه، گام‌به‌گام:
+`docs/phase-9/DEPLOY-CONNECT.fa.md`؛ خروجی زندهٔ پیش‌بینی: `docs/phase-9/PREFLIGHT.md` (اکنون NO-GO).
 
 ## ۷. وابسته به بیرون (اجرا نشده — صادقانه)
 

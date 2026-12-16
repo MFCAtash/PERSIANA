@@ -2,27 +2,27 @@
 
 written = the deliverable exists in the repo. verified = it was run, measured or approved by the owner. Weights and phase estimates: `docs/progress-model.json`.
 
-Overall: **74% written**, **60% verified**.
+Overall: **75% written**, **61% verified**.
 
 | Track | Written | Verified |
 |---|---|---|
-| frontend | 87% | 73% |
+| frontend | 87% | 74% |
 | backend | 92% | 82% |
-| devops | 64% | 24% |
+| devops | 72% | 30% |
 | content | 18% | 10% |
 
 | Phase | Weight | Written | Verified | Basis |
 |---|---|---|---|---|
 | 0 Prerequisites | 3 | 55% | 45% | D1, fonts (ADR-0008), tooling done; open: licences, host/domain, F1/F2, env:check run |
 | 1 PRD, IA, data model, API contract | 5 | 85% | 60% | pack delivered, contract checker passes; exit criteria not approved by owner |
-| 2 Visual identity and UI/UX | 12 | 80% | 60% | 2.1-2.5 and 2.7-2.11 delivered; Figma file (2.6) and user test not done |
+| 2 Visual identity and UI/UX | 12 | 84% | 62% | 2.1-2.5 and 2.7-2.11 delivered; this pass adds a Figma handoff validator + generated HANDOFF.md checklist (14 tests) and a round-2 user-test kit with a report/gate tool (9 tests); the Figma file itself (2.6) and the real round-2 sessions remain owner/human work |
 | 3 Frontend infrastructure and slice | 10 | 95% | 85% | built (167 static fa/en pages); typecheck 0, 559 JS tests, audits green |
 | 4 Design System in code | 10 | 92% | 80% | Storybook stories + tests; ds:audit 0; axe 166/0 |
 | 5 Pages | 12 | 93% | 82% | 167 static pages fa/en; a11y 166/0; links 167/0; smoke 62/0; the works listing (5.3) is now a server-rendered catalogue + deferred island (ADR-0021) |
 | 6 Media and interaction | 7 | 88% | 70% | components + A1 responsive image pipeline verified; per-work media waits on verified dates/approved assets |
 | 7 QA, performance, SEO, a11y, release v1 | 8 | 82% | 78% | gates run green locally (axe 166/0, perf budget PASS at the tightened JS 176 KB / CSS 51 KB ratchets, /fa/ JS 172.1 / CSS 49.0); A7+A7b added unit + e2e coverage of the sensitive paths (web coverage 99.8% lines, ratchet locked; only defensive branches remain); A2+A2b cut initial JS (barrel split + next/dynamic islands) and the works-listing island deferred the last app-side chunk (/fa/works/ 177.0 -> 172.6); LCP now measured (desktop Lighthouse ~1.3 s PASS, mobile lab /fa/ 1560 PASS, /en/ 1688 PASS, works detail 2248-2408 PASS after the image pass) and the brand mark removed from the critical path (preloaded image 89 -> 12.2 KB; new perf:lcp instrument + image_preload_kb budget); homepage TBT now measured 0-64 ms PASS (below-the-fold islands viewport-gated with useInView, brand-mark rays rotation removed; new perf:profile trace tool); image pass: 1080/1280 ladder, truthful sizes, next-frame AVIF preload, 240/320 thumbs, and the lazy secondary works hero made priority; residual honest: font payload cut by inventory subset (fa works detail 553 -> 408 KB; remaining ~175 KB is Lateef 500/600 faces, an owner typography decision, no longer LCP-blocking); release blocked on content/licences/domain |
 | 8 Backend and data connection | 10 | 92% | 82% | query core + FastAPI layer + OpenAPI contract + Alembic 0001/0002 + seed + PostgresRepository/PostGIS + report sinks + data-source adapter/fallback + rate limiter/request-id/access log + shared ranking parity; verified on PostgreSQL 18.7 + PostGIS 3.7.0 (Alembic up/down/up, seed idempotent + delete, 10 DB parity/integration tests, pytest 144, Schemathesis 4.34.4 0 failures across 4 seeds on file+postgres repos, live postgres server); NEXT_PUBLIC_USE_API live path + static fallback browser-verified (search, live map GeoJSON, work facts); full local staging round-trip proven on file + Postgres, live and with the API down (docs/phase-8/STAGING.fa.md); deploy-asset assembly (redirects/headers/security.txt, 12 tests) fixed; open: the hosted staging deploy (owner host/domain/credentials) |
-| 9 Full DevOps, hardening, v2 | 5 | 64% | 24% | CI/security/deploy workflows, nginx and cloudflare configs written; the deploy-asset step (redirects/headers/security.txt) is one script with 12 tests wired into all three deploy workflows; compose.staging.yml validates with `docker compose config`. This pass adds operation tooling with tests: content backup/restore (SHA-256 manifest, verify-only, 7 daily + 4 weekly retention, non-destructive replace) + 12 tests; release rollback (redeploy the previous tag through the same production gate, dry-run default) + 6 tests; uptime webhook alerting (Slack/Discord/generic, fail-soft) + tests; compose.prod.yml (postgis + api + nginx) with a Dockerfile build arg for the PostgreSQL extras and a migration/seed entrypoint — validated by `docker compose config` and 9 compose checks; a Trivy image+config workflow; and a workflow validator (9 tests over all 10 workflow files, since none has ever run). Still unverified: no git remote/tokens/Docker daemon, so no workflow, image or compose stack has actually run |
+| 9 Full DevOps, hardening, v2 | 5 | 72% | 30% | CI/security/deploy workflows, nginx and cloudflare configs written; the deploy-asset step (redirects/headers/security.txt) is one script with 12 tests wired into all three deploy workflows; compose.staging.yml validates with `docker compose config`. Earlier: content backup/restore (SHA-256 manifest, verify-only, 7 daily + 4 weekly retention, non-destructive replace) + 12 tests; release rollback + 6 tests; uptime webhook alerting + tests; compose.prod.yml + 9 checks; a Trivy workflow; a workflow validator (9 tests over all 10 files). This pass adds a read-only deploy preflight (18 checks, 14 tests, docs/phase-9/PREFLIGHT.md), a backup/restore drill that runs the real CLIs end to end (7 tests + BACKUP-DRILL.md evidence), server systemd/cron backup assets (6 tests), and the DEPLOY-CONNECT / BACKUP-RESTORE runbooks; preflight and drill actually ran here, so verified rose. Still unverified: no git remote/tokens/domain and no Docker daemon, so no workflow, image, compose stack or remote deploy has actually run |
 | C Content line (10 works), computed | 18 | 18% | 10% | computed from facts.md, media.yaml, licence register, body files |
 
 ## Content stages (average over 10 works)
