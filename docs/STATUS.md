@@ -18,6 +18,28 @@
 
 Tools: `npm run progress` (written vs verified), `python3 scripts/pilot-status.py`, `python3 scripts/media-intake.py`. The dated updates below are the chronological log and are kept as written (some numbers in them predate the first successful build).
 
+## Update 2026-12-16 (royal archive: emblem, reign bar, richer gallery)
+
+Option ۱ of the front-end round — the visual royal archive — is in. The archive already had a
+designed monogram fallback and a lightbox gallery; this adds the seal/coin *motif* and turns the
+reign into a visual position inside the whole archive.
+
+- **`RoyalEmblem`** (`apps/web/src/components/royal/RoyalEmblem.tsx`): a decorative dynasty medallion
+  drawn from the archive's own monogram letter. It is `aria-hidden`, makes no claim to be a real seal
+  or coin, and never touches image attribution — portraits still come only from each king's own
+  `cover`/`gallery` in `meta.yaml`.
+- **`RoyalReignBar`** + `lib/royal/span.ts`: a miniature bar showing where a reign sits inside the
+  span of all 22 kings, computed from the owner's own `reign_fa` text via `parseYearRangeFa`
+  (`getRoyalReignRange()` is cached). One-year reigns stay visible (`MIN_VISIBLE = 1.5%`); inverted
+  or out-of-axis ranges are normalised/clamped; non-finite input yields no bar. 9 unit tests in
+  `tests/royal-span.test.ts`.
+- **King card**: emblem pinned to the portrait corner, reign bar under the kicker.
+- **King page**: emblem on the hero figure, and the gallery title now carries a localized count
+  (`نگارخانه · ۵`) while each caption shows both the description (`alt_fa`) and the credit line.
+- Verified: `web` 412 tests (66 files), lint 0, typecheck 0, build OK; static output shows 22 emblems
+  and 22 reign bars on `/fa/kings/` and the hero emblem + enriched captions on
+  `/fa/kings/cyrus-the-great/`.
+
 ## Update 2026-12-16 (command palette: grouped results + quick links)
 
 The header search (`SiteSearch`) now behaves as a real command palette instead of a flat result list.

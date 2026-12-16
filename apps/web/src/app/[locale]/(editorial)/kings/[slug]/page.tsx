@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
-import { isLocale } from '@persiana/shared-utils';
+import { isLocale, localizeDigits } from '@persiana/shared-utils';
 import { Badge, Breadcrumb, Container, FactsBox, Note, Overline, buttonClass } from '@persiana/ui/components/primitives';
 import { ReadingComfort } from '@persiana/ui/components/ReadingComfort';
 import { Timeline } from '@persiana/ui/components/Timeline';
@@ -11,6 +11,7 @@ import { ReadingProgress } from '@/components/ReadingProgress';
 import { ScrollSpyToc } from '@/components/ScrollSpyToc';
 import { FavoriteButton } from '@/components/favorites';
 import { RoyalGallery } from '@/components/royal/RoyalGallery';
+import { RoyalEmblem } from '@/components/royal/RoyalEmblem';
 import { RoyalMedia } from '@/components/royal/RoyalMedia';
 import { KingCard } from '@/components/royal/KingCard';
 import { Link } from '@/i18n/navigation';
@@ -143,6 +144,7 @@ export default async function KingPage({ params }: { params: Promise<Params> }) 
               sizes="(min-width: 1024px) 380px, 82vw"
               priority
             />
+            <RoyalEmblem className="royal-hero-emblem" monogram={monogramOf(king.meta, name)} />
             {cover?.credit_fa ? <p className="cap">{cover.credit_fa}</p> : null}
           </div>
           <div className="royal-hero-copy">
@@ -215,7 +217,11 @@ export default async function KingPage({ params }: { params: Promise<Params> }) 
       </Container>
 
       <Container className="sec royal-sections">
-        <RoyalGallery images={gallery} title={t('galleryTitle')} emptyNote={t('galleryNote')} />
+        <RoyalGallery
+          images={gallery}
+          title={gallery.length > 0 ? `${t('galleryTitle')} · ${localizeDigits(gallery.length, locale)}` : t('galleryTitle')}
+          emptyNote={t('galleryNote')}
+        />
 
         {peers.length > 0 ? (
           <section aria-labelledby="royal-peers-h" className="royal-section">

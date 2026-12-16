@@ -32,7 +32,10 @@ export function RoyalGallery({ images, title, emptyNote }: { images: RoyalImage[
                 <button type="button" className="royal-gallery-btn" onClick={() => { setIndex(i); setOpen(true); }} aria-label={im.alt_fa}>
                   <RoyalPicture image={im} alt={im.alt_fa} sizes="(min-width: 1024px) 220px, (min-width: 640px) 30vw, 45vw" />
                 </button>
-                {im.credit_fa ? <figcaption className="cap">{im.credit_fa}</figcaption> : null}
+                <figcaption className="cap royal-gallery-cap">
+                  <span className="royal-gallery-desc">{im.alt_fa}</span>
+                  {im.credit_fa ? <span className="royal-gallery-credit">{im.credit_fa}</span> : null}
+                </figcaption>
               </figure>
             </li>
           ))}
