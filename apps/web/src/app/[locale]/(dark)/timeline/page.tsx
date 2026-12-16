@@ -80,7 +80,13 @@ export default async function TimelinePage({ params }: { params: Promise<{ local
         locale={locale}
         labels={{
           filterLabel: t('filterLabel'),
+          filterEmpireLabel: t('filterEmpireLabel'),
           allEras: t('allEras'),
+          allEmpires: t('allEmpires'),
+          overviewLabel: t('overviewLabel'),
+          ribbonHint: t('ribbonHint'),
+          summary: t('summary'),
+          clearFilters: t('clearFilters'),
           legendEmpire: t('legendEmpire'),
           legendKing: t('legendKing'),
           axisNote: t('axisNote'),

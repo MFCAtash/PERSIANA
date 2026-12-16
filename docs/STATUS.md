@@ -18,6 +18,25 @@
 
 Tools: `npm run progress` (written vs verified), `python3 scripts/pilot-status.py`, `python3 scripts/media-intake.py`. The dated updates below are the chronological log and are kept as written (some numbers in them predate the first successful build).
 
+## Update 2026-12-16 (interactive timeline: linked nine-period ribbon, government filter, counts)
+
+Option ۳ — the interactive timeline — is complete.
+
+- **Nine-period ribbon** above the axis: one band per government, ordered chronologically
+  (earliest left) and sized by its real span (`ribbonSegments` in `lib/royal/timeline.ts`), each a
+  link to `/empires/<slug>` with name + span, hover/focus states and an `is-active` marker for the
+  selected government.
+- **Second facet row**: government chips (`همهٔ حکومت‌ها` + 9 governments) alongside the era chips,
+  with a `پاک‌کردن صافی‌ها` clear action and a live summary (`۹ حکومت · ۲۲ پادشاه`) that updates as
+  filters apply. The axis rescales to the visible set; an empty result shows the empty message.
+- Pure helpers (`chronologicalSpans`, `ribbonSegments`, `filterTimeline`) unit-tested in
+  `tests/royal-timeline.test.ts` (9 tests).
+- New fa/en i18n keys: `filterEmpireLabel`, `allEmpires`, `overviewLabel`, `ribbonHint`, `summary`,
+  `clearFilters`.
+- Verified in the browser at `/fa/timeline/`: 9 bands + 9 rows + 22 kings initially; selecting
+  «شاهنشاهی هخامنشی» gives 1 government · 3 kings with the axis rescaled and the band highlighted;
+  clearing restores 9 · 22. `web` 420 tests, typecheck 0, lint 0, build OK.
+
 ## Update 2026-12-16 (royal archive: emblem, reign bar, richer gallery)
 
 Option ۱ of the front-end round — the visual royal archive — is in. The archive already had a
