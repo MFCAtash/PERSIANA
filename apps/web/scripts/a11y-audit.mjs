@@ -3,9 +3,9 @@
  * Full axe accessibility audit over the static export (apps/web/out).
  *
  * Unlike e2e/a11y.spec.ts (the CI gate: serious/critical only, sampled pages), this report
- * covers every prerendered page and every impact level, so moderate/minor debt stays visible.
+ * covers every prerendered page and every impact level (at every selected viewport), so moderate/minor debt stays visible.
  *
- *   node scripts/a11y-audit.mjs [--filter=substring] [--limit=n] [--strict] [--json=path] [--list]
+ *   node scripts/a11y-audit.mjs [--filter=substring] [--limit=n] [--strict] [--json=path] [--list] [--viewports=mobile,tablet,desktop]
  *   npm run a11y:audit (workspace) / npm run a11y:audit -- --filter=kings (repo root)
  *
  * Exit 1 when serious/critical violations exist (or any violation with --strict).
@@ -17,6 +17,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 import AxeBuilder from '@axe-core/playwright';
+import { VIEWPORTS, parseViewports } from './lib/a11y-viewports.mjs';
 
 const outDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'out');
 const args = process.argv.slice(2);
@@ -33,6 +34,7 @@ const limit = Number(opt('limit') || 0);
 const strict = args.includes('--strict');
 const listOnly = args.includes('--list');
 const jsonPath = opt('json');
+const viewports = parseViewports(opt('viewports'));
 
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.avif': 'image/avif', '.woff2': 'font/woff2', '.ico': 'image/x-icon', '.txt': 'text/plain', '.xml': 'application/xml' };
 
@@ -82,28 +84,36 @@ async function main() {
   const port = server.address().port;
 
   const browser = await chromium.launch();
-  const context = await browser.newContext({ viewport: { width: 1280, height: 800 }, reducedMotion: 'reduce' });
-  const page = await context.newPage();
 
   const byRule = new Map();
   const byImpact = { critical: 0, serious: 0, moderate: 0, minor: 0 };
+  const byViewport = {};
+  for (const viewport of viewports) {
+    byViewport[viewport] = { critical: 0, serious: 0, moderate: 0, minor: 0 };
+  }
   let checked = 0;
   try {
-    for (const route of pages) {
-      await page.goto(`http://127.0.0.1:${port}${route}`, { waitUntil: 'domcontentloaded', timeout: 30_000 });
-      await page.waitForLoadState('networkidle', { timeout: 5_000 }).catch(() => undefined);
-      const result = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
-      checked++;
-      for (const violation of result.violations) {
-        byImpact[violation.impact] = (byImpact[violation.impact] ?? 0) + violation.nodes.length;
-        const entry = byRule.get(violation.id) || { id: violation.id, impact: violation.impact, description: violation.description, helpUrl: violation.helpUrl, pages: new Set(), nodes: [] };
-        entry.pages.add(route);
-        for (const node of violation.nodes.slice(0, 3)) {
-          if (entry.nodes.length < 12) entry.nodes.push({ page: route, target: node.target.join(' '), html: node.html.slice(0, 220) });
+    for (const viewport of viewports) {
+      const context = await browser.newContext({ viewport: VIEWPORTS[viewport], reducedMotion: 'reduce' });
+      const page = await context.newPage();
+      for (const route of pages) {
+        await page.goto(`http://127.0.0.1:${port}${route}`, { waitUntil: 'domcontentloaded', timeout: 30_000 });
+        await page.waitForLoadState('networkidle', { timeout: 5_000 }).catch(() => undefined);
+        const result = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
+        checked++;
+        for (const violation of result.violations) {
+          byImpact[violation.impact] = (byImpact[violation.impact] ?? 0) + violation.nodes.length;
+          byViewport[viewport][violation.impact] = (byViewport[viewport][violation.impact] ?? 0) + violation.nodes.length;
+          const entry = byRule.get(violation.id) || { id: violation.id, impact: violation.impact, description: violation.description, helpUrl: violation.helpUrl, pages: new Set(), nodes: [] };
+          entry.pages.add(route);
+          for (const node of violation.nodes.slice(0, 3)) {
+            if (entry.nodes.length < 12) entry.nodes.push({ page: route, target: node.target.join(' '), html: node.html.slice(0, 220) });
+          }
+          byRule.set(violation.id, entry);
         }
-        byRule.set(violation.id, entry);
+        if (checked % 25 === 0) console.error(`  …${checked}/${pages.length * viewports.length} checks`);
       }
-      if (checked % 25 === 0) console.error(`  …${checked}/${pages.length} pages`);
+      await context.close();
     }
   } finally {
     await browser.close();
@@ -115,14 +125,18 @@ async function main() {
     return rank[a.impact] - rank[b.impact] || b.pages.size - a.pages.size;
   }).map((r) => ({ ...r, pages: [...r.pages].sort() }));
 
-  const report = { generatedAt: new Date().toISOString(), pagesChecked: checked, pagesTotal: pages.length, byImpact, rules };
+  const report = { generatedAt: new Date().toISOString(), viewports, pagesChecked: checked, pagesTotal: pages.length, byImpact, byViewport, rules };
   if (jsonPath) {
     fs.mkdirSync(path.dirname(path.resolve(jsonPath)), { recursive: true });
     fs.writeFileSync(jsonPath, JSON.stringify(report, null, 1), 'utf8');
   }
 
-  console.log(`a11y:audit — ${checked} page(s) checked`);
+  console.log(`a11y:audit — ${checked} check(s) (${pages.length} page(s) × ${viewports.length} viewport(s))`);
   console.log(`  violations by impact: critical=${byImpact.critical} serious=${byImpact.serious} moderate=${byImpact.moderate} minor=${byImpact.minor}`);
+  for (const viewport of viewports) {
+    const v = byViewport[viewport];
+    console.log(`  viewport ${viewport}: critical=${v.critical} serious=${v.serious} moderate=${v.moderate} minor=${v.minor}`);
+  }
   for (const rule of rules) {
     console.log(`  [${rule.impact}] ${rule.id}: ${rule.pages.length} page(s) — ${rule.description}`);
     for (const node of rule.nodes.slice(0, 3)) console.log(`      ${node.page}  ${node.target}`);

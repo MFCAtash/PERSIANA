@@ -18,6 +18,28 @@
 
 Tools: `npm run progress` (written vs verified), `python3 scripts/pilot-status.py`, `python3 scripts/media-intake.py`. The dated updates below are the chronological log and are kept as written (some numbers in them predate the first successful build).
 
+## Update 2026-12-16 (a11y across viewports: mobile / tablet / desktop)
+
+The `a11y:audit` tool now sweeps **every viewport**, not just the default desktop width, because axe
+only sees what the browser actually lays out — several real defects were invisible at 1280 px.
+
+- `apps/web/scripts/a11y-audit.mjs` gained `--viewports=mobile,tablet,desktop` (default all three),
+  a per-viewport browser context, a `byViewport` breakdown and a `route × viewport` check count.
+  Viewport definitions/parsing live in `apps/web/scripts/lib/a11y-viewports.mjs` (mobile 390×844,
+  tablet 768×1024, desktop 1280×800; `reducedMotion: 'reduce'`), with `test-a11y-viewports.mjs` wired
+  into `selftest:tools`.
+- The first full sweep (166 pages × 3 = **498 checks**) surfaced two real defects, both fixed:
+  `color-contrast` on the FeatureLab idea numbers (`/en/design/lab/`, `.flab-idea-num`, now
+  `--color-text-primary`) and `label-content-name-mismatch` on the header language switch at ≤900 px,
+  where the visible text is only the short code `FA`/`EN`. The accessible name is now
+  `"<full name> <code>"` (a plain token — axe strips parentheticals, so `"(EN)"` would not match).
+- `ci.yml`'s build job installs Playwright Chromium and runs the audit as
+  `--json=artifacts/a11y-viewports.json`. Notes: `docs/phase-8/A11Y-VIEWPORT.fa.md`.
+
+```
+npm run a11y:audit -w @persiana/web   # 498 checks (166 pages × 3 viewports), 0 serious at each
+```
+
 ## Update 2026-12-16 (claims workbench, preflight fix, API hardening, search evaluation)
 
 Four owner-facing and backend gaps are closed on `release/p0-hygiene`:

@@ -70,6 +70,10 @@ jobs:
         with: { name: sbom, path: sbom.cdx.json, retention-days: 30 }
       - name: Performance budget (bytes per page)
         run: npm run perf:budget -w @persiana/web -- --write
+      - name: Install Playwright Chromium (for the a11y:audit tool)
+        run: npx playwright install chromium
+      - name: a11y:audit across viewports (mobile/tablet/desktop)
+        run: npm run a11y:audit -w @persiana/web -- --json=artifacts/a11y-viewports.json
       - uses: actions/upload-artifact@v4
         with: { name: site, path: apps/web/out, retention-days: 7 }
       - uses: actions/upload-artifact@v4
