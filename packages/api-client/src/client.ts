@@ -67,8 +67,8 @@ export function createApiClient(opts: ApiClientOptions) {
     /** @operationId getReady */
     getReady: () => request(HealthSchema, '/health/ready'),
     /** @operationId listHeritage */
-    listHeritage: (p: { locale?: LocaleParam; category?: string; province?: string; period?: string; style?: string; q?: string; sort?: 'name' | 'year' | 'relevance'; page?: number; pageSize?: number } = {}): Promise<HeritagePage> =>
-      request(HeritagePageSchema, '/api/v1/heritage', { locale: p.locale, category: p.category, province: p.province, period: p.period, style: p.style, q: p.q, sort: p.sort, page: p.page, page_size: p.pageSize }),
+    listHeritage: (p: { locale?: LocaleParam; category?: string; province?: string; period?: string; style?: string; q?: string; sort?: 'name' | 'year' | 'relevance'; page?: number; pageSize?: number; cursor?: string } = {}): Promise<HeritagePage> =>
+      request(HeritagePageSchema, '/api/v1/heritage', { locale: p.locale, category: p.category, province: p.province, period: p.period, style: p.style, q: p.q, sort: p.sort, page: p.page, page_size: p.pageSize, cursor: p.cursor }),
     /** @operationId getHeritage */
     getHeritage: (slug: string, locale: LocaleParam = 'fa'): Promise<HeritageDetail> =>
       request(HeritageDetailSchema, `/api/v1/heritage/${encodeURIComponent(slug)}`, { locale }),

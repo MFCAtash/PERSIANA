@@ -104,3 +104,7 @@ export function search(docs: SearchDoc[], query: string, opts: SearchOptions = {
   // Slug tie-break, not title: the API's Python ranking must produce the same order (ranking.py).
   return hits.sort((a, b) => b.score - a.score || (a.slug < b.slug ? -1 : a.slug > b.slug ? 1 : 0)).slice(0, limit);
 }
+
+// Quality evaluation (MRR / recall / top-1) over a query→slug corpus. Kept in its own module; re-exported
+// here so consumers use the single `@persiana/search` entry point.
+export * from './evaluate';

@@ -3,9 +3,13 @@
 Honest data only: unesco_id is the UNVERIFIED candidate from _pilot.yaml (verified:false, confidence:unverified);
 no summaries/provinces/periods are invented for English. Run: python3 scripts/build-api-fixtures.py"""
 import json
+import sys
 from pathlib import Path
 import yaml
 ROOT = Path(__file__).resolve().parents[1]
+# The fixture must carry the same pagination shape the API serves: import the one implementation.
+sys.path.insert(0, str(ROOT / 'apps' / 'api'))
+from persiana_api.pagination import paginate  # noqa: E402
 H = ROOT / 'content' / 'heritage'; OUT = ROOT / 'api' / 'fixtures'; OUT.mkdir(parents=True, exist_ok=True)
 pilot = yaml.safe_load(open(H / '_pilot.yaml', encoding='utf-8'))['works']
 geo = yaml.safe_load(open(H / '_geo.yaml', encoding='utf-8'))['works']
@@ -19,7 +23,8 @@ for w in pilot:
     items.append(it)
 def dump(name, data): (OUT / name).write_text(json.dumps(data, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
 dump('health.json', {'status': 'ok', 'version': '0.0.0-mock'})
-dump('heritage.list.json', {'items': items, 'pagination': {'page': 1, 'page_size': len(items), 'total': len(items)}})
+_, pagination = paginate(items, page=1, page_size=min(50, max(1, len(items))))
+dump('heritage.list.json', {'items': items, 'pagination': pagination})
 dump('heritage.detail.persepolis.json', {**next(i for i in items if i['slug'] == 'persepolis'), 'criteria': ['i', 'iii', 'vi']})
 for loc in ('fa', 'en'):
     dump(f'map.sites.{loc}.json', {'type': 'FeatureCollection', 'features': [

@@ -70,7 +70,18 @@ export const HeritageDetailSchema = HeritageSummarySchema.extend({
 });
 export type HeritageDetail = z.infer<typeof HeritageDetailSchema>;
 
-export const PaginationSchema = z.object({ page: z.number().int(), page_size: z.number().int(), total: z.number().int() });
+export const PaginationSchema = z.object({
+  page: z.number().int(),
+  page_size: z.number().int(),
+  total: z.number().int(),
+  total_pages: z.number().int().optional(),
+  has_next: z.boolean().optional(),
+  has_prev: z.boolean().optional(),
+  next_page: z.number().int().nullable().optional(),
+  prev_page: z.number().int().nullable().optional(),
+  next_cursor: z.string().nullable().optional(),
+  prev_cursor: z.string().nullable().optional(),
+});
 export const HeritagePageSchema = z.object({ items: z.array(HeritageSummarySchema), pagination: PaginationSchema });
 export type HeritagePage = z.infer<typeof HeritagePageSchema>;
 

@@ -16,6 +16,7 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 from . import __version__
 from .accesslog import clean_access_format, client_ip, format_access_record, render_access_log
 from .accesslog import request_id as new_request_id
+from .pagination import paginate
 from .queries import REPORT_MAX_BODY_BYTES, NotFound, QueryError, validate_report
 from .ratelimit import RateLimiter
 from .reports import ReportSink, build_sink
@@ -31,6 +32,29 @@ LocaleQ = Annotated[Locale, Query()]
 
 def error(status: int, code: str, message: str) -> JSONResponse:
     return JSONResponse({"code": code, "message": message}, status_code=status)
+
+
+# One error taxonomy for every failure: {code, message}. Clients switch on the stable `code`; the HTTP
+# status carries the class. This mapping is the single source of truth (mirrored in api/openapi.yaml),
+# so a framework-raised status never leaks an ad-hoc code.
+HTTP_ERROR_CODES = {
+    400: "validation_error",
+    401: "unauthorized",
+    403: "forbidden",
+    404: "not_found",
+    405: "method_not_allowed",
+    413: "payload_too_large",
+    415: "unsupported_media_type",
+    422: "validation_error",
+    429: "rate_limited",
+    500: "internal_error",
+    503: "not_ready",
+}
+
+
+def http_error_code(status: int) -> str:
+    """Map an HTTP status to the documented error code (``http_error`` for anything unmapped)."""
+    return HTTP_ERROR_CODES.get(status, "http_error")
 
 
 def create_app(settings: Settings | None = None, repo: Repository | None = None, reports: ReportSink | None = None) -> FastAPI:
@@ -148,7 +172,7 @@ def create_app(settings: Settings | None = None, repo: Repository | None = None,
     # ---- errors always have the contract's { code, message } shape ----------------
     @app.exception_handler(StarletteHTTPException)
     async def _http(_: Request, exc: StarletteHTTPException):
-        resp = error(exc.status_code, "not_found" if exc.status_code == 404 else "http_error", str(exc.detail))
+        resp = error(exc.status_code, http_error_code(exc.status_code), str(exc.detail))
         # Forward headers the framework set on the exception (notably `Allow` on 405, RFC 9110). The
         # custom { code, message } body must not drop them.
         for name, value in (exc.headers or {}).items():
@@ -168,6 +192,13 @@ def create_app(settings: Settings | None = None, repo: Repository | None = None,
     @app.exception_handler(NotFound)
     async def _missing(_: Request, exc: NotFound):
         return error(404, "not_found", f"unknown slug: {exc}")
+
+    @app.exception_handler(Exception)
+    async def _unhandled(_: Request, exc: Exception):
+        # Last line of defence: never leak a stack trace, always the documented shape. The access log
+        # already recorded the 500; log the cause for the operator.
+        logging.getLogger("persiana.error").exception("unhandled error: %s", exc)
+        return error(500, "internal_error", "internal server error")
 
     # ---- health -------------------------------------------------------------------
     @app.get("/health")
@@ -211,8 +242,9 @@ def create_app(settings: Settings | None = None, repo: Repository | None = None,
     @app.get("/api/v1/heritage")
     def list_heritage(request: Request, locale: LocaleQ = "fa", category: Category | None = None, province: str | None = None, period: str | None = None,
                       style: str | None = None, q: Annotated[str | None, Query(max_length=100)] = None, sort: Literal["name", "year", "relevance"] = "name",
-                      page: Annotated[int, Query(ge=1)] = 1, page_size: Annotated[int, Query(ge=1, le=50)] = 12):
-        return reply(request, db().list_heritage(locale=locale, category=category, province=province, period=period, style=style, q=q, sort=sort, page=page, page_size=page_size))
+                      page: Annotated[int, Query(ge=1)] = 1, page_size: Annotated[int, Query(ge=1, le=50)] = 12,
+                      cursor: Annotated[str | None, Query(min_length=1, max_length=64)] = None):
+        return reply(request, db().list_heritage(locale=locale, category=category, province=province, period=period, style=style, q=q, sort=sort, page=page, page_size=page_size, cursor=cursor))
 
     @app.get("/api/v1/heritage/{slug}")
     def get_heritage(request: Request, slug: Slug, locale: LocaleQ = "fa"):
@@ -245,8 +277,13 @@ def create_app(settings: Settings | None = None, repo: Repository | None = None,
         raise NotFound(f"{type}/{slug}")
 
     @app.get("/api/v1/articles")
-    def list_articles(request: Request, locale: LocaleQ = "fa", page: Annotated[int, Query(ge=1)] = 1, page_size: Annotated[int, Query(ge=1, le=50)] = 12):
-        return reply(request, {"items": [], "pagination": {"page": page, "page_size": page_size, "total": 0}})
+    def list_articles(request: Request, locale: LocaleQ = "fa", page: Annotated[int, Query(ge=1)] = 1, page_size: Annotated[int, Query(ge=1, le=50)] = 12,
+                      cursor: Annotated[str | None, Query(min_length=1, max_length=64)] = None):
+        try:
+            _, pagination = paginate([], page=page, page_size=page_size, cursor=cursor)
+        except ValueError as exc:
+            return error(422, "validation_error", str(exc))
+        return reply(request, {"items": [], "pagination": pagination})
 
     @app.get("/api/v1/articles/{slug}")
     def get_article(request: Request, slug: Slug, locale: LocaleQ = "fa"):

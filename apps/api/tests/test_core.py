@@ -62,7 +62,8 @@ class Queries(unittest.TestCase):
 
     def test_list_default_sorted_by_name_and_paginated(self):
         r = self.ix.list_heritage()
-        self.assertEqual(r["pagination"], {"page": 1, "page_size": 12, "total": 3})
+        self.assertEqual({k: r["pagination"][k] for k in ("page", "page_size", "total", "total_pages", "has_next", "has_prev")},
+                         {"page": 1, "page_size": 12, "total": 3, "total_pages": 1, "has_next": False, "has_prev": False})
         self.assertEqual(self.slugs(r), ["test-site-alpha", "test-site-beta", "test-site-gamma"])
         self.assertEqual(self.slugs(self.ix.list_heritage(page=2, page_size=2)), ["test-site-gamma"])
         self.assertEqual(self.ix.list_heritage(page=9)["items"], [])

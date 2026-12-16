@@ -8,6 +8,7 @@ from typing import Any, Literal
 from . import __version__
 from .content import Site, Taxon
 from .geo import haversine_km
+from .pagination import CursorError, paginate
 from .ranking import build_docs
 from .ranking import search as rank_search
 from .textfa import normalize_fa
@@ -39,11 +40,13 @@ def similarity(a: str, b: str) -> float:
     return len(ta & tb) / len(ta | tb) if ta and tb else 0.0
 
 
-def _page(items: list[Any], page: int, page_size: int) -> tuple[list[Any], dict[str, int]]:
-    if page < 1 or not 1 <= page_size <= 50:
-        raise QueryError("page must be >= 1 and page_size between 1 and 50")
-    start = (page - 1) * page_size
-    return items[start : start + page_size], {"page": page, "page_size": page_size, "total": len(items)}
+def _page(items: list[Any], page: int, page_size: int, cursor: str | None = None) -> tuple[list[Any], dict[str, Any]]:
+    try:
+        return paginate(items, page=page, page_size=page_size, cursor=cursor)
+    except CursorError:
+        raise QueryError("invalid cursor") from None
+    except ValueError as exc:
+        raise QueryError(str(exc)) from None
 
 
 class Index:
@@ -129,7 +132,8 @@ class Index:
 
     # ---- lists -------------------------------------------------------------------
     def list_heritage(self, *, locale: Locale = "fa", category: str | None = None, province: str | None = None, period: str | None = None,
-                      style: str | None = None, q: str | None = None, sort: str = "name", page: int = 1, page_size: int = 12) -> dict[str, Any]:
+                      style: str | None = None, q: str | None = None, sort: str = "name", page: int = 1, page_size: int = 12,
+                      cursor: str | None = None) -> dict[str, Any]:
         if category is not None and category not in CATEGORIES:
             raise QueryError(f"category must be one of {', '.join(CATEGORIES)}")
         if sort not in ("name", "year", "relevance"):
@@ -153,7 +157,7 @@ class Index:
             items = sorted(items, key=lambda s: (s.unesco_year is None, s.unesco_year or 0, s.slug))
         else:
             items = sorted(items, key=lambda s: (normalize_fa(s.name[locale] or s.name["fa"]), s.slug))
-        chunk, pagination = _page(items, page, page_size)
+        chunk, pagination = _page(items, page, page_size, cursor)
         return {"items": [self.summary(s) for s in chunk], "pagination": pagination}
 
     def get_heritage(self, slug: str) -> dict[str, Any]:

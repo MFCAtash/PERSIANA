@@ -133,3 +133,9 @@ node scripts/uptime-check.mjs --url https://<staging-domain>/api/health/ready
 4. محتوا/مجوز: ۰/۱۰ اثر READY و ۰/۱۰۹ مجوز تأییدشده؛ staging با fixture مصنوعی تمرین شد، نه با محتوای واقعی.
 
 > جمع‌بندی: مسیر فنی فاز ۸ (فایل + Postgres، جست‌وجو/نقشه/اطلاعات اثر، بازگشت ایستا، CORS، هدرها، security.txt) **اجرا و اثبات شد**. تنها چیزی که «کد» نیست، حساب/دامنه و محتوای تأییدشده است.
+
+## اسناد مرتبط
+
+- `docs/phase-8/API-CONTRACT.fa.md` — سخت‌سازی قرارداد API (صفحه‌بندی + cursor، تاکسونومی خطا، مثال‌ها).
+- `docs/phase-8/SEARCH-EVAL.fa.md` — دروازهٔ عددی کیفیت جست‌وجو (MRR/recall/top-1).
+- `docs/phase-9/DEPLOY-CONNECT.fa.md` و `docs/phase-9/PREFLIGHT.md` — اتصال استقرار و پیش‌پرواز.

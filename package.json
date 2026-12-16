@@ -44,6 +44,7 @@
     "content:validate:zod": "npm run content:validate -w @persiana/web",
     "content:release": "npm run content:release -w @persiana/web",
     "content:release:mvp": "npm run content:release:mvp -w @persiana/web",
+    "search:eval": "npm run search:eval -w @persiana/web",
     "web:sync": "npm run sync -w @persiana/web",
     "api:fixtures": "python3 scripts/build-api-fixtures.py",
     "api:contract": "python3 scripts/check-api-contract.py",
