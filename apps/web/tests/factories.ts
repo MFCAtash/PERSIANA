@@ -36,7 +36,22 @@ export function work(o: {
   meta?: Record<string, unknown>;
   periodFa?: string;
   coordinates?: [number, number] | null;
+  coordinatesVerified?: boolean;
+  /** fa body format: "mdx" is a releasable body, "md" is a received draft, false = no body. */
+  fa?: 'mdx' | 'md' | false;
+  en?: boolean;
 }): Work {
+  const faWanted = o.fa === 'mdx' || o.fa === 'md' || (o.fa !== false && o.periodFa !== undefined);
+  const faFormat: 'mdx' | 'md' = o.fa === 'mdx' ? 'mdx' : 'md';
+  const body = (locale: 'fa' | 'en', format: 'mdx' | 'md'): Work['bodies']['fa'] =>
+    ({
+      locale,
+      file: format === 'mdx' ? `${locale}.mdx` : `${locale}.md`,
+      format,
+      frontmatter: { period: o.periodFa ?? '' },
+      source: '',
+    }) as unknown as Work['bodies']['fa'];
+
   return {
     slug: o.slug,
     order: o.order ?? 1,
@@ -52,12 +67,10 @@ export function work(o: {
     },
     media: { work_slug: o.slug, images: o.images ?? [], videos: [], ...(o.audio ? { audio: o.audio } : {}) },
     coordinates: o.coordinates ?? null,
-    coordinatesVerified: false,
+    coordinatesVerified: o.coordinatesVerified ?? false,
     bodies: {
-      fa: o.periodFa
-        ? ({ locale: 'fa', file: 'fa.md', format: 'md', frontmatter: { period: o.periodFa }, source: '' } as unknown as Work['bodies']['fa'])
-        : null,
-      en: null,
+      fa: faWanted ? body('fa', faFormat) : null,
+      en: o.en ? body('en', 'mdx') : null,
     },
   } as unknown as Work;
 }

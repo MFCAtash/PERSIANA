@@ -109,6 +109,13 @@ class WorkflowTests(unittest.TestCase):
         self.assertIn('deploy-assets.mjs', gates)
         self.assertIn('NEXT_PUBLIC_ALLOW_INDEXING', gates)
 
+    def test_production_content_gate_mode_is_switchable_and_defaults_to_release(self):
+        text = (WORKFLOWS / 'deploy-production.yml').read_text(encoding='utf8')
+        self.assertIn('CONTENT_GATE', text)
+        self.assertIn('${GATE:-release}', text, 'an unset CONTENT_GATE must default to the release gate')
+        self.assertIn('content:release:mvp', text)
+        self.assertIn('content:release ', text + ' ', 'the release branch must still run the strict gate')
+
     def test_staging_and_preview_keep_indexing_off(self):
         for name in ('deploy-staging.yml', 'deploy-preview.yml'):
             text = (WORKFLOWS / name).read_text(encoding='utf8')

@@ -2,9 +2,10 @@
 Tick only with evidence (a command output, a report file or a screenshot). Nothing here is done yet.
 
 ## 1. Content gate (owner)
+- [ ] choose the launch gate: repository variable `CONTENT_GATE` = `release` (default) or `mvp`
 - [ ] every published work: claims resolved, `fa.mdx`, `status: published`, `verified: true`  → `python3 scripts/content-queue.py --mvp`
-- [ ] coordinates verified (`_geo.yaml verified: true`)
-- [ ] every shown image: licence verified → `npm run content:release`
+- [ ] coordinates verified (`_geo.yaml verified: true`) — **required by `release`, not by `mvp`**
+- [ ] every shown image: licence verified → `npm run content:release --gate=release` (or `--gate=mvp` for an MVP launch)
 - [ ] English text for each published work (otherwise its EN page stays noindex and is not in the sitemap)
 - [ ] About / Privacy / Contact texts approved; contact address set
 

@@ -8,17 +8,20 @@
 
 | دروازه | شرط | ابزار |
 |---|---|---|
-| **MVP** (معیار خروجی فاز ۵) | ≥ ۳ اثر READY | `npm run content:mvp` |
-| **deploy** (امروز در `deploy-production`) | **همهٔ** ۱۰ اثر READY + `_geo.yaml` تأییدشده | `npm run content:release` |
+| **MVP** (معیار خروجی فاز ۵) | ≥ ۳ اثر **منتشرشده** (`status: published`) READY | `npm run content:mvp` + `npm run content:release:mvp` |
+| **release** (دروازهٔ استقرار) | **همهٔ** ۱۰ اثر READY + `_geo.yaml` تأییدشده | `npm run content:release` |
 
 **READY یعنی** (هر چهار مورد با هم): ۱) هر ادعای `facts.md` منبع واقعی (نه `TODO`) و درجهٔ اطمینان غیر از
 `unverified` دارد؛ ۲) `fa.mdx` وجود دارد؛ ۳) در `meta.yaml` هم `status: published` و هم `verified: true`؛
 ۴) هیچ تصویر `approved` بدون `license_verified` نیست.
 
-> **تصمیم سیاست انتشار (باز مانده — تصمیم مالک):** `apps/web/scripts/release-check.ts` امروز **هر ده** اثر را
-> می‌سنجد، نه فقط منتشرشده‌ها. پس حتی اگر ۳ اثر READY شوند، دروازهٔ deploy باز نمی‌شود. اگر معیار خروجی همان
-> «۳ اثر» است، این اسکریپت باید فقط آثار `status: published` را بسنجد (یک تغییر کوچک و صریح). تا وقتی این
-> تصمیم گرفته نشده، `npm run release:readiness:gate` قرمز می‌ماند — و این **درست** است، چون واقعیت را پنهان نمی‌کند.
+> **تصمیم سیاست انتشار (اجرا شد — ۲۰۲۶-۱۲-۱۶):** `apps/web/scripts/release-check.ts` اکنون دو حالت دارد:
+> `--gate=mvp` فقط آثار `status: published` را می‌سنجد و با ۳ اثر READY سبز می‌شود (همان قاعدهٔ
+> `content-queue.py --mvp`)؛ `--gate=release` (پیش‌فرض) همان دروازهٔ سخت است (همهٔ ۱۰ اثر + `_geo.yaml`).
+> `scripts/release-readiness.py` هم دقیقاً همین دو دروازه را جدا گزارش می‌کند (`--gate=mvp` / `--gate=release` /
+> `--gate` = هر دو). در `deploy-production` هر دو گیت محتوا اجرا می‌شوند و **حالت نهایی** با متغیر مخزن
+> `CONTENT_GATE` انتخاب می‌شود: مقدار `release` (پیش‌فرض) یا `mvp`. مختصات تأییدشده شرط **release** است، نه MVP.
+> یعنی این بنبست برطرف شد: با ۳ اثر منتشرشده، انتشار MVP ممکن است در حالی که دروازهٔ release همچنان سخت می‌ماند.
 
 ## ۲. وضعیت فعلی (تولید خودکار — `docs/release/READINESS.md`)
 
@@ -66,9 +69,11 @@ npm run content:promote -- <slug> --dry-run
 ```bash
 npm run content:queue        # READY چقدر است؟
 npm run release:readiness    # گزارش واحد
-npm run content:mvp          # دروازهٔ MVP (≥۳ اثر)
-npm run content:release      # دروازهٔ deploy (همهٔ آثار + مختصات) — تصمیم §۱
-npm run release:readiness:gate
+npm run content:mvp          # دروازهٔ MVP (≥۳ اثر منتشرشده) — content-queue
+npm run content:release:mvp  # دروازهٔ MVP — همان قاعده روی محتوای بارگذاری‌شده
+npm run content:release      # دروازهٔ release (همهٔ آثار + مختصات)
+npm run release:readiness:gate        # دروازهٔ deploy (هر دو با هم)
+npm run release:readiness:mvp         # فقط دروازهٔ MVP
 ```
 
 ### گام ۵ — متن انگلیسی (اختیاری برای index شدن)
@@ -80,8 +85,9 @@ npm run release:readiness:gate
 - **مجوز اول** است چون ۱۰۹ تصویر در برابر ۸۴ ادعا، و چون مجوز یک «بله/خیر ساده» است (باز کردن یک صفحه).
   ادعاها بیشتر وقت می‌برند (جست‌وجو + قضاوت).
 - **متن‌ها آخر** می‌آیند چون promotion فقط وقتی معنا دارد که ادعاها منبع گرفته باشند.
-- **هر سه ابزار یک منطق READY مشترک دارند** (content-queue / release-readiness) و
-  `scripts/test-release-readiness.py` ثابت می‌کند این دو روی مخزن واقعی **هیچ‌وقت واگرا نمی‌شوند**.
+- **همهٔ ابزارها یک منطق READY مشترک دارند** (content-queue / release-readiness / `release-check.ts`) و
+  `scripts/test-release-readiness.py` ثابت می‌کند این‌ها روی مخزن واقعی **هیچ‌وقت واگرا نمی‌شوند**؛
+  `apps/web/tests/release-gate.test.ts` هم هر دو حالت MVP/release را روی فیکسچرهای مصنوعی می‌سنجد.
 
 ## ۵. چک‌لیست مالک (به ترتیب)
 
@@ -90,7 +96,7 @@ npm run release:readiness:gate
 - [ ] `fa.mdx` هر اثر منتشرشده موجود است (`npm run content:promote`)
 - [ ] `status: published` + `verified: true` در متای آثار منتشرشده
 - [ ] `_geo.yaml → verified: true` پس از گرفتن مختصات ۳ اثر سری
-- [ ] تصمیم §۱ گرفته و (در صورت لزوم) `release-check.ts` اصلاح شد
+- [ ] دروازهٔ مناسب را در `deploy-production` انتخاب کنید: متغیر مخزن `CONTENT_GATE` = `release` (پیش‌فرض) یا `mvp`
 - [ ] متن انگلیسی آثار منتشرشده (برای index شدن EN)
 - [ ] About/Privacy/Contact بازبینی و `CONTACT_EMAIL` و `PRODUCTION_SITE_URL` ست شد
 - [ ] سپس (و فقط سپس) `npm run release:readiness:gate` سبز → انتشار با تگ `v1.0.0`

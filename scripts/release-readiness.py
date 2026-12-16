@@ -4,19 +4,21 @@
     python3 scripts/release-readiness.py              # markdown to stdout
     python3 scripts/release-readiness.py --md         # also write docs/release/READINESS.md
     python3 scripts/release-readiness.py --json       # machine-readable
-    python3 scripts/release-readiness.py --gate       # exit 1 unless the real deploy gate would pass
+    python3 scripts/release-readiness.py --gate       # exit 1 unless the deploy gate would pass
+    python3 scripts/release-readiness.py --gate=mvp   # exit 1 unless >= 3 published works are READY
+    python3 scripts/release-readiness.py --gate=release  # exit 1 unless every work is READY + geo verified
     python3 scripts/release-readiness.py --root=/tmp/x   # inspect another tree (tests)
 
 It reads only content/heritage/* and never changes a file or marks anything verified. A work is READY
 with the same four rules as scripts/content-queue.py (claims resolved, fa.mdx, published+verified, every
-approved image licensed). Two gates are reported separately because the project uses both:
+approved image licensed). The gates now match `apps/web/scripts/release-check.ts` exactly:
 
-  MVP gate      >= 3 works READY                      (roadmap exit criterion; content-queue --mvp)
-  deploy gate   every work READY + _geo.yaml verified (what deploy-production runs today: content:release)
+  MVP gate      >= 3 *published* works READY          (phase-5 exit criterion; content:release --gate=mvp)
+  release gate  every work READY + _geo.yaml verified (deploy gate; content:release --gate=release)
+  deploy gate   MVP and release together              (what deploy-production blocks on)
 
-The deploy gate is deliberately shown as-is. `apps/web/scripts/release-check.ts` currently checks *all*
-ten works, not only published ones, so even three READY works would not unlock production. That is a
-release-policy decision for the owner; READINESS.md names it instead of hiding it. See
+Coordinates verified is a *release* criterion, not an MVP one. `deploy-production` runs both content
+gates and chooses the final one with the repository variable CONTENT_GATE (default: release). See
 docs/content-work/README.fa.md.
 """
 from __future__ import annotations
@@ -140,16 +142,17 @@ def collect(root: Path) -> dict:
         'unlicensed': sum(w['unlicensed'] for w in works),
     }
 
-    mvp_pass = totals['ready'] >= MVP_REQUIRED
+    ready_published = [w['slug'] for w in works if w['ready'] and w['status'] == 'published']
+    mvp_pass = len(ready_published) >= MVP_REQUIRED
     release_reasons: list[str] = []
     if not coordinates_verified:
         release_reasons.append('_geo.yaml verified is false (approximate coordinates)')
     not_ready = [w['slug'] for w in works if not w['ready']]
     if not_ready:
-        release_reasons.append(f'{len(not_ready)} of {len(works)} works are not READY (content:release checks every work today)')
+        release_reasons.append(f'{len(not_ready)} of {len(works)} works are not READY (the release gate checks every work)')
 
     gate = {
-        'mvp': {'required': MVP_REQUIRED, 'ready': totals['ready'], 'pass': mvp_pass},
+        'mvp': {'required': MVP_REQUIRED, 'ready': len(ready_published), 'published': totals['published'], 'pass': mvp_pass},
         'release': {'pass': not release_reasons, 'reasons': release_reasons},
         'deploy': mvp_pass and not release_reasons,
     }
@@ -169,22 +172,22 @@ def markdown(report: dict) -> str:
     lines = [
         '# آمادگی انتشار (تولید خودکار)',
         '',
-        'اجرا: `npm run release:readiness`  ·  نسخهٔ ماشینی: `npm run release:readiness -- --json`  ·  دروازه: `npm run release:readiness:gate`',
+        'اجرا: `npm run release:readiness`  ·  نسخهٔ ماشینی: `npm run release:readiness -- --json`  ·  دروازه: `npm run release:readiness:gate` (`--gate=mvp` یا `--gate=release`)',
         '',
         f"**{t['ready']} از {t['works']} اثر READY** · claims باز: {t['open']} از {t['claims']} ({t['highOpen']} اولویت H) · تصاویر بدون مجوز تأییدشده: {t['unlicensed']} از {t['images']} · مختصات تأییدشده: {'بله' if report['coordinatesVerified'] else 'خیر'}",
         '',
         '## دو دروازهٔ متفاوت',
         '',
-        '| دروازه | شرط | وضعیت |',
-        '|---|---|---|',
-        f"| MVP (خروجی فاز ۵) | ≥ {MVP_REQUIRED} اثر READY (همان `content-queue --mvp`) | {'✅ عبور' if g['mvp']['pass'] else '⛔ ناموفق'} |",
-        f"| deploy (امروز در `deploy-production`) | همهٔ ۱۰ اثر READY + `_geo.yaml` تأییدشده (همان `content:release`) | {'✅ عبور' if g['release']['pass'] else '⛔ ناموفق'} |",
+        '| دروازه | شرط | ابزار | وضعیت |',
+        '|---|---|---|---|',
+        f"| MVP (خروجی فاز ۵) | ≥ {MVP_REQUIRED} اثر **منتشرشده** READY | `content:release --gate=mvp` + `content-queue --mvp` | {'✅ عبور' if g['mvp']['pass'] else '⛔ ناموفق'} |",
+        f"| release (استقرار) | همهٔ {t['works']} اثر READY + `_geo.yaml` تأییدشده | `content:release --gate=release` | {'✅ عبور' if g['release']['pass'] else '⛔ ناموفق'} |",
         '',
     ]
     if not g['release']['pass']:
-        lines += ['دلایل دروازهٔ deploy:', ''] + [f'- {r}' for r in g['release']['reasons']] + ['']
+        lines += ['دلایل دروازهٔ release:', ''] + [f'- {r}' for r in g['release']['reasons']] + ['']
     lines += [
-        '> **تصمیم لازم:** `apps/web/scripts/release-check.ts` امروز **هر ده** اثر را می‌سنجد، نه فقط منتشرشده‌ها؛ پس حتی ۳ اثر READY هم production را باز نمی‌کند. اگر معیار خروجی «۳ اثر» است، این اسکریپت باید فقط آثار `status: published` را بسنجد. این یک تصمیم سیاست انتشار است و در `docs/content-work/README.fa.md` باز مانده است.',
+        '> **قاعدهٔ اجراشده (۲۰۲۶-۱۲-۱۶):** `apps/web/scripts/release-check.ts` دو حالت دارد. `--gate=mvp` فقط آثار `status: published` را می‌سنجد و با ۳ اثر READY سبز می‌شود (همان معیار `content-queue --mvp`)؛ `--gate=release` (پیش‌فرض) همان دروازهٔ سخت است: همهٔ ۱۰ اثر + `_geo.yaml`. `deploy-production` هر دو گیت محتوا را اجرا می‌کند و حالت نهایی را متغیر مخزن `CONTENT_GATE` تعیین می‌کند (`release` پیش‌فرض؛ برای انتشار MVP آن را `mvp` بگذارید). مختصات تأییدشده شرط **release** است، نه MVP؛ نقشه موقعیت تقریبی را خودش تقریبی نشان می‌دهد.',
         '',
         '## وضعیت هر اثر',
         '',
@@ -228,7 +231,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument('--out', type=Path, help='markdown output (default: <root>/docs/release/READINESS.md with --md)')
     parser.add_argument('--md', action='store_true', help='write the markdown report to disk')
     parser.add_argument('--json', action='store_true', help='print JSON instead of markdown')
-    parser.add_argument('--gate', action='store_true', help='exit 1 unless the deploy gate would pass')
+    parser.add_argument('--gate', nargs='?', const='deploy', choices=['deploy', 'mvp', 'release'], default=None,
+                        help='exit 1 unless the chosen gate passes (deploy|mvp|release; default deploy)')
     args = parser.parse_args(argv)
 
     report = collect(args.root)
@@ -243,9 +247,12 @@ def main(argv: list[str] | None = None) -> int:
     elif not args.md:
         print(text)
 
-    if args.gate and not report['gate']['deploy']:
-        print('\nrelease-readiness: DEPLOY GATE FAIL', file=sys.stderr)
-        return 1
+    if args.gate:
+        mode = args.gate
+        passed = report['gate']['mvp']['pass'] if mode == 'mvp' else report['gate']['release']['pass'] if mode == 'release' else report['gate']['deploy']
+        if not passed:
+            print(f'\nrelease-readiness: {mode.upper()} GATE FAIL', file=sys.stderr)
+            return 1
     return 0
 
 

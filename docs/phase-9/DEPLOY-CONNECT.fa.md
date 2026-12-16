@@ -53,7 +53,12 @@ gh variable set CF_PAGES_PROJECT    --body persiana
 gh variable set CF_STORYBOOK_PROJECT --body persiana-storybook   # اختیاری
 gh variable set PRODUCTION_SITE_URL --body https://persiana.example   # دامنهٔ نهایی، https و بدون مسیر
 gh variable set CONTACT_EMAIL       --body security@persiana.example
+gh variable set CONTENT_GATE        --body release   # یا mvp برای انتشار با معیار فاز ۵ (≥۳ اثر منتشرشده)
 ```
+
+**چرا `CONTENT_GATE` مهم است:** `deploy-production` دو گیت محتوا را اجرا می‌کند؛ `CONTENT_GATE` تعیین می‌کند
+دروازهٔ نهایی کدام باشد: `release` (پیش‌فرض؛ همهٔ ۱۰ اثر + `_geo.yaml` تأییدشده) یا `mvp` (فقط ≥۳ اثر
+منتشرشده READY — معیار خروجی فاز ۵). مقدار نامعتبر، job را با خطا متوقف می‌کند. جزئیات: `docs/content-work/README.fa.md`.
 
 **چرا `DEPLOY_TARGET` حیاتی است:** در workflowها، deploy jobها شرط `if: vars.DEPLOY_TARGET == 'cloudflare'`
 دارند. بدون آن، jobها **بی‌صدا skip می‌شوند** — نه خطا، نه استقرار. preflight همین را FAIL می‌کند.
@@ -88,7 +93,8 @@ gh workflow run deploy-production.yml     # نیازمند تأیید محیط p
 ```
 
 `deploy-production` خودش دروازه‌های محتوا/مجوز/audit/CSP و تأیید مالک را دوباره می‌گذراند. اگر محتوا ناقص باشد،
-**قبل از** انتشار متوقف می‌شود؛ همین ویژگی است که استقرار را امن می‌کند.
+**قبل از** انتشار متوقف می‌شود؛ همین ویژگی است که استقرار را امن می‌کند. دروازهٔ نهایی محتوا با متغیر مخزن
+`CONTENT_GATE` انتخاب می‌شود (`release` پیش‌فرض، یا `mvp`).
 
 ## ۷. بازگردانی (اگر بد شد)
 

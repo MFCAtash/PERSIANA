@@ -7,7 +7,7 @@ Content arrives as received drafts (`fa.draft.md`) that cannot satisfy the full 
 - **Zod** (authoritative, `schema.ts`): identity fields are always required (slug, locale, names, category, status, verified, confidence). `status: published` additionally requires unesco_id, unesco_year, serial, province, coordinates, period, voice, ≥1 source and `verified: true`.
 - `.draft.md` is compiled as **markdown** (`format: 'md'`), `.mdx` as MDX: a stray `<` or `{` in a received text cannot break the build.
 - Build gate: `prebuild` runs `content:validate` (Zod via tsx). `npm run content:validate` (Python, PyYAML only) runs the same rules without npm — kept in sync by `content-schema/fixtures/cases.json`, tested by both implementations.
-- Release gate (not in build): `npm run content:release` fails while any work is unpublished/unverified, coordinates are approximate or an approved image has no verified licence. Until then every page is `noindex` (`NEXT_PUBLIC_ALLOW_INDEXING=false`).
+- Release gate (not in build): `npm run content:release` (`--gate=release`, the default) fails while any work is unpublished/unverified, coordinates are approximate or an approved image has no verified licence. `--gate=mvp` is the phase-5 criterion (≥3 *published* READY works, coordinates not required); `deploy-production` selects the final mode with the `CONTENT_GATE` repository variable. Until the release gate passes every page is `noindex` (`NEXT_PUBLIC_ALLOW_INDEXING=false`).
 - English bodies do not exist yet: the page renders names, facts and a "translation pending" notice; it never machine-translates.
 - Unverified image licences are shown as "source and licence: pending", never invented.
 ## Consequences

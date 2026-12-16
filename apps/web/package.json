@@ -11,6 +11,7 @@
     "sync": "node scripts/sync-assets.mjs && tsx scripts/build-search-docs.ts",
     "content:validate": "tsx scripts/validate-content.ts",
     "content:release": "tsx scripts/release-check.ts",
+    "content:release:mvp": "tsx scripts/release-check.ts --gate=mvp",
     "royal:en": "tsx scripts/royal-en-workshop.ts",
     "prebuild": "npm run content:validate && npm run sync && npm run og:royal && node scripts/build-brand-mark.mjs",
     "brand:mark": "node scripts/build-brand-mark.mjs",

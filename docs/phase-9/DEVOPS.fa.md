@@ -21,7 +21,8 @@
 | تصویر API با پشتیبانی PostgreSQL + entrypoint مهاجرت/seed | ساخته؛ فقط `config` اعتبارسنجی شده | `compose.prod.yml` · `npm run compose:test` |
 | اسکن آسیب‌پذیری کانتینر (Trivy image + config) | workflow آماده؛ هرگز اجرا نشده | `.github/workflows/container-scan.yml` |
 | اعتبارسنجی همهٔ workflowها (YAML/پین‌بودن action/cron/env) | ساخته و تست‌شده | `npm run workflows:test` |
-| گزارش آمادگی انتشار (یک نگاه، دو دروازه) | ساخته و تست‌شده | `docs/release/READINESS.md` · `npm run release-readiness:test` |
+| گزارش آمادگی انتشار (یک نگاه، دو دروازه؛ `--gate=mvp|release`) | ساخته و تست‌شده | `docs/release/READINESS.md` · `npm run release-readiness:test` |
+| تفکیک دروازهٔ انتشار MVP/release (انتخاب با `CONTENT_GATE`) | ساخته و تست‌شده | `apps/web/src/lib/content/release-gate.ts` · `npm run content:release:mvp` |
 
 ## ۱. پشتیبان‌گیری و بازیابی (ADR-0001: پایگاه داده یک ایندکس مشتق است)
 

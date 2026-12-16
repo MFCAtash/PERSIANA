@@ -1,22 +1,22 @@
 # آمادگی انتشار (تولید خودکار)
 
-اجرا: `npm run release:readiness`  ·  نسخهٔ ماشینی: `npm run release:readiness -- --json`  ·  دروازه: `npm run release:readiness:gate`
+اجرا: `npm run release:readiness`  ·  نسخهٔ ماشینی: `npm run release:readiness -- --json`  ·  دروازه: `npm run release:readiness:gate` (`--gate=mvp` یا `--gate=release`)
 
 **0 از 10 اثر READY** · claims باز: 73 از 84 (52 اولویت H) · تصاویر بدون مجوز تأییدشده: 109 از 109 · مختصات تأییدشده: خیر
 
 ## دو دروازهٔ متفاوت
 
-| دروازه | شرط | وضعیت |
-|---|---|---|
-| MVP (خروجی فاز ۵) | ≥ 3 اثر READY (همان `content-queue --mvp`) | ⛔ ناموفق |
-| deploy (امروز در `deploy-production`) | همهٔ ۱۰ اثر READY + `_geo.yaml` تأییدشده (همان `content:release`) | ⛔ ناموفق |
+| دروازه | شرط | ابزار | وضعیت |
+|---|---|---|---|
+| MVP (خروجی فاز ۵) | ≥ 3 اثر **منتشرشده** READY | `content:release --gate=mvp` + `content-queue --mvp` | ⛔ ناموفق |
+| release (استقرار) | همهٔ 10 اثر READY + `_geo.yaml` تأییدشده | `content:release --gate=release` | ⛔ ناموفق |
 
-دلایل دروازهٔ deploy:
+دلایل دروازهٔ release:
 
 - _geo.yaml verified is false (approximate coordinates)
-- 10 of 10 works are not READY (content:release checks every work today)
+- 10 of 10 works are not READY (the release gate checks every work)
 
-> **تصمیم لازم:** `apps/web/scripts/release-check.ts` امروز **هر ده** اثر را می‌سنجد، نه فقط منتشرشده‌ها؛ پس حتی ۳ اثر READY هم production را باز نمی‌کند. اگر معیار خروجی «۳ اثر» است، این اسکریپت باید فقط آثار `status: published` را بسنجد. این یک تصمیم سیاست انتشار است و در `docs/content-work/README.fa.md` باز مانده است.
+> **قاعدهٔ اجراشده (۲۰۲۶-۱۲-۱۶):** `apps/web/scripts/release-check.ts` دو حالت دارد. `--gate=mvp` فقط آثار `status: published` را می‌سنجد و با ۳ اثر READY سبز می‌شود (همان معیار `content-queue --mvp`)؛ `--gate=release` (پیش‌فرض) همان دروازهٔ سخت است: همهٔ ۱۰ اثر + `_geo.yaml`. `deploy-production` هر دو گیت محتوا را اجرا می‌کند و حالت نهایی را متغیر مخزن `CONTENT_GATE` تعیین می‌کند (`release` پیش‌فرض؛ برای انتشار MVP آن را `mvp` بگذارید). مختصات تأییدشده شرط **release** است، نه MVP؛ نقشه موقعیت تقریبی را خودش تقریبی نشان می‌دهد.
 
 ## وضعیت هر اثر
 

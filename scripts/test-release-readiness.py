@@ -10,9 +10,11 @@ scripts/content-queue.py on the real repository (same four rules), so the two to
 from __future__ import annotations
 
 import importlib.util
+import io
 import sys
 import tempfile
 import unittest
+from contextlib import redirect_stderr, redirect_stdout
 from pathlib import Path
 
 import yaml
@@ -87,6 +89,32 @@ class ReadinessTests(unittest.TestCase):
         reasons = ' '.join(report['gate']['release']['reasons'])
         self.assertIn('_geo.yaml', reasons)
         self.assertIn('not READY', reasons)
+
+    def test_mvp_gate_counts_only_published_works(self):
+        # 3 published+ready works and 4 drafts: MVP passes, release fails, the published count is explicit
+        root = make_root(geo_verified=False, good=3, bad=4)
+        report = readiness.collect(root)
+        self.assertEqual(report['gate']['mvp']['published'], 3)
+        self.assertEqual(report['gate']['mvp']['ready'], 3)
+        self.assertTrue(report['gate']['mvp']['pass'])
+        self.assertFalse(report['gate']['release']['pass'])
+
+    def test_cli_gate_modes_choose_the_right_gate(self):
+        three_published = make_root(geo_verified=False, good=3, bad=2)
+        two_published = make_root(geo_verified=False, good=2, bad=0)
+        quiet = io.StringIO()
+        with redirect_stdout(quiet), redirect_stderr(quiet):
+            self.assertEqual(readiness.main(['--root', str(three_published), '--gate=mvp', '--json']), 0)
+            self.assertEqual(readiness.main(['--root', str(three_published), '--gate=release', '--json']), 1)
+            self.assertEqual(readiness.main(['--root', str(three_published), '--gate', '--json']), 1)
+            self.assertEqual(readiness.main(['--root', str(two_published), '--gate=mvp', '--json']), 1)
+
+    def test_markdown_names_both_gate_modes(self):
+        root = make_root(geo_verified=False, good=1, bad=1)
+        text = readiness.markdown(readiness.collect(root))
+        self.assertIn('--gate=mvp', text)
+        self.assertIn('--gate=release', text)
+        self.assertIn('CONTENT_GATE', text)
 
     def test_deploy_gate_passes_only_when_every_work_is_ready_and_geo_is_verified(self):
         root = make_root(geo_verified=True, good=3, bad=0)

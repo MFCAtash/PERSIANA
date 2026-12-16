@@ -12,7 +12,7 @@
 ## Release procedure
 1. `npm run phase7:check` and `docs/release/RELEASE-CHECKLIST.md` — every box ticked with evidence.
 2. Update `CHANGELOG.md`; set version `1.0.0` in `package.json`; commit.
-3. `git tag v1.0.0 && git push origin v1.0.0` → workflow **deploy-production**: content gate (`content-queue --mvp`, `content:release`), build with `NEXT_PUBLIC_ALLOW_INDEXING=true`, export audits (`links-audit --indexing`, `net-audit`, `ds-audit`, `smoke`), CSP **enforce**, refuses to publish if an `X-Robots-Tag` line is present or if `.well-known/security.txt` still has `example.org`, SBOM, then deploy (needs approval on the `production` environment). The `_redirects`/`_headers`/`security.txt` assembly is one step (`node scripts/deploy-assets.mjs`), shared with preview and staging.
+3. `git tag v1.0.0 && git push origin v1.0.0` → workflow **deploy-production**: content gates (`content-queue --mvp` plus `content:release --gate=$CONTENT_GATE`; `CONTENT_GATE` is a repository variable, `release` by default or `mvp` for the phase-5 criterion), build with `NEXT_PUBLIC_ALLOW_INDEXING=true`, export audits (`links-audit --indexing`, `net-audit`, `ds-audit`, `smoke`), CSP **enforce**, refuses to publish if an `X-Robots-Tag` line is present or if `.well-known/security.txt` still has `example.org`, SBOM, then deploy (needs approval on the `production` environment). The `_redirects`/`_headers`/`security.txt` assembly is one step (`node scripts/deploy-assets.mjs`), shared with preview and staging.
 4. After deploy: `curl -I https://<domain>/fa/` shows CSP (enforce), nosniff, referrer-policy, frame-ancestors; open one page of each type; submit `sitemap.xml` in the search consoles.
 
 ## Rollback
