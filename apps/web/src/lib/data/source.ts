@@ -9,7 +9,7 @@
  * static build ships no schema/validator code to the browser (performance budget).
  */
 import { search as staticSearch, type Hit, type SearchDoc, type SearchOptions } from '@persiana/search';
-import type { GeoJson } from '@persiana/api-client';
+import type { GeoJson, HeritageDetail } from '@persiana/api-client';
 import type { Locale } from '@persiana/shared-utils';
 
 export interface DataSource {
@@ -18,6 +18,11 @@ export interface DataSource {
   readonly lastUsed: () => 'static' | 'api' | null;
   search(q: string, locale: Locale, opts?: SearchOptions): Promise<Hit[]>;
   mapSites(locale: Locale): Promise<GeoJson>;
+  /**
+   * The canonical record for one work, or null when this source has no online record (the static
+   * source always returns null: its page content already came from the repository files).
+   */
+  heritage(slug: string, locale: Locale): Promise<HeritageDetail | null>;
 }
 
 type Fetcher = (url: string) => Promise<{ ok: boolean; json(): Promise<unknown> }>;
@@ -51,6 +56,7 @@ export function createStaticSource(fetcher: Fetcher = (u) => fetch(u)): DataSour
       used = 'static';
       return asGeoJson(await r.json());
     },
+    async heritage() { used = 'static'; return null; },
   };
 }
 
@@ -72,5 +78,11 @@ export function createDataSource(cfg: DataSourceConfig = {}): DataSource {
     used = real.lastUsed();
     return r;
   };
-  return { kind: 'fallback', lastUsed: () => used, search: (q, l, o) => run((s) => s.search(q, l, o)), mapSites: (l) => run((s) => s.mapSites(l)) };
+  return {
+    kind: 'fallback',
+    lastUsed: () => used,
+    search: (q, l, o) => run((s) => s.search(q, l, o)),
+    mapSites: (l) => run((s) => s.mapSites(l)),
+    heritage: (slug, l) => run((s) => s.heritage(slug, l)),
+  };
 }

@@ -120,12 +120,12 @@ class Queries(unittest.TestCase):
         # query typed with Arabic yeh and plain alef still finds the name written with alef-madda
         r = self.ix.search("\u0627\u0644\u0641\u0627 \u0627\u0632\u0645\u0627\u064a\u0634\u064a")
         self.assertEqual(r[0]["slug"], "test-site-alpha")
-        self.assertEqual(r[0]["score"], 100.0)
+        self.assertEqual(r[0]["score"], 70.0)  # two terms: title prefix (40) + word prefix (30)
 
     def test_search_english_prefix_other_names_and_summary(self):
         self.assertEqual(self.ix.search("test site b")[0]["slug"], "test-site-beta")
         self.assertEqual(self.ix.search("\u0642\u062f\u06cc\u0645")[0]["slug"], "test-site-alpha")  # other_names
-        self.assertEqual(self.ix.search("\u062e\u0644\u0627\u0635\u0647")[0]["score"], 30.0)
+        self.assertEqual(self.ix.search("\u062e\u0644\u0627\u0635\u0647")[0]["score"], 4.0)  # summary prefix (weight 1)
 
     def test_search_typo_tolerance_and_misses(self):
         self.assertEqual(self.ix.search("test site alhpa")[0]["slug"], "test-site-alpha")

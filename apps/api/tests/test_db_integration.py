@@ -67,8 +67,10 @@ class Database(unittest.TestCase):
             self.conn.execute("UPDATE heritage_sites SET verified = false WHERE slug = 'test-site-alpha'")
 
     def test_5_trigram_and_fulltext_indexes_answer(self):
-        hit = self.conn.execute("SELECT slug FROM heritage_sites WHERE search_vector @@ plainto_tsquery('simple', 'alpha')").fetchall()
-        self.assertEqual([h[0] for h in hit], ["test-site-alpha"])
+        # search_text now includes province/period so the SQL candidate net covers every exact hit
+        # of the shared ranking; both alpha and beta are in "Alpha Province".
+        hit = self.conn.execute("SELECT slug FROM heritage_sites WHERE search_vector @@ plainto_tsquery('simple', 'alpha') ORDER BY slug").fetchall()
+        self.assertEqual([h[0] for h in hit], ["test-site-alpha", "test-site-beta"])
         fuzzy = self.conn.execute("SELECT slug FROM heritage_sites WHERE name_norm % 'test site alhpa' ORDER BY similarity(name_norm, 'test site alhpa') DESC LIMIT 1").fetchone()
         self.assertEqual(fuzzy[0], "test-site-alpha")
 
@@ -96,7 +98,9 @@ class Database(unittest.TestCase):
 
     def test_7_search_and_list_match_the_file_index(self):
         repo, ix = self.repo_and_index()
-        for q in ("\u0622\u0644\u0641\u0627", "alpha", "\u0628\u062a\u0627", "\u062a\u0633\u062a"):
+        for q in ("\u0622\u0644\u0641\u0627", "alpha", "\u0628\u062a\u0627", "\u062a\u0633\u062a",
+                  "\u0627\u0633\u062a\u0627\u0646 \u0622\u0644\u0641\u0627", "\u062f\u0648\u0631\u0647 \u0622\u0632\u0645\u0627\u06cc\u0634\u06cc",
+                  "test site alhpa"):  # the last one has no exact hit: exercises the full-index fuzzy fallback
             self.assertEqual(repo.search(q), ix.search(q), q)
         self.assertEqual(repo.list_heritage(q="alpha"), ix.list_heritage(q="alpha"))
         self.assertEqual(repo.list_heritage(category="natural"), ix.list_heritage(category="natural"))

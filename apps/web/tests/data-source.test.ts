@@ -19,11 +19,27 @@ describe('static source', () => {
     const s = createStaticSource(async () => ({ ok: false, json: async () => ({}) }));
     await expect(s.search('x', 'fa')).rejects.toThrow('search index missing');
   });
+  it('has no separate online record (the page content is already the static record)', async () => {
+    const s = createStaticSource(fetcher);
+    expect(await s.heritage('persepolis', 'fa')).toBeNull();
+    expect(s.lastUsed()).toBe('static');
+  });
 });
 
-const down = { search: async () => { throw new ApiError(0, 'network_error', 'down'); }, getMapSites: async () => { throw new ApiError(503, 'unavailable', 'down'); } } as unknown as ApiClient;
-const bad = { search: async () => { throw new ApiError(422, 'validation_error', 'bad q'); } } as unknown as ApiClient;
-const ok = { search: async () => [{ slug: 'persepolis', kind: 'heritage', title: 'تخت جمشید', score: 3 }] } as unknown as ApiClient;
+const detail = { slug: 'persepolis', unesco_id: 114, name: { fa: 'تخت جمشید', en: 'Persepolis' }, category: 'cultural', confidence: 'confirmed' };
+const down = {
+  search: async () => { throw new ApiError(0, 'network_error', 'down'); },
+  getMapSites: async () => { throw new ApiError(503, 'unavailable', 'down'); },
+  getHeritage: async () => { throw new ApiError(503, 'unavailable', 'down'); },
+} as unknown as ApiClient;
+const bad = {
+  search: async () => { throw new ApiError(422, 'validation_error', 'bad q'); },
+  getHeritage: async () => { throw new ApiError(404, 'not_found', 'missing'); },
+} as unknown as ApiClient;
+const ok = {
+  search: async () => [{ slug: 'persepolis', kind: 'heritage', title: 'تخت جمشید', score: 3 }],
+  getHeritage: async () => detail,
+} as unknown as ApiClient;
 
 describe('fallback source (degraded mode)', () => {
   it('uses the API when it works', async () => {
@@ -37,9 +53,20 @@ describe('fallback source (degraded mode)', () => {
     expect((await s.mapSites('fa')).features).toHaveLength(1);
     expect(s.lastUsed()).toBe('static');
   });
+  it('serves the API record when the API works', async () => {
+    const s = createFallbackSource(createApiSource(ok), createStaticSource(fetcher));
+    expect(await s.heritage('persepolis', 'fa')).toEqual(detail);
+    expect(s.lastUsed()).toBe('api');
+  });
+  it('degrades to the static record (null) when the API is unreachable', async () => {
+    const s = createFallbackSource(createApiSource(down), createStaticSource(fetcher));
+    expect(await s.heritage('persepolis', 'fa')).toBeNull();
+    expect(s.lastUsed()).toBe('static');
+  });
   it('does not mask real 4xx answers', async () => {
     const s = createFallbackSource(createApiSource(bad), createStaticSource(fetcher));
     await expect(s.search('x', 'fa')).rejects.toMatchObject({ status: 422 });
+    await expect(s.heritage('persepolis', 'fa')).rejects.toMatchObject({ status: 404 });
   });
 });
 

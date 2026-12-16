@@ -1,0 +1,174 @@
+{
+  "version": 1,
+  "comment": "Shared ranking parity fixture. Asserted by packages/search/tests/parity.test.ts (TypeScript) and apps/api/tests/test_ranking_parity.py (Python). Scores are the documented weights: title 10, aliases 8, province 3, period 3, summary 1; exact 5, prefix 4, word-prefix 3, mid-word 2. Change the algorithm and both tests fail until both runtimes agree.",
+  "docs": [
+    {
+      "slug": "persepolis",
+      "kind": "heritage",
+      "title": "تخت جمشید",
+      "aliases": ["Persepolis", "Parsa"],
+      "province": "فارس",
+      "period": "هخامنشی",
+      "summary": "پایتخت آیینی هخامنشیان",
+      "category": "cultural"
+    },
+    {
+      "slug": "pasargadae",
+      "kind": "heritage",
+      "title": "پاسارگاد",
+      "aliases": ["Pasargadae"],
+      "province": "فارس",
+      "period": "هخامنشی",
+      "summary": "آرامگاه کوروش",
+      "category": "cultural"
+    },
+    {
+      "slug": "naqsh-e-jahan",
+      "kind": "heritage",
+      "title": "میدان نقش جهان",
+      "aliases": ["Naqsh-e Jahan"],
+      "province": "اصفهان",
+      "period": "صفوی",
+      "summary": "میدان تاریخی اصفهان",
+      "category": "cultural"
+    },
+    {
+      "slug": "hyrcanian-forests",
+      "kind": "heritage",
+      "title": "جنگل‌های هیرکانی",
+      "aliases": ["Hyrcanian Forests"],
+      "province": "مازندران",
+      "summary": "جنگل کهن شمال",
+      "category": "natural"
+    },
+    {
+      "slug": "golestan-palace",
+      "kind": "heritage",
+      "title": "کاخ گلستان",
+      "aliases": ["Golestan Palace"],
+      "province": "تهران",
+      "period": "قاجار",
+      "summary": "کاخ قاجاری تهران",
+      "category": "cultural"
+    },
+    {
+      "slug": "alamut",
+      "kind": "heritage",
+      "title": "قلعه الموت",
+      "aliases": ["Alamut"],
+      "province": "قزوین",
+      "period": "اسماعیلی",
+      "summary": "قلعه اسماعیلیان",
+      "category": "cultural"
+    }
+  ],
+  "cases": [
+    {
+      "name": "each term scores separately: prefix + word prefix in the title",
+      "query": "تخت جمشید",
+      "expected": [{ "slug": "persepolis", "score": 70 }]
+    },
+    {
+      "name": "title prefix",
+      "query": "تخت",
+      "expected": [{ "slug": "persepolis", "score": 40 }]
+    },
+    {
+      "name": "word prefix inside the title",
+      "query": "جمشید",
+      "expected": [{ "slug": "persepolis", "score": 30 }]
+    },
+    {
+      "name": "mid-word title match from three characters",
+      "query": "دان",
+      "expected": [{ "slug": "naqsh-e-jahan", "score": 20 }]
+    },
+    {
+      "name": "two-letter mid-word matches are ignored",
+      "query": "دا",
+      "expected": []
+    },
+    {
+      "name": "alias prefix (aliases are one joined field)",
+      "query": "persepolis",
+      "expected": [{ "slug": "persepolis", "score": 32 }]
+    },
+    {
+      "name": "exact alias when the document has a single alias",
+      "query": "alamut",
+      "expected": [{ "slug": "alamut", "score": 40 }]
+    },
+    {
+      "name": "alias prefix",
+      "query": "persep",
+      "expected": [{ "slug": "persepolis", "score": 32 }]
+    },
+    {
+      "name": "word prefix inside aliases",
+      "query": "parsa",
+      "expected": [{ "slug": "persepolis", "score": 24 }]
+    },
+    {
+      "name": "province and period terms combine (AND) and tie-break on slug",
+      "query": "فارس هخامنشی",
+      "expected": [
+        { "slug": "pasargadae", "score": 30 },
+        { "slug": "persepolis", "score": 30 }
+      ]
+    },
+    {
+      "name": "category filter happens before ranking",
+      "query": "هخامنشی",
+      "options": { "category": "natural" },
+      "expected": []
+    },
+    {
+      "name": "summary has the lowest weight",
+      "query": "کوروش",
+      "expected": [{ "slug": "pasargadae", "score": 3 }]
+    },
+    {
+      "name": "two summary terms add up",
+      "query": "پایتخت ایینی",
+      "expected": [{ "slug": "persepolis", "score": 7 }]
+    },
+    {
+      "name": "fuzzy only when the exact pass is empty",
+      "query": "alamutt",
+      "expected": [{ "slug": "alamut", "score": 8 }]
+    },
+    {
+      "name": "fuzzy compares the best individual alias, not the joined field",
+      "query": "persepolsi",
+      "expected": [{ "slug": "persepolis", "score": 7.27 }]
+    },
+    {
+      "name": "fuzzy can be disabled",
+      "query": "alamutt",
+      "options": { "fuzzy": false },
+      "expected": []
+    },
+    {
+      "name": "no match",
+      "query": "zzzzzz",
+      "expected": []
+    },
+    {
+      "name": "limit and deterministic order",
+      "query": "هخامنشی",
+      "options": { "limit": 1 },
+      "expected": [{ "slug": "pasargadae", "score": 15 }]
+    },
+    {
+      "name": "title prefix in the natural category",
+      "query": "جنگل",
+      "options": { "category": "natural" },
+      "expected": [{ "slug": "hyrcanian-forests", "score": 40 }]
+    },
+    {
+      "name": "period exact",
+      "query": "قاجار",
+      "expected": [{ "slug": "golestan-palace", "score": 15 }]
+    }
+  ]
+}

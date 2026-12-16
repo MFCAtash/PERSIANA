@@ -42,6 +42,11 @@ jobs:
     name: schemathesis against the running API
     runs-on: ubuntu-latest
     defaults: { run: { working-directory: apps/api } }
+    # Fuzzing intentionally hammers one client; the limiter (and its log lines) would turn valid
+    # requests into 429s and obscure real failures. Both are covered by tests/test_hardening.py.
+    env:
+      PERSIANA_RATE_LIMIT: '0'
+      PERSIANA_ACCESS_LOG: 'off'
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

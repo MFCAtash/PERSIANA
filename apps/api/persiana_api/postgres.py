@@ -64,10 +64,12 @@ _NEARBY_SQL = """
     ORDER BY meters ASC, s.slug ASC
     LIMIT %(limit)s
 """
-# Deliberately permissive superset of everything `Index._ranked` can score > 0 (see the module docstring):
-#   * `search_text LIKE %q%`    -> q is a substring of names/other names/summary/body
-#   * every token LIKE %tok%    -> the "all tokens in the name, in any order" rule
+# Deliberately permissive superset of every exact hit `ranking.search` can return (see the module docstring):
+#   * `search_text LIKE %q%`    -> q is a substring of names/other names/province/period/summary/body
+#   * token LIKE %tok%          -> each term appears somewhere, i.e. per-term AND can succeed
 #   * `similarity(name_norm, q)` and a trigram probe over each other-name -> the typo rule
+# Fuzzy hits are only evaluated when the exact pass is empty, so `_query_index` falls back to the
+# full in-memory index in that case (the candidate net is an exact-hit superset, not a fuzzy one).
 _CANDIDATE_SQL = """
     SELECT slug FROM heritage_sites
     WHERE status = 'published' AND verified AND (
@@ -218,14 +220,22 @@ class PostgresRepository:
             rows = conn.execute(_CANDIDATE_SQL.format(tokens=token_sql), params).fetchall()
         return {r["slug"] for r in rows}
 
-    def _filtered_by_query(self, q: str) -> Index:
-        """The full index when q is blank; otherwise a sub-index over the SQL candidate superset (same answer, fewer rows)."""
+    def _filtered_by_query(self, q: str, locale: str = "fa") -> Index:
+        """The full index when q is blank; otherwise a sub-index over the SQL candidate superset.
+
+        The SQL net covers every exact hit. When it yields no exact hit at all the ranking would move
+        to the fuzzy pass, whose trigram comparison is not a subset of the SQL probes, so the full
+        index is returned instead: narrowing may cost time, never correctness.
+        """
         nq = normalize_fa(q)
         index = self._indexed()
         if not nq:
             return index
         slugs = self._candidate_slugs(nq)
-        return Index([s for s in index.sites if s.slug in slugs])
+        sub = Index([s for s in index.sites if s.slug in slugs])
+        if len(nq) >= 3 and not sub.has_exact(nq, locale):  # type: ignore[arg-type]
+            return index
+        return sub
 
     # ---- the API surface ----------------------------------------------------------
     def health(self) -> dict[str, str]:
@@ -234,12 +244,12 @@ class PostgresRepository:
     def search(self, q: str, locale: str = "fa", limit: int = 10) -> list[dict[str, Any]]:
         if not 1 <= len(q) <= 100 or not 1 <= limit <= 50:
             raise QueryError("q length 1..100 and limit 1..50")
-        return self._filtered_by_query(q).search(q, locale, limit)  # type: ignore[arg-type]
+        return self._filtered_by_query(q, locale).search(q, locale, limit)  # type: ignore[arg-type]
 
     def list_heritage(self, *, q: str | None = None, **kw: Any) -> dict[str, Any]:
         if q and len(q) > 100:
             raise QueryError("q too long")
-        index = self._filtered_by_query(q or "")
+        index = self._filtered_by_query(q or "", kw.get("locale", "fa"))
         return index.list_heritage(q=q, **kw)
 
     def get_heritage(self, slug: str) -> dict[str, Any]:

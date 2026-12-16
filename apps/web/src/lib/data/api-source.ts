@@ -5,7 +5,7 @@
  * `./source` — so the typed client and its zod schemas never enter the initial
  * browser bundle of the default static build (ADR-0001; see the performance budget).
  */
-import { ApiError, createApiClient, type ApiClient, type SearchResult } from '@persiana/api-client';
+import { ApiError, createApiClient, type ApiClient, type HeritageDetail, type SearchResult } from '@persiana/api-client';
 import type { Hit } from '@persiana/search';
 import type { DataSource } from './source';
 
@@ -18,6 +18,7 @@ export function createApiSource(client: ApiClient): DataSource {
     lastUsed: () => used,
     async search(q, locale, opts) { const r = (await client.search({ q, locale, limit: opts?.limit })).map(toHit); used = 'api'; return r; },
     async mapSites(locale) { const r = await client.getMapSites(locale); used = 'api'; return r; },
+    async heritage(slug, locale): Promise<HeritageDetail> { const r = await client.getHeritage(slug, locale); used = 'api'; return r; },
   };
 }
 
@@ -36,7 +37,13 @@ export function createFallbackSource(primary: DataSource, fallback: DataSource):
       return r;
     }
   };
-  return { kind: 'fallback', lastUsed: () => used, search: (q, l, o) => run((s) => s.search(q, l, o)), mapSites: (l) => run((s) => s.mapSites(l)) };
+  return {
+    kind: 'fallback',
+    lastUsed: () => used,
+    search: (q, l, o) => run((s) => s.search(q, l, o)),
+    mapSites: (l) => run((s) => s.mapSites(l)),
+    heritage: (slug, l) => run((s) => s.heritage(slug, l)),
+  };
 }
 
 export interface ApiSourceOptions { baseUrl: string; fetch?: typeof fetch; fallback: DataSource }

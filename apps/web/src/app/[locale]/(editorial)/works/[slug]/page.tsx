@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { isLocale, localizeDigits, type Locale } from '@persiana/shared-utils';
 import { AudioFacade } from '@persiana/ui/components/AudioFacade';
-import { Badge, Breadcrumb, buttonClass, Container, Divider, FactsBox, Note, type Fact } from '@persiana/ui/components/primitives';
+import { Badge, Breadcrumb, buttonClass, Container, Divider, FactsBox, Note } from '@persiana/ui/components/primitives';
 import { CompareSlider } from '@persiana/ui/components/CompareSlider';
 import { Maqam, maqamForWork } from '@persiana/ui/components/Maqam';
 import { PoeticEpigraph } from '@persiana/ui/components/Tazhib';
@@ -35,6 +35,7 @@ import { narrationFor, narrationPresentation } from '@/lib/narration';
 import { epigraphFor } from '@/lib/poetry';
 import { restorationPair } from '@/lib/restoration';
 import { extractToc, splitLeadHeading } from '@/lib/toc';
+import type { FactLine } from '@/lib/work-facts';
 
 type Params = { locale: string; slug: string };
 
@@ -52,18 +53,18 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   return pageMetadata({ locale, path: `/works/${slug}/`, title: workName(work, locale), description: locale === 'fa' ? work.meta.card_summary_fa : undefined, indexable, type: 'article' });
 }
 
-function facts(work: Work, locale: Locale, t: Awaited<ReturnType<typeof getTranslations>>, c: Awaited<ReturnType<typeof getTranslations>>): Fact[] {
-  const unverified = <Badge tone="warning">{c('unverified')}</Badge>;
+function facts(work: Work, locale: Locale, t: Awaited<ReturnType<typeof getTranslations>>, categoryLabel: string): FactLine[] {
+  const confidence: FactLine = { label: t('confidence'), value: work.meta.confidence, ...(work.meta.confidence === 'unverified' ? { warning: true } : {}) };
   if (locale === 'fa' && work.meta.identity_table_fa.length > 0) {
     // verbatim rows from the received text; the confidence row is ours
-    return [...work.meta.identity_table_fa.map((r) => ({ label: r.key, value: r.value })), { label: t('confidence'), value: work.meta.confidence === 'unverified' ? unverified : work.meta.confidence }];
+    return [...work.meta.identity_table_fa.map((r) => ({ label: r.key, value: r.value })), confidence];
   }
   const criteria = work.bodies.fa?.frontmatter.criteria?.join(', ');
   return [
-    { label: t('type'), value: c(work.meta.category) },
+    { label: t('type'), value: categoryLabel },
     ...(work.meta.unesco_year ? [{ label: t('inscribed'), value: localizeDigits(work.meta.unesco_year, locale) }] : []),
     ...(criteria ? [{ label: t('criteria'), value: criteria }] : []),
-    { label: t('confidence'), value: work.meta.confidence === 'unverified' ? unverified : work.meta.confidence },
+    confidence,
   ];
 }
 
@@ -75,6 +76,19 @@ export default async function WorkPage({ params }: { params: Promise<Params> }) 
   if (!work) notFound();
 
   const [t, c, lb, s] = await Promise.all([getTranslations({ locale, namespace: 'Work' }), getTranslations({ locale, namespace: 'Common' }), getTranslations({ locale, namespace: 'Lightbox' }), getTranslations({ locale, namespace: 'Sources' })]);
+  const staticFacts = facts(work, locale, t, c(work.meta.category));
+  // The live facts island exists only in the API-enabled build; the default static export keeps
+  // the server-rendered FactsBox and downloads none of the data-source/client code. Its `Work`
+  // labels travel as props so the namespace is not added to the client message payload.
+  const LiveFacts = process.env.NEXT_PUBLIC_USE_API === 'true'
+    ? (await import('@/components/WorkFactsLive')).WorkFactsLive
+    : null;
+  const liveLabels = {
+    keyFacts: t('keyFacts'), unescoId: t('unescoId'), province: t('province'), period: t('period'),
+    type: t('type'), inscribed: t('inscribed'), criteria: t('criteria'), confidence: t('confidence'),
+    liveRecord: t('liveRecord'), offline: t('offline'), onMap: t('onMap'),
+  };
+  const categoryLabels = { cultural: c('cultural'), natural: c('natural'), intangible: c('intangible'), tentative: c('tentative') };
   const body = work.bodies[locale];
   const { title: lead, rest } = body ? splitLeadHeading(body.source) : { title: null, rest: '' };
   const content = body ? await renderBody({ ...body, source: rest }, { sectionNumbers: true, citeLabel: (n) => t('citeLabel', { n }) }) : null;
@@ -162,11 +176,18 @@ export default async function WorkPage({ params }: { params: Promise<Params> }) 
               sectionNumber={localizeDigits(String(contentToc.length + 2).padStart(2, '0'), locale)}
             />
           </article>
-          <FactsBox
-            title={t('keyFacts')}
-            facts={facts(work, locale, t, c)}
-            footer={<Link className={buttonClass({ variant: 'secondary', size: 'sm' })} href="/explore">{t('onMap')}</Link>}
-          />
+          {LiveFacts ? (
+            <LiveFacts slug={work.slug} locale={locale} staticFacts={staticFacts} labels={liveLabels} categoryLabels={categoryLabels} />
+          ) : (
+            <FactsBox
+              title={t('keyFacts')}
+              facts={staticFacts.map((f) => ({
+                label: f.label,
+                value: f.warning ? <Badge tone="warning">{c('unverified')}</Badge> : f.value,
+              }))}
+              footer={<Link className={buttonClass({ variant: 'secondary', size: 'sm' })} href="/explore">{t('onMap')}</Link>}
+            />
+          )}
         </div>
 
         <section aria-labelledby="map-h" className="ui-chapter-reveal" style={{ marginBlockStart: 'var(--space-16)' }}>

@@ -8,6 +8,8 @@ from typing import Any, Literal
 from . import __version__
 from .content import Site, Taxon
 from .geo import haversine_km
+from .ranking import build_docs
+from .ranking import search as rank_search
 from .textfa import normalize_fa
 
 Locale = Literal["fa", "en"]
@@ -48,7 +50,9 @@ class Index:
     def __init__(self, sites: list[Site]):
         self.sites = sorted(sites, key=lambda s: s.slug)
         self._by_slug = {s.slug: s for s in self.sites}
-        self._haystack = {s.slug: self._build_haystack(s) for s in self.sites}
+        # one prepared search document per locale; the ranking itself lives in ranking.py, shared with
+        # the static site's @persiana/search (same fields, weights, fuzzy rule and tie-break).
+        self._search_docs = {locale: build_docs(self._raw_docs(locale)) for locale in ("fa", "en")}
 
     # ---- shapes -----------------------------------------------------------------
     @staticmethod
@@ -85,48 +89,40 @@ class Index:
         return d
 
     # ---- search ------------------------------------------------------------------
-    @staticmethod
-    def _build_haystack(s: Site) -> dict[str, Any]:
-        return {
-            "names": [normalize_fa(s.name["fa"]), normalize_fa(s.name["en"])],
-            "others": [normalize_fa(x) for x in s.other_names],
-            "summary": normalize_fa(" ".join(s.summary.values())),
-            "body": normalize_fa(" ".join(s.body.values())),
-        }
+    def _raw_docs(self, locale: Locale) -> list[dict[str, Any]]:
+        """The five ranked fields, exactly as the static build feeds @persiana/search."""
+        docs = []
+        for s in self.sites:
+            province = getattr(s.province, locale) if s.province else ""
+            period = getattr(s.period, locale) if s.period else ""
+            docs.append({
+                "slug": s.slug,
+                "kind": "heritage",
+                "title": s.name.get(locale) or s.name["fa"],
+                # the other locale's name is searchable too, so a Latin query works on /fa and vice versa
+                "aliases": [s.name["en"] if locale == "fa" else s.name["fa"], *s.other_names],
+                "province": province,
+                "period": period,
+                "summary": s.summary.get(locale) or s.summary.get("fa") or "",
+                "category": s.category,
+            })
+        return docs
 
-    def _score(self, s: Site, q: str, tokens: list[str]) -> float:
-        h = self._haystack[s.slug]
-        names = [n for n in h["names"] if n]
-        if q in names:
-            return 100.0
-        if any(n.startswith(q) for n in names):
-            return 80.0
-        if tokens and any(all(t in n for t in tokens) for n in names):
-            return 60.0
-        if any(q in n for n in names):
-            return 50.0
-        if any(q in o for o in h["others"]):
-            return 45.0
-        if q in h["summary"]:
-            return 30.0
-        if q in h["body"]:
-            return 10.0
-        fuzz = max((similarity(q, n) for n in names + h["others"]), default=0.0)
-        return round(20.0 * fuzz, 2) if fuzz >= 0.35 else 0.0
+    def has_exact(self, q: str, locale: Locale = "fa") -> bool:
+        """True when the exact (non-fuzzy) pass finds at least one document."""
+        return bool(rank_search(self._search_docs[locale], q, limit=1, fuzzy=False))
 
-    def _ranked(self, q: str) -> list[tuple[float, Site]]:
-        nq = normalize_fa(q)
-        if not nq:
+    def _ranked(self, q: str, locale: Locale = "fa") -> list[tuple[float, Site]]:
+        if not normalize_fa(q):
             raise QueryError("q must not be empty")
-        tokens = nq.split(" ")
-        scored = [(self._score(s, nq, tokens), s) for s in self.sites]
-        return sorted(((sc, s) for sc, s in scored if sc > 0), key=lambda t: (-t[0], t[1].slug))
+        hits = rank_search(self._search_docs[locale], q, limit=max(1, len(self.sites)))
+        return [(h["score"], self._by_slug[h["slug"]]) for h in hits]
 
     def search(self, q: str, locale: Locale = "fa", limit: int = 10) -> list[dict[str, Any]]:
         if not 1 <= len(q) <= 100 or not 1 <= limit <= 50:
             raise QueryError("q length 1..100 and limit 1..50")
         out = []
-        for score, s in self._ranked(q)[:limit]:
+        for score, s in self._ranked(q, locale)[:limit]:
             snippet = (s.summary.get(locale) or s.summary.get("fa") or "")[:160]
             out.append(_clean({"slug": s.slug, "kind": "heritage", "title": s.name[locale] or s.name["fa"], "snippet": snippet or None, "score": score}))
         return out
@@ -148,7 +144,7 @@ class Index:
             items = [s for s in items if s.category == category]
         scores: dict[str, float] = {}
         if q and normalize_fa(q):  # empty/whitespace/NUL-only is "no query", not an error in the list filter
-            ranked = self._ranked(q)
+            ranked = self._ranked(q, locale)
             scores = {s.slug: sc for sc, s in ranked}
             items = [s for s in items if s.slug in scores]
         if sort == "relevance" and scores:

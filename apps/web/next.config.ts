@@ -3,6 +3,12 @@ import createNextIntlPlugin from 'next-intl/plugin';
 
 const withNextIntl = createNextIntlPlugin('./src/i18n/request.ts');
 
+const apiEnabled = process.env.NEXT_PUBLIC_USE_API === 'true';
+// Without the API the two live islands are aliased to a tiny stub, so neither they nor the API
+// client enter the static bundle (an `import()` inside a dead branch still creates a client edge).
+// Turbopack wants a project-relative, forward-slash path here (Windows absolute paths are rejected).
+const liveStub = './src/lib/live-islands-off.ts';
+
 /**
  * v1.0.0 is a fully static site (ADR-0001/0009): `next build` writes ./out.
  * No middleware/proxy, no image optimizer, no ISR — so it can be hosted anywhere (Cloudflare Pages, Netlify, Nginx…).
@@ -29,5 +35,14 @@ const config: NextConfig = {
     // in docs/performance-budget.md before keeping.
     turbopackChunking: { minChunkSize: 200000 },
   },
+  // API islands are build-time variants: with the API off they resolve to the stub above.
+  turbopack: apiEnabled
+    ? {}
+    : {
+        resolveAlias: {
+          '@/components/ExploreMapLive': liveStub,
+          '@/components/WorkFactsLive': liveStub,
+        },
+      },
 };
 export default withNextIntl(config);

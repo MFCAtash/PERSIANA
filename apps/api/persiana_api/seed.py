@@ -46,7 +46,8 @@ def build_rows(sites: list[Site]) -> dict[str, list[dict[str, Any]]]:
         for t, table, kind in ((s.province, "provinces", "province"), (s.period, "historical_periods", "period"), (s.style, "architecture_styles", "style")):
             if t is not None:
                 add(table, _taxon_row(t, kind))
-        search_text = normalize_fa(" ".join([s.name["fa"], s.name["en"], *s.other_names, *s.summary.values(), *s.body.values()]))
+        taxa = [t.fa for t in (s.province, s.period) if t is not None] + [t.en for t in (s.province, s.period) if t is not None]
+        search_text = normalize_fa(" ".join([s.name["fa"], s.name["en"], *s.other_names, *taxa, *s.summary.values(), *s.body.values()]))
         add("heritage_sites", {
             "id": site_id, "slug": s.slug, "unesco_id": s.unesco_id, "name": dict(s.name), "other_names": list(s.other_names),
             "category": s.category, "unesco_year": s.unesco_year, "serial": s.serial, "criteria": list(s.criteria),

@@ -135,9 +135,14 @@
     "toc": "Contents",
     "keyFacts": "Key facts",
     "type": "Type",
+    "unescoId": "UNESCO ID",
+    "province": "Province",
+    "period": "Period",
     "inscribed": "Inscribed",
     "criteria": "Criteria",
     "confidence": "Confidence",
+    "liveRecord": "Facts loaded from the live API record.",
+    "offline": "Live data is unavailable; showing the static facts.",
     "onMap": "On the map",
     "gallery": "Images",
     "approxMap": "Location on the map (approximate)",
@@ -167,7 +172,8 @@
     "read": "Read the work",
     "list": "Works",
     "approx": "Positions are approximate.",
-    "clusterLabel": "{count} works in this area; open to show each one"
+    "clusterLabel": "{count} works in this area; open to show each one",
+    "degraded": "Live data is unavailable; showing the static map."
   },
   "NotFound": {
     "title": "This page could not be found",

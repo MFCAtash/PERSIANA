@@ -14,5 +14,5 @@ Phase 8 asks for FastAPI + PostgreSQL/PostGIS. ADR-0001 says the database is onl
 
 ## Consequences
 - With today's content every list is empty; the API becomes useful when the first work is published (the real-content test in `test_core.py` is written to fail on that day, as a reminder to extend the tests).
-- Search ranking exists twice (frontend static index, API). `textfa.py` shares the normalisation vectors with the TypeScript tests; ranking parity is not tested yet.
+- Search ranking exists twice (frontend static index, API). `textfa.py` shares the normalisation vectors with the TypeScript tests; ranking parity is not tested yet. **Update 2026-12-16:** parity is now asserted from one shared fixture (`packages/search/fixtures/ranking-parity.json`) by both `packages/search/tests/parity.test.ts` and `apps/api/tests/test_ranking_parity.py`; the Python side moved to `persiana_api/ranking.py` (same weights, Dice 0.45, best-individual-alias fuzzy, slug tie-break).
 - Deviation from `docs/data-model.md`: `heritage_sites.slug` (the folder name) is added next to `slug_fa`/`slug_en`, because content and URLs use one ASCII slug.

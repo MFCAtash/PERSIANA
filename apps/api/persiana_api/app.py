@@ -3,6 +3,7 @@ Contract-first: /openapi.json serves api/openapi.yaml itself, so the documented 
 import hashlib
 import json
 import logging
+import time
 from typing import Annotated, Any, Literal
 
 import yaml
@@ -13,7 +14,10 @@ from fastapi.responses import JSONResponse, Response
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from . import __version__
+from .accesslog import clean_access_format, client_ip, format_access_record, render_access_log
+from .accesslog import request_id as new_request_id
 from .queries import REPORT_MAX_BODY_BYTES, NotFound, QueryError, validate_report
+from .ratelimit import RateLimiter
 from .reports import ReportSink, build_sink
 from .repository import Repository, build_repository
 from .security import security_headers
@@ -35,6 +39,18 @@ def create_app(settings: Settings | None = None, repo: Repository | None = None,
     app.state.settings = cfg
     app.state.repo = repo or build_repository(cfg)
     app.state.reports = reports or build_sink(cfg)
+    app.state.rate_limiter = RateLimiter(max(0, cfg.rate_limit_per_minute))
+    access_format = clean_access_format(cfg.access_log)
+    access_log = logging.getLogger("persiana.access")
+    if access_format != "off":
+        access_log.setLevel(logging.INFO)
+        # Uvicorn configures its own loggers, not the root: attach a plain stderr handler when nobody
+        # else has, so access lines are visible out of the box. Deployments can replace it.
+        if not access_log.handlers and not logging.getLogger().handlers:
+            handler = logging.StreamHandler()
+            handler.setFormatter(logging.Formatter("%(message)s"))
+            access_log.addHandler(handler)
+            access_log.propagate = False
 
     def db() -> Repository:
         return app.state.repo
@@ -48,8 +64,36 @@ def create_app(settings: Settings | None = None, repo: Repository | None = None,
             return Response(status_code=304, headers=headers)
         return Response(body, media_type=media_type, headers=headers)
 
+    # Middleware order is deliberate: the access log is outermost, then security headers, then CORS,
+    # then the rate limiter. A 429 therefore still carries X-Request-ID, the security set and the
+    # CORS headers a browser needs to read the error.
+    @app.middleware("http")
+    async def _rate_limit(request: Request, call_next):
+        limiter: RateLimiter = app.state.rate_limiter
+        path = request.url.path.rstrip("/") or "/"
+        if request.method == "OPTIONS" or limiter.limit == 0 or path in ("/health", "/health/ready"):
+            return await call_next(request)
+        key = client_ip(
+            request.headers.get("x-forwarded-for"),
+            request.client.host if request.client else None,
+            trust_proxy=cfg.trust_proxy,
+        )
+        decision = limiter.check(key)
+        if not decision.allowed:
+            return JSONResponse({"code": "rate_limited", "message": "too many requests"}, status_code=429, headers=decision.headers())
+        response = await call_next(request)
+        for name, value in decision.headers().items():
+            response.headers.setdefault(name, value)
+        return response
+
     if cfg.cors_origins:
-        app.add_middleware(CORSMiddleware, allow_origins=list(cfg.cors_origins), allow_methods=["GET", "POST"], allow_headers=["If-None-Match"])
+        app.add_middleware(
+            CORSMiddleware,
+            allow_origins=list(cfg.cors_origins),
+            allow_methods=["GET", "POST"],
+            allow_headers=["If-None-Match"],
+            expose_headers=["X-Request-ID", "RateLimit-Limit", "RateLimit-Remaining", "RateLimit-Reset", "Retry-After"],
+        )
 
     # ---- security headers on every response (ADR-0020) ------------------------------
     @app.middleware("http")
@@ -57,6 +101,48 @@ def create_app(settings: Settings | None = None, repo: Repository | None = None,
         response = await call_next(request)
         for name, value in security_headers(request.url.path).items():
             response.headers.setdefault(name, value)
+        return response
+
+    # ---- one structured access line per request + X-Request-ID -----------------------
+    @app.middleware("http")
+    async def _access_log(request: Request, call_next):
+        rid = new_request_id(request.headers.get("x-request-id"))
+        request.state.request_id = rid
+        client = client_ip(
+            request.headers.get("x-forwarded-for"),
+            request.client.host if request.client else None,
+            trust_proxy=cfg.trust_proxy,
+        )
+        started = time.perf_counter()
+
+        def record(status: int, response: Response | None = None) -> None:
+            if access_format == "off":
+                return
+            raw_length = response.headers.get("content-length") if response is not None else None
+            try:
+                size = int(raw_length) if raw_length is not None else 0
+            except ValueError:
+                size = 0
+            entry = format_access_record(
+                request_id=rid,
+                client=client,
+                method=request.method,
+                path=request.url.path,
+                query=request.url.query,
+                status=status,
+                duration_ms=(time.perf_counter() - started) * 1000,
+                bytes_sent=size,
+                user_agent=request.headers.get("user-agent", ""),
+            )
+            access_log.info("%s", render_access_log(entry, access_format))
+
+        try:
+            response = await call_next(request)
+        except Exception:
+            record(500)
+            raise
+        response.headers.setdefault("X-Request-ID", rid)
+        record(response.status_code, response)
         return response
 
     # ---- errors always have the contract's { code, message } shape ----------------

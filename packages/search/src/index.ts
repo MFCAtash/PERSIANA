@@ -94,9 +94,13 @@ export function search(docs: SearchDoc[], query: string, opts: SearchOptions = {
   }
   if (hits.length === 0 && fuzzy && q.length >= 3) {
     for (const d of pool) {
-      const s = Math.max(dice(q, d.n.title), dice(q, d.n.aliases));
+      // Compare against the best individual alias, not the joined field: a long alias list must
+      // not lower the typo score of the alias that actually matches.
+      const aliases = d.n.aliases ? d.n.aliases.split(' | ') : [];
+      const s = Math.max(dice(q, d.n.title), ...aliases.map((a) => dice(q, a)));
       if (s >= minFuzzy) hits.push({ slug: d.slug, kind: d.kind, title: d.title, snippet: d.snippet, category: d.category, score: Math.round(s * 10 * 100) / 100 });
     }
   }
-  return hits.sort((a, b) => b.score - a.score || a.title.localeCompare(b.title, 'fa')).slice(0, limit);
+  // Slug tie-break, not title: the API's Python ranking must produce the same order (ranking.py).
+  return hits.sort((a, b) => b.score - a.score || (a.slug < b.slug ? -1 : a.slug > b.slug ? 1 : 0)).slice(0, limit);
 }

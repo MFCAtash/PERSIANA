@@ -28,3 +28,9 @@ class Settings:
     reports_max_bytes: int = field(default_factory=lambda: int(os.environ.get("PERSIANA_REPORTS_MAX_BYTES", str(5 * 1024 * 1024))))
     reports_keep_files: int = field(default_factory=lambda: int(os.environ.get("PERSIANA_REPORTS_KEEP_FILES", "5")))
     reports_pool_size: int = field(default_factory=lambda: int(os.environ.get("PERSIANA_REPORTS_POOL_SIZE", "1")))
+    # request hardening (docs/STATUS.md phase 8): a per-client fixed window; 0 disables it (health
+    # probes and CORS preflights are always exempt). Forwarded-for is trusted only when asked.
+    rate_limit_per_minute: int = field(default_factory=lambda: int(os.environ.get("PERSIANA_RATE_LIMIT", "120")))
+    trust_proxy: bool = field(default_factory=lambda: os.environ.get("PERSIANA_TRUST_PROXY", "").strip().lower() in ("1", "true", "yes", "on"))
+    # one structured line per request: json (default), text, or off (the X-Request-ID header is still set)
+    access_log: str = field(default_factory=lambda: os.environ.get("PERSIANA_ACCESS_LOG", "json").strip().lower())
