@@ -12,15 +12,35 @@ picture{display:contents}
 
 /* ---- Phase 7 additions (v0.15.0): tokens only ---- */
 /* journal article: two columns (contents + article); no facts column */
+.detail>*{min-inline-size:0}
 @media (min-width:1024px){.detail.detail-2{grid-template-columns:240px minmax(0,1fr)}}
 @media (min-width:1024px) and (max-width:1279px){.detail.detail-2{grid-template-columns:minmax(0,1fr)}}
 .journal-head{padding-block:var(--space-8) var(--space-4);max-inline-size:var(--measure-prose,70ch)}
+.journal-deck{margin-block-start:var(--space-3)}
+.journal-byline{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-2);margin:var(--space-3) 0 0}
+.journal-byline .badge-accent{color:var(--color-text-accent-strong)}
 /* journal index */
 .journal-list{list-style:none;margin:var(--space-8) 0 0;padding:0;display:grid;gap:var(--space-6);grid-template-columns:repeat(auto-fill,minmax(min(100%,22rem),1fr))}
 .journal-card{height:100%;display:grid;align-content:start;gap:var(--space-3);padding:var(--space-6);background:var(--color-bg-surface1);border:1px solid var(--color-border-subtle);border-radius:var(--radius-md)}
 .journal-card h2 a{color:inherit;text-decoration:none}
 .journal-card h2 a:hover,.journal-card h2 a:focus-visible{color:var(--color-text-accent);text-decoration:underline}
-.journal-card .btn{justify-self:start}
+.journal-card-foot{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-3);justify-self:start}
+.journal-note{margin:var(--space-4) 0 0}
+/* journal article: reading meta + visual invocation (code-drawn work marks) */
+.reading-meta{margin-block-start:var(--space-2);font-variant-numeric:tabular-nums}
+.jr-visual{margin-block:var(--space-8) var(--space-2)}
+.jr-visual-head{display:grid;gap:var(--space-1);margin-block-end:var(--space-4)}
+.jr-visual-head .cap{margin:0}
+.jr-visual-track{list-style:none;margin:0;padding:0 0 var(--space-2);display:flex;gap:var(--space-3);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin}
+.jr-visual-track>li{flex:0 0 min(10.5rem,72vw);scroll-snap-align:start}
+.jr-visual-item{display:grid;grid-template-columns:auto 1fr;grid-template-areas:"mark year" "name name" "tags tags";gap:var(--space-2) var(--space-3);align-items:center;block-size:100%;padding:var(--space-4);border:1px solid var(--color-border-subtle);border-block-start:2px solid var(--color-border-accent);border-radius:var(--radius-md);background:var(--color-bg-surface1);color:var(--color-text-primary);text-decoration:none}
+.jr-visual-item:hover,.jr-visual-item:focus-visible{border-color:var(--color-border-accent);background:var(--color-bg-surface2)}
+.jr-visual-item:focus-visible{outline:2px solid var(--color-text-accent);outline-offset:2px}
+.jr-visual-item .he-workmark{color:var(--color-text-accent)}
+.jr-visual-year{grid-area:year;justify-self:end;color:var(--color-text-accent);font:var(--weight-medium) var(--text-body-sm-size)/1.2 var(--font-ui);font-variant-numeric:tabular-nums}
+.jr-visual-name{grid-area:name;font-family:var(--font-display);font-size:var(--text-h4-size);line-height:1.35}
+.jr-visual-tags{grid-area:tags;display:flex;flex-wrap:wrap;gap:var(--space-1) var(--space-2);color:var(--color-text-secondary);font:var(--text-body-sm-size)/1.4 var(--font-ui)}
+.jr-visual-tags span+span::before{content:"·";margin-inline-end:var(--space-2);color:var(--color-text-accent)}
 /* sources list under verified texts */
 .sources{margin-block-start:var(--space-12);padding-block-start:var(--space-6);border-block-start:1px solid var(--color-border-subtle)}
 .sources ol{margin:var(--space-4) 0 0;padding-inline-start:var(--space-6);display:grid;gap:var(--space-3)}
@@ -33,6 +53,7 @@ picture{display:contents}
 .map .pin.cluster:focus-visible circle{stroke:var(--color-text-accent);stroke-width:3}
 @media print{
   .journal-list,.sources a::after{break-inside:avoid}
+  .jr-visual,.reading-meta{display:none !important}
 
   /* Nothing may stay hidden or transparent for print output. */
   .sec.ds-reveal{ opacity: 1 !important; transform: none !important; animation: none !important; }
@@ -2093,12 +2114,21 @@ a.royal-tl-row:focus-visible { outline: 2px solid var(--color-border-accent); ou
   .royal-card, .royal-media, .royal-media-badge { border: 1px solid CanvasText; }
 }
 
-/* --- primary nav with 8 items: compact only in the tight 1024–1151px band --- */
-@media (min-width: 1024px) and (max-width: 1151px) {
-  .site-hdr .in > .site-nav { gap: 0; }
-  .site-hdr .in > .site-nav .he-nav-link {
+/* --- primary nav with 8 items: English labels are longest, so keep its strip compact --- */
+@media (min-width: 1024px) {
+  html[lang='en'] .site-hdr .in > .site-nav { gap: 0; }
+  html[lang='en'] .site-hdr .in > .site-nav .he-nav-link {
     padding-inline: var(--space-2);
     font-size: 13px;
+  }
+}
+/* the 1024–1099px band is tight in either language: the pill first appears there */
+@media (min-width: 1024px) and (max-width: 1099px) {
+  .site-hdr .in > .site-nav { gap: 0; }
+  .site-hdr .in > .site-nav .he-nav-link,
+  html[lang='en'] .site-hdr .in > .site-nav .he-nav-link {
+    padding-inline: 5px;
+    font-size: 12px;
   }
 }
 
@@ -2153,6 +2183,7 @@ a.royal-tl-row:focus-visible { outline: 2px solid var(--color-border-accent); ou
 .royal-gallery { margin-block-start: var(--space-6); }
 
 /* ---- Command-palette quick links (SearchDialog footer) ---- */
+.ui-search-quick{ display: grid; gap: var(--space-2); }
 .ui-search-quick-title{ margin: 0 0 var(--space-2); color: var(--color-text-secondary); font: var(--weight-semibold) var(--text-caption-size)/1.4 var(--font-ui); }
 .ui-search-quick-list{ list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2); }
 .ui-search-quick-list a{ display: inline-flex; align-items: center; min-block-size: var(--tap-target); padding-inline: var(--space-3); border: var(--border-hairline) solid var(--color-border-subtle); border-radius: var(--radius-pill); color: var(--color-text-primary); font: var(--weight-medium) var(--text-body-sm-size)/1 var(--font-ui); text-decoration: none; }
@@ -2160,7 +2191,7 @@ a.royal-tl-row:focus-visible { outline: 2px solid var(--color-border-accent); ou
 .ui-search-quick-list a:focus-visible{ outline: none; box-shadow: 0 0 0 var(--focus-ring-offset) var(--color-focus-offset), 0 0 0 calc(var(--focus-ring-offset) + var(--focus-ring-width)) var(--color-focus-ring); }
 
 /* ---- Royal emblem (designed dynasty medallion; not an artifact) ---- */
-.royal-emblem{ position: absolute; z-index: 3; inline-size: 46px; block-size: 46px; border-radius: 50%; display: grid; place-items: center; color: var(--color-text-accent); background: radial-gradient(circle at 50% 38%, color-mix(in srgb, var(--color-text-accent) 30%, var(--color-bg-surface1)), var(--color-bg-canvas)); box-shadow: inset 0 0 0 1px var(--color-border-accent), 0 2px 10px color-mix(in srgb, #000 45%, transparent); }
+.royal-emblem{ position: absolute; z-index: 3; inline-size: 46px; block-size: 46px; border-radius: 50%; display: grid; place-items: center; color: var(--color-text-accent); background: radial-gradient(circle at 50% 38%, color-mix(in srgb, var(--color-text-accent) 30%, var(--color-bg-surface1)), var(--color-bg-canvas)); box-shadow: inset 0 0 0 1px var(--color-border-accent), var(--shadow-sm); }
 .royal-emblem::before{ content: ''; position: absolute; inset: 4px; border-radius: 50%; border: 1px dashed color-mix(in srgb, var(--color-text-accent) 58%, transparent); }
 .royal-emblem::after{ content: '?'; position: absolute; inset-block-end: 3px; font-size: 0.5rem; color: var(--color-text-accent); opacity: 0.85; }
 .royal-emblem-glyph{ position: relative; font-family: var(--font-display); font-weight: 700; font-size: 1.1rem; line-height: 1; }

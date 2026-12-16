@@ -2,10 +2,12 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { isLocale, localizeDigits } from '@persiana/shared-utils';
+import { Badge } from '@persiana/ui/components/primitives';
 import { StaticPage } from '@/components/StaticPage';
 import { Link } from '@/i18n/navigation';
 import { routing } from '@/i18n/routing';
 import { listArticles } from '@/lib/journal';
+import { formatDate, readingMinutes } from '@/lib/reading';
 import { pageMetadata } from '@/lib/seo';
 
 export function generateStaticParams() {
@@ -28,18 +30,27 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
   return (
     <StaticPage locale={locale} path="/journal/" ns="Journal" showSections={articles.length === 0}>
       {articles.length > 0 ? (
-        <ul className="journal-list" role="list" aria-label={t('listAria')}>
-          {articles.map((a) => (
-            <li key={a.fm.slug}>
-              <article className="journal-card">
-                {a.fm.published_at ? <p className="overline">{t('publishedOn', { date: localizeDigits(a.fm.published_at, locale) })}</p> : null}
-                <h2 className="t-h3"><Link href={`/journal/${a.fm.slug}`}>{a.fm.title}</Link></h2>
-                {a.fm.summary ? <p>{a.fm.summary}</p> : null}
-                <Link className="btn btn-secondary btn-sm" href={`/journal/${a.fm.slug}`}>{t('readArticle')}</Link>
-              </article>
-            </li>
-          ))}
-        </ul>
+        <>
+          <p className="journal-note cap">{t('listNote')}</p>
+          <ul className="journal-list" role="list" aria-label={t('listAria')}>
+            {articles.map((a) => (
+              <li key={a.fm.slug}>
+                <article className="journal-card">
+                  {a.fm.published_at ? <p className="overline">{t('publishedOn', { date: formatDate(a.fm.published_at, locale) })}</p> : null}
+                  <h2 className="t-h3"><Link href={`/journal/${a.fm.slug}`}>{a.fm.title}</Link></h2>
+                  {a.fm.summary ? <p>{a.fm.summary}</p> : null}
+                  <p className="cap">
+                    <span>{t('readingTime', { minutes: localizeDigits(String(readingMinutes(a.source, locale)), locale) })}</span>
+                  </p>
+                  <div className="journal-card-foot">
+                    <Link className="btn btn-secondary btn-sm" href={`/journal/${a.fm.slug}`}>{t('readArticle')}</Link>
+                    <Badge>{t('verified')}</Badge>
+                  </div>
+                </article>
+              </li>
+            ))}
+          </ul>
+        </>
       ) : null}
     </StaticPage>
   );

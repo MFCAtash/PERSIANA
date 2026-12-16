@@ -7,6 +7,7 @@
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { scan as scanJournal } from './journal-enable.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = process.env.SMOKE_OUT ? resolve(process.env.SMOKE_OUT) : join(root, 'apps/web/out');
@@ -23,6 +24,10 @@ for (const loc of ['fa', 'en']) {
   const dir = loc === 'fa' ? 'rtl' : 'ltr';
   for (const r of staticRoutes) pages.push({ path: `/${loc}${r.path}`, loc, dir, theme: r.theme });
   for (const s of slugs) pages.push({ path: `/${loc}/works/${s}/`, loc, dir, theme: 'editorial' });
+}
+// Journal articles are generated from content, not routes.json: list every listable article file.
+for (const a of scanJournal().filter((i) => i.listable)) {
+  pages.push({ path: `/${a.locale}/journal/${a.slug}/`, loc: a.locale, dir: a.locale === 'fa' ? 'rtl' : 'ltr', theme: 'editorial' });
 }
 const fileFor = (p) => join(OUT, decodeURIComponent(p.split('#')[0].split('?')[0]), p.endsWith('/') || !/\.[a-z0-9]+$/i.test(p) ? 'index.html' : '');
 const strip = (h) => h.replace(/<script[\s\S]*?<\/script>/gi, '').replace(/<style[\s\S]*?<\/style>/gi, '').replace(/<[^>]+>/g, ' ');

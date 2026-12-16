@@ -1,6 +1,7 @@
 import type { MetadataRoute } from 'next';
 import { routing } from '@/i18n/routing';
 import { getWorks } from '@/lib/content';
+import { listArticles } from '@/lib/journal';
 import { getEmpires, getKings } from '@/lib/royal';
 import { indexingAllowed, SITE_URL, STATIC_ROUTES } from '@/lib/seo';
 
@@ -8,7 +9,8 @@ export const dynamic = 'force-static';
 
 /**
  * Sitemap (roadmap 5.12). Empty until the release gate: NEXT_PUBLIC_ALLOW_INDEXING=true after `npm run content:release` passes.
- * Afterwards: indexable static routes + PUBLISHED works/kings/governments that have a body in that language (a pending translation is not listed).
+ * Afterwards: indexable static routes + PUBLISHED works/kings/governments that have a body in that language (a pending translation is not listed)
+ * + journal articles that are listable in both locales (the article route is generated per locale).
  */
 export default function sitemap(): MetadataRoute.Sitemap {
   if (!indexingAllowed()) return [];
@@ -24,5 +26,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const empires = getEmpires()
     .filter((e) => e.meta.status === 'published')
     .flatMap((e) => routing.locales.filter((l) => e.bodies[l] !== null).map((l) => ({ url: url(l, `/empires/${e.slug}/`), alternates: alt(`/empires/${e.slug}/`) })));
-  return [...statics, ...works, ...kings, ...empires];
+  const articlesByLocale = Object.fromEntries(routing.locales.map((l) => [l, new Set(listArticles(l).map((a) => a.fm.slug))]));
+  const articleSlugs = [...(articlesByLocale.fa ?? [])].filter((slug) => articlesByLocale.en?.has(slug));
+  const articles = articleSlugs.flatMap((slug) =>
+    routing.locales.map((l) => ({ url: url(l, `/journal/${slug}/`), alternates: alt(`/journal/${slug}/`) })),
+  );
+  return [...statics, ...works, ...kings, ...empires, ...articles];
 }

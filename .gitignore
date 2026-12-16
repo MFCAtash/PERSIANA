@@ -15,6 +15,7 @@ apps/web/public/media/
 apps/web/public/data/
 apps/web/public/og/royal/
 apps/web/public/og/works/
+apps/web/public/og/journal/
 apps/web/public/ornaments/
 apps/web/playwright-report/
 apps/web/test-results/

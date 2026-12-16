@@ -12,7 +12,7 @@ Legend: ✔ written and self-tested offline · ◐ written, needs a real run · 
 | 7.4 | Figma ↔ output comparison | ⛔ needs the Figma file (step 2.6) | `FIGMA-COMPARE.md` (per-page table) |
 | 7.5 | Domain, HTTPS, production deploy, v1.0.0 | ◐ workflow `deploy-production.yml` written · ⛔ domain/host decision | `DEPLOY-RUNBOOK.md` |
 | 7.6 | Public Storybook, README, front-end case study | ✔ `case-study:fill` reads real Lighthouse/perf/coverage/e2e outputs into the case study (self-tested; leaves `[MEASURE]` where no data exists) · ◐ workflow `deploy-storybook.yml` needs project + tag | `npm run case-study:fill`, gate in `phase7:check` |
-| 7.7 | Journal article route | ✔ listing + article template + switch; ⛔ first verified article | `JOURNAL.md`, `npm run journal:enable` |
+| 7.7 | Journal article route | ✔ index + installed article route + first verified article in fa/en (10 works, 12 UNESCO sources) with reading time/progress, native share, reading comfort, code-drawn visual, per-locale OG; further articles ⛔ need verified sourced texts | `JOURNAL.md`, `npm run journal:enable` |
 | 7.8 | Architecture element descriptions | ✔ loader, policy, page, sources list, template; ⛔ sourced texts | `ARCHITECTURE-ELEMENTS.md` |
 | 7.9 | Per-work timeline and video | ✔ already wired (0.14.0); ⛔ verified dates / video files | `TIMELINE-VIDEO-DATA.md` |
 | 7.10 | English text per work | ✔ rules + glossary + gate; ⛔ approved Persian text first | `EN-TRANSLATION-GUIDE.md` |
@@ -26,7 +26,7 @@ Legend: ✔ written and self-tested offline · ◐ written, needs a real run · 
 - Self-tests: `test-case-study-fill.mjs` (it caught a real bug: CLS 0.04 was shown as 0). Everything runs offline; the *real* run still needs the owner machine.
 
 ## What cannot be done by code (and was not faked)
-7.4 needs the Figma file; 7.7-7.10 need sourced/verified text and video files (no content was invented); 7.11 needs a staging URL and testers; the real numbers for 7.1-7.3 and 7.6 need the install + build + browser run above.
+7.4 needs the Figma file; 7.7 has its first verified article and awaits further sourced/verified texts; 7.8-7.10 still need sourced/verified text and video files (no content was invented); 7.11 needs a staging URL and testers; the real numbers for 7.1-7.3 and 7.6 need the install + build + browser run above.
 
 ## One command for the state of all gates
 `npm run phase7:check` — PASS / FAIL / SKIP table. `FAIL [owner]` = waiting for owner action (content, licences, lockfile); `SKIP` = needs install/build/browser. It never prints a fake PASS.

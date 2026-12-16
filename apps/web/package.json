@@ -14,7 +14,7 @@
     "content:release:mvp": "tsx scripts/release-check.ts --gate=mvp",
     "search:eval": "tsx scripts/eval-search.ts",
     "royal:en": "tsx scripts/royal-en-workshop.ts",
-    "prebuild": "npm run content:validate && npm run sync && npm run og:royal && npm run og:works && node scripts/build-brand-mark.mjs",
+    "prebuild": "npm run content:validate && npm run sync && npm run og:royal && npm run og:works && npm run og:journal && node scripts/build-brand-mark.mjs",
     "brand:mark": "node scripts/build-brand-mark.mjs",
     "build": "next build",
     "start": "npx serve out",
@@ -31,6 +31,7 @@
     "og:generate": "node scripts/generate-og.mjs",
     "og:royal": "node scripts/generate-royal-og.mjs",
     "og:works": "node scripts/generate-work-og.mjs",
+    "og:journal": "node scripts/generate-journal-og.mjs",
     "build:icons": "node scripts/build-icons.mjs",
     "a11y:audit": "node scripts/a11y-audit.mjs"
   },

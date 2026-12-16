@@ -1,6 +1,6 @@
 # PERSIANA project status (rebuilt 2026-12-14; the roadmap-v6 snapshot below is kept as history)
 
-**Current — verified on the owner machine (`release/p0-hygiene`, 2026-12-16).** The site is built and green: `typecheck` 0 errors; 589 JS tests (web 399, ui 134, api-client 14, shared-utils 13, search 29) + Python API **144 passed** with dev extras against a real PostgreSQL 18.7 + PostGIS 3.7.0 (134 passed / 10 DB-gated skipped without a server); web unit coverage **99.8% lines** (ratchet locked); `a11y:audit` 166 pages / 0 axe violations at every impact; `links:audit` 167/0; `smoke` 62 pages / 402 refs / 0; `static:check` 253/0; `ds:audit` 188/0; `headers:audit` 2/0; `csp:test` 8/8; `security-txt:test` 5/5; `lint` 0 errors / **0 warnings**; `build` OK (167 static fa/en pages); `perf:budget` PASS against the tightened ratchets (JS 176 / CSS 51 KB; `/fa/` JS 172.2, CSS 49.0; the works listing is now a deferred island, `/fa/works/` **177.0 → 171.6**). Mobile lab LCP (`perf:lcp`, Pixel 7 / Slow-4G / 4× CPU): `/fa/` **1560 ms**, `/en/` **1688 ms**, `/fa/works/persepolis/` **2248–2408 ms**, `/en/works/persepolis/` **2304 ms** — **all PASS** (≤ 2500 ms). Royal archive complete: **22/22 king covers, 9/9 government covers, 71 royal images**. Security: CSP enforced with `frame-src 'none'` / `script-src-attr 'none'`; the API is read-only (single POST = vitals) with its own hardened headers; disclosure policy `SECURITY.md` + `security.txt` template in place (ADR-0020). Tests (A7 + A7b): sensitive paths have unit + e2e guards — gallery/lightbox, restoration pair, poetry, seo, narration, listing rows, royal facts, the slideshow engine, flip, story-variant, responsive resolvers, caravan routes, rehype ids, the journal/work loaders, the listing engine, favourites/story store, the royal accessors and loader guards, the monitoring client defaults, plus e2e for the royal archive and monitoring fail-closed.
+**Current — verified on the owner machine (`release/p0-hygiene`, 2026-12-16).** The site is built and green: `typecheck` 0 errors; 619 JS tests (web 425, ui 138, api-client 14, shared-utils 13, search 29) + Python API **144 passed** with dev extras against a real PostgreSQL 18.7 + PostGIS 3.7.0 (134 passed / 10 DB-gated skipped without a server); web unit coverage **99.8% lines** (ratchet locked); `a11y:audit` 168 pages × 3 viewports / 0 axe violations at every impact; `links:audit` 169/0; `smoke` 64 pages / 394 refs / 0; `static:check` 289/0; `ds:audit` 211/0; `headers:audit` 2/0; `csp:test` 8/8; `security-txt:test` 5/5; `lint` 0 errors / **0 warnings**; `build` OK (171 static fa/en pages); `perf:budget` PASS against the tightened ratchets (JS 176 / CSS 51 KB; `/fa/` JS 172.4, CSS 50.2; the journal article peaks at JS 173.5, CSS 51.0). Mobile lab LCP (`perf:lcp`, Pixel 7 / Slow-4G / 4× CPU): `/fa/` **1560 ms**, `/en/` **1688 ms**, `/fa/works/persepolis/` **2248–2408 ms**, `/en/works/persepolis/` **2304 ms** — **all PASS** (≤ 2500 ms). Royal archive complete: **22/22 king covers, 9/9 government covers, 71 royal images**; one verified bilingual journal article is live. Security: CSP enforced with `frame-src 'none'` / `script-src-attr 'none'`; the API is read-only (single POST = vitals) with its own hardened headers; disclosure policy `SECURITY.md` + `security.txt` template in place (ADR-0020). Tests (A7 + A7b): sensitive paths have unit + e2e guards — gallery/lightbox, restoration pair, poetry, seo, narration, listing rows, royal facts, the slideshow engine, flip, story-variant, responsive resolvers, caravan routes, rehype ids, the journal/work loaders and reading helpers, the listing engine, favourites/story store, the royal accessors and loader guards, the monitoring client defaults, plus e2e for the royal archive and monitoring fail-closed.
 
 | Phase | Name | Status (2026-12-15) |
 |---|---|---|
@@ -17,6 +17,42 @@
 | Content line | 10 pilot works | C0/C1 done; C2 onward open; **0/10 published, 0/109 licences verified**. One honest go/no-go report: `docs/release/READINESS.md` (`npm run release:readiness`); owner playbook `docs/content-work/README.fa.md`. The launch gate is now switchable: `content:release --gate=mvp` (≥3 published READY) vs `--gate=release` (all 10 + geo), selected in CI by the `CONTENT_GATE` variable |
 
 Tools: `npm run progress` (written vs verified), `python3 scripts/pilot-status.py`, `python3 scripts/media-intake.py`. The dated updates below are the chronological log and are kept as written (some numbers in them predate the first successful build).
+
+## Update 2026-12-16 (heritage journal: first verified article, reading tools, OG cards)
+
+Option ۵ — «مجلهٔ میراث» / «روایت‌ها» — is complete with its first verified article,
+`ten-iranian-world-heritage-works`, published in Persian and English.
+
+- **First article** (`content/journal/ten-iranian-world-heritage-works/{fa,en}.mdx`): dated
+  2026-12-16, published + verified, 10 related pilot works, 12 UNESCO source records, 30 citation
+  links, 3 tables, 7 contents entries, and a 10-item visual ribbon ordered by UNESCO inscription year
+  (1979, 1979, 1979, 2003, 2004, 2006, 2008, 2009, 2011, 2019). No image is used without a licence;
+  the visual is drawn from `WorkMark`.
+- **Journal index** (`/fa/journal/`, `/en/journal/`): cards with localised date (Persian calendar
+  for fa, Gregorian for en, UTC), title link, summary, reading time, read button and verified badge.
+  Reading helpers in `lib/reading.ts` strip MDX syntax before counting words; speeds are 180 wpm fa
+  and 200 wpm en, giving **8 min (fa) / 7 min (en)** on both index and article.
+- **Article page**: the route is installed (`journal:enable` status: INSTALLED; 2 listable files).
+  Adds reading meta with live percentage, copy link (clean URL, status resets), print, progressive
+  native Web Share via `useSyncExternalStore`, reading comfort, scroll-spy contents (collapsible on
+  phones), numbered sources with `#src-N` anchors, related works, `Article` + `BreadcrumbList`
+  JSON-LD, and per-locale OG cards from `scripts/generate-journal-og.mjs` (git-ignored
+  `public/og/journal/`, chained in `prebuild`). The sitemap lists an article only when it is listable
+  in both locales; `smoke-routes.mjs` reuses the journal scanner so listable articles are audited.
+- **Fixes found during verification**: English title/badge contrast raised to the strong accent token;
+  article grid items constrained with `min-inline-size: 0` so wide English tables scroll inside
+  `.table-scroll` at 390 px instead of widening the page; the eight-item primary nav now compacts in
+  English and in the 1024–1099 px band without overlapping the brand or tools; removed the last
+  un-tokenised shadow literal in the royal emblem so `ds:audit` is clean.
+- **Verified**: `web` 425 tests / 68 files, `ui` 138 tests / 12 files, `typecheck` 0, `lint` 0,
+  `static:check` 289/0, `ds:audit` 211/0, content validation 0 errors, journal status INSTALLED,
+  `build` OK (171 pages), `perf:budget` PASS (max JS 175.5/176, CSS 51/51 KB), `links:audit` 169/0,
+  `smoke` 64 pages / 394 refs / 0, `a11y:audit` 168 pages × 3 viewports = 504 checks / 0
+  violations (journal: 4 pages × 3 = 12 checks / 0). Browser verification on the static export:
+  fa/en index and article, reading meta 0→100%, progress bar, contents scroll-spy, citation targeting, copy-link + reset, print hiding,
+  native-share stub payload, reduced motion, mobile 390 px overflow checks, mobile scrollable ribbon,
+  OG files in the export, and header fit at 1024–1600 px in both locales — all pass with 0 console
+  or network errors.
 
 ## Update 2026-12-16 (dynamic identity: complete Haft-Eghlim theme switcher + per-work OG cards)
 

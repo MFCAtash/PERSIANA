@@ -332,7 +332,17 @@
     "publishedOn": "Published {date}",
     "relatedWorks": "Related works",
     "readArticle": "Read the story",
-    "listAria": "List of stories"
+    "listAria": "List of stories",
+    "readingTime": "{minutes} min read",
+    "progress": "{percent}% read",
+    "share": "Share",
+    "listNote": "Every story is checked against its sources before publication.",
+    "verified": "Verified",
+    "visualOverline": "At a glance",
+    "visualTitle": "Ten works, one timeline",
+    "visualCaption": "From Persepolis (1979) to the Hyrcanian Forests (2019); each mark links to its work.",
+    "articleBy": "PERSIANA editorial",
+    "sourcesNote": "The years, criteria and component parts in this story are taken from the official World Heritage List pages."
   },
   "About": {
     "overline": "About",
@@ -501,7 +511,8 @@
   "Sources": {
     "title": "Sources",
     "tier": "Source tier {tier}",
-    "accessed": "accessed {date}"
+    "accessed": "accessed {date}",
+    "cite": "Source {n}"
   },
   "Design": {
     "overline": "Design studio",

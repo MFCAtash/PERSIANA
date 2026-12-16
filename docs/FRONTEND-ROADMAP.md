@@ -4,7 +4,7 @@ Legend: ✔ done and verified · ◐ partly · ✘ not started · ⛔ blocked on
 The tree is built and verified on the owner machine (see the header of `docs/STATUS.md`): build, type-check, tests and audits are green. Where a mark below says "written", read it as "written and built" unless the row says otherwise.
 
 ## Where the project is
-Phases 0–4 complete; phase 5 (pages) and phase 6 (media/interaction + search/reading UX) **built and verified** — 167 static fa/en pages, `a11y:audit` 166/0, `links:audit` 167/0, `perf:budget` PASS. The active work is the owner-blocked content/licence line plus the remaining DevOps/deploy steps (phases 8–11).
+Phases 0–4 complete; phase 5 (pages) and phase 6 (media/interaction + search/reading UX) **built and verified** — 171 static fa/en pages, `a11y:audit` 168 pages × 3 viewports / 0, `links:audit` 169/0, `perf:budget` PASS. The active work is the owner-blocked content/licence line plus the remaining DevOps/deploy steps (phases 8–11).
 
 ## A. Design System and components (packages/ui)
 | Item | State |
@@ -23,7 +23,7 @@ Phases 0–4 complete; phase 5 (pages) and phase 6 (media/interaction + search/r
 | Architecture (periods derived, elements names only, inscription timeline) | ◐ element descriptions ⛔ |
 | Explore (SVG map + list) | ✔ ; clustering written (ADR-0016), active from 24 pins |
 | Gallery, Favourites, About, Contact, Privacy, Journal index, 404/500/Loading | ✔ ; texts are drafts ⛔ |
-| Journal articles (detail route) | ◐ index lists articles; article template + `journal:enable` switch done; first verified article ⛔ |
+| Journal articles (detail route) | ✔ first verified article live in fa/en (10 works, 12 UNESCO sources) with reading time/progress, native share, reading comfort, code-drawn visual, per-locale OG, sitemap + smoke integration; further articles ⛔ need verified sourced texts |
 | Architecture element pages | ◐ routes, derived "mentioned in" list, verified-description loader + Sources list done; sourced texts ⛔ |
 
 ## C. UX features
