@@ -60,6 +60,31 @@ npm run content:promote -- <slug>     # fa.draft.md → fa.mdx (فقط وقتی 
 npm run content:promote -- <slug> --dry-run
 ```
 
+### گام ۲-الف — میز کار ادعاها (ویرایش ایمن و حسابرسی‌شده، بدون تأیید خودکار)
+
+`scripts/claims-workbench.py` همان صف گام ۲ را به یک ویرایش ایمن تبدیل می‌کند: **هرگز ادعایی را خودکار تأیید
+نمی‌کند** — فقط آنچه شما با منبع واقعی تأیید می‌کنید را در همان ردیف `facts.md` می‌نویسد، با پشتیبان زمان‌دار و یک
+خط `audit.jsonl`.
+
+```bash
+npm run content:claims:workbench -- list            # هر ادعای باز، ارزان‌ترین اثر اول (بدون تغییر فایل)
+npm run content:claims:workbench -- list --json     # همان، ماشین‌خوان
+npm run content:claims:workbench -- show <slug> <n> # نمایش یک ادعا با وضعیت فعلی
+npm run content:claims:workbench -- verify <slug> <n> \
+  --source-url https://whc.unesco.org/en/list/1222/ \
+  --accessed 2026-01-01 --confidence confirmed|probable|disputed \
+  [--note "…"] [--dry-run]
+npm run content:claims:workbench -- verify --from-csv rows.csv [--dry-run]   # دسته‌ای
+```
+
+- **fail-closed**: منبع غیر http(s)، میزبان placeholder/محلی، تاریخ نامعتبر/آینده، مقدار `unverified`، هر نشانهٔ
+  `TODO/TBD/FIXME/XXX`، و ادعای ناشناخته یا ازپیش‌حل‌شده (بدون `--force`) رد می‌شوند.
+- **ایمن**: فقط همان یک ردیف بازنویسی می‌شود؛ بقیهٔ بایت‌های فایل (و `LF`/`CRLF`) دست‌نخورده می‌مانند. پیش از نخستین
+  تغییر، پشتیبان در `docs/content-work/backups/facts/<slug>/` و یک خط در `docs/content-work/audit.jsonl` ثبت می‌شود.
+- **دستی‌بودن حفظ می‌شود**: این ابزار `meta.yaml`، `fa.mdx` یا `media.yaml` را دست نمی‌زند و `status`/`verified` را
+  ست نمی‌کند؛ آن تصمیم مالک است (`content:promote` + ویرایش دستی).
+- تست: `npm run claims-workbench:test` (۲۲ تست؛ از جمله تطابق شمار ادعاهای باز با `content-queue` روی مخزن واقعی).
+
 ### گام ۳ — تأیید دستی و مختصات
 - پس از خواندن متن نهایی، خودتان در `meta.yaml` و frontmatter `status: published` و `verified: true` را ست کنید.
 - برای ۷ اثر تک‌سایتی، مختصات رسمی در `_geo.yaml` هست؛ برای ۳ اثر سری، مختصات هر مؤلفه را از صفحهٔ رسمی
@@ -127,6 +152,7 @@ npm run content:accelerate -- all        # هر سه
 - گزارش واحد: `docs/release/READINESS.md` (`npm run release:readiness`)
 - صف محتوا: `docs/phase-5/CONTENT-QUEUE.md` (`npm run content:queue`)
 - صف ادعاها: `docs/phase-5/CLAIMS-QUEUE.md` (`npm run content:claims`)
+- میز کار ادعاها: `scripts/claims-workbench.py` (`npm run content:claims:workbench`) — لاگ حسابرسی: `docs/content-work/audit.jsonl` · پشتیبان‌ها: `docs/content-work/backups/facts/`
 - ثبت مجوز: `docs/phase-0/image-license-register.csv`
 - چک‌لیست انتشار: `docs/release/RELEASE-CHECKLIST.md`
 - عمل مالک روی هر اثر: `docs/content-work/<slug>.md`
