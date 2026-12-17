@@ -327,8 +327,8 @@ components:
     Cursor:
       name: cursor
       in: query
-      description: Opaque token from a previous response's `pagination.next_cursor`. It names an offset, so it is stable if rows are inserted. Mutually exclusive with `page` (the cursor wins).
-      schema: { type: string, minLength: 1, maxLength: 64 }
+      description: Versioned token from a previous response's `pagination.next_cursor` (`v1:<offset>`). It names an offset, so it is stable if rows are inserted. Mutually exclusive with `page` (the cursor wins); a token that does not match the schema pattern is rejected with 422 `validation_error`.
+      schema: { type: string, pattern: '^v1:(0|[1-9][0-9]{0,5}|1000000)$', minLength: 4, maxLength: 10 }
   responses:
     NotFound:
       description: Not found

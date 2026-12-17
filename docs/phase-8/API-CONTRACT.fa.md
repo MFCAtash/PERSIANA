@@ -16,9 +16,10 @@
 | `next_page`, `prev_page` | شمارهٔ صفحه یا `null` در انتها/ابتدا |
 | `next_cursor`, `prev_cursor` | توکن مات یا `null`؛ برای درخواست پنجرهٔ بعد/قبل |
 
-- `cursor` یک **offset** را کد می‌کند (base64url از `{"o":N,"v":1}`)، پس اگر بین دو درخواست ردیفی درج شود،
-  پنجره جابه‌جا نمی‌شود. `cursor` بر `page` مقدم است.
-- `cursor` نامعتبر (نه base64/JSON، نسخهٔ ناشناخته، آفست خارج از بازه، یا بیش از ۶۴ کاراکتر) →
+- `cursor` یک **offset** را در قالب نسخه‌دار `v1:N` (مثلاً `v1:2`) کد می‌کند، پس اگر بین دو درخواست ردیفی درج شود،
+  پنجره جابه‌جا نمی‌شود. `cursor` بر `page` مقدم است. قالب در OpenAPI با
+  `pattern: '^v1:(0|[1-9][0-9]{0,5}|1000000)$'` تعریف شده تا هر مقدار معتبر برای اسکیما پذیرفته شود.
+- `cursor` نامعتبر (قالب نادرست، نسخهٔ ناشناخته، یا آفست خارج از بازهٔ ۰ تا ۱٬۰۰۰٬۰۰۰) →
   **۴۲۲** با `{code:"validation_error"}`؛ هرگز بی‌صدا به صفحهٔ ۱ تبدیل نمی‌شود.
 - `page` بزرگ‌تر از انتها → آرایهٔ خالی، و `page` به صفحهٔ واقعیِ آخر کلمپ می‌شود (نه `prev_page: 0`).
 - پیاده‌سازی واحد: `apps/api/persiana_api/pagination.py`؛ همان تابع، fixtureها را هم می‌سازد
@@ -29,9 +30,9 @@
 ```
 GET /api/v1/heritage?page_size=2
 → pagination: { page:1, page_size:2, total:10, total_pages:5, has_next:true, has_prev:false,
-                next_page:2, prev_page:null, next_cursor:"eyJvIjoyLCJ2IjoxfQ", prev_cursor:null }
+                next_page:2, prev_page:null, next_cursor:"v1:2", prev_cursor:null }
 
-GET /api/v1/heritage?page_size=2&cursor=eyJvIjoyLCJ2IjoxfQ
+GET /api/v1/heritage?page_size=2&cursor=v1:2
 → pagination.page = 2
 ```
 

@@ -8,7 +8,15 @@ import { fileURLToPath } from 'node:url';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const win = process.platform === 'win32';
-const run = (cmd, args) => { const r = spawnSync(cmd, args, { encoding: 'utf8', shell: win }); return r.status === 0 ? `${r.stdout}${r.stderr}`.trim().split('\n')[0] : null; };
+// .cmd/.bat shims (npm.cmd on Windows) need a shell; passing a single command string avoids Node's
+// DEP0190 warning and keeps arguments such as Python's `-c` code properly quoted.
+const isShellCmd = (cmd) => win && /\.(cmd|bat)$/i.test(cmd);
+const run = (cmd, args) => {
+  const r = isShellCmd(cmd)
+    ? spawnSync([cmd, ...args].join(' '), { encoding: 'utf8', shell: true })
+    : spawnSync(cmd, args, { encoding: 'utf8' });
+  return r.status === 0 ? `${r.stdout}${r.stderr}`.trim().split('\n')[0] : null;
+};
 const ver = (s) => (s?.match(/(\d+)\.(\d+)(?:\.(\d+))?/) ?? []).slice(1).map(Number);
 const gte = (v, min) => { for (let i = 0; i < min.length; i++) { if ((v[i] ?? 0) > min[i]) return true; if ((v[i] ?? 0) < min[i]) return false; } return true; };
 
@@ -19,10 +27,14 @@ const node = process.versions.node;
 add('Node ≥ 20.9 (22 recommended, .nvmrc)', gte(ver(node), [20, 9]), `v${node}${gte(ver(node), [22, 0]) ? '' : ' — works, CI uses 22'}`, { hint: 'Install Node 22 LTS (nvm / fnm / nodejs.org).' });
 const npm = run(win ? 'npm.cmd' : 'npm', ['-v']);
 add('npm', !!npm, npm ?? 'not found', { hint: 'Comes with Node.' });
-const py = run(win ? 'python' : 'python3', ['--version']) ?? run('py', ['--version']);
+let py = null; let pyCmd = null;
+for (const candidate of (win ? ['python', 'python3', 'py'] : ['python3', 'python'])) {
+  const out = run(candidate, ['--version']);
+  if (out) { py = out; pyCmd = candidate; break; }
+}
 add('Python ≥ 3.12 (fixtures, contract checks)', !!py && gte(ver(py), [3, 12]), py ?? 'not found', { hint: 'Needed by api:fixtures and content:validate.' });
-const pyDeps = run(win ? 'python' : 'python3', ['-c', 'import PIL, yaml, fontTools; print("ok")']);
-add('Python packages (pip install -r requirements.txt)', pyDeps === 'ok', pyDeps === 'ok' ? 'Pillow, PyYAML, fonttools' : 'missing', { hint: 'pip install -r requirements.txt' });
+const pyDeps = pyCmd ? run(pyCmd, ['-c', 'import PIL, yaml, fontTools, playwright; print("ok")']) : null;
+add('Python packages (pip install -r requirements.txt)', pyDeps === 'ok', pyDeps === 'ok' ? 'Pillow, PyYAML, fonttools, Playwright' : 'missing', { hint: 'pip install -r requirements.txt' });
 const git = run('git', ['--version']);
 add('git', !!git, git ?? 'not found', { required: false, hint: 'Needed to commit package-lock.json and baselines.' });
 const docker = run('docker', ['--version']);

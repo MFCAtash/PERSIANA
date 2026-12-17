@@ -197,12 +197,12 @@ PERSIANA/
 | Node.js | ≥ 20.9; 22 LTS recommended (`.nvmrc`) | web app, packages, build, audit scripts |
 | npm | ≥ 10 (ships with Node) | workspace install and scripts |
 | Python | ≥ 3.12 (API package accepts ≥ 3.11) | content validation, API, fixtures, tooling |
-| Python packages | `pip install -r requirements.txt` | Pillow, PyYAML, fontTools (`brotli` optional) |
+| Python packages | `pip install -r requirements.txt` | Pillow, PyYAML, fontTools, Playwright (`brotli` optional; SVG verification uses Chrome) |
 | Git | recent version | clone, commits, deploy preflight |
-| Playwright Chromium | `npx playwright install chromium` | E2E tests and poster screenshots |
+| Playwright Chromium | `npx playwright install chromium` (Node E2E); `python -m playwright install chromium` (Python SVG verification; system Chrome is used when present) | E2E tests, poster screenshots, `design:check` |
 | Docker (optional) | Docker Engine/Desktop + Compose v2 | PostGIS integration tests, Compose stacks, visual baselines |
 
-Run the prerequisite check first; it prints the exact fix for anything missing:
+`npm run` Python scripts resolve the interpreter automatically (set `PERSIANA_PYTHON` to override). Run the prerequisite check first; it prints the exact fix for anything missing:
 
 ```bash
 npm run doctor          # Node, npm, Python, Pillow/PyYAML/fontTools, git, optional Docker, disk, npm registry
@@ -575,15 +575,15 @@ PERSIANA/
 | Node.js | ۲۰٫۹ به بالا؛ پیشنهاد ۲۲ LTS (`.nvmrc`) | برنامهٔ وب، بسته‌ها، ساخت و اسکریپت‌های ممیزی |
 | npm | ۱۰ به بالا (همراه Node) | نصب ورک‌اسپیس و اجرای فرمان‌ها |
 | Python | ۳٫۱۲ به بالا (بستهٔ API از ۳٫۱۱ به بالا) | اعتبارسنجی محتوا، API، فیکسچرها و ابزارها |
-| بسته‌های Python | `pip install -r requirements.txt` | Pillow، PyYAML، fontTools (`brotli` اختیاری) |
+| بسته‌های Python | `pip install -r requirements.txt` | Pillow، PyYAML، fontTools، Playwright (`brotli` اختیاری؛ بررسی SVG از Chrome استفاده می‌کند) |
 | Git | نسخهٔ جدید | کلون، کامیت و پیش‌بررسی استقرار |
-| Chromium برای Playwright | `npx playwright install chromium` | آزمون‌های E2E و اسکرین‌شات پوسترها |
+| Chromium برای Playwright | `npx playwright install chromium` (E2E در Node)؛ `python -m playwright install chromium` (بررسی SVG در Python؛ در صورت وجود Chrome از آن استفاده می‌شود) | آزمون‌های E2E، اسکرین‌شات پوسترها و `design:check` |
 | Docker (اختیاری) | Docker Engine/Desktop + Compose v2 | آزمون‌های یکپارچهٔ PostGIS، پشته‌های Compose و مبناهای بصری |
 
-ابتدا بررسی پیش‌نیازها را اجرا کنید؛ برای هر مورد کمبود، راه‌حل دقیق را چاپ می‌کند:
+اسکریپت‌های Python در `npm run` مفسر را خودکار پیدا می‌کنند (برای تعیین دستی، `PERSIANA_PYTHON` را تنظیم کنید). ابتدا بررسی پیش‌نیازها را اجرا کنید؛ برای هر مورد کمبود، راه‌حل دقیق را چاپ می‌کند:
 
 ```bash
-npm run doctor          # Node، npm، Python، Pillow/PyYAML/fontTools، git، Docker اختیاری، دیسک و رجیستری npm
+npm run doctor          # Node، npm، Python، Pillow/PyYAML/fontTools/Playwright، git، Docker اختیاری، دیسک و رجیستری npm
 npm run env:check       # اختیاری: دسترسی شبکه به رجیستری‌ها، GitHub و میزبان‌های نامزد
 ```
 

@@ -23,8 +23,11 @@ def ratio(a, b):
 hexrgb = lambda h: tuple(int(h[i:i + 2], 16) for i in (1, 3, 5))
 rows, fails = [], []
 with sync_playwright() as p:
-    # Prefer an already-installed Chrome over downloading a separate Python browser.
-    br = p.chromium.launch(channel="chrome")
+    # Prefer an already-installed Chrome; fall back to Playwright's bundled Chromium when Chrome is absent.
+    try:
+        br = p.chromium.launch(channel="chrome")
+    except Exception:
+        br = p.chromium.launch()
     for e in M["elements"]:
         if e["kind"] == "clip":
             continue

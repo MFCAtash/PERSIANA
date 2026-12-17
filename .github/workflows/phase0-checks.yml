@@ -10,6 +10,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
       - run: pip install -r requirements.txt
+      - run: python -m playwright install --with-deps chromium
       - run: npm run tokens:build && npm run tokens:contrast
       - run: npm run svg:build && npm run svg:verify
       - run: python3 scripts/pilot-status.py

@@ -1,25 +1,25 @@
-"""Offset pagination with an opaque cursor (pure, framework-free, unit-tested).
+"""Offset pagination with a versioned cursor (pure, framework-free, unit-tested).
 
 The site never needs cursor pagination for its ten works, but the contract promises a stable,
 documented way to walk a list. Page numbers and a cursor are two views of the same offset:
 
   * ``page`` / ``page_size`` — classic, human-friendly paging;
-  * ``cursor`` — an opaque token naming an offset, so a client can resume without caring which
+  * ``cursor`` — a versioned ``v1:<offset>`` token, so a client can resume without caring which
     page a row landed on.
 
-``encode_cursor`` / ``decode_cursor`` are reversible and validated; a malformed cursor is rejected by
-the caller (HTTP 422), never silently treated as page 1. No dependency outside the standard library.
+The token format is deliberately expressible as an OpenAPI ``pattern`` (``^v1:(0|[1-9][0-9]{0,5}|1000000)$``):
+every schema-valid cursor is accepted, and anything else is rejected by the caller (HTTP 422),
+never silently treated as page 1. No dependency outside the standard library.
 """
 from __future__ import annotations
 
-import base64
-import binascii
-import json
+import re
 from typing import Any
 
 CURSOR_VERSION = 1
 MAX_OFFSET = 1_000_000
 MAX_CURSOR_LENGTH = 64
+_CURSOR_RE = re.compile(r"^v(\d+):(0|[1-9][0-9]*)$")
 
 
 class CursorError(ValueError):
@@ -27,9 +27,11 @@ class CursorError(ValueError):
 
 
 def encode_cursor(offset: int) -> str:
-    """Encode a non-negative row offset as an opaque, URL-safe token."""
-    payload = json.dumps({"o": int(offset), "v": CURSOR_VERSION}, separators=(",", ":")).encode("utf-8")
-    return base64.urlsafe_b64encode(payload).rstrip(b"=").decode("ascii")
+    """Encode a non-negative row offset (up to MAX_OFFSET) as a versioned, URL-safe token."""
+    offset = int(offset)
+    if not 0 <= offset <= MAX_OFFSET:
+        raise CursorError("cursor offset out of range")
+    return f"v{CURSOR_VERSION}:{offset}"
 
 
 def decode_cursor(cursor: str) -> int:
@@ -37,17 +39,16 @@ def decode_cursor(cursor: str) -> int:
     raw = (cursor or "").strip()
     if not raw or len(raw) > MAX_CURSOR_LENGTH:
         raise CursorError(f"cursor must be 1..{MAX_CURSOR_LENGTH} characters")
-    padded = raw + "=" * (-len(raw) % 4)
-    try:
-        payload = base64.urlsafe_b64decode(padded.encode("ascii"))
-        data = json.loads(payload)
-    except (binascii.Error, ValueError, UnicodeDecodeError) as exc:
-        raise CursorError("cursor is not valid base64/json") from exc
-    if not isinstance(data, dict) or data.get("v") != CURSOR_VERSION or not isinstance(data.get("o"), int):
-        raise CursorError("cursor has an unexpected shape")
-    if not 0 <= data["o"] <= MAX_OFFSET:
+    match = _CURSOR_RE.match(raw)
+    if not match:
+        raise CursorError("cursor is not a valid versioned offset token")
+    version, offset_text = int(match.group(1)), match.group(2)
+    if version != CURSOR_VERSION:
+        raise CursorError("cursor has an unexpected version")
+    offset = int(offset_text)
+    if not 0 <= offset <= MAX_OFFSET:
         raise CursorError("cursor offset out of range")
-    return data["o"]
+    return offset
 
 
 def paginate(items: list[Any], *, page: int = 1, page_size: int = 12, cursor: str | None = None) -> tuple[list[Any], dict[str, Any]]:

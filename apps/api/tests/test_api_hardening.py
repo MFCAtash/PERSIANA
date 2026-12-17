@@ -4,9 +4,8 @@ Pure tests always run; the HTTP tests need fastapi/httpx (the same guard as test
 """
 from __future__ import annotations
 
-import base64
 import importlib.util
-import json
+import re
 import unittest
 from pathlib import Path
 from typing import ClassVar
@@ -22,18 +21,31 @@ SPEC = yaml.safe_load((ROOT / "api" / "openapi.yaml").read_text(encoding="utf-8"
 
 class CursorTests(unittest.TestCase):
     def test_roundtrip(self):
-        for offset in (0, 1, 7, 50, 999):
+        for offset in (0, 1, 7, 50, 999, 999_999, 1_000_000):
             self.assertEqual(decode_cursor(encode_cursor(offset)), offset)
 
+    def test_tokens_match_the_openapi_cursor_pattern(self):
+        pattern = SPEC["components"]["parameters"]["Cursor"]["schema"]["pattern"]
+        self.assertEqual(pattern, r"^v1:(0|[1-9][0-9]{0,5}|1000000)$")
+        for offset in (0, 1, 7, 50, 999, 999_999, 1_000_000):
+            token = encode_cursor(offset)
+            self.assertRegex(token, re.compile(pattern))
+            self.assertEqual(decode_cursor(token), offset)
+
     def test_invalid_cursors_are_rejected(self):
-        for bad in ("", "   ", "x" * 65, "@@@@", "bm90LWpzb24", "e30", "eyJvIjotMSwidjoxfQ"):
+        for bad in ("", "   ", "x" * 65, "@@@@", "bm90LWpzb24", "e30", "eyJvIjotMSwidjoxfQ", "v1:", "v1:-1", "v1:01", "v1:1000001"):
             with self.assertRaises(CursorError, msg=bad):
                 decode_cursor(bad)
 
-    def test_unknown_version_is_rejected(self):
-        token = base64.urlsafe_b64encode(json.dumps({"o": 0, "v": 99}).encode()).rstrip(b"=").decode()
-        with self.assertRaises(CursorError):
-            decode_cursor(token)
+    def test_future_versions_are_rejected(self):
+        for token in ("v99:0", "v2:12"):
+            with self.assertRaises(CursorError):
+                decode_cursor(token)
+
+    def test_unencodable_offsets_are_rejected(self):
+        for offset in (-1, 1_000_001):
+            with self.assertRaises(CursorError):
+                encode_cursor(offset)
 
 
 class PaginateTests(unittest.TestCase):

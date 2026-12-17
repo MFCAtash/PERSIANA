@@ -21,17 +21,36 @@ const opt = (n, d) => { const i = args.indexOf(`--${n}`); return i >= 0 ? args[i
 const TIMEOUT = Number(opt('timeout', 10));
 const ONLY = opt('only', '')?.split(',').filter(Boolean);
 
-const sh = (cmd, a = []) => { try { return execFileSync(cmd, a, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], timeout: 15000 }).trim(); } catch { return null; } };
+const isWin = process.platform === 'win32';
+const sh = (cmd, a = []) => {
+  try {
+    const opts = { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], timeout: 15000 };
+    // npm is a .cmd shim on Windows and cannot be launched directly by execFileSync.
+    if (isWin && cmd === 'npm') return execFileSync(process.env.ComSpec || 'cmd.exe', ['/d', '/s', '/c', ['npm', ...a].join(' ')], opts).trim();
+    return execFileSync(cmd, a, opts).trim();
+  } catch { return null; }
+};
 const ver = (s) => (s ? (s.match(/\d+(\.\d+){0,2}/) || [''])[0] : null);
 const gte = (v, min) => { if (!v) return false; const a = v.split('.').map(Number), b = min.split('.').map(Number); for (let i = 0; i < 3; i++) { if ((a[i] || 0) > (b[i] || 0)) return true; if ((a[i] || 0) < (b[i] || 0)) return false; } return true; };
 
 /* ---------------- 1. local tools ---------------- */
-const pyMod = (m) => sh('python3', ['-c', `import ${m}; print(getattr(${m}, '__version__', 'ok'))`]);
+const pyCandidates = process.env.PERSIANA_PYTHON
+  ? [[process.env.PERSIANA_PYTHON, []]]
+  : process.platform === 'win32'
+    ? [['python', []], ['py', ['-3']], ['python3', []]]
+    : [['python3', []], ['python', []]];
+let py = null;
+for (const [cmd, prefix] of pyCandidates) {
+  const out = sh(cmd, [...prefix, '--version']);
+  if (out) { py = { cmd, prefix, version: out }; break; }
+}
+const pyRun = (a) => (py ? sh(py.cmd, [...py.prefix, ...a]) : null);
+const pyMod = (m) => pyRun(['-c', `import ${m}; print(getattr(${m}, '__version__', 'ok'))`]);
 const local = [
   { id: 'node', name: 'Node.js', need: '>= 20', req: true, v: ver(process.version), ok: gte(ver(process.version), '20.0.0'), fix: 'Install Node 20 or 22 LTS (nvm / fnm / the installer). The repo has .nvmrc.' },
   { id: 'npm', name: 'npm', need: '>= 10', req: true, v: ver(sh('npm', ['-v'])), get ok() { return gte(this.v, '10.0.0'); }, fix: 'Ships with Node 20+. Update: npm i -g npm' },
   { id: 'git', name: 'git', need: '>= 2.30', req: true, v: ver(sh('git', ['--version'])), get ok() { return gte(this.v, '2.30.0'); }, fix: 'Install git.' },
-  { id: 'python', name: 'Python 3', need: '>= 3.10', req: true, v: ver(sh('python3', ['--version']) || sh('python', ['--version'])), get ok() { return gte(this.v, '3.10.0'); }, fix: 'Install Python 3.10+ (scripts/*.py).' },
+  { id: 'python', name: 'Python 3', need: '>= 3.10', req: true, v: ver(py?.version), get ok() { return gte(this.v, '3.10.0'); }, fix: 'Install Python 3.10+ (scripts/*.py).' },
   { id: 'pillow', name: 'Pillow (py)', need: 'any', req: true, v: pyMod('PIL'), get ok() { return !!this.v; }, fix: 'pip install -r requirements.txt' },
   { id: 'pyyaml', name: 'PyYAML (py)', need: 'any', req: true, v: pyMod('yaml'), get ok() { return !!this.v; }, fix: 'pip install -r requirements.txt' },
   { id: 'fonttools', name: 'fontTools (py)', need: 'any (fonts:build)', req: false, v: pyMod('fontTools'), get ok() { return !!this.v; }, fix: 'pip install -r requirements.txt' },

@@ -226,6 +226,13 @@ def markdown(report: dict) -> str:
 
 
 def main(argv: list[str] | None = None) -> int:
+    # Persian output (and --json) must not crash on Windows consoles whose default encoding is not UTF-8.
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, 'reconfigure'):
+            try:
+                stream.reconfigure(encoding='utf-8')
+            except (OSError, ValueError):
+                pass
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('--root', type=Path, default=ROOT, help='repository root (default: the one containing this script)')
     parser.add_argument('--out', type=Path, help='markdown output (default: <root>/docs/release/READINESS.md with --md)')
