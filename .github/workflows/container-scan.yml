@@ -17,7 +17,7 @@ jobs:
       - name: Build the API image with the PostgreSQL extras
         run: docker build -f apps/api/Dockerfile --build-arg PERSIANA_INSTALL_DB=1 -t persiana-api:scan .
       - name: Scan the image (HIGH/CRITICAL)
-        uses: aquasecurity/trivy-action@0.36.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           image-ref: persiana-api:scan
           format: sarif
@@ -30,7 +30,7 @@ jobs:
         uses: github/codeql-action/upload-sarif@v3
         with: { sarif_file: trivy-image.sarif }
       - name: Scan the repository configuration (Dockerfile, compose, workflows)
-        uses: aquasecurity/trivy-action@0.36.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           scan-type: config
           scan-ref: .
