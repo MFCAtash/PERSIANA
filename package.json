@@ -123,7 +123,8 @@
     "phase7:check": "node scripts/phase7-check.mjs",
     "phase7:run": "node scripts/phase7-run.mjs",
     "phase7:plan": "node scripts/phase7-run.mjs --dry-run",
-    "case-study:fill": "node scripts/case-study-fill.mjs"
+    "case-study:fill": "node scripts/case-study-fill.mjs",
+    "readme:art": "node scripts/readme-art.mjs"
   },
   "engines": {
     "node": ">=20.9"

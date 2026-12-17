@@ -2,7 +2,7 @@
 import { useEffect, useState, type ComponentType, type ReactNode } from 'react';
 import type { Locale } from '@persiana/shared-utils';
 import type { ListingState } from '@/lib/url-state';
-import { readPendingInteractions } from '@/lib/works-boot';
+import { clearPendingInteractions, readPendingInteractions } from '@/lib/works-boot';
 import type { WorksBrowserProps } from './WorksBrowser';
 import type { WorkEntry } from './WorksGrid';
 
@@ -35,9 +35,10 @@ export function WorksIsland({ entries, locale, children }: { entries: WorkEntry[
     const load = () => {
       void import('./WorksBrowser').then((m) => {
         if (!alive) return;
-        // Read the buffer only now: it captures even the interaction that triggered this load.
+        // Read the buffer only now: it captures even the interaction that triggered this load. The
+        // read is non-destructive, so WorksBrowser re-reads it after mount to catch a keystroke that
+        // lands during the swap (the inline buffer is only cleared once that input is live).
         setInitial(readPendingInteractions());
-        window.__persianaWorksHydrated = true;
         setBrowser(() => m.WorksBrowser);
       });
     };
@@ -52,6 +53,10 @@ export function WorksIsland({ entries, locale, children }: { entries: WorkEntry[
     if (window.__persianaWorksPending?.length) onFirst();
     return () => { alive = false; clean(); };
   }, []);
+
+  // The island is mounted (its own effects — including the final buffer read — have run): the
+  // workspace now owns the controls, so stop the inline pre-hydration buffer recording.
+  useEffect(() => { if (Browser) clearPendingInteractions(); }, [Browser]);
 
   return Browser ? <Browser entries={entries} locale={locale} initial={initial} /> : <>{children}</>;
 }

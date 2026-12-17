@@ -1,17 +1,18 @@
 // @vitest-environment jsdom
 import { beforeEach, describe, expect, it } from 'vitest';
-import { readPendingInteractions, type PendingInteraction } from '../src/lib/works-boot';
+import { clearPendingInteractions, readPendingInteractions, type PendingInteraction } from '../src/lib/works-boot';
 
 /**
  * The island bootstraps from the buffer the inline pre-hydration script fills. These tests pin the
  * translation from recorded DOM events to a starting ListingState, and the precedence rules that
  * keep a shared `?q=` link authoritative over a stray keystroke.
  */
-interface WorksWindow { __persianaWorksPending?: PendingInteraction[] }
+interface WorksWindow { __persianaWorksPending?: PendingInteraction[]; __persianaWorksHydrated?: boolean }
 const w = (): WorksWindow => window as unknown as WorksWindow;
 
 beforeEach(() => {
   delete w().__persianaWorksPending;
+  delete w().__persianaWorksHydrated;
   document.body.innerHTML = '';
 });
 
@@ -58,13 +59,30 @@ describe('readPendingInteractions', () => {
     expect(readPendingInteractions('')).toEqual({});
   });
 
-  it('consumes the buffer so a second read does not replay the same interaction', () => {
+  it('keeps the search box value even after the static input is detached', () => {
+    // The island replaces the static `#works-q` with its own controlled input. The value snapshotted
+    // with the keystroke must survive that, so a late read still returns the typed query.
+    inBrowser('<input id="works-q" value="زززززز" />');
+    const q = document.getElementById('works-q')!;
+    w().__persianaWorksPending = [{ el: q, type: 'input', value: 'زززززز' }];
+    q.remove();
+
+    expect(readPendingInteractions('')).toEqual({ q: 'زززززز' });
+  });
+
+  it('is idempotent; clearPendingInteractions consumes the buffer', () => {
     inBrowser('<button data-facet="category" data-value="natural"></button>');
     const cat = document.querySelector('button')!;
     w().__persianaWorksPending = [{ el: cat, type: 'click' }];
 
+    // Non-destructive: the island reads it more than once (first render + post-mount reconcile).
     expect(readPendingInteractions('')).toEqual({ category: 'natural' });
+    expect(readPendingInteractions('')).toEqual({ category: 'natural' });
+    expect(w().__persianaWorksPending).toHaveLength(1);
+
+    clearPendingInteractions();
     expect(w().__persianaWorksPending).toEqual([]);
+    expect(w().__persianaWorksHydrated).toBe(true);
     expect(readPendingInteractions('')).toEqual({});
   });
 });

@@ -402,7 +402,7 @@ export function nextInSeries(story: Story): Story | undefined {
   return undefined;
 }
 
-/** Deterministic related list: series, shared heritage, shared tags, then latest. No opaque "AI" ranking. */
+/** Deterministic related list: series, shared heritage, shared tags, then latest. No opaque ranking. */
 export function relatedStories(story: Story, limit = 6): Story[] {
   const scored = STORIES.filter((s) => s.slug !== story.slug).map((s) => {
     let score = 0;

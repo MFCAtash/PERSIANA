@@ -56,7 +56,7 @@ baseline را زودتر از تأیید ظاهر نسازید؛ وگرنه ای
 ## چ) خطاهای محتمل بار اول (پیش‌بینی)
 - **typecheck:** نوع کلیدهای پویای `t(\`sort_${k}\`)`؛ نوع `Select`/`Pagination` در `WorksBrowser`؛ `noUncheckedIndexedAccess` در `taxonomy.ts` و `listing.ts`.
 - **lint:** قوانین `react-hooks` برای `setState` داخل `useEffect` در `WorksBrowser`/`GalleryGrid` (همگام‌سازی از URL عمدی است؛ در صورت هشدار با توضیح مجاز شود).
-- **build:** `sitemap.ts`/`robots.ts` در خروجی ایستا (`force-static` گذاشته شده)؛ `error.tsx` و `loading.tsx` کلاینتی داخل گروه‌های مسیر.
+- **build:** `sitemap.ts`/`robots.ts` در خروجی ایستا (`force-static` گذاشته شده)؛ `error.tsx` کلاینتی داخل گروه‌های مسیر. (به‌روزرسانی: `loading.tsx` گروه‌های مسیر حذف شد — طبق مستندات Next، استریمِ `loading.js` در «Static export» پشتیبانی نمی‌شود و فقط پوستهٔ استریم + پرشِ اسکلت/CLS تولید می‌کرد؛ محتوای صفحه اکنون مستقیم در HTML درج می‌شود.)
 - **e2e:** شمار کارت‌های صفحه‌بندی (۶ + ۴) و ۲ اثر خوزستان به دادهٔ فعلی وابسته‌اند؛ اگر محتوا عوض شود تست باید به‌روز شود.
 - **smoke:** `robots.txt` باید `Disallow: /` داشته باشد و `sitemap.xml` خالی باشد (تا `content:release`).
 هر مورد دیگر را از `verify-report.md` به من بدهید.

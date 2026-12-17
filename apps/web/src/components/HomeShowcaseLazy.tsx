@@ -15,7 +15,12 @@ import { useInView } from './use-in-view';
  * main-thread task). The chunk is now fetched eagerly so the swap is instant, but the
  * island is only *rendered* once it nears the viewport — keeping it out of TBT.
  */
-const RESERVE = 'clamp(340px, 58vw, 640px)';
+// Measured steady-state height of the rendered `.hw` showcase: ~700px at 375px wide and
+// ~1050px from ~1280px up (frame min-height + caption/controls). The old 58vw/640px reserve
+// under-reserved by ~410px at the 1280px test viewport, so the section grew when the island
+// rendered and pushed everything below it (CLS ~0.32). 100vw tracks the real growth; the caps
+// keep the error within a few px across widths and zero at 1280px.
+const RESERVE = 'clamp(700px, 100vw, 1050px)';
 const HomeShowcase = dynamic(() => import('./HomeShowcase').then((m) => m.HomeShowcase), {
   ssr: false,
   loading: () => <div aria-hidden="true" style={{ minHeight: RESERVE }} />,

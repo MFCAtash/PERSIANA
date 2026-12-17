@@ -2,11 +2,12 @@
 
 Persian typography of PERSIANA (decision: `docs/adr/0008-persian-fonts-amiri-lateef.md`).
 
-| Role | Persian | Latin (unchanged) |
+| Role | Persian | Latin |
 |---|---|---|
-| Display (Display, H1–H3) | **Amiri 700** | Playfair Display |
-| Reading text (body, long-form Heritage text) | **Amiri 400** | Inter |
-| UI (nav, buttons, labels, captions, overline, forms) | **Lateef Persiana** 400–700 | Inter |
+| Display (Display, H1–H3) | **Amiri 700** | **Cormorant Garamond** |
+| Reading text (body, long-form Heritage text) | **Amiri 400** | **EB Garamond** |
+| UI (nav, buttons, labels, captions, overline, forms) | **Lateef Persiana** 400–700 | **EB Garamond** |
+| Decorative Nastaliq accent | **Gulzar** | — |
 
 CSS variables come from the design tokens: `--font-display`, `--font-body`, `--font-ui` (switched by `:lang(fa)` / `[dir=rtl]`).
 

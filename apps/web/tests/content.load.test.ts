@@ -18,8 +18,17 @@ describe('real content loads and validates', () => {
       expect(w.media.images.length, w.slug).toBeGreaterThan(0);
     }
   });
-  it('English bodies are absent until written (pages show a notice)', () => {
-    expect(works.every((w) => w.bodies.en === null)).toBe(true);
+  it('every work has an English draft body while the draft/unverified status stays intact', () => {
+    for (const w of works) {
+      expect(w.bodies.en, w.slug).not.toBeNull();
+      expect(w.bodies.en?.format, w.slug).toBe('md');
+      expect(w.bodies.en?.file.endsWith('en.draft.md'), w.slug).toBe(true);
+      expect(w.bodies.en?.frontmatter.locale, w.slug).toBe('en');
+      expect(w.bodies.en?.frontmatter.status, w.slug).toBe('draft');
+      expect(w.bodies.en?.frontmatter.verified, w.slug).toBe(false);
+      expect(w.meta.status, w.slug).toBe('draft');
+      expect(w.meta.verified, w.slug).toBe(false);
+    }
   });
   it('fills the owner-supplied period/civilization from the pilot list onto each work', () => {
     const persepolis = works.find((w) => w.slug === 'persepolis');

@@ -1,6 +1,6 @@
 pilot_version: v6
 decision: 'D1 closed 2026-11-02 (owner): the 10 supplied works are the final pilot list'
-note: unesco_id_candidate values come from assistant memory and are NOT verified; confirm each on whc.unesco.org/en/list/<id>
+note: unesco_id_candidate values are provisional and are NOT verified; confirm each on whc.unesco.org/en/list/<id>
   before moving to unesco_id. Confirmed 2026-12-15 against the official list pages
   (name + year + criteria all matched); see the هویت یونسکو tables in each facts.md. Year/criteria/provinces come from the supplied texts. slug_fa/slug_en are
   proposals.

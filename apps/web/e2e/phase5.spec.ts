@@ -133,9 +133,10 @@ test.describe('5.8 gallery + lightbox', () => {
 });
 
 test.describe('5.13 bilingual completeness', () => {
-  test('a work without an English text says so and stays noindex', async ({ page }) => {
+  test('a work with an English draft renders it and stays noindex', async ({ page }) => {
     await page.goto('/en/works/persepolis/');
-    await expect(page.getByText(/English text of this work/i)).toBeVisible();
+    await expect(page.getByText(/English text of this work/i)).toHaveCount(0);
+    await expect(page.locator('article.prose-body')).toContainText('Ceremonial Capital');
     await expect(page.locator('meta[name="robots"][content*="noindex"]')).toHaveCount(1);
   });
   test('every route has canonical + hreflang alternates', async ({ page }) => {

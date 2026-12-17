@@ -14,15 +14,15 @@
 | مرحله | کار | کی | پیش‌نیاز | معیار پایان |
 |---|---|---|---|---|
 | **A** | اجرای واقعی ۷٫۰: `npm install` ← `npm run phase7:run` | شما | ماشین با اینترنت، Node از `.nvmrc` | `docs/phase-7/phase7-return-pack.zip` ساخته شد |
-| **B** | رفع خطاهای اجرا، baseline بصری | Claude روی خروجی A + داوری بصری شما | A | `PROBLEMS.md` خالی؛ build سبز؛ baselineها commit |
-| **C** | ممیزی‌ها: e2e، axe، Lighthouse، ماتریس مرورگر، CSP، SBOM | شما اجرا، Claude رفع | B | `npm run phase7:check` بدون FAIL در ستون build/security |
+| **B** | رفع خطاهای اجرا، baseline بصری | اجرای خروجی A + داوری بصری شما | A | `PROBLEMS.md` خالی؛ build سبز؛ baselineها commit |
+| **C** | ممیزی‌ها: e2e، axe، Lighthouse، ماتریس مرورگر، CSP، SBOM | شما اجرا و رفع | B | `npm run phase7:check` بدون FAIL در ستون build/security |
 | **D** | محتوا (موازی با A–C): ۳ اثر اول (تخت جمشید، باغ ایرانی، تخت سلیمان) | شما (منبع‌یابی) | `docs/content-work/*.md` | `npm run content:mvp` با ≥ ۳ اثر READY |
 | **E** | مجوز تصاویر آن ۳ اثر (+۵ تصویر مجاز و یک Hero برای هر اثر) | شما | رجیستر `docs/phase-0/image-license-register.csv` | `npm run license:gate` برای ۳ اثر PASS |
 | **F** | متن‌های ثابت (About/Privacy/Contact) + ایمیل تماس + دامنه و هاست | شما | — | `OWNER-DECISIONS.fa.md` بند ۳ و ۴ بسته |
 | **G** | طراحی: فایل Figma (۲٫۶)، مقایسه ۷٫۴، تست کاربر دور ۲ روی staging | شما | staging از C | جدول `FIGMA-COMPARE.md` پر؛ ۵ تستر |
 | **H** | **انتشار v1.0.0** (۷٫۵ و ۷٫۶): production، Storybook عمومی، Case Study | شما + workflow | C و D و E و F | تگ `v1.0.0`؛ Case Study بدون `[MEASURE]` |
-| **I** | **فاز ۸ — بک‌اند:** FastAPI + PostGIS + Alembic + seed از `content/`، endpointهای جست‌وجو/نقشه/health، Pytest + Schemathesis | Claude + شما | H؛ `api/openapi.yaml` | `NEXT_PUBLIC_USE_API` روی staging روشن؛ قطع API ⇒ بازگشت به شاخص ایستا |
-| **J** | **فاز ۹ — DevOps کامل و نسخه ۲٫۰٫۰:** Docker/Nginx/HTTPS کل پشته، Backup/Restore، Rollback، Monitoring، Trivy، SBOM کامل | Claude + شما | I | چک‌لیست بخش ۱۴ نقشه راه تأیید؛ تگ `v2.0.0` |
+| **I** | **فاز ۸ — بک‌اند:** FastAPI + PostGIS + Alembic + seed از `content/`، endpointهای جست‌وجو/نقشه/health، Pytest + Schemathesis | شما | H؛ `api/openapi.yaml` | `NEXT_PUBLIC_USE_API` روی staging روشن؛ قطع API ⇒ بازگشت به شاخص ایستا |
+| **J** | **فاز ۹ — DevOps کامل و نسخه ۲٫۰٫۰:** Docker/Nginx/HTTPS کل پشته، Backup/Restore، Rollback، Monitoring، Trivy، SBOM کامل | شما | I | چک‌لیست بخش ۱۴ نقشه راه تأیید؛ تگ `v2.0.0` |
 | **K** | پس از v2: اطلس کامل (۲۹ اثر)، تور ۳۶۰/سه‌بعدی، حساب کاربری و نظرات (فقط با تأیید صریح؛ طبق «خارج از Scope») | شما تصمیم | J | — |
 
 **ترتیب واقعی:** A → B → C سری است. D، E، F، G موازی‌اند. H فقط وقتی C سبز و D/E/F بسته باشند. I و J بعد از H.

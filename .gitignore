@@ -31,6 +31,10 @@ var/
 # local backup snapshots (scripts/backup.mjs): never commit a content/database copy
 backups/
 
+# locally generated instruction files
+AGENTS.md
+apps/web/AGENTS.md
+
 # Python generated
 __pycache__/
 *.py[cod]

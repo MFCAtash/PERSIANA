@@ -1,5 +1,5 @@
 'use client';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import type { Hit } from '@persiana/search';
 import type { Locale } from '@persiana/shared-utils';
@@ -7,6 +7,7 @@ import { createDataSource } from '@/lib/data/source';
 import { applyListing, facet } from '@/lib/listing';
 import { periodLabel, provinceLabel } from '@/lib/taxonomy';
 import { DEFAULT_STATE, parseListingState, serializeListingState, withChange, type ListingState } from '@/lib/url-state';
+import { readPendingInteractions } from '@/lib/works-boot';
 import { WorksGrid, type WorkEntry } from './WorksGrid';
 import { WorksListing, type ActiveFilter, type TFn } from './WorksListing';
 
@@ -32,8 +33,10 @@ export function WorksBrowser({ entries, locale, initial }: WorksBrowserProps) {
   const c = useTranslations('Common');
   const source = useMemo(() => createDataSource(), []);
   // Seeded synchronously so the first client render already matches the shared link / buffered
-  // interaction — no flash of the unfiltered catalogue.
-  const [state, setState] = useState<ListingState>(() => ({ ...parseListingState(window.location.search), ...(initial ?? {}) }));
+  // interaction — no flash of the unfiltered catalogue. `readPendingInteractions` is read here too
+  // (not just in the wrapper) so this first render reflects the freshest keystroke; the buffer is
+  // still live at this point (WorksIsland clears it only after this mount).
+  const [state, setState] = useState<ListingState>(() => ({ ...parseListingState(window.location.search), ...(initial ?? {}), ...readPendingInteractions() }));
   const [hadInitialQuery] = useState(() => Boolean(window.location.search));
   const [hits, setHits] = useState<Hit[] | null>(null);
   const [degraded, setDegraded] = useState(false);
@@ -45,6 +48,21 @@ export function WorksBrowser({ entries, locale, initial }: WorksBrowserProps) {
     const sync = () => setState(parseListingState(window.location.search));
     window.addEventListener('popstate', sync);
     return () => window.removeEventListener('popstate', sync);
+  }, []);
+
+  // Taking over from the static catalogue replaces the server-rendered `#works-q` with this
+  // controlled input — a different DOM node, so the browser drops focus and any keystroke typed
+  // during the swap would land nowhere. The state above already folded the freshest buffered query
+  // into the first render; `useLayoutEffect` runs in the same task as that swap (before the browser
+  // can dispatch the next keystroke), so hand the caret back to the search box when the island
+  // booted from typing. WorksIsland clears the buffer only after this, so the read is still live.
+  useLayoutEffect(() => {
+    const fresh = readPendingInteractions().q;
+    if (fresh === undefined) return; // loaded from a click / a shared `?q=` link, not from typing
+    const el = document.getElementById('works-q') as HTMLInputElement | null;
+    if (!el) return;
+    el.focus();
+    try { el.setSelectionRange(el.value.length, el.value.length); } catch { /* not a text input */ }
   }, []);
 
   // state → URL

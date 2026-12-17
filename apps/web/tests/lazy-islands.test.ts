@@ -19,19 +19,35 @@ import { HomeShowcaseLazy } from '../src/components/HomeShowcaseLazy';
 describe('below-the-fold islands are viewport-gated in the static HTML', () => {
   it('renders the showcase placeholder, not the slideshow', () => {
     const html = renderToStaticMarkup(createElement(HomeShowcaseLazy, { images: [], locale: 'fa' }));
-    expect(html).toContain('min-height:clamp(340px, 58vw, 640px)');
+    // Reserve matches the rendered `.hw` height (~700px at 375px, ~1050px from ~1280px) so the
+    // section does not grow when the island renders. The old `58vw/640px` under-reserved it.
+    expect(html).toContain('min-height:clamp(700px, 100vw, 1050px)');
     // The island's own root is `class="hw ..."`; the placeholder never carries it.
     expect(html).not.toContain('hw-layout');
     expect(html).not.toContain('hw-caption');
   });
 
-  it('renders the map placeholder, not the interactive map', () => {
+  it('reserves the full home map (stage + aside), not just the image', () => {
     const html = renderToStaticMarkup(
       createElement(LazyHeritageMap, { pins: [], label: 'map', locale: 'fa' }),
     );
-    expect(html).toContain('min-height:clamp(260px, 56vw, 540px)');
-    // `he-heritage-map` is shared by the placeholder; the stage only exists in the island.
-    expect(html).not.toContain('he-heritage-stage');
+    // The home map renders the antique stage AND the aside list of every work; a stage-only clamp
+    // under-reserved it by ~360px, so the section grew when the (warm) chunk rendered — real CLS.
+    expect(html).toContain('aspect-ratio:1080 / 1088');
+    expect(html).toContain('he-heritage-aside');
+    // The island's own interactive markup is never in the placeholder.
     expect(html).not.toContain('he-heritage-tools');
+    expect(html).not.toContain('he-heritage-pin');
+  });
+
+  it('reserves the full-width work map with its true aspect ratio and no aside', () => {
+    const html = renderToStaticMarkup(
+      createElement(LazyHeritageMap, { pins: [], label: 'map', locale: 'fa', compact: true }),
+    );
+    // The compact work-page map shows the ≈1:1 antique image at the container width, so a fixed
+    // clamp under-reserved it. An aspect-ratio placeholder tracks the real height at any width.
+    expect(html).toContain('aspect-ratio:1080 / 1088');
+    expect(html).toContain('he-heritage-map-compact');
+    expect(html).not.toContain('he-heritage-aside');
   });
 });
