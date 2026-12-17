@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/media/covers/cover.png" alt="PERSIANA — Persian Heritage, Atlas of Iran" width="100%">
+  <img src="docs/media/covers/cover.png" alt="PERSIANA — Gate of the Atlas · دروازهٔ اطلس" width="100%">
 </p>
 
 # PERSIANA
@@ -309,10 +309,10 @@ The API reads plain environment variables (it has no automatic `.env` loader); t
 - **Wrong Node version:** run `nvm use` (or `fnm use`) in the repository root; `.nvmrc` selects Node 22.
 - **`npm run doctor` reports missing Python packages:** run `pip install -r requirements.txt` with the same Python that `doctor` finds.
 - **`python3` not found on Windows:** use the Python launcher/path available on your machine, or the equivalent `python` command; `npm run doctor` checks both `python` and `python3`.
-- **Playwright browser missing:** run `npx playwright install chromium` once before `npm run e2e` or `npm run readme:posters`.
+- **Playwright browser missing:** run `npx playwright install chromium` once before `npm run e2e` or `npm run readme:art`.
 - **Live API calls fail in the browser:** check that the API is on `NEXT_PUBLIC_API_BASE_URL`, that `/health/ready` responds, and that `PERSIANA_CORS_ORIGINS` contains the exact site origin (no trailing slash).
 - **Port already in use:** dev uses `3000`, E2E uses `8099`, the local API uses `8000`, and the root template sets the production Compose proxy to `8080` (Compose's own default is `80`).
-- **Poster generation:** `npm run readme:posters` screenshots `apps/web/out`, so run `npm run build` first; `npm run readme:art` regenerates the hero cover and section posters.
+- **Poster generation:** `npm run readme:art` screenshots `apps/web/out`, so run `npm run build` first; it regenerates the hero cover and all fourteen posters.
 - **Docker not running:** everything except the containers, DB-gated API/SQL tests and visual baselines works without Docker; `npm run doctor` marks Docker as optional.
 
 ## Commands & quality gates
@@ -338,8 +338,8 @@ The API reads plain environment variables (it has no automatic `.env` loader); t
 | `npm run compose:test` | Offline Compose/Docker contract checks |
 | `npm run csp:test` / `headers:audit` / `security-txt:test` | Security header, CSP and disclosure checks |
 | `npm run content:queue` / `npm run release:readiness` | Content readiness and release blockers |
-| `npm run readme:art` | Rebuilds the hero cover and 12 section posters in `docs/media/covers/` |
-| `npm run readme:posters` | Rebuilds the 20 page-pattern and 12 theme-family posters |
+| `npm run readme:art` | Rebuilds the hero cover and 14 posters in `docs/media/covers/` (requires `npm run build`) |
+| `npm run readme:posters:legacy` | Rebuilds the archived page-pattern and theme-family sets in `docs/media/covers/archive/legacy-v1/` (not embedded) |
 
 ## Bilingual content status & honesty
 
@@ -353,43 +353,17 @@ PERSIANA separates **written** content from **verified** content, and the reposi
 
 ## Cover gallery
 
-One hero cover, 12 section posters, 20 page-pattern posters built from real static-export screenshots, and 12 theme-family posters — 45 original pieces generated locally from PERSIANA's own palette, ornaments and bundled fonts. No external image, font or network request is used. The full collection with captions lives in [`docs/media/covers/`](docs/media/covers/README.md); open [`review.html`](docs/media/covers/review.html) locally in a browser to browse it, and regenerate with `npm run readme:art` and `npm run readme:posters`.
+One hero cover and fourteen plates — **15 original pieces**, the *Gate of the Atlas* collection. Every image is generated locally by `npm run readme:art` from real screenshots of the Persian static export (`apps/web/out`), PERSIANA's own deep-lapis, antique-gold and turquoise palette, the Faravahar symbol and bundled fonts. No external image, font, CDN or network request is used. Full captions live in [`docs/media/covers/`](docs/media/covers/README.md); open [`review.html`](docs/media/covers/review.html) locally to browse the set. The earlier page-pattern and theme-family sets are archived in [`docs/media/covers/archive/legacy-v1/`](docs/media/covers/archive/legacy-v1/) and are not part of the current README collection.
 
-### Section posters
-
-Twelve posters for the atlas, its reading room, design system, stack, accessibility, performance and operations.
+### The fourteen plates
 
 | | | |
 |:--:|:--:|:--:|
 | [![01 — Heritage of Iran — میراث جهانی ایران](docs/media/covers/poster-01.png)](docs/media/covers/poster-01.png)<br>**01 · Heritage of Iran**<br>میراث جهانی ایران | [![02 — Persepolis — تخت جمشید](docs/media/covers/poster-02.png)](docs/media/covers/poster-02.png)<br>**02 · Persepolis**<br>تخت جمشید | [![03 — Kings of Iran — پادشاهان ایران](docs/media/covers/poster-03.png)](docs/media/covers/poster-03.png)<br>**03 · Kings of Iran**<br>پادشاهان ایران |
-| [![04 — Empires & Governments — حکومت‌های ایران](docs/media/covers/poster-04.png)](docs/media/covers/poster-04.png)<br>**04 · Empires & Governments**<br>حکومت‌های ایران | [![05 — Bilingual by Design — دوزبانه، از بنیاد](docs/media/covers/poster-05.png)](docs/media/covers/poster-05.png)<br>**05 · Bilingual by Design**<br>دوزبانه، از بنیاد | [![06 — The Reading Room — اتاق خواندن](docs/media/covers/poster-06.png)](docs/media/covers/poster-06.png)<br>**06 · The Reading Room**<br>اتاق خواندن |
-| [![07 — One Token Source — سیستم طراحی](docs/media/covers/poster-07.png)](docs/media/covers/poster-07.png)<br>**07 · One Token Source**<br>سیستم طراحی | [![08 — Static, Fast, Precise — فرانت‌اند](docs/media/covers/poster-08.png)](docs/media/covers/poster-08.png)<br>**08 · Static, Fast, Precise**<br>فرانت‌اند | [![09 — FastAPI & PostGIS — بک‌اند و API](docs/media/covers/poster-09.png)](docs/media/covers/poster-09.png)<br>**09 · FastAPI & PostGIS**<br>بک‌اند و API |
-| [![10 — Accessible by Default — دسترسی‌پذیری](docs/media/covers/poster-10.png)](docs/media/covers/poster-10.png)<br>**10 · Accessible by Default**<br>دسترسی‌پذیری | [![11 — Budgets That Hold — کارایی](docs/media/covers/poster-11.png)](docs/media/covers/poster-11.png)<br>**11 · Budgets That Hold**<br>کارایی | [![12 — Built to Stay Up — دِو‌اوپس و پایش](docs/media/covers/poster-12.png)](docs/media/covers/poster-12.png)<br>**12 · Built to Stay Up**<br>دِو‌اوپس و پایش |
-
-### Page-pattern posters
-
-Real screenshots of the Persian static export (`apps/web/out`); the English edition mirrors every route. Pages 19 and 20 are three-page plates so that every route in the atlas is represented.
-
-| | | |
-|:--:|:--:|:--:|
-| [![01 — Home — The Front Door — خانه — در ورودی](docs/media/covers/pages/page-01.png)](docs/media/covers/pages/page-01.png)<br>**01 · Home — The Front Door**<br>خانه — در ورودی<br>`/fa/` | [![02 — Works — Heritage Atlas — آثار — اطلس میراث](docs/media/covers/pages/page-02.png)](docs/media/covers/pages/page-02.png)<br>**02 · Works — Heritage Atlas**<br>آثار — اطلس میراث<br>`/fa/works/` | [![03 — Works — Persepolis — اثر — تخت جمشید](docs/media/covers/pages/page-03.png)](docs/media/covers/pages/page-03.png)<br>**03 · Works — Persepolis**<br>اثر — تخت جمشید<br>`/fa/works/persepolis/` |
-| [![04 — Kings — Kings of Iran — پادشاهان — پادشاهان ایران](docs/media/covers/pages/page-04.png)](docs/media/covers/pages/page-04.png)<br>**04 · Kings — Kings of Iran**<br>پادشاهان — پادشاهان ایران<br>`/fa/kings/` | [![05 — King — Cyrus the Great — پادشاه — کوروش بزرگ](docs/media/covers/pages/page-05.png)](docs/media/covers/pages/page-05.png)<br>**05 · King — Cyrus the Great**<br>پادشاه — کوروش بزرگ<br>`/fa/kings/cyrus-the-great/` | [![06 — Empires — Empires & Governments — حکومت‌ها](docs/media/covers/pages/page-06.png)](docs/media/covers/pages/page-06.png)<br>**06 · Empires — Empires & Governments**<br>حکومت‌ها<br>`/fa/empires/` |
-| [![07 — Empire — The Achaemenids — حکومت — هخامنشیان](docs/media/covers/pages/page-07.png)](docs/media/covers/pages/page-07.png)<br>**07 · Empire — The Achaemenids**<br>حکومت — هخامنشیان<br>`/fa/empires/achaemenid/` | [![08 — Explore — Explore the Plateau — نقشه — کاوش فلات ایران](docs/media/covers/pages/page-08.png)](docs/media/covers/pages/page-08.png)<br>**08 · Explore — Explore the Plateau**<br>نقشه — کاوش فلات ایران<br>`/fa/explore/` | [![09 — Gallery — The Image Gallery — گالری تصاویر](docs/media/covers/pages/page-09.png)](docs/media/covers/pages/page-09.png)<br>**09 · Gallery — The Image Gallery**<br>گالری تصاویر<br>`/fa/gallery/` |
-| [![10 — Timeline — A Timeline of Iran — خط زمانی ایران](docs/media/covers/pages/page-10.png)](docs/media/covers/pages/page-10.png)<br>**10 · Timeline — A Timeline of Iran**<br>خط زمانی ایران<br>`/fa/timeline/` | [![11 — Dynasties — Dynasties at a Glance — دودمان‌ها در یک نگاه](docs/media/covers/pages/page-11.png)](docs/media/covers/pages/page-11.png)<br>**11 · Dynasties — Dynasties at a Glance**<br>دودمان‌ها در یک نگاه<br>`/fa/dynasties/` | [![12 — Compare — Compare the Reigns — مقایسهٔ پادشاهان](docs/media/covers/pages/page-12.png)](docs/media/covers/pages/page-12.png)<br>**12 · Compare — Compare the Reigns**<br>مقایسهٔ پادشاهان<br>`/fa/compare/` |
-| [![13 — Stories — Stories from the Atlas — داستان‌های اطلس](docs/media/covers/pages/page-13.png)](docs/media/covers/pages/page-13.png)<br>**13 · Stories — Stories from the Atlas**<br>داستان‌های اطلس<br>`/fa/stories/` | [![14 — Story — The Lamassu — داستان — لاماسو](docs/media/covers/pages/page-14.png)](docs/media/covers/pages/page-14.png)<br>**14 · Story — The Lamassu**<br>داستان — لاماسو<br>`/fa/stories/persepolis-lamassu/` | [![15 — Journal — The Journal — نشریه](docs/media/covers/pages/page-15.png)](docs/media/covers/pages/page-15.png)<br>**15 · Journal — The Journal**<br>نشریه<br>`/fa/journal/` |
-| [![16 — Article — Ten World Heritage Works — مقاله — ده اثر میراث جهانی](docs/media/covers/pages/page-16.png)](docs/media/covers/pages/page-16.png)<br>**16 · Article — Ten World Heritage Works**<br>مقاله — ده اثر میراث جهانی<br>`/fa/journal/ten-iranian-world-heritage-works/` | [![17 — Video — Moving Images — تصاویر متحرک](docs/media/covers/pages/page-17.png)](docs/media/covers/pages/page-17.png)<br>**17 · Video — Moving Images**<br>تصاویر متحرک<br>`/fa/video/` | [![18 — Favorites — Your Collection — مجموعهٔ شما](docs/media/covers/pages/page-18.png)](docs/media/covers/pages/page-18.png)<br>**18 · Favorites — Your Collection**<br>مجموعهٔ شما<br>`/fa/favorites/` |
-| [![19 — Editorial — About & Editorial — صفحه‌های ثابت — درباره، تماس، حریم خصوصی](docs/media/covers/pages/page-19.png)](docs/media/covers/pages/page-19.png)<br>**19 · Editorial — About & Editorial**<br>صفحه‌های ثابت — درباره، تماس، حریم خصوصی<br>`/fa/about/` · `/fa/contact/` · `/fa/privacy/` | [![20 — Design — The Design System — سیستم طراحی — طراحی، ایده‌ها، آزمایشگاه](docs/media/covers/pages/page-20.png)](docs/media/covers/pages/page-20.png)<br>**20 · Design — The Design System**<br>سیستم طراحی — طراحی، ایده‌ها، آزمایشگاه<br>`/fa/design/` · `/fa/design/ideas/` · `/fa/design/lab/` |  |
-
-### Theme-family posters
-
-One cinematic palette, one line ornament and one four-colour strip for each of the twelve Iranian art-and-architecture theme families.
-
-| | | |
-|:--:|:--:|:--:|
-| [![01 — Stone and Gold — سنگ و زر](docs/media/covers/themes/theme-01.png)](docs/media/covers/themes/theme-01.png)<br>**01 · Stone and Gold**<br>سنگ و زر<br>*Persepolis column with winged disc* | [![02 — Turquoise and Tile — فیروزه و کاشی](docs/media/covers/themes/theme-02.png)](docs/media/covers/themes/theme-02.png)<br>**02 · Turquoise and Tile**<br>فیروزه و کاشی<br>*Eight-pointed tile rosette* | [![03 — Adobe and Sun — گل و آفتاب](docs/media/covers/themes/theme-03.png)](docs/media/covers/themes/theme-03.png)<br>**03 · Adobe and Sun**<br>گل و آفتاب<br>*Chogha Zanbil ziggurat and sun* |
-| [![04 — Green Calm and Stone — آرامش سبز و سنگ](docs/media/covers/themes/theme-04.png)](docs/media/covers/themes/theme-04.png)<br>**04 · Green Calm and Stone**<br>آرامش سبز و سنگ<br>*Pasargadae cypress avenue and portico* | [![05 — Relief and Cloud — سنگ‌نگاره و ابر](docs/media/covers/themes/theme-05.png)](docs/media/covers/themes/theme-05.png)<br>**05 · Relief and Cloud**<br>سنگ‌نگاره و ابر<br>*Bisotun cliff, relief panel and cloud* | [![06 — Fire and Mirror — آتش و آیینه](docs/media/covers/themes/theme-06.png)](docs/media/covers/themes/theme-06.png)<br>**06 · Fire and Mirror**<br>آتش و آیینه<br>*Takht-e Soleyman fire altar and halo* |
-| [![07 — Basalt and Brick — سنگ سیاه و سرخ آجری](docs/media/covers/themes/theme-07.png)](docs/media/covers/themes/theme-07.png)<br>**07 · Basalt and Brick**<br>سنگ سیاه و سرخ آجری<br>*Armenian conical dome and pointed arches* | [![08 — Water and Mill — آب و آسیاب](docs/media/covers/themes/theme-08.png)](docs/media/covers/themes/theme-08.png)<br>**08 · Water and Mill**<br>آب و آسیاب<br>*Shushtar water wheel, arches and waves* | [![09 — Chahar Bagh — چهارباغ](docs/media/covers/themes/theme-09.png)](docs/media/covers/themes/theme-09.png)<br>**09 · Chahar Bagh**<br>چهارباغ<br>*Chahar Bagh garden plan* |
-| [![10 — Mist and Green — مه و سبز](docs/media/covers/themes/theme-10.png)](docs/media/covers/themes/theme-10.png)<br>**10 · Mist and Green**<br>مه و سبز<br>*Hyrcanian forest and mist bands* | [![11 — Safavid Isfahani — اصفهانی](docs/media/covers/themes/theme-11.png)](docs/media/covers/themes/theme-11.png)<br>**11 · Safavid Isfahani**<br>اصفهانی<br>*Safavid dome, minarets and meidan arch* | [![12 — Silver and Pearl — نقره و مروارید](docs/media/covers/themes/theme-12.png)](docs/media/covers/themes/theme-12.png)<br>**12 · Silver and Pearl**<br>نقره و مروارید<br>*Sasanian pearl roundel and winged crown* |
+| [![04 — Empires & Governments — حکومت‌های ایران](docs/media/covers/poster-04.png)](docs/media/covers/poster-04.png)<br>**04 · Empires & Governments**<br>حکومت‌های ایران | [![05 — Explore the Plateau — کاوش فلات ایران](docs/media/covers/poster-05.png)](docs/media/covers/poster-05.png)<br>**05 · Explore the Plateau**<br>کاوش فلات ایران | [![06 — A Timeline of Iran — گاه‌شمار ایران](docs/media/covers/poster-06.png)](docs/media/covers/poster-06.png)<br>**06 · A Timeline of Iran**<br>گاه‌شمار ایران |
+| [![07 — The Image Gallery — گالری تصاویر](docs/media/covers/poster-07.png)](docs/media/covers/poster-07.png)<br>**07 · The Image Gallery**<br>گالری تصاویر | [![08 — The Reading Room — اتاق خواندن](docs/media/covers/poster-08.png)](docs/media/covers/poster-08.png)<br>**08 · The Reading Room**<br>اتاق خواندن | [![09 — The Design System — سیستم طراحی](docs/media/covers/poster-09.png)](docs/media/covers/poster-09.png)<br>**09 · The Design System**<br>سیستم طراحی |
+| [![10 — Stone, Tile & Sun — سنگ، کاشی و آفتاب](docs/media/covers/poster-10.png)](docs/media/covers/poster-10.png)<br>**10 · Stone, Tile & Sun**<br>سنگ، کاشی و آفتاب | [![11 — Relief, Fire & Water — سنگ‌نگاره، آتش و آب](docs/media/covers/poster-11.png)](docs/media/covers/poster-11.png)<br>**11 · Relief, Fire & Water**<br>سنگ‌نگاره، آتش و آب | [![12 — Garden, Mist & Silver — باغ، مه و نقره](docs/media/covers/poster-12.png)](docs/media/covers/poster-12.png)<br>**12 · Garden, Mist & Silver**<br>باغ، مه و نقره |
+| [![13 — FastAPI & PostGIS — بک‌اند و API](docs/media/covers/poster-13.png)](docs/media/covers/poster-13.png)<br>**13 · FastAPI & PostGIS**<br>بک‌اند و API | [![14 — Quality Without Exceptions — کیفیت، بدون استثنا](docs/media/covers/poster-14.png)](docs/media/covers/poster-14.png)<br>**14 · Quality Without Exceptions**<br>کیفیت، بدون استثنا |  |
 
 ## Fonts, licences & author
 
@@ -405,7 +379,7 @@ One cinematic palette, one line ornament and one four-colour strip for each of t
 # فارسی
 
 <p align="center">
-  <img src="docs/media/covers/cover.png" alt="پرشینا — میراث پارسی، اطلس ایران" width="100%">
+  <img src="docs/media/covers/cover.png" alt="پرشینا — دروازهٔ اطلس · Gate of the Atlas" width="100%">
 </p>
 
 **میراث پارسی · اطلس ایران**  
@@ -713,10 +687,10 @@ API متغیرهای محیطی ساده می‌خواند (بارگذار خو�
 - **نسخهٔ اشتباه Node:** در ریشهٔ مخزن `nvm use` (یا `fnm use`) را اجرا کنید؛ `.nvmrc` نسخهٔ ۲۲ را انتخاب می‌کند.
 - **کمبود بسته‌های Python در `npm run doctor`:** با همان Pythonی که `doctor` پیدا می‌کند `pip install -r requirements.txt` را اجرا کنید.
 - **پیدا نشدن `python3` در ویندوز:** از مفسر/مسیر Python موجود روی سیستم یا فرمان معادل `python` استفاده کنید؛ `npm run doctor` هر دو `python` و `python3` را بررسی می‌کند.
-- **نبود مرورگر Playwright:** پیش از `npm run e2e` یا `npm run readme:posters` یک‌بار `npx playwright install chromium` را اجرا کنید.
+- **نبود مرورگر Playwright:** پیش از `npm run e2e` یا `npm run readme:art` یک‌بار `npx playwright install chromium` را اجرا کنید.
 - **خطای فراخوانی API زنده در مرورگر:** مطمئن شوید API روی `NEXT_PUBLIC_API_BASE_URL` است، `/health/ready` پاسخ می‌دهد و `PERSIANA_CORS_ORIGINS` دقیقاً مبدأ سایت را دارد (بدون اسلش انتهایی).
 - **اشغال بودن پورت:** توسعه `3000`، E2E روی `8099`، API محلی `8000` است و قالب ریشه پورت پروکسی تولید Compose را `8080` می‌گذارد (پیش‌فرض خود Compose برابر `80` است).
-- **تولید پوسترها:** `npm run readme:posters` از `apps/web/out` اسکرین‌شات می‌گیرد؛ ابتدا `npm run build` را اجرا کنید. `npm run readme:art` کاور اصلی و پوسترهای بخش‌ها را بازمی‌سازد.
+- **تولید پوسترها:** `npm run readme:art` از `apps/web/out` اسکرین‌شات می‌گیرد؛ ابتدا `npm run build` را اجرا کنید. این فرمان کاور اصلی و هر چهارده پوستر را بازمی‌سازد.
 - **اجرا نبودن Docker:** همه‌چیز به‌جز کانتینرها، آزمون‌های پایگاه‌داده‌ای و مبناهای بصری بدون Docker کار می‌کند؛ `npm run doctor` Docker را اختیاری علامت می‌زند.
 
 ## فرمان‌ها و دروازه‌های کیفیت
@@ -742,8 +716,8 @@ API متغیرهای محیطی ساده می‌خواند (بارگذار خو�
 | `npm run compose:test` | بررسی‌های آفلاین قرارداد Compose/Docker |
 | `npm run csp:test` / `headers:audit` / `security-txt:test` | بررسی هدرهای امنیتی، CSP و افشای مسئولانه |
 | `npm run content:queue` / `npm run release:readiness` | آمادگی محتوا و موانع انتشار |
-| `npm run readme:art` | بازسازی کاور اصلی و ۱۲ پوستر بخش‌ها در `docs/media/covers/` |
-| `npm run readme:posters` | بازسازی ۲۰ پوستر الگوی صفحه و ۱۲ پوستر خانوادهٔ تم |
+| `npm run readme:art` | بازسازی کاور اصلی و ۱۴ پوستر در `docs/media/covers/` (نیازمند `npm run build`) |
+| `npm run readme:posters:legacy` | بازسازی بایگانی‌شدهٔ پوسترهای الگوی صفحه و خانوادهٔ تم در `docs/media/covers/archive/legacy-v1/` (بدون نمایش در README) |
 
 ## وضعیت محتوای دوزبانه و صداقت گزارش
 
@@ -757,43 +731,17 @@ API متغیرهای محیطی ساده می‌خواند (بارگذار خو�
 
 ## مجموعهٔ جلدها
 
-یک کاور اصلی، ۱۲ پوستر بخش‌ها، ۲۰ پوستر الگوی صفحه از اسکرین‌شات واقعی خروجی ایستا، و ۱۲ پوستر خانوادهٔ تم — ۴۵ اثر اصلی که به‌صورت محلی از پالت، آرایه‌ها و فونت‌های خود پرشینا ساخته شده‌اند. هیچ تصویر، فونت یا درخواست شبکهٔ خارجی استفاده نشده است. مجموعهٔ کامل با توضیح هر اثر در [`docs/media/covers/`](docs/media/covers/README.md) قرار دارد؛ برای مرور آفلاین، فایل [`review.html`](docs/media/covers/review.html) را در مرورگر باز کنید و با `npm run readme:art` و `npm run readme:posters` بازسازی کنید.
+یک کاور اصلی و چهارده پوستر — **۱۵ اثر اصلی**، مجموعهٔ «دروازهٔ اطلس». هر تصویر به‌صورت محلی با `npm run readme:art` از اسکرین‌شات واقعی خروجی ایستای فارسی (`apps/web/out`)، پالت لاجورد عمیق، طلای عتیقه و فیروزه‌ای خود پرشینا، نماد فرَوَهَر و فونت‌های بسته‌بندی‌شده ساخته می‌شود. هیچ تصویر، فونت، CDN یا درخواست شبکهٔ خارجی استفاده نشده است. مجموعهٔ کامل با توضیح هر اثر در [`docs/media/covers/`](docs/media/covers/README.md) قرار دارد؛ برای مرور آفلاین، فایل [`review.html`](docs/media/covers/review.html) را در مرورگر باز کنید. مجموعه‌های قدیمی الگوی صفحه و خانوادهٔ تم در [`docs/media/covers/archive/legacy-v1/`](docs/media/covers/archive/legacy-v1/) بایگانی شده‌اند و دیگر بخشی از مجموعهٔ README نیستند.
 
-### پوسترهای بخش‌ها
-
-دوازده پوستر برای اطلس، اتاق خواندن، سیستم طراحی، پشتهٔ فنی، دسترسی‌پذیری، کارایی و عملیات.
+### چهارده پوستر
 
 | | | |
 |:--:|:--:|:--:|
 | [![۰۱ — میراث جهانی ایران — Heritage of Iran](docs/media/covers/poster-01.png)](docs/media/covers/poster-01.png)<br>**۰۱ · میراث جهانی ایران**<br>Heritage of Iran | [![۰۲ — تخت جمشید — Persepolis](docs/media/covers/poster-02.png)](docs/media/covers/poster-02.png)<br>**۰۲ · تخت جمشید**<br>Persepolis | [![۰۳ — پادشاهان ایران — Kings of Iran](docs/media/covers/poster-03.png)](docs/media/covers/poster-03.png)<br>**۰۳ · پادشاهان ایران**<br>Kings of Iran |
-| [![۰۴ — حکومت‌های ایران — Empires & Governments](docs/media/covers/poster-04.png)](docs/media/covers/poster-04.png)<br>**۰۴ · حکومت‌های ایران**<br>Empires & Governments | [![۰۵ — دوزبانه، از بنیاد — Bilingual by Design](docs/media/covers/poster-05.png)](docs/media/covers/poster-05.png)<br>**۰۵ · دوزبانه، از بنیاد**<br>Bilingual by Design | [![۰۶ — اتاق خواندن — The Reading Room](docs/media/covers/poster-06.png)](docs/media/covers/poster-06.png)<br>**۰۶ · اتاق خواندن**<br>The Reading Room |
-| [![۰۷ — سیستم طراحی — One Token Source](docs/media/covers/poster-07.png)](docs/media/covers/poster-07.png)<br>**۰۷ · سیستم طراحی**<br>One Token Source | [![۰۸ — فرانت‌اند — Static, Fast, Precise](docs/media/covers/poster-08.png)](docs/media/covers/poster-08.png)<br>**۰۸ · فرانت‌اند**<br>Static, Fast, Precise | [![۰۹ — بک‌اند و API — FastAPI & PostGIS](docs/media/covers/poster-09.png)](docs/media/covers/poster-09.png)<br>**۰۹ · بک‌اند و API**<br>FastAPI & PostGIS |
-| [![۱۰ — دسترسی‌پذیری — Accessible by Default](docs/media/covers/poster-10.png)](docs/media/covers/poster-10.png)<br>**۱۰ · دسترسی‌پذیری**<br>Accessible by Default | [![۱۱ — کارایی — Budgets That Hold](docs/media/covers/poster-11.png)](docs/media/covers/poster-11.png)<br>**۱۱ · کارایی**<br>Budgets That Hold | [![۱۲ — دِو‌اوپس و پایش — Built to Stay Up](docs/media/covers/poster-12.png)](docs/media/covers/poster-12.png)<br>**۱۲ · دِو‌اوپس و پایش**<br>Built to Stay Up |
-
-### پوسترهای الگوی صفحه
-
-تصویر واقعی صفحه‌های فارسی از خروجی ایستا (`apps/web/out`)؛ نسخهٔ انگلیسی همهٔ مسیرها را آینه می‌کند. صفحه‌های ۱۹ و ۲۰ سه‌صفحه‌ای هستند تا همهٔ مسیرهای سایت پوشش داده شوند.
-
-| | | |
-|:--:|:--:|:--:|
-| [![۰۱ — خانه — در ورودی — Home — The Front Door](docs/media/covers/pages/page-01.png)](docs/media/covers/pages/page-01.png)<br>**۰۱ · خانه — در ورودی**<br>Home — The Front Door<br>`/fa/` | [![۰۲ — آثار — اطلس میراث — Works — Heritage Atlas](docs/media/covers/pages/page-02.png)](docs/media/covers/pages/page-02.png)<br>**۰۲ · آثار — اطلس میراث**<br>Works — Heritage Atlas<br>`/fa/works/` | [![۰۳ — اثر — تخت جمشید — Works — Persepolis](docs/media/covers/pages/page-03.png)](docs/media/covers/pages/page-03.png)<br>**۰۳ · اثر — تخت جمشید**<br>Works — Persepolis<br>`/fa/works/persepolis/` |
-| [![۰۴ — پادشاهان — پادشاهان ایران — Kings — Kings of Iran](docs/media/covers/pages/page-04.png)](docs/media/covers/pages/page-04.png)<br>**۰۴ · پادشاهان — پادشاهان ایران**<br>Kings — Kings of Iran<br>`/fa/kings/` | [![۰۵ — پادشاه — کوروش بزرگ — King — Cyrus the Great](docs/media/covers/pages/page-05.png)](docs/media/covers/pages/page-05.png)<br>**۰۵ · پادشاه — کوروش بزرگ**<br>King — Cyrus the Great<br>`/fa/kings/cyrus-the-great/` | [![۰۶ — حکومت‌ها — Empires — Empires & Governments](docs/media/covers/pages/page-06.png)](docs/media/covers/pages/page-06.png)<br>**۰۶ · حکومت‌ها**<br>Empires — Empires & Governments<br>`/fa/empires/` |
-| [![۰۷ — حکومت — هخامنشیان — Empire — The Achaemenids](docs/media/covers/pages/page-07.png)](docs/media/covers/pages/page-07.png)<br>**۰۷ · حکومت — هخامنشیان**<br>Empire — The Achaemenids<br>`/fa/empires/achaemenid/` | [![۰۸ — نقشه — کاوش فلات ایران — Explore — Explore the Plateau](docs/media/covers/pages/page-08.png)](docs/media/covers/pages/page-08.png)<br>**۰۸ · نقشه — کاوش فلات ایران**<br>Explore — Explore the Plateau<br>`/fa/explore/` | [![۰۹ — گالری تصاویر — Gallery — The Image Gallery](docs/media/covers/pages/page-09.png)](docs/media/covers/pages/page-09.png)<br>**۰۹ · گالری تصاویر**<br>Gallery — The Image Gallery<br>`/fa/gallery/` |
-| [![۱۰ — خط زمانی ایران — Timeline — A Timeline of Iran](docs/media/covers/pages/page-10.png)](docs/media/covers/pages/page-10.png)<br>**۱۰ · خط زمانی ایران**<br>Timeline — A Timeline of Iran<br>`/fa/timeline/` | [![۱۱ — دودمان‌ها در یک نگاه — Dynasties — Dynasties at a Glance](docs/media/covers/pages/page-11.png)](docs/media/covers/pages/page-11.png)<br>**۱۱ · دودمان‌ها در یک نگاه**<br>Dynasties — Dynasties at a Glance<br>`/fa/dynasties/` | [![۱۲ — مقایسهٔ پادشاهان — Compare — Compare the Reigns](docs/media/covers/pages/page-12.png)](docs/media/covers/pages/page-12.png)<br>**۱۲ · مقایسهٔ پادشاهان**<br>Compare — Compare the Reigns<br>`/fa/compare/` |
-| [![۱۳ — داستان‌های اطلس — Stories — Stories from the Atlas](docs/media/covers/pages/page-13.png)](docs/media/covers/pages/page-13.png)<br>**۱۳ · داستان‌های اطلس**<br>Stories — Stories from the Atlas<br>`/fa/stories/` | [![۱۴ — داستان — لاماسو — Story — The Lamassu](docs/media/covers/pages/page-14.png)](docs/media/covers/pages/page-14.png)<br>**۱۴ · داستان — لاماسو**<br>Story — The Lamassu<br>`/fa/stories/persepolis-lamassu/` | [![۱۵ — نشریه — Journal — The Journal](docs/media/covers/pages/page-15.png)](docs/media/covers/pages/page-15.png)<br>**۱۵ · نشریه**<br>Journal — The Journal<br>`/fa/journal/` |
-| [![۱۶ — مقاله — ده اثر میراث جهانی — Article — Ten World Heritage Works](docs/media/covers/pages/page-16.png)](docs/media/covers/pages/page-16.png)<br>**۱۶ · مقاله — ده اثر میراث جهانی**<br>Article — Ten World Heritage Works<br>`/fa/journal/ten-iranian-world-heritage-works/` | [![۱۷ — تصاویر متحرک — Video — Moving Images](docs/media/covers/pages/page-17.png)](docs/media/covers/pages/page-17.png)<br>**۱۷ · تصاویر متحرک**<br>Video — Moving Images<br>`/fa/video/` | [![۱۸ — مجموعهٔ شما — Favorites — Your Collection](docs/media/covers/pages/page-18.png)](docs/media/covers/pages/page-18.png)<br>**۱۸ · مجموعهٔ شما**<br>Favorites — Your Collection<br>`/fa/favorites/` |
-| [![۱۹ — صفحه‌های ثابت — درباره، تماس، حریم خصوصی — Editorial — About & Editorial](docs/media/covers/pages/page-19.png)](docs/media/covers/pages/page-19.png)<br>**۱۹ · صفحه‌های ثابت — درباره، تماس، حریم خصوصی**<br>Editorial — About & Editorial<br>`/fa/about/` · `/fa/contact/` · `/fa/privacy/` | [![۲۰ — سیستم طراحی — طراحی، ایده‌ها، آزمایشگاه — Design — The Design System](docs/media/covers/pages/page-20.png)](docs/media/covers/pages/page-20.png)<br>**۲۰ · سیستم طراحی — طراحی، ایده‌ها، آزمایشگاه**<br>Design — The Design System<br>`/fa/design/` · `/fa/design/ideas/` · `/fa/design/lab/` |  |
-
-### پوسترهای خانوادهٔ تم
-
-برای هر یک از دوازده خانوادهٔ هنری‑معماری ایرانی، یک پالت سینمایی، یک نقش‌مایهٔ خطی و یک نوار چهاررنگ.
-
-| | | |
-|:--:|:--:|:--:|
-| [![۰۱ — سنگ و زر — Stone and Gold](docs/media/covers/themes/theme-01.png)](docs/media/covers/themes/theme-01.png)<br>**۰۱ · سنگ و زر**<br>Stone and Gold<br>*ستون تخت جمشید با قرص بال‌دار* | [![۰۲ — فیروزه و کاشی — Turquoise and Tile](docs/media/covers/themes/theme-02.png)](docs/media/covers/themes/theme-02.png)<br>**۰۲ · فیروزه و کاشی**<br>Turquoise and Tile<br>*گل‌آرایهٔ هشت‌پر کاشی* | [![۰۳ — گل و آفتاب — Adobe and Sun](docs/media/covers/themes/theme-03.png)](docs/media/covers/themes/theme-03.png)<br>**۰۳ · گل و آفتاب**<br>Adobe and Sun<br>*زیگورات چغازنبیل و خورشید* |
-| [![۰۴ — آرامش سبز و سنگ — Green Calm and Stone](docs/media/covers/themes/theme-04.png)](docs/media/covers/themes/theme-04.png)<br>**۰۴ · آرامش سبز و سنگ**<br>Green Calm and Stone<br>*سروستان پاسارگاد و ایوان* | [![۰۵ — سنگ‌نگاره و ابر — Relief and Cloud](docs/media/covers/themes/theme-05.png)](docs/media/covers/themes/theme-05.png)<br>**۰۵ · سنگ‌نگاره و ابر**<br>Relief and Cloud<br>*صخرهٔ بیستون، سنگ‌نگاره و ابر* | [![۰۶ — آتش و آیینه — Fire and Mirror](docs/media/covers/themes/theme-06.png)](docs/media/covers/themes/theme-06.png)<br>**۰۶ · آتش و آیینه**<br>Fire and Mirror<br>*آتشدان تخت سلیمان و هاله* |
-| [![۰۷ — سنگ سیاه و سرخ آجری — Basalt and Brick](docs/media/covers/themes/theme-07.png)](docs/media/covers/themes/theme-07.png)<br>**۰۷ · سنگ سیاه و سرخ آجری**<br>Basalt and Brick<br>*گنبد مخروطی ارمنی و طاق‌های جناغی* | [![۰۸ — آب و آسیاب — Water and Mill](docs/media/covers/themes/theme-08.png)](docs/media/covers/themes/theme-08.png)<br>**۰۸ · آب و آسیاب**<br>Water and Mill<br>*چرخ آب شوشتر، طاق‌ها و موج‌ها* | [![۰۹ — چهارباغ — Chahar Bagh](docs/media/covers/themes/theme-09.png)](docs/media/covers/themes/theme-09.png)<br>**۰۹ · چهارباغ**<br>Chahar Bagh<br>*نقشهٔ باغ چهارباغ* |
-| [![۱۰ — مه و سبز — Mist and Green](docs/media/covers/themes/theme-10.png)](docs/media/covers/themes/theme-10.png)<br>**۱۰ · مه و سبز**<br>Mist and Green<br>*جنگل هیرکانی و نوارهای مه* | [![۱۱ — اصفهانی — Safavid Isfahani](docs/media/covers/themes/theme-11.png)](docs/media/covers/themes/theme-11.png)<br>**۱۱ · اصفهانی**<br>Safavid Isfahani<br>*گنبد، مناره‌ها و طاق میدان صفوی* | [![۱۲ — نقره و مروارید — Silver and Pearl](docs/media/covers/themes/theme-12.png)](docs/media/covers/themes/theme-12.png)<br>**۱۲ · نقره و مروارید**<br>Silver and Pearl<br>*مدال مروارید ساسانی و تاج بال‌دار* |
+| [![۰۴ — حکومت‌های ایران — Empires & Governments](docs/media/covers/poster-04.png)](docs/media/covers/poster-04.png)<br>**۰۴ · حکومت‌های ایران**<br>Empires & Governments | [![۰۵ — کاوش فلات ایران — Explore the Plateau](docs/media/covers/poster-05.png)](docs/media/covers/poster-05.png)<br>**۰۵ · کاوش فلات ایران**<br>Explore the Plateau | [![۰۶ — گاه‌شمار ایران — A Timeline of Iran](docs/media/covers/poster-06.png)](docs/media/covers/poster-06.png)<br>**۰۶ · گاه‌شمار ایران**<br>A Timeline of Iran |
+| [![۰۷ — گالری تصاویر — The Image Gallery](docs/media/covers/poster-07.png)](docs/media/covers/poster-07.png)<br>**۰۷ · گالری تصاویر**<br>The Image Gallery | [![۰۸ — اتاق خواندن — The Reading Room](docs/media/covers/poster-08.png)](docs/media/covers/poster-08.png)<br>**۰۸ · اتاق خواندن**<br>The Reading Room | [![۰۹ — سیستم طراحی — The Design System](docs/media/covers/poster-09.png)](docs/media/covers/poster-09.png)<br>**۰۹ · سیستم طراحی**<br>The Design System |
+| [![۱۰ — سنگ، کاشی و آفتاب — Stone, Tile & Sun](docs/media/covers/poster-10.png)](docs/media/covers/poster-10.png)<br>**۱۰ · سنگ، کاشی و آفتاب**<br>Stone, Tile & Sun | [![۱۱ — سنگ‌نگاره، آتش و آب — Relief, Fire & Water](docs/media/covers/poster-11.png)](docs/media/covers/poster-11.png)<br>**۱۱ · سنگ‌نگاره، آتش و آب**<br>Relief, Fire & Water | [![۱۲ — باغ، مه و نقره — Garden, Mist & Silver](docs/media/covers/poster-12.png)](docs/media/covers/poster-12.png)<br>**۱۲ · باغ، مه و نقره**<br>Garden, Mist & Silver |
+| [![۱۳ — بک‌اند و API — FastAPI & PostGIS](docs/media/covers/poster-13.png)](docs/media/covers/poster-13.png)<br>**۱۳ · بک‌اند و API**<br>FastAPI & PostGIS | [![۱۴ — کیفیت، بدون استثنا — Quality Without Exceptions](docs/media/covers/poster-14.png)](docs/media/covers/poster-14.png)<br>**۱۴ · کیفیت، بدون استثنا**<br>Quality Without Exceptions |  |
 
 ## فونت‌ها، مجوزها و نویسنده
 

@@ -126,7 +126,7 @@
     "phase7:plan": "node scripts/phase7-run.mjs --dry-run",
     "case-study:fill": "node scripts/case-study-fill.mjs",
     "readme:art": "node scripts/readme-art.mjs",
-    "readme:posters": "node scripts/readme-posters.mjs"
+    "readme:posters:legacy": "node scripts/readme-posters.mjs"
   },
   "engines": {
     "node": ">=20.9"

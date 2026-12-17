@@ -1,13 +1,18 @@
 #!/usr/bin/env node
 /**
- * Builds the page-pattern and theme poster collection for the README.
+ * LEGACY — builds the retired page-pattern and theme poster collection.
+ *
+ * The active README collection is the 15-piece "Gate of the Atlas" set produced by
+ * scripts/readme-art.mjs. These earlier page-pattern and per-theme plates are kept
+ * in docs/media/covers/archive/legacy-v1/ for reference only and are no longer
+ * embedded in the README.
  *
  * Every screenshot is captured from the local static export (apps/web/out), every
  * font and ornament is loaded from the repository, and no network request is made.
  *
  *   node scripts/readme-posters.mjs
- *   → docs/media/covers/pages/page-01.png … page-20.png
- *   → docs/media/covers/themes/theme-01.png … theme-12.png
+ *   → docs/media/covers/archive/legacy-v1/pages/page-01.png … page-20.png
+ *   → docs/media/covers/archive/legacy-v1/themes/theme-01.png … theme-12.png
  */
 import { createServer } from 'node:http';
 import { mkdir, readFile, rm } from 'node:fs/promises';
@@ -19,8 +24,9 @@ import { chromium } from 'playwright';
 const root = resolve(fileURLToPath(new URL('..', import.meta.url)));
 const out = join(root, 'apps', 'web', 'out');
 const covers = join(root, 'docs', 'media', 'covers');
-const pagesDir = join(covers, 'pages');
-const themesDir = join(covers, 'themes');
+const archiveDir = join(covers, 'archive', 'legacy-v1');
+const pagesDir = join(archiveDir, 'pages');
+const themesDir = join(archiveDir, 'themes');
 const tmp = join(root, '.tmp', 'readme-posters');
 
 const font = (name) => readFile(join(root, 'packages', 'fonts', 'web', name));
@@ -530,7 +536,7 @@ for (const p of PAGE_POSTERS) {
     captured.push({ ...screen, data: await readFile(file) });
   }
   shotsByNo.set(p.no, captured);
-  console.log(`readme:posters → screenshot ${screens.map((s) => s.route).join(', ')}`);
+  console.log(`readme:posters:legacy → screenshot ${screens.map((s) => s.route).join(', ')}`);
 }
 
 const render = await browser.newPage({ viewport: { width: 1080, height: 1440 }, deviceScaleFactor: 1 });
@@ -538,7 +544,7 @@ const renderHtml = async (html, file) => {
   await render.setContent(html, { waitUntil: 'load' });
   await render.evaluate(() => document.fonts.ready);
   await render.screenshot({ path: file, type: 'png', animations: 'disabled' });
-  console.log(`readme:posters → ${file.replace(root + '\\', '')}`);
+  console.log(`readme:posters:legacy → ${file.replace(root + '\\', '')}`);
 };
 
 for (const p of PAGE_POSTERS) {
