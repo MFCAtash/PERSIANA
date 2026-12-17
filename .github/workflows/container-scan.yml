@@ -13,7 +13,7 @@ jobs:
     name: Trivy (image + config)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Build the API image with the PostgreSQL extras
         run: docker build -f apps/api/Dockerfile --build-arg PERSIANA_INSTALL_DB=1 -t persiana-api:scan .
       - name: Scan the image (HIGH/CRITICAL)
