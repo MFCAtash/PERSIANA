@@ -27,7 +27,7 @@ jobs:
           exit-code: '1'
       - name: Upload the image SARIF
         if: always()
-        uses: github/codeql-action/upload-sarif@v3
+        uses: github/codeql-action/upload-sarif@v4
         with: { sarif_file: trivy-image.sarif }
       - name: Scan the repository configuration (Dockerfile, compose, workflows)
         uses: aquasecurity/trivy-action@v0.36.0
