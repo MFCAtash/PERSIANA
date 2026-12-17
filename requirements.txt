@@ -1,4 +1,4 @@
-Pillow>=10
+Pillow>=13.0.0
 PyYAML>=6
 fonttools>=4.40
 brotli>=1.1   # optional: enables .woff2
