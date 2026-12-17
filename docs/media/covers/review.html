@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PERSIANA — Poster Collection Review</title>
+<style>
+  :root { color-scheme: dark; --bg:#0b0f14; --panel:#111821; --line:rgba(197,161,91,.28); --gold:#C5A15B; --ink:#F5F1E8; --muted:#9B968C; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:var(--bg); color:var(--ink); font-family:"Segoe UI",Tahoma,sans-serif; line-height:1.5; }
+  header { padding:40px 5vw 24px; border-bottom:1px solid var(--line); background:radial-gradient(ellipse at 20% 0%, rgba(197,161,91,.19), transparent 55%); }
+  h1 { font-family:Georgia,serif; font-weight:600; font-size:clamp(28px,4vw,44px); letter-spacing:.02em; }
+  h1 span { color:var(--gold); }
+  .sub { color:var(--muted); margin-top:8px; font-size:15px; max-width:920px; }
+  nav { display:flex; flex-wrap:wrap; gap:10px; margin-top:20px; }
+  nav a { color:var(--ink); text-decoration:none; border:1px solid var(--line); padding:8px 14px; border-radius:999px; font-size:13px; letter-spacing:.04em; }
+  nav a:hover, nav a:focus-visible { background:var(--gold); color:#14100a; outline:none; }
+  main { padding:36px 5vw 80px; }
+  section { margin-bottom:56px; }
+  h2 { font-family:Georgia,serif; font-weight:600; font-size:26px; color:var(--gold); display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; }
+  h2 small { color:var(--muted); font-family:"Segoe UI",Tahoma,sans-serif; font-size:13px; font-weight:400; }
+  .lead { color:var(--muted); font-size:14px; margin:6px 0 20px; max-width:1000px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:22px; }
+  figure { background:var(--panel); border:1px solid var(--line); border-radius:14px; overflow:hidden; }
+  figure a { display:block; }
+  figure img { display:block; width:100%; height:auto; aspect-ratio:3/4; object-fit:cover; transition:transform .25s ease; }
+  figure a:hover img, figure a:focus-visible img { transform:scale(1.015); }
+  figcaption { padding:12px 14px 14px; }
+  .num { color:var(--gold); font-family:Georgia,serif; font-size:13px; letter-spacing:.14em; }
+  .en { font-family:Georgia,serif; font-size:18px; margin-top:2px; }
+  .fa { direction:rtl; color:#E4D2A6; font-size:14px; margin-top:2px; }
+  code { display:block; color:var(--muted); font-size:11px; margin-top:6px; direction:ltr; text-align:left; }
+  .note { border:1px solid var(--line); border-radius:14px; padding:18px 20px; background:var(--panel); color:var(--muted); font-size:14px; margin-bottom:28px; }
+  .note b { color:var(--ink); font-weight:600; }
+</style>
+</head>
+<body>
+<header>
+  <h1>PERSIANA <span>· Poster Collection Review</span></h1>
+  <p class="sub">All generated artwork for the README — one hero cover, the existing 12 section posters, 20 page-pattern posters (every page route represented), and 12 theme-family posters. Click any poster to open it full size.</p>
+  <nav>
+    <a href="#existing">Cover + 12 posters</a>
+    <a href="#pages">20 page patterns</a>
+    <a href="#themes">12 theme families</a>
+  </nav>
+</header>
+<main>
+  <div class="note"><b>Collection browser:</b> the main README embeds the hero cover, the twelve section posters, all twenty page-pattern posters and all twelve theme-family posters. Click any poster to open it full size.</div>
+
+  <section id="existing">
+    <h2>Existing collection <small>cover.png + poster-01…12.png</small></h2>
+    <p class="lead">The hero cover and twelve section posters already in <code>docs/media/covers/</code>.</p>
+    <div class="grid" id="grid-existing"></div>
+  </section>
+
+  <section id="pages">
+    <h2>Page-pattern posters <small>pages/page-01…20.png · real screenshots of the Persian pages</small></h2>
+    <p class="lead">Each poster pairs a real export screenshot with an English title, Persian title, route, description and palette accent. Pages 19 and 20 are three-page plates (about/contact/privacy and design/ideas/lab), so every route in the atlas is represented.</p>
+    <div class="grid" id="grid-pages"></div>
+  </section>
+
+  <section id="themes">
+    <h2>Theme-family posters <small>themes/theme-01…12.png · one palette and one ornament each</small></h2>
+    <p class="lead">Every art-and-architecture theme family with its own accent palette, custom line ornament and four-colour strip.</p>
+    <div class="grid" id="grid-themes"></div>
+  </section>
+</main>
+<script>
+const existing = [
+  ['COVER', 'cover.png', 'PERSIANA — Hero Cover', 'جلد اصلی'],
+  ['01', 'poster-01.png', 'Heritage of Iran', 'میراث جهانی ایران'],
+  ['02', 'poster-02.png', 'Persepolis', 'تخت جمشید'],
+  ['03', 'poster-03.png', 'Kings of Iran', 'پادشاهان ایران'],
+  ['04', 'poster-04.png', 'Empires & Governments', 'حکومت‌های ایران'],
+  ['05', 'poster-05.png', 'Bilingual by Design', 'دوزبانه، از بنیاد'],
+  ['06', 'poster-06.png', 'The Reading Room', 'اتاق خواندن'],
+  ['07', 'poster-07.png', 'One Token Source', 'سیستم طراحی'],
+  ['08', 'poster-08.png', 'Static, Fast, Precise', 'فرانت‌اند'],
+  ['09', 'poster-09.png', 'FastAPI & PostGIS', 'بک‌اند و API'],
+  ['10', 'poster-10.png', 'Accessible by Default', 'دسترسی‌پذیری'],
+  ['11', 'poster-11.png', 'Budgets That Hold', 'کارایی'],
+  ['12', 'poster-12.png', 'Built to Stay Up', 'دِو‌اوپس و پایش'],
+];
+const pages = [
+  ['01', 'The Front Door', 'در ورودی'],
+  ['02', 'Heritage Atlas', 'اطلس میراث'],
+  ['03', 'Persepolis', 'تخت جمشید'],
+  ['04', 'Kings of Iran', 'پادشاهان ایران'],
+  ['05', 'Cyrus the Great', 'کوروش بزرگ'],
+  ['06', 'Empires & Governments', 'حکومت‌های ایران'],
+  ['07', 'The Achaemenids', 'هخامنشیان'],
+  ['08', 'Explore the Plateau', 'کاوش فلات ایران'],
+  ['09', 'The Image Gallery', 'گالری تصاویر'],
+  ['10', 'A Timeline of Iran', 'خط زمانی ایران'],
+  ['11', 'Dynasties at a Glance', 'دودمان‌ها در یک نگاه'],
+  ['12', 'Compare the Reigns', 'مقایسهٔ پادشاهان'],
+  ['13', 'Stories from the Atlas', 'داستان‌های اطلس'],
+  ['14', 'The Lamassu', 'لاماسو'],
+  ['15', 'The Journal', 'نشریه'],
+  ['16', 'Ten World Heritage Works', 'ده اثر میراث جهانی'],
+  ['17', 'Moving Images', 'تصاویر متحرک'],
+  ['18', 'Your Collection', 'مجموعهٔ شما'],
+  ['19', 'About & Editorial', 'درباره و صفحه‌های ثابت'],
+  ['20', 'The Design System', 'سیستم طراحی'],
+];
+const themes = [
+  ['01', 'Stone and Gold', 'سنگ و زر'],
+  ['02', 'Turquoise and Tile', 'فیروزه و کاشی'],
+  ['03', 'Adobe and Sun', 'گل و آفتاب'],
+  ['04', 'Green Calm and Stone', 'آرامش سبز و سنگ'],
+  ['05', 'Relief and Cloud', 'سنگ‌نگاره و ابر'],
+  ['06', 'Fire and Mirror', 'آتش و آیینه'],
+  ['07', 'Basalt and Brick', 'سنگ سیاه و سرخ آجری'],
+  ['08', 'Water and Mill', 'آب و آسیاب'],
+  ['09', 'Chahar Bagh', 'چهارباغ'],
+  ['10', 'Mist and Green', 'مه و سبز'],
+  ['11', 'Safavid Isfahani', 'اصفهانی'],
+  ['12', 'Silver and Pearl', 'نقره و مروارید'],
+];
+function card(src, no, en, fa) {
+  const fig = document.createElement('figure');
+  const a = document.createElement('a');
+  a.href = src; a.target = '_blank'; a.rel = 'noopener';
+  const img = document.createElement('img');
+  img.src = src; img.alt = en + ' — ' + fa; img.loading = 'lazy';
+  a.appendChild(img);
+  const cap = document.createElement('figcaption');
+  cap.innerHTML = '<div class="num">' + no + '</div><div class="en">' + en + '</div><div class="fa">' + fa + '</div><code>' + src + '</code>';
+  fig.append(a, cap);
+  return fig;
+}
+for (const [no, file, en, fa] of existing) document.getElementById('grid-existing').appendChild(card(file, no === 'COVER' ? 'COVER' : 'POSTER ' + no, en, fa));
+for (const [no, en, fa] of pages) document.getElementById('grid-pages').appendChild(card('pages/page-' + no + '.png', 'PAGE ' + no, en, fa));
+for (const [no, en, fa] of themes) document.getElementById('grid-themes').appendChild(card('themes/theme-' + no + '.png', 'THEME ' + no, en, fa));
+</script>
+</body>
+</html>
