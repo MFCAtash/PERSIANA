@@ -7,7 +7,9 @@ import { useRouter } from '@/i18n/navigation';
 import { formatPlaybackTime } from '@/lib/stories/format';
 import { DEFAULT_SETTINGS, readStoryState, useStoryState, PLAYBACK_RATES, SEEK_STEPS } from '@/lib/stories/store';
 import { useStoryVariants } from '@/lib/stories/variant';
+import { posterVariant, storyPoster } from '@/lib/stories/posters';
 import type { Story, StoryChapter } from '@/lib/stories/types';
+import { Picture } from '../Picture';
 import {
   IconBack10,
   IconCinema,
@@ -599,11 +601,11 @@ export function VideoPlayer({
       aria-label={story.title[locale]}
     >
       <div className="st-player-stage">
-        <div className="st-ambient" style={{ backgroundImage: `url(${story.poster})` }} aria-hidden="true" />
+        <div className="st-ambient" style={{ backgroundImage: `url(${posterVariant(story.poster, 240, 'webp')})` }} aria-hidden="true" />
         <video
           ref={videoRef}
           className="st-video"
-          poster={story.poster}
+          poster={posterVariant(story.poster, 960, 'jpg')}
           preload="metadata"
           playsInline
           onClick={togglePlay}
@@ -901,8 +903,15 @@ export function VideoPlayer({
 
         {ended && next ? (
           <div className="st-next" role="dialog" aria-label={t('upNext')}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img className="st-next-poster" src={next.poster} alt="" />
+            <Picture
+              className="st-next-poster"
+              sources={storyPoster(next.poster).sources}
+              src={next.poster}
+              alt=""
+              width={storyPoster(next.poster).width}
+              height={storyPoster(next.poster).height}
+              sizes="(min-width: 768px) 320px, 45vw"
+            />
             <div className="st-next-body">
               <p className="st-next-kicker">{t('upNext')}</p>
               <p className="st-next-title">{next.title[locale]}</p>

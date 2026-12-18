@@ -8,9 +8,8 @@
   font-style: normal;
   font-weight: 700;
   font-display: optional;
-  src: url('./web/Amiri-Bold.woff2') format('woff2'),
-       url('./web/Amiri-Bold.woff') format('woff'),
-       url('./src/Amiri/Amiri-Bold.ttf') format('truetype');
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200D;
+  src: url('./web/Amiri-Bold.woff2') format('woff2');
 }
 
 @font-face {
@@ -18,9 +17,8 @@
   font-style: italic;
   font-weight: 700;
   font-display: optional;
-  src: url('./web/Amiri-BoldItalic.woff2') format('woff2'),
-       url('./web/Amiri-BoldItalic.woff') format('woff'),
-       url('./src/Amiri/Amiri-BoldItalic.ttf') format('truetype');
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200D;
+  src: url('./web/Amiri-BoldItalic.woff2') format('woff2');
 }
 
 @font-face {
@@ -28,9 +26,8 @@
   font-style: italic;
   font-weight: 400;
   font-display: optional;
-  src: url('./web/Amiri-Italic.woff2') format('woff2'),
-       url('./web/Amiri-Italic.woff') format('woff'),
-       url('./src/Amiri/Amiri-Italic.ttf') format('truetype');
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200D;
+  src: url('./web/Amiri-Italic.woff2') format('woff2');
 }
 
 @font-face {
@@ -38,9 +35,8 @@
   font-style: normal;
   font-weight: 400;
   font-display: optional;
-  src: url('./web/Amiri-Regular.woff2') format('woff2'),
-       url('./web/Amiri-Regular.woff') format('woff'),
-       url('./src/Amiri/Amiri-Regular.ttf') format('truetype');
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200D;
+  src: url('./web/Amiri-Regular.woff2') format('woff2');
 }
 
 /* Lateef is drawn smaller than Amiri at the same font-size (alef/lam height ratio ≈ 1.3).
@@ -52,9 +48,8 @@
   font-weight: 700;
   font-display: optional;
   size-adjust: 130%;
-  src: url('./web/Lateef-Bold.woff2') format('woff2'),
-       url('./web/Lateef-Bold.woff') format('woff'),
-       url('./src/Lateef/Lateef-Bold.ttf') format('truetype');
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200D;
+  src: url('./web/Lateef-Bold.woff2') format('woff2');
 }
 
 @font-face {
@@ -63,9 +58,8 @@
   font-weight: 500;
   font-display: optional;
   size-adjust: 130%;
-  src: url('./web/Lateef-Medium.woff2') format('woff2'),
-       url('./web/Lateef-Medium.woff') format('woff'),
-       url('./src/Lateef/Lateef-Medium.ttf') format('truetype');
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200D;
+  src: url('./web/Lateef-Medium.woff2') format('woff2');
 }
 
 @font-face {
@@ -74,9 +68,8 @@
   font-weight: 400;
   font-display: optional;
   size-adjust: 130%;
-  src: url('./web/Lateef-Regular.woff2') format('woff2'),
-       url('./web/Lateef-Regular.woff') format('woff'),
-       url('./src/Lateef/Lateef-Regular.ttf') format('truetype');
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200D;
+  src: url('./web/Lateef-Regular.woff2') format('woff2');
 }
 
 @font-face {
@@ -85,22 +78,22 @@
   font-weight: 600;
   font-display: optional;
   size-adjust: 130%;
-  src: url('./web/Lateef-SemiBold.woff2') format('woff2'),
-       url('./web/Lateef-SemiBold.woff') format('woff'),
-       url('./src/Lateef/Lateef-SemiBold.ttf') format('truetype');
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200D;
+  src: url('./web/Lateef-SemiBold.woff2') format('woff2');
 }
 
 /* Gulzar = the nastaliq display face (Persian poetry / hero titles / body, --font-nastaliq).
    Subset to the Persian + Latin set; kept in fonts.css so a single link starts its fetch.
-   font-display: swap so the intended Persian face always appears, even on a cold first visit. */
+   font-display: optional: Gulzar is preloaded, so it still applies on first paint when it
+   arrives inside the ~100 ms block window; on very slow cold connections the metric-compatible
+   fallback stays for that visit instead of swapping late and reflowing the whole page (the
+   swap was causing 0.25+ CLS on Persian mobile /gallery/ and /explore/). */
 @font-face {
   font-family: 'Gulzar';
   font-style: normal;
   font-weight: 400;
-  font-display: swap;
-  src: url('./web/Gulzar-Regular.woff2') format('woff2'),
-       url('./web/Gulzar-Regular.woff') format('woff'),
-       url('./src/Gulzar/Gulzar-Regular.ttf') format('truetype');
+  font-display: optional;
+  src: url('./web/Gulzar-Regular.woff2') format('woff2');
 }
 
 /* Latin book faces for the English locale: EB Garamond (body) + Cormorant Garamond (display).
@@ -110,9 +103,7 @@
   font-style: italic;
   font-weight: 400 800;
   font-display: swap;
-  src: url('./web/EBGaramond-Italic-VF.woff2') format('woff2'),
-       url('./web/EBGaramond-Italic-VF.woff') format('woff'),
-       url('./src/EBGaramond/EBGaramond-Italic-VF.ttf') format('truetype');
+  src: url('./web/EBGaramond-Italic-VF.woff2') format('woff2');
 }
 
 @font-face {
@@ -120,9 +111,7 @@
   font-style: normal;
   font-weight: 400 800;
   font-display: swap;
-  src: url('./web/EBGaramond-VF.woff2') format('woff2'),
-       url('./web/EBGaramond-VF.woff') format('woff'),
-       url('./src/EBGaramond/EBGaramond-VF.ttf') format('truetype');
+  src: url('./web/EBGaramond-VF.woff2') format('woff2');
 }
 
 @font-face {
@@ -130,9 +119,7 @@
   font-style: italic;
   font-weight: 300 700;
   font-display: swap;
-  src: url('./web/CormorantGaramond-Italic-VF.woff2') format('woff2'),
-       url('./web/CormorantGaramond-Italic-VF.woff') format('woff'),
-       url('./src/CormorantGaramond/CormorantGaramond-Italic-VF.ttf') format('truetype');
+  src: url('./web/CormorantGaramond-Italic-VF.woff2') format('woff2');
 }
 
 @font-face {
@@ -140,7 +127,5 @@
   font-style: normal;
   font-weight: 300 700;
   font-display: swap;
-  src: url('./web/CormorantGaramond-VF.woff2') format('woff2'),
-       url('./web/CormorantGaramond-VF.woff') format('woff'),
-       url('./src/CormorantGaramond/CormorantGaramond-VF.ttf') format('truetype');
+  src: url('./web/CormorantGaramond-VF.woff2') format('woff2');
 }

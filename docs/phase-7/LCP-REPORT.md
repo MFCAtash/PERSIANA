@@ -196,6 +196,30 @@ changed. A node-env test (`tests/lazy-islands.test.ts`) guards that the static H
    (84 KB). The deeper cause of the FAIL was the secondary hero image being `loading="lazy"` while it was the
    mobile LCP element; it is now `priority`. Mobile works LCP **3508 → 2248–2408 ms ✅**.
 
+## Addendum (2026-12-18) — responsive-media, font, CSS and service-worker pass
+
+The owner later approved moving Gulzar to `font-display: optional` (the 2026-12-15 decision above accepted
+CLS 0.039 instead). That removes the swap reflow: mobile CLS now measures **0.000–0.001** on the sampled
+routes. This pass also added responsive story posters (AVIF/WebP/JPEG with a 720 px step), responsive
+`<picture>` carpet visuals, deferred mega-menu thumbnails, a home-only CSS file, Arabic-range font scoping
+for Amiri/Lateef, woff2-only font sources, service-worker v6, and quality/adaptive-cap controls in
+`images.mjs` (the antique map at q32: 960 px 176.1 → 69.1 KB; royal artwork at q38 with a 74 bytes/px cap:
+Cyrus cover 115.9 → 52.5 KB, Sasanian gallery-1 151.1 → 68.7 KB, Malik-Shah I cover / Seljuk gallery-2
+136.6 → 65.2 KB). Full details: `CHANGELOG.md`, `docs/performance-budget.md`, `docs/STATUS.md`.
+
+Measured on the final static export (local owner machine, 2026-12-18):
+
+| Check | Result |
+|---|---|
+| `perf:budget` (17 pages) | PASS — JS 170.7–175.2/176 KB, CSS 46.2–47/51 KB, HTML 18.6–45.1/60 KB, fonts 88.6–131.8/175 KB, preloaded image 12.2/40 KB |
+| Mobile LCP, 20-route sample (1 run each) | all PASS, 1036–2436 ms |
+| Mobile LCP, key 3-run medians | `/fa/` 1612, `/fa/works/persepolis/` 2388, `/en/works/persepolis/` 2444, `/fa/explore/` 2296, `/fa/kings/cyrus-the-great/` 1888, `/fa/empires/sasanian/` 2280, `/fa/kings/malik-shah-i/` 2240 ms |
+| Mobile LCP, all 31 Persian royal detail pages (1 run each) | all PASS, 1260–2320 ms |
+| Desktop LCP, 20-route sample | all PASS, 76–1080 ms; CLS ≤ 0.001 |
+
+Not changed: Lateef 500/600 faces remain the explicit owner typography decision; the hosted Lighthouse
+mean-of-3 gate still requires a remote run.
+
 ## Reproduce
 
 ```bash

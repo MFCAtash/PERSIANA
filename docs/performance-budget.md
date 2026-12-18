@@ -153,5 +153,24 @@ Turbopack runtime 4.3) + `intl-messageformat` 12.3 KB + router-error runtime 10.
 chunking knob measured — reaching ≤170 on home needs that dedupe (or a framework upgrade), not more
 islands. CLS/LCP verified unchanged (mobile home CLS 0.039 accepted baseline, desktop 0.000; LCP PASS).
 
+Responsive-media, font, CSS and caching pass (2026-12-18): story posters are now AVIF/WebP/JPEG with a 720 px
+step and drive `Picture` across cards, series/library/history, episode lists, detail mini-thumbs and the video
+player; `CarpetIndex` and the works carpet covers are real responsive `<picture>` elements instead of CSS
+background JPEGs; the explore map preloads its AVIF first; mega-menu work thumbnails render only while the menu
+is open; the ~390 `.hw-*` home rules moved into a home-only `home-showcase.css`; `build-fonts.py` scopes
+Amiri/Lateef to Arabic-script ranges, emits woff2-only sources when brotli is available and keeps Gulzar
+`font-display: optional` (owner-approved), dropping mobile CLS from 0.039 to 0.000–0.001; the service worker
+is at v6 (network-first navigations with navigation preload, cache-first `/_next/static/`, SWR fonts/media,
+old cache cleanup). `images.mjs` accepts `avifQuality`/`avifMaxBytesPerWidth` and records the config in
+`.encoder.json` so changes re-encode stale renditions: the antique map uses q32 (960 px 176.1 → 69.1 KB) and
+royal artwork q38 with a 74 bytes/px adaptive cap (Cyrus cover 960 px 115.9 → 52.5 KB; Sasanian gallery-1
+151.1 → 68.7 KB; Malik-Shah I cover / Seljuk gallery-2 136.6 → 65.2 KB). Final `perf:budget` (17 pages):
+JS 170.7–175.2/176 KB, CSS 46.2–47/51 KB, HTML 18.6–45.1/60 KB, preloaded font 88.6–131.8/175 KB, preloaded
+image 12.2/40 KB, PASS. Final mobile lab LCP (single runs on the 20-route sample; 3-run medians on the key
+routes): 20-route sample all PASS 1036–2436 ms; key 3-run medians `/fa/` 1612, `/fa/works/persepolis/` 2388, `/en/works/persepolis/` 2444,
+`/fa/explore/` 2296, `/fa/kings/cyrus-the-great/` 1888, `/fa/empires/sasanian/` 2280,
+`/fa/kings/malik-shah-i/` 2240 ms; all 31 Persian royal detail pages PASS single-run 1260–2320 ms; desktop
+20-route sample PASS 76–1080 ms, CLS ≤ 0.001. Lateef 500/600 faces remain the explicit owner typography decision.
+
 Protocol: Lighthouse CI = mean of 3 runs in Docker with fixed throttling; soft threshold in PR (warn < 85),
 hard threshold on main/staging. History is stored; the trend goes into the Case Study.

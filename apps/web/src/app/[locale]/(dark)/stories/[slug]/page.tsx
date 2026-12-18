@@ -8,6 +8,7 @@ import { LocalViews, StoryActions } from '@/components/stories/StoryActions';
 import { StoryCard } from '@/components/stories/StoryCard';
 import { VideoPlayer } from '@/components/stories/VideoPlayer';
 import { IconArrow, IconClock, IconSparkle } from '@/components/stories/icons';
+import { Picture } from '@/components/Picture';
 import { Link } from '@/i18n/navigation';
 import { routing } from '@/i18n/routing';
 import { getWorks, heroImage, imageAlt, workName } from '@/lib/content';
@@ -25,6 +26,7 @@ import {
   STORIES,
 } from '@/lib/stories/data';
 import { formatPlaybackTime, formatStoryDate } from '@/lib/stories/format';
+import { storyPoster } from '@/lib/stories/posters';
 
 export function generateStaticParams() {
   return routing.locales.flatMap((locale) => STORIES.map((story) => ({ locale, slug: story.slug })));
@@ -62,6 +64,7 @@ export default async function StoryDetailPage({ params }: { params: Promise<{ lo
   const work = story.heritageSlug ? getWorks().find((entry) => entry.slug === story.heritageSlug) : undefined;
   const image = work ? heroImage(work) : undefined;
   const picture = work && image ? pictureData(getManifestEntry(work.slug, image.file_name), `/media/${work.slug}`) : undefined;
+  const seriesPoster = series ? storyPoster(series.poster) : undefined;
   const date = formatStoryDate(story.publishedAt, locale);
 
   return (
@@ -107,8 +110,14 @@ export default async function StoryDetailPage({ params }: { params: Promise<{ lo
             {work && picture ? (
               <section className="st-heritage-card" aria-labelledby="st-heritage-title">
                 <Link className="st-heritage-media" href={`/works/${work.slug}`} aria-label={workName(work, locale)}>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={picture.fallback} alt={image ? imageAlt(image, work, locale) : ''} width={picture.width} height={picture.height} loading="lazy" decoding="async" />
+                  <Picture
+                    sources={{ avif: picture.avif, webp: picture.webp, jpeg: picture.jpeg, blur: picture.blur }}
+                    src={picture.fallback}
+                    alt={image ? imageAlt(image, work, locale) : ''}
+                    width={picture.width}
+                    height={picture.height}
+                    sizes="(min-width: 1024px) 360px, 100vw"
+                  />
                 </Link>
                 <div className="st-heritage-body">
                   <p className="st-kicker">{t('relatedHeritage')}</p>
@@ -144,8 +153,14 @@ export default async function StoryDetailPage({ params }: { params: Promise<{ lo
             {series && seriesPage ? (
               <section className="st-aside-series" aria-labelledby="st-aside-series-title">
                 <Link href={`/stories/series/${series.slug}`} className="st-aside-series-media" aria-label={series.title[locale]}>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={series.poster} alt="" width={1280} height={720} loading="lazy" decoding="async" />
+                  <Picture
+                    sources={seriesPoster?.sources}
+                    src={series.poster}
+                    alt=""
+                    width={seriesPoster?.width ?? 1280}
+                    height={seriesPoster?.height ?? 720}
+                    sizes="(min-width: 1024px) 320px, 100vw"
+                  />
                 </Link>
                 <p className="st-kicker">{t('documentarySeries')}</p>
                 <h2 className="st-aside-title" id="st-aside-series-title">{series.title[locale]}</h2>
@@ -162,8 +177,14 @@ export default async function StoryDetailPage({ params }: { params: Promise<{ lo
                   <li key={entry.slug}>
                     <Link href={`/stories/${entry.slug}`}>
                       <span className="st-mini-thumb">
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img src={entry.poster} alt="" width={320} height={180} loading="lazy" decoding="async" />
+                        <Picture
+                          sources={storyPoster(entry.poster).sources}
+                          src={entry.poster}
+                          alt=""
+                          width={storyPoster(entry.poster).width}
+                          height={storyPoster(entry.poster).height}
+                          sizes="92px"
+                        />
                       </span>
                       <span className="st-mini-body">
                         <span className="st-mini-title">{entry.title[locale]}</span>

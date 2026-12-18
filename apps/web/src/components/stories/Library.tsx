@@ -6,8 +6,10 @@ import { localizeDigits, type Locale } from '@persiana/shared-utils';
 import { Link } from '@/i18n/navigation';
 import { STORIES } from '@/lib/stories/data';
 import { formatStoryDate } from '@/lib/stories/format';
+import { storyPoster } from '@/lib/stories/posters';
 import { progressRatio, useStoryState } from '@/lib/stories/store';
 import type { Story } from '@/lib/stories/types';
+import { Picture } from '../Picture';
 import { StoryCard } from './StoryCard';
 import { IconBookmark, IconHistory } from './icons';
 
@@ -69,11 +71,18 @@ export function HistoryList({ locale }: { locale: Locale }) {
           <ul className="st-history-list" role="list">
             {entries.map(({ story, progress }) => {
               const ratio = progressRatio(progress);
+              const poster = storyPoster(story.poster);
               return (
                 <li key={story.slug} className="st-history-row">
                   <Link className="st-history-media" href={`/stories/${story.slug}`}>
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={story.poster} alt="" width={320} height={180} loading="lazy" decoding="async" />
+                    <Picture
+                      sources={poster.sources}
+                      src={poster.src}
+                      alt=""
+                      width={poster.width}
+                      height={poster.height}
+                      sizes="(min-width: 720px) 180px, 100vw"
+                    />
                     <span className="st-history-progress" aria-hidden="true"><span style={{ transform: `scaleX(${ratio})` }} /></span>
                   </Link>
                   <div className="st-history-body">

@@ -5,9 +5,11 @@ import { useTranslations } from 'next-intl';
 import { localizeDigits, type Locale } from '@persiana/shared-utils';
 import { Link } from '@/i18n/navigation';
 import { formatPlaybackTime, formatStoryDate } from '@/lib/stories/format';
+import { storyPoster } from '@/lib/stories/posters';
 import { progressRatio, useStoryState } from '@/lib/stories/store';
 import { episodesOf, SERIES_BY_ID } from '@/lib/stories/data';
 import type { Story } from '@/lib/stories/types';
+import { Picture } from '../Picture';
 import { IconHeart, IconPlay } from './icons';
 
 export function StoryCard({
@@ -32,6 +34,10 @@ export function StoryCard({
   const saved = state.progress[story.slug];
   const ratio = progressRatio(saved);
   const isFavorite = favorites.has(story.slug);
+  const poster = storyPoster(story.poster);
+  const sizes = variant === 'wide'
+    ? '(min-width: 1024px) 900px, 100vw'
+    : '(min-width: 1200px) 320px, (min-width: 900px) 32vw, (min-width: 600px) 46vw, 100vw';
 
   const enter = () => {
     if (!preview) return;
@@ -46,8 +52,7 @@ export function StoryCard({
     <article className={`st-card st-card-${variant}`} onPointerEnter={enter} onPointerLeave={leave}>
       <Link className="st-card-link" href={`/stories/${story.slug}`}>
         <span className="st-card-media">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={story.poster} alt="" width={1280} height={720} loading="lazy" decoding="async" />
+          <Picture sources={poster.sources} src={poster.src} alt="" width={poster.width} height={poster.height} sizes={sizes} />
           {hover ? (
             <video className="st-card-preview" src={story.src} muted loop autoPlay playsInline preload="none" aria-hidden="true" />
           ) : null}
@@ -107,12 +112,19 @@ export function SeriesCard({ seriesId, locale }: { seriesId: string; locale: Loc
     const p = state.progress[e.slug];
     return p && !p.completed && p.position > 3;
   });
+  const poster = storyPoster(series.poster);
   return (
     <article className="st-series-card">
       <Link className="st-series-link" href={`/stories/series/${series.slug}`}>
         <span className="st-series-media">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={series.poster} alt="" width={1280} height={720} loading="lazy" decoding="async" />
+          <Picture
+            sources={poster.sources}
+            src={poster.src}
+            alt=""
+            width={poster.width}
+            height={poster.height}
+            sizes="(min-width: 1200px) 380px, (min-width: 700px) 46vw, 100vw"
+          />
           <span className="st-series-shade" aria-hidden="true" />
           <span className="st-series-count">{t('episodeCount', { count: localizeDigits(episodes.length, locale) })}</span>
           <span className="st-series-pips" aria-hidden="true">

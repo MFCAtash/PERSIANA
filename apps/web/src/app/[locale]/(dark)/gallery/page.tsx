@@ -25,11 +25,22 @@ export default async function GalleryPage({ params }: { params: Promise<{ locale
   if (!isLocale(locale)) notFound();
   setRequestLocale(locale);
   const [t, lb] = await Promise.all([getTranslations({ locale, namespace: 'Gallery' }), getTranslations({ locale, namespace: 'Lightbox' })]);
-  const entries = galleryRefs(getWorks()).map((r) => ({
+  const entries = galleryRefs(getWorks()).map((r, index) => ({
     id: r.id,
     workSlug: r.work.slug,
     workName: workName(r.work, locale),
-    thumb: <ResponsiveImage work={r.work} image={r.image} alt="" sizes="(min-width: 1024px) 25vw, 50vw" />,
+    // Tiles render at ~178 px (2 columns) on a 412 px phone and ~230-250 px from
+    // 768 px up. The old 50vw/25vw sizes over-requested 960 px AVIFs on phones
+    // (~100 KB each); the first tile is eager + high priority as the LCP image.
+    thumb: (
+      <ResponsiveImage
+        work={r.work}
+        image={r.image}
+        alt=""
+        sizes="(min-width: 768px) 240px, calc(50vw - 28px)"
+        priority={index === 0}
+      />
+    ),
     lightbox: lightboxItem(r, locale),
     credit: imageCredit(r.image, locale),
   }));

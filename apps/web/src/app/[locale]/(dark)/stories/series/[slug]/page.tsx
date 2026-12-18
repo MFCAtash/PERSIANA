@@ -5,9 +5,11 @@ import { isLocale, localizeDigits } from '@persiana/shared-utils';
 import { Container } from '@persiana/ui/components/primitives';
 import { SeriesCard, StoryCard } from '@/components/stories/StoryCard';
 import { IconArrow, IconSparkle } from '@/components/stories/icons';
+import { Picture } from '@/components/Picture';
 import { Link } from '@/i18n/navigation';
 import { routing } from '@/i18n/routing';
 import { formatPlaybackTime } from '@/lib/stories/format';
+import { storyPoster } from '@/lib/stories/posters';
 import { episodesOf, getSeriesBySlug, getSeriesWithEpisodes } from '@/lib/stories/data';
 import { pageMetadata } from '@/lib/seo';
 
@@ -43,6 +45,7 @@ export default async function SeriesPage({ params }: { params: Promise<{ locale:
   if (!first) notFound();
   const total = episodes.reduce((sum, episode) => sum + episode.duration, 0);
   const others = getSeriesWithEpisodes().filter((entry) => entry.series.id !== series.id).slice(0, 4);
+  const heroPoster = storyPoster(series.poster);
 
   return (
     <div className="st-series-page">
@@ -55,8 +58,15 @@ export default async function SeriesPage({ params }: { params: Promise<{ locale:
 
         <header className="st-series-hero">
           <div className="st-series-hero-media">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={series.poster} alt="" width={1280} height={720} fetchPriority="high" decoding="async" />
+            <Picture
+              sources={heroPoster.sources}
+              src={heroPoster.src}
+              alt=""
+              width={heroPoster.width}
+              height={heroPoster.height}
+              sizes="(min-width: 1280px) 1200px, (min-width: 1024px) 960px, 100vw"
+              priority
+            />
             <span className="st-series-hero-shade" aria-hidden="true" />
           </div>
           <div className="st-series-hero-body">

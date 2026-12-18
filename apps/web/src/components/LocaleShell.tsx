@@ -9,7 +9,7 @@ import { SkipLink } from '@persiana/ui/components/SkipLink';
 import type { Theme } from '@persiana/ui/components/primitives';
 import { getWorks, heroImage, workName } from '@/lib/content';
 import { getManifestEntry } from '@/lib/media-manifest';
-import { pictureData } from '@/lib/media';
+import { pictureData, responsiveFromEntry } from '@/lib/media';
 import { EarlyScripts } from './EarlyScripts';
 import { MswBoot } from './MswBoot';
 import { PageTransition } from './PageTransition';
@@ -33,14 +33,16 @@ export async function LocaleShell({ locale, theme, maqam, mode, children }: { lo
   const navWorks = getWorks().map((work) => {
     const image = heroImage(work);
     if (!image) return { slug: work.slug, name: workName(work, locale), image: undefined, responsive: undefined };
-    // The mega-menu thumbnails render at ~120 px; ship them the smallest rendition
-    // (240 px) instead of the full-size JPEG the <img> used to name.
-    const p = pictureData(getManifestEntry(work.slug, image.file_name), `/media/${work.slug}`);
+    // The mega-menu thumbnails render at ~120 px (240/360 device px at DPR 2-3).
+    // Keep only the 240/480 candidates so the serialised navigation payload and
+    // the eventual hover fetch stay tiny instead of naming the full JPEG ladder.
+    const entry = getManifestEntry(work.slug, image.file_name);
+    const p = pictureData(entry, `/media/${work.slug}`);
     return {
       slug: work.slug,
       name: workName(work, locale),
       image: p.fallback,
-      responsive: { avif: p.avif, webp: p.webp, jpeg: p.jpeg, blur: p.blur },
+      responsive: responsiveFromEntry(entry, `/media/${work.slug}`, 480),
     };
   });
   const initialMaqam = maqam ?? defaultMaqamForTheme(theme);
@@ -64,13 +66,16 @@ export async function LocaleShell({ locale, theme, maqam, mode, children }: { lo
           <head>/<link rel="stylesheet"> are Pages-Router heuristics and do not apply to this static export. */}
       {/* eslint-disable-next-line @next/next/no-head-element */}
       <head>
-        {/* fonts.css (5KB of @font-face rules) loads render-blocking on purpose: applying it via
-            the media swap reflowed intro copy when Gulzar landed (~45px CLS shift on the archive
-            pages), because body text had already painted in the fallback face. The primary text
-            faces are additionally preloaded so they arrive inside the display block period. The
-            fa preload is Gulzar alone (170KB of the 175KB font budget in perf-budget); Lateef uses
-            font-display: optional and never swaps late. En preloads both variable text faces.
-            nastaliq.css (poetry face, mostly below the fold) keeps the media swap. */}
+        {/* fonts.css (~3KB of @font-face rules after the TTF fallbacks left the src lists) loads
+            render-blocking: it defines the faces before first paint. The primary text faces are
+            preloaded so they arrive inside the display block window. Gulzar/Lateef/Amiri use
+            font-display: optional — a late swap was reflowing Persian mobile pages (0.25+ CLS on
+            /gallery/ and /explore/); with the preload it normally lands before first paint and on
+            very slow cold visits the fallback stays put instead of shifting the page. Amiri/Lateef
+            also carry an Arabic unicode-range so arrows/dingbats never fetch 100KB of Naskh.
+            The fa preload is Gulzar alone (132KB of the 175KB font budget in perf-budget); Lateef
+            stays optional. En preloads both variable text faces. nastaliq.css mirrors the same
+            Gulzar face and keeps the non-blocking media swap. */}
         {/* eslint-disable-next-line @next/next/no-css-tags -- deliberately a static, render-blocking font stylesheet, not a JS import */}
         <link rel="stylesheet" href="/fonts/fonts.css" suppressHydrationWarning />
         {/* eslint-disable-next-line @next/next/no-css-tags -- media-swap variant of the poetry face, see above */}

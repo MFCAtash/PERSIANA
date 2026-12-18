@@ -50,7 +50,18 @@ export default async function WorksPage({ params }: { params: Promise<{ locale: 
             linkAs={Link}
             items={works.map((w) => {
               const image = heroImage(w);
-              const visual = image ? { src: pictureData(getManifestEntry(w.slug, image.file_name), `/media/${w.slug}`).fallback, alt: imageAlt(image, w, locale) } : undefined;
+              const p = image ? pictureData(getManifestEntry(w.slug, image.file_name), `/media/${w.slug}`) : undefined;
+              const visual = image && p
+                ? {
+                    src: p.fallback,
+                    alt: imageAlt(image, w, locale),
+                    sources: { avif: p.avif, webp: p.webp, jpeg: p.jpeg },
+                    width: p.width,
+                    height: p.height,
+                    sizes: '(min-width: 1024px) 20vw, (min-width: 768px) 30vw, calc(50vw - 40px)',
+                    blur: p.blur,
+                  }
+                : undefined;
               return { id: w.slug, label: workName(w, locale), href: `/works/${w.slug}`, meta: locale === 'fa' ? w.meta.province : undefined, visual };
             })}
           />

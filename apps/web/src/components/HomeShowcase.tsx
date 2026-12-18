@@ -9,6 +9,7 @@ import { useEffectsTier, useShowcasePause, useShowcasePreloader, SHOWCASE_SIZES,
 import type { PauseReason } from './stories/hero-showcase/useShowcaseEngine';
 import { slideshowConfig, slideDurationMs, nextSlideIndex, type SlideshowPlaybackMode } from '@/lib/stories/slideshow';
 import { IconNext, IconPause, IconPlay, IconPrev } from './stories/icons';
+import './home-showcase.css';
 
 type Chapter = ShowcaseImage['chapter'];
 const TRANSITIONS: ShowcaseTransition[] = ['kenburns', 'crossfade', 'mask', 'blur'];

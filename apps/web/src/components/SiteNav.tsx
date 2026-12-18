@@ -1,5 +1,6 @@
 'use client';
 
+import { useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { cn } from '@persiana/shared-utils';
 import type { ResponsiveSources } from '@/lib/media';
@@ -42,6 +43,7 @@ export function SiteNav({
 }) {
   const t = useTranslations('Nav');
   const pathname = usePathname();
+  const [megaOpen, setMegaOpen] = useState(false);
   const current = (href: string) => (href === '/' ? pathname === '/' : pathname.startsWith(href));
 
   const links = NAV_ITEMS.map(({ key, href }) => {
@@ -61,16 +63,41 @@ export function SiteNav({
     if (key !== 'works' || mobile || works.length === 0) return link;
 
     return (
-      <div key={key} className="he-nav-group">
+      <div
+        key={key}
+        className="he-nav-group"
+        onPointerEnter={() => setMegaOpen(true)}
+        onPointerLeave={() => setMegaOpen(false)}
+        onFocus={() => setMegaOpen(true)}
+        onBlur={(event) => {
+          if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setMegaOpen(false);
+        }}
+        onKeyDown={(event) => {
+          if (event.key === 'Escape') setMegaOpen(false);
+        }}
+      >
         {link}
         <div className="he-mega-pop" role="group" aria-label={t('works')}>
           <ul className="he-mega-grid" role="list">
             {works.map((work) => (
               <li key={work.slug}>
-                <Link className="he-mega-card" href={`/works/${work.slug}`} onClick={onNavigate}>
+                <Link
+                  className="he-mega-card"
+                  href={`/works/${work.slug}`}
+                  onClick={() => {
+                    setMegaOpen(false);
+                    onNavigate?.();
+                  }}
+                >
                   <span className="he-mega-media">
                     {work.image ? (
-                      <Picture sources={work.responsive} src={work.image} alt="" width={4} height={5} sizes="120px" />
+                      megaOpen ? (
+                        <Picture sources={work.responsive} src={work.image} alt="" width={4} height={5} sizes="120px" />
+                      ) : (
+                        // Reserve the exact box without requesting all work covers on every page;
+                        // the thumbnails mount (and load) only when the menu is hovered/focused.
+                        <span className="he-mega-arch" />
+                      )
                     ) : (
                       <span className="he-mega-arch" />
                     )}

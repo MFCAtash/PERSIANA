@@ -162,7 +162,15 @@ export function HeritageImageMap({
 
       <div className="he-heritage-stage" ref={stageRef}>
         <div className="he-heritage-zoom" style={{ transform: `scale(${zoom})` }}>
-          <Picture sources={mapSources} src="/maps/iran-vintage.jpg" alt={label} width={1080} height={1088} sizes="(min-width: 1024px) 760px, 92vw" />
+          <Picture
+            sources={mapSources}
+            src="/maps/iran-vintage.jpg"
+            alt={label}
+            width={1080}
+            height={1088}
+            sizes="(min-width: 1024px) 760px, 92vw"
+            priority={filterable}
+          />
           {visible.map((p) => {
             const active = p.slug === current?.slug;
             return (

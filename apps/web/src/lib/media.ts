@@ -46,17 +46,40 @@ export function pictureData(entry: ManifestEntry, base: string): PictureData {
 }
 
 /**
+ * Responsive srcsets for one manifest entry, optionally trimmed to variants no
+ * wider than `maxWidth` (e.g. the header mega-menu's ~120 px thumbnails only
+ * need the 240/480 candidates — serialising the 1600 px ladder into every
+ * page's RSC payload is wasted HTML).
+ */
+export function responsiveFromEntry(entry: ManifestEntry | undefined, base: string, maxWidth = Infinity): ResponsiveSources | undefined {
+  if (!entry) return undefined;
+  try {
+    const pick = (vs: Variant[]): Variant[] => {
+      const sorted = [...vs].sort((a, b) => a.w - b.w);
+      if (maxWidth === Infinity) return sorted;
+      const fit = sorted.filter((v) => v.w <= maxWidth);
+      return fit.length > 0 ? fit : sorted.slice(0, 1);
+    };
+    const avif = pick(entry.variants.avif);
+    const webp = pick(entry.variants.webp);
+    const jpeg = pick(entry.variants.jpeg);
+    if (jpeg.length === 0) return undefined;
+    return {
+      avif: srcset(base, avif),
+      webp: srcset(base, webp),
+      jpeg: srcset(base, jpeg),
+      blur: entry.blur,
+    };
+  } catch {
+    return undefined;
+  }
+}
+
+/**
  * Builds the responsive sources for one image from a manifest entry, or
  * `undefined` when the manifest/file is absent (the media pipeline has not run).
  * Pure: callers do the filesystem lookup, which keeps this unit-testable.
  */
 export function responsiveFrom(manifest: Manifest | null | undefined, fileName: string, base: string): ResponsiveSources | undefined {
-  const entry = manifest?.[fileName];
-  if (!entry) return undefined;
-  try {
-    const p = pictureData(entry, base);
-    return { avif: p.avif, webp: p.webp, jpeg: p.jpeg, blur: p.blur };
-  } catch {
-    return undefined;
-  }
+  return responsiveFromEntry(manifest?.[fileName], base);
 }

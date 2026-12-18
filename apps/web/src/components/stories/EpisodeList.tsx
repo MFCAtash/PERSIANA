@@ -4,8 +4,10 @@ import { useTranslations } from 'next-intl';
 import { localizeDigits, type Locale } from '@persiana/shared-utils';
 import { Link } from '@/i18n/navigation';
 import { formatPlaybackTime } from '@/lib/stories/format';
+import { storyPoster } from '@/lib/stories/posters';
 import { progressRatio, useStoryState } from '@/lib/stories/store';
 import type { Story } from '@/lib/stories/types';
+import { Picture } from '../Picture';
 
 export function EpisodeList({ episodes, current, locale, seriesSlug }: { episodes: Story[]; current: string; locale: Locale; seriesSlug: string }) {
   const t = useTranslations('Stories');
@@ -28,12 +30,19 @@ export function EpisodeList({ episodes, current, locale, seriesSlug }: { episode
           const progress = state.progress[episode.slug];
           const ratio = progressRatio(progress);
           const active = episode.slug === current;
+          const poster = storyPoster(episode.poster);
           return (
             <li key={episode.slug} className={active ? 'is-active' : undefined}>
               <Link href={`/stories/${episode.slug}`} aria-current={active ? 'true' : undefined}>
                 <span className="st-ep-thumb">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={episode.poster} alt="" width={320} height={180} loading="lazy" decoding="async" />
+                  <Picture
+                    sources={poster.sources}
+                    src={poster.src}
+                    alt=""
+                    width={poster.width}
+                    height={poster.height}
+                    sizes="(min-width: 900px) 340px, 100vw"
+                  />
                   {ratio > 0.02 ? <span className="st-ep-bar" style={{ transform: `scaleX(${ratio})` }} /> : null}
                 </span>
                 <span className="st-ep-body">

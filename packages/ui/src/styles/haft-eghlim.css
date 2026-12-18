@@ -711,7 +711,9 @@ html[data-reading] .prose-body :where(p, li, blockquote) { line-height: calc(var
 .he-carpet-link:hover { border-color: var(--color-accent-primary); background: var(--color-state-hover); color: var(--color-text-accent); box-shadow: 0 8px 22px -12px var(--color-accent-primary); transform: translateY(-2px); }
 .he-carpet-link { position: relative; isolation: isolate; overflow: hidden; }
 .he-carpet-link::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(160deg, var(--color-bg-surface2), var(--color-bg-surface1)); opacity: 0.82; }
-.he-carpet-visual { position: absolute; inset: 0; z-index: -2; background-position: center; background-size: cover; opacity: 0.55; transition: transform var(--duration-fast) var(--ease-standard), opacity var(--duration-fast) var(--ease-standard); }
+.he-carpet-visual { position: absolute; inset: 0; z-index: -2; opacity: 0.55; transition: transform var(--duration-fast) var(--ease-standard), opacity var(--duration-fast) var(--ease-standard); }
+.he-carpet-visual picture { display: contents; }
+.he-carpet-visual img { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; object-fit: cover; background-position: center; background-size: cover; }
 .he-carpet-link:hover .he-carpet-visual { opacity: 0.85; transform: scale(1.1); }
 .he-carpet-link:focus-visible { outline: none; box-shadow: 0 0 0 var(--focus-ring-offset) var(--color-focus-offset), 0 0 0 calc(var(--focus-ring-offset) + var(--focus-ring-width)) var(--color-focus-ring); }
 .he-carpet-num { color: var(--color-text-accent); font: var(--weight-semibold) var(--text-caption-size) / 1.2 var(--font-ui); font-variant-numeric: lining-nums; }

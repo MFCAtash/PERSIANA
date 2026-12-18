@@ -87,6 +87,10 @@ mkdirSync(join(pub, 'media'), { recursive: true });
 // Stories media is source material (not generated): keep it in sync.
 const storiesMedia = join(web, 'media', 'stories');
 if (existsSync(storiesMedia)) cpSync(storiesMedia, join(pub, 'media', 'stories'), { recursive: true });
+// Story posters are 1280x720 JPEGs (~87-223 KB each). Build responsive AVIF/WebP/JPEG
+// renditions beside the originals (same deterministic names the client helpers use)
+// so a 92 px mini-thumb downloads the 240 px AVIF, not the full poster.
+const storyPosterImgs = await buildMediaDir(join(web, 'media', 'stories', 'posters'), join(pub, 'media', 'stories', 'posters'));
 
 // Cinematic showcase renditions (built by scripts/build-showcase-media.mjs).
 // These are fully generated; drop any stale strays (e.g. sources) before copying.
@@ -133,13 +137,23 @@ for (const w of pilot) {
 // build AVIF/WebP/JPEG renditions from the committed originals under `public/`
 // into the git-ignored `public/media`, so a 300px card never downloads a
 // full-size JPEG and the hero can pick a modern, correctly sized file.
+// Royal artwork is unusually detailed (jewellery, embroidery, four-panel
+// collages), so at the default AVIF quality the mobile hero renditions were
+// 116–151 KB at 960 px and pushed the king/empire detail LCP past 2.5 s on
+// Slow-4G. Quality 38 cuts most of them to roughly 50–70 KB; a 74 bytes/px
+// adaptive cap (≈69 KB at 960 px) keeps the few extreme brocade/detail
+// outliers — e.g. Malik-Shah I / Seljuk gallery-2, 110 KB at q38 — inside the
+// same mobile budget by stepping their AVIF quality down to the floor.
 let royalImgs = 0;
 for (const kind of ['kings', 'empires']) {
   const kindDir = join(pub, 'royal', kind);
   if (!existsSync(kindDir)) continue;
   for (const entry of readdirSync(kindDir, { withFileTypes: true })) {
     if (!entry.isDirectory()) continue;
-    royalImgs += await buildMediaDir(join(kindDir, entry.name), join(pub, 'media', 'royal', kind, entry.name));
+    royalImgs += await buildMediaDir(join(kindDir, entry.name), join(pub, 'media', 'royal', kind, entry.name), {
+      avifQuality: 38,
+      avifMaxBytesPerWidth: 74,
+    });
   }
 }
 const heroImgs = await buildMediaDir(join(pub, 'hero'), join(pub, 'media', 'hero'));
@@ -147,7 +161,10 @@ const heroImgs = await buildMediaDir(join(pub, 'hero'), join(pub, 'media', 'hero
 // The antique map (footer banner, explore stage) is a 334 KB JPEG at 1080 px.
 // Its own ladder tops out at 960 so the 691 px footer banner can name a 720 px
 // candidate instead of downloading the full-size original.
-const mapImgs = await buildMediaDir(join(pub, 'maps'), join(pub, 'media', 'maps'), { widths: [480, 720, 960] });
+// The engraving's dense grain makes standard-quality AVIF unusually heavy
+// (176 KB at 960 px) and it is the mobile LCP element on /explore/, so this one
+// source uses AVIF quality 32 (69 KB at 960 px, still legible on the map labels).
+const mapImgs = await buildMediaDir(join(pub, 'maps'), join(pub, 'media', 'maps'), { widths: [480, 720, 960], avifQuality: 32 });
 
 for (const locale of ['fa', 'en']) {
   const fc = {
@@ -160,4 +177,4 @@ for (const locale of ['fa', 'en']) {
   };
   writeFileSync(join(pub, 'data', `works.${locale}.geojson`), JSON.stringify(fc));
 }
-console.log(`sync-assets: ${imgs} images processed (${skipped} not approved), ${royalImgs} royal renditions, ${heroImgs} hero renditions, ${mapImgs} map renditions, ${vids} videos copied, ornaments, brand, og, css, geojson`);
+console.log(`sync-assets: ${imgs} images processed (${skipped} not approved), ${storyPosterImgs} story poster renditions, ${royalImgs} royal renditions, ${heroImgs} hero renditions, ${mapImgs} map renditions, ${vids} videos copied, ornaments, brand, og, css, geojson`);
