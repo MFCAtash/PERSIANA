@@ -9,12 +9,11 @@ FROM python:3.12-slim
 ARG PERSIANA_INSTALL_DB=0
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PERSIANA_CONTENT_DIR=/srv/content PERSIANA_OPENAPI=/srv/api/openapi.yaml
 WORKDIR /srv
-# Pull current Debian security updates (libc6, openssl, shadow-utils, zstd) and upgrade the bundled pip
-# and setuptools so the image does not ship base-layer packages with known HIGH/CRITICAL advisories.
+# Pull current Debian security updates (libc6, openssl, shadow-utils, zstd) so the image does not ship
+# base-layer packages with known HIGH/CRITICAL advisories.
 RUN apt-get update \
  && DEBIAN_FRONTEND=noninteractive apt-get -y upgrade \
- && rm -rf /var/lib/apt/lists/* \
- && python -m pip install --no-cache-dir --upgrade "pip>=26.1.2,<27" "setuptools>=84.1.0"
+ && rm -rf /var/lib/apt/lists/*
 COPY apps/api/pyproject.toml /srv/app/pyproject.toml
 COPY apps/api/persiana_api /srv/app/persiana_api
 COPY apps/api/alembic.ini /srv/app/alembic.ini
@@ -24,8 +23,12 @@ RUN if [ "$PERSIANA_INSTALL_DB" = "1" ]; then pip install --no-cache-dir '/srv/a
 COPY apps/api/entrypoint.sh /srv/app/entrypoint.sh
 COPY content/heritage /srv/content/heritage
 COPY api/openapi.yaml /srv/api/openapi.yaml
-# the API never serves image files: drop them from the image (content/heritage/*/images)
-RUN find /srv/content -type d -name images -prune -exec rm -rf {} + && chmod +x /srv/app/entrypoint.sh && useradd --system --no-create-home persiana
+# the API never serves image files: drop them from the image (content/heritage/*/images).
+# Nothing at runtime installs packages, so also drop pip/setuptools: that removes their advisories and
+# pip's vendored CycloneDX BOM (which lists its fork of setuptools 70.3.0 as an installed package).
+RUN python -m pip uninstall -y pip setuptools \
+ && find /srv/content -type d -name images -prune -exec rm -rf {} + \
+ && chmod +x /srv/app/entrypoint.sh && useradd --system --no-create-home persiana
 USER persiana
 EXPOSE 8000
 HEALTHCHECK --interval=30s --timeout=3s CMD python -c "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/health/ready').status==200 else 1)"
