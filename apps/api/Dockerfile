@@ -10,11 +10,11 @@ ARG PERSIANA_INSTALL_DB=0
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PERSIANA_CONTENT_DIR=/srv/content PERSIANA_OPENAPI=/srv/api/openapi.yaml
 WORKDIR /srv
 # Pull current Debian security updates (libc6, openssl, shadow-utils, zstd) and upgrade the bundled pip
-# so the image does not ship base-layer packages with known HIGH/CRITICAL advisories.
+# and setuptools so the image does not ship base-layer packages with known HIGH/CRITICAL advisories.
 RUN apt-get update \
  && DEBIAN_FRONTEND=noninteractive apt-get -y upgrade \
  && rm -rf /var/lib/apt/lists/* \
- && python -m pip install --no-cache-dir --upgrade "pip>=26.1.2,<27"
+ && python -m pip install --no-cache-dir --upgrade "pip>=26.1.2,<27" "setuptools>=84.1.0"
 COPY apps/api/pyproject.toml /srv/app/pyproject.toml
 COPY apps/api/persiana_api /srv/app/persiana_api
 COPY apps/api/alembic.ini /srv/app/alembic.ini
