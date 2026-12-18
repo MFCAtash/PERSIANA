@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { runReleaseCheck } from '@/lib/content/release-cli';
 import type { ContentIssue } from '@/lib/content/types';
 import { image, work } from './factories';
@@ -116,5 +116,19 @@ describe('release-check CLI — arguments and content errors', () => {
   it('ignores warnings when the content loads', () => {
     const issues: ContentIssue[] = [{ file: 'x', path: '', message: 'meh', level: 'warning' }];
     expect(run(['--gate=mvp'], ['a', 'b', 'c'].map((s) => published(s)), issues).code).toBe(0);
+  });
+
+  it('writes to the console by default when no IO is injected', () => {
+    const log = vi.spyOn(console, 'log').mockImplementation(() => undefined);
+    const error = vi.spyOn(console, 'error').mockImplementation(() => undefined);
+    try {
+      expect(runReleaseCheck(['--help'], () => ({ works: [], issues: [] }))).toBe(0);
+      expect(runReleaseCheck(['--nope'], () => ({ works: [], issues: [] }))).toBe(2);
+      expect(log).toHaveBeenCalled();
+      expect(error).toHaveBeenCalled();
+    } finally {
+      log.mockRestore();
+      error.mockRestore();
+    }
   });
 });

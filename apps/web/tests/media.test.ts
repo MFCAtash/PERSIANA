@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { pictureData, responsiveFrom, type ManifestEntry } from '@/lib/media';
+import { pictureData, responsiveFrom, responsiveFromEntry, type ManifestEntry } from '@/lib/media';
 
 const v = (w: number, ext: string) => ({ w, src: `p-${w}.${ext}`, bytes: w * 10 });
 const entry: ManifestEntry = { width: 1700, height: 1000, blur: 'data:image/webp;base64,AAA', variants: { avif: [v(960, 'avif'), v(480, 'avif')], webp: [v(480, 'webp'), v(960, 'webp')], jpeg: [v(960, 'jpg'), v(480, 'jpg'), v(1600, 'jpg')] } };
@@ -32,5 +32,19 @@ describe('responsiveFrom', () => {
     expect(responsiveFrom({}, 'cover.jpg', '/x')).toBeUndefined();
     expect(responsiveFrom({ 'cover.jpg': entry }, 'other.jpg', '/x')).toBeUndefined();
     expect(responsiveFrom({ 'cover.jpg': { ...entry, variants: { ...entry.variants, jpeg: [] } } }, 'cover.jpg', '/x')).toBeUndefined();
+  });
+
+  it('filters candidates by maxWidth and falls back to the smallest variant when none fits', () => {
+    const capped = responsiveFromEntry(entry, '/media/x', 1000);
+    expect(capped?.avif).toBe('/media/x/p-480.avif 480w, /media/x/p-960.avif 960w');
+    expect(capped?.jpeg).toBe('/media/x/p-480.jpg 480w, /media/x/p-960.jpg 960w');
+    const tiny = responsiveFromEntry(entry, '/media/x', 300);
+    expect(tiny?.avif).toBe('/media/x/p-480.avif 480w');
+    expect(tiny?.webp).toBe('/media/x/p-480.webp 480w');
+    expect(tiny?.jpeg).toBe('/media/x/p-480.jpg 480w');
+  });
+
+  it('returns undefined instead of throwing on a malformed manifest entry', () => {
+    expect(responsiveFromEntry({ ...entry, variants: null as never }, '/media/x')).toBeUndefined();
   });
 });

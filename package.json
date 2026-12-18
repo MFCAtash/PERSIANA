@@ -144,5 +144,8 @@
     "workerDirectory": [
       "apps\\web\\public"
     ]
+  },
+  "devDependencies": {
+    "@vitest/coverage-v8": "^4.1.12"
   }
 }

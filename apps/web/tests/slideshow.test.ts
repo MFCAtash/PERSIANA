@@ -27,6 +27,12 @@ describe('slideshow config normalization', () => {
     expect(c.playbackMode).toBe('sequential');
   });
 
+  it('falls back on non-numeric or non-finite timing values', () => {
+    const c = normalizeSlideshowConfig({ minDuration: Number.NaN, maxDuration: 'fast' as never });
+    expect(c.minDuration).toBe(slideshowConfig.minDuration);
+    expect(c.maxDuration).toBe(slideshowConfig.maxDuration);
+  });
+
   it('coerces the boolean flags', () => {
     const c = normalizeSlideshowConfig({ autoplay: 0 as never, loop: 1 as never, enableProgress: '' as never });
     expect(c.autoplay).toBe(false);

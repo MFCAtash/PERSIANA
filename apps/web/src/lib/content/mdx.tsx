@@ -11,7 +11,7 @@ import type { Body } from './types';
 export interface RenderOptions {
   /** prefix every level-2 heading with the gold section number (work pages: a real sequence of sections) */
   sectionNumbers?: boolean;
-  /** accessible name for <Cite n={k} />, e.g. (n) => `منبع ${n}`; receives the localized digit */
+  /** accessible name for <Cite n="k" />, e.g. (n) => `منبع ${n}`; receives the localized digit */
   citeLabel?: (n: string) => string;
 }
 
@@ -23,9 +23,12 @@ function mdxComponents(locale: Locale, citeLabel?: (n: string) => string) {
         <table {...p} />
       </div>
     ),
-    Cite: ({ n }: { n: number }) => {
-      const shown = localizeDigits(String(n), locale);
-      return <Cite n={n} display={shown} {...(citeLabel ? { label: citeLabel(shown) } : {})} />;
+    Cite: ({ n }: { n: number | string }) => {
+      // next-mdx-remote 6 blocks JSX attribute expressions, so bodies must pass string literals
+      // (`<Cite n="2" />`). Convert here and let <Cite> fail the build on a malformed value.
+      const source = typeof n === 'number' ? n : Number(n);
+      const shown = localizeDigits(String(source), locale);
+      return <Cite n={source} display={shown} {...(citeLabel ? { label: citeLabel(shown) } : {})} />;
     },
     PullQuote,
     Accordion,
@@ -43,7 +46,11 @@ export async function renderBody(body: Pick<Body, 'locale' | 'format' | 'source'
   const { content } = await compileMDX({
     source: body.source,
     components: mdxComponents(body.locale, options.citeLabel),
-    options: { mdxOptions: { format: body.format, remarkPlugins: [remarkGfm], rehypePlugins } },
+    options: {
+      // Keep next-mdx-remote 6's default JS-expression blocking (GHSA-g4xw-jxrg-5f6m);
+      // first-party bodies use literal props such as `<Cite n="2" />`.
+      mdxOptions: { format: body.format, remarkPlugins: [remarkGfm], rehypePlugins },
+    },
   });
   return content;
 }

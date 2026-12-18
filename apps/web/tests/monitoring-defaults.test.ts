@@ -29,7 +29,9 @@ afterEach(() => {
 describe('monitoring defaults', () => {
   it('reads the endpoint from the environment and starts in the browser', () => {
     class FakeObserver {
-      constructor(public cb: (list: { getEntries: () => unknown[] }) => void) {}
+      constructor(public cb: (list: { getEntries: () => unknown[] }) => void) {
+        this.cb({ getEntries: () => [] });
+      }
       observe(): void {}
     }
     (globalThis as unknown as { PerformanceObserver: unknown }).PerformanceObserver = FakeObserver;
@@ -115,6 +117,14 @@ describe('sendReport transport defaults', () => {
 
     expect(await sendReport(report, config)).toBe(true);
     expect(fetchMock).toHaveBeenCalledWith('/api/v1/vitals', expect.objectContaining({ method: 'POST', keepalive: true }));
+  });
+
+  it('returns false when the keepalive fetch rejects', async () => {
+    Object.defineProperty(navigator, 'sendBeacon', { value: undefined, configurable: true });
+    vi.stubGlobal('fetch', vi.fn(() => Promise.reject(new Error('offline'))));
+    const report = buildErrorReport({ path: '/fa/', message: 'boom' });
+
+    expect(await sendReport(report, config)).toBe(false);
   });
 
   it('returns false when the beacon throws, and when no transport exists at all', () => {

@@ -40,4 +40,9 @@ describe('reignRange', () => {
     expect(reignRange([null, undefined])).toBeNull();
     expect(reignRange([{ start: -1, end: 1 }, null])).toEqual({ start: -1, end: 1 });
   });
+
+  it('ignores spans with non-finite bounds', () => {
+    expect(reignRange([{ start: Number.NaN, end: 1 }, { start: 0, end: Number.POSITIVE_INFINITY }])).toBeNull();
+    expect(reignRange([{ start: Number.NaN, end: 1 }, { start: -10, end: 5 }])).toEqual({ start: -10, end: 5 });
+  });
 });

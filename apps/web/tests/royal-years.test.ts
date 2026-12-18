@@ -27,6 +27,8 @@ describe('royal year parsing', () => {
   it('falls back to a single year and rejects digit-free text', () => {
     expect(parseYearRangeFa('۱۲۴ میلادی')).toEqual({ start: 124, end: 124 });
     expect(parseYearRangeFa('بی‌تاریخ')).toBeNull();
+    expect(parseYearRangeFa('')).toBeNull();
+    expect(parseYearRangeFa('حدود')).toBeNull();
   });
 
   it('formats axis years per locale', () => {

@@ -46,4 +46,10 @@ describe('videos', () => {
     expect(videoCredit(a, 'en')).toBe('Source and licence: pending');
     expect(videoTitle(a, 'en', 'Fallback')).toBe('Fallback');
   });
+  it('shows the verified author/licence credit and prefers explicit attribution text', () => {
+    const a = v[0]!;
+    const verified = { ...a, license_verified: true, author: 'A. Author', license: 'CC BY' };
+    expect(videoCredit(verified, 'en')).toBe('A. Author — CC BY');
+    expect(videoCredit({ ...verified, attribution_text: 'Courtesy of the Museum' }, 'fa')).toBe('Courtesy of the Museum');
+  });
 });

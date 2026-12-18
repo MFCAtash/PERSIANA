@@ -17,6 +17,11 @@ describe('narration track selection', () => {
     expect(narrationFor(w)).toBeNull();
   });
 
+  it('skips non-object audio entries before selecting a track', () => {
+    const w = work({ slug: 'p', audio: [null, 'bad', { file_name: 'ok.mp3', status: 'approved' }] });
+    expect(narrationFor(w)?.file_name).toBe('ok.mp3');
+  });
+
   it('skips rejected and needs-review tracks', () => {
     const w = work({ slug: 'p', audio: [{ file_name: 'a.mp3', status: 'rejected' }, { file_name: 'b.m4a', status: 'needs-review' }, { file_name: 'c.ogg', status: 'approved' }] });
     expect(narrationFor(w)?.file_name).toBe('c.ogg');

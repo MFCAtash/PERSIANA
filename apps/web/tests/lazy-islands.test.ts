@@ -3,6 +3,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import { LazyHeritageMap } from '../src/components/LazyHeritageMap';
 import { HomeShowcaseLazy } from '../src/components/HomeShowcaseLazy';
+import { ExploreMapLive, WorkFactsLive } from '../src/lib/live-islands-off';
 
 /**
  * The home page's showcase and map teaser are below-the-fold dynamic islands. Mounting
@@ -38,6 +39,11 @@ describe('below-the-fold islands are viewport-gated in the static HTML', () => {
     // The island's own interactive markup is never in the placeholder.
     expect(html).not.toContain('he-heritage-tools');
     expect(html).not.toContain('he-heritage-pin');
+  });
+
+  it('keeps the API-backed islands undefined when NEXT_PUBLIC_USE_API is off', () => {
+    expect(ExploreMapLive).toBeUndefined();
+    expect(WorkFactsLive).toBeUndefined();
   });
 
   it('reserves the full-width work map with its true aspect ratio and no aside', () => {

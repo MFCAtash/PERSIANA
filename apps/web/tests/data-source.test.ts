@@ -24,6 +24,22 @@ describe('static source', () => {
     expect(await s.heritage('persepolis', 'fa')).toBeNull();
     expect(s.lastUsed()).toBe('static');
   });
+
+  it('uses global fetch when no fetcher is injected', async () => {
+    const original = globalThis.fetch;
+    const calls: string[] = [];
+    globalThis.fetch = (async (url: string | URL | Request) => {
+      calls.push(String(url));
+      return { ok: true, json: async () => ({ docs }) };
+    }) as typeof fetch;
+    try {
+      const s = createStaticSource();
+      expect((await s.search('تخت', 'fa'))[0]?.slug).toBe('persepolis');
+      expect(calls).toEqual(['/data/search.fa.json']);
+    } finally {
+      globalThis.fetch = original;
+    }
+  });
 });
 
 const detail = { slug: 'persepolis', unesco_id: 114, name: { fa: 'تخت جمشید', en: 'Persepolis' }, category: 'cultural', confidence: 'confirmed' };
@@ -38,6 +54,7 @@ const bad = {
 } as unknown as ApiClient;
 const ok = {
   search: async () => [{ slug: 'persepolis', kind: 'heritage', title: 'تخت جمشید', score: 3 }],
+  getMapSites: async () => geo,
   getHeritage: async () => detail,
 } as unknown as ApiClient;
 
@@ -45,6 +62,8 @@ describe('fallback source (degraded mode)', () => {
   it('uses the API when it works', async () => {
     const s = createFallbackSource(createApiSource(ok), createStaticSource(fetcher));
     expect((await s.search('تخت', 'fa'))[0]?.slug).toBe('persepolis');
+    expect(s.lastUsed()).toBe('api');
+    expect((await s.mapSites('fa')).features).toHaveLength(1);
     expect(s.lastUsed()).toBe('api');
   });
   it('falls back to static when the API is unreachable', async () => {
@@ -90,6 +109,8 @@ describe('degraded mode through the factory', () => {
     expect((await s.search('تخت', 'fa'))[0]?.slug).toBe('persepolis');
     expect(s.lastUsed()).toBe('static');
     expect((await s.mapSites('fa')).features).toHaveLength(1);
+    expect(s.lastUsed()).toBe('static');
+    expect(await s.heritage('persepolis', 'fa')).toBeNull();
     expect(s.lastUsed()).toBe('static');
   });
 });

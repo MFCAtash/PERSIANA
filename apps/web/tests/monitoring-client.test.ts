@@ -101,6 +101,14 @@ describe('initMonitoring gating', () => {
     expect(initMonitoring(s.deps)).toBe(false);
   });
 
+  it('fails closed when the global window/document targets are unavailable', () => {
+    const s = setup();
+    const deps: MonitoringDeps = { ...s.deps };
+    delete deps.windowTarget;
+    delete deps.documentTarget;
+    expect(initMonitoring(deps)).toBe(false);
+  });
+
   it('survives a factory that returns null (unsupported browser)', () => {
     const s = setup({ observerFactory: () => null });
     expect(initMonitoring(s.deps)).toBe(true);
@@ -180,5 +188,14 @@ describe('error reporting', () => {
     const s = setup();
     expect(() => reportClientError({ weird: true }, undefined, s.deps)).not.toThrow();
     expect(() => reportClientError(undefined, undefined, s.deps)).not.toThrow();
+  });
+
+  it('reports string errors and survives an object whose string conversion throws', () => {
+    const s = setup();
+    expect(reportClientError('plain failure', undefined, s.deps)).toBe(true);
+    expect(JSON.parse(s.sent[0]!.body)).toMatchObject({ type: 'error', message: 'plain failure' });
+    const hostile = { toString: () => { throw new Error('no string'); } };
+    expect(reportClientError(hostile, undefined, s.deps)).toBe(true);
+    expect(JSON.parse(s.sent[1]!.body)).toMatchObject({ type: 'error', message: 'Unknown error' });
   });
 });

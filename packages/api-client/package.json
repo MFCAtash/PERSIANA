@@ -4,8 +4,25 @@
   "private": true,
   "type": "module",
   "sideEffects": false,
-  "exports": { ".": "./src/index.ts", "./mocks": "./src/mocks/index.ts", "./mocks/server": "./src/mocks/server.ts", "./mocks/browser": "./src/mocks/browser.ts" },
-  "scripts": { "test": "vitest run --coverage", "typecheck": "tsc --noEmit", "contract": "python3 ../../scripts/check-api-contract.py" },
-  "dependencies": { "@persiana/shared-utils": "*", "zod": "^4.0.0" },
-  "devDependencies": { "msw": "^2.10.0", "typescript": "^5.9.0", "vitest": "^3.2.0", "@types/node": "^22.0.0" }
+  "exports": {
+    ".": "./src/index.ts",
+    "./mocks": "./src/mocks/index.ts",
+    "./mocks/server": "./src/mocks/server.ts",
+    "./mocks/browser": "./src/mocks/browser.ts"
+  },
+  "scripts": {
+    "test": "vitest run --coverage",
+    "typecheck": "tsc --noEmit",
+    "contract": "python3 ../../scripts/check-api-contract.py"
+  },
+  "dependencies": {
+    "@persiana/shared-utils": "*",
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "msw": "^2.10.0",
+    "typescript": "^5.9.0",
+    "vitest": "^4.1.12"
+  }
 }

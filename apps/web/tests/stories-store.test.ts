@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { renderHook, act } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { EMPTY_STATE, STORY_STATE_KEY, useStoryState, writeStoryState } from '../src/lib/stories/store';
+import { EMPTY_STATE, STORY_STATE_KEY, readStoryState, useStoryState, writeStoryState } from '../src/lib/stories/store';
 
 /**
  * The personalisation store must keep working when it is mounted (same-tab writes and
@@ -36,6 +36,11 @@ describe('story state store', () => {
     });
     expect(result.current.favorites.has('a')).toBe(true);
     unmount();
+  });
+
+  it('falls back to the empty state when storage holds a non-object', () => {
+    window.localStorage.setItem(STORY_STATE_KEY, 'null');
+    expect(readStoryState()).toEqual(EMPTY_STATE);
   });
 
   it('falls back to memory when reading storage is blocked', async () => {

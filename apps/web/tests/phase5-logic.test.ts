@@ -40,6 +40,24 @@ describe('url state', () => {
     const s = { ...DEFAULT_STATE, q: 'تخت', category: 'cultural' as const, province: 'fars', sort: 'year' as const, page: 2 };
     expect(parseListingState(serializeListingState(s))).toEqual(s);
   });
+  it('serialises every non-default filter in a stable order', () => {
+    const s = {
+      ...DEFAULT_STATE,
+      q: ' تخت ',
+      category: 'cultural' as const,
+      type: 'serial' as const,
+      province: 'fars',
+      period: 'achaemenid',
+      era: 'ancient' as const,
+      unesco: true,
+      near: true,
+      sort: 'distance' as const,
+      page: 3,
+    };
+    const encoded = serializeListingState(s);
+    expect(encoded).toBe('?q=%D8%AA%D8%AE%D8%AA&category=cultural&type=serial&province=fars&period=achaemenid&era=ancient&unesco=1&near=1&sort=distance&page=3');
+    expect(parseListingState(encoded)).toEqual({ ...s, q: 'تخت' });
+  });
   it('bad input falls back without throwing', () => {
     const s = parseListingState('?category=evil&sort=drop&page=-3&province=A B&type=x');
     expect(s).toEqual(DEFAULT_STATE);

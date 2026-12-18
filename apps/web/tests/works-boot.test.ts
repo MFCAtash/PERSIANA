@@ -50,6 +50,14 @@ describe('readPendingInteractions', () => {
     expect(readPendingInteractions('?q=shared')).toEqual({ type: 'serial' });
   });
 
+  it('folds a near-me facet click into state', () => {
+    inBrowser('<button data-facet="near"></button>');
+    const near = document.querySelector('button')!;
+    w().__persianaWorksPending = [{ el: near, type: 'click' }];
+
+    expect(readPendingInteractions('')).toEqual({ near: true });
+  });
+
   it('drops records whose element is no longer attached', () => {
     inBrowser('<button data-facet="category" data-value="cultural"></button>');
     const cat = document.querySelector('button')!;

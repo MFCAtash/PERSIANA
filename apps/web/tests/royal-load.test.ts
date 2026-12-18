@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { empireForKing, getEmpire, getEmpireSlugs, getEmpires, getKing, getKingSlugs, getKings, kingsOfEmpire } from '../src/lib/royal/load';
+import { empireForKing, getEmpire, getEmpireSlugs, getEmpires, getKing, getKingSlugs, getKings, getRoyalReignRange, kingsOfEmpire } from '../src/lib/royal/load';
 
 /**
  * The cached royal accessors (`lib/royal/load.ts`) sit on top of the filesystem loader
@@ -40,5 +40,13 @@ describe('royal archive accessors', () => {
   it('finds the empire a king belongs to', () => {
     const cyrus = getKing('cyrus-the-great')!;
     expect(empireForKing(cyrus)?.slug).toBe(cyrus.meta.empire);
+  });
+
+  it('covers every king reign with one archive-wide range', () => {
+    const range = getRoyalReignRange();
+    expect(range).not.toBeNull();
+    expect(Number.isFinite(range?.start)).toBe(true);
+    expect(Number.isFinite(range?.end)).toBe(true);
+    expect(range!.start).toBeLessThan(range!.end);
   });
 });

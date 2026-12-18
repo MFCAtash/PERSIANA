@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { cn, dirOf, hasPersianScript, localizeDigits, normalizeFa, otherLocale, pick, toEnDigits, toFaDigits } from '../src';
+import { cn, dirOf, hasPersianScript, isLocale, localizeDigits, normalizeFa, otherLocale, pick, toEnDigits, toFaDigits } from '../src';
 
 describe('digits', () => {
   it('converts both ways', () => {
@@ -31,6 +31,7 @@ describe('normalizeFa', () => {
   it('respects options', () => {
     expect(normalizeFa('آب', { foldAlef: false })).toBe('آب');
     expect(normalizeFa('می‌خواهم', { stripJoiners: false })).toBe('می خواهم');
+    expect(normalizeFa('Persepolis', { lowerLatin: false })).toBe('Persepolis');
   });
   it('is idempotent', () => {
     const once = normalizeFa('تَخت‌ِ جَمشيد ۱۹۷۹');
@@ -47,6 +48,15 @@ describe('locale + cn', () => {
     expect(dirOf('fa')).toBe('rtl');
     expect(dirOf('en')).toBe('ltr');
     expect(otherLocale('fa')).toBe('en');
+    expect(otherLocale('en')).toBe('fa');
+  });
+  it('isLocale accepts only the supported locale codes', () => {
+    expect(isLocale('fa')).toBe(true);
+    expect(isLocale('en')).toBe(true);
+    expect(isLocale('fr')).toBe(false);
+    expect(isLocale(null)).toBe(false);
+    expect(isLocale(undefined)).toBe(false);
+    expect(isLocale(2)).toBe(false);
   });
   it('pick with fallback', () => {
     expect(pick({ fa: 'الف' }, 'en', 'fa')).toBe('الف');
