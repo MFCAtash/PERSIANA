@@ -21,8 +21,8 @@
   },
   "devDependencies": {
     "@types/node": "^22.0.0",
-    "msw": "^2.10.0",
+    "msw": "^3.0.11",
     "typescript": "^5.9.0",
-    "vitest": "^4.1.12"
+    "vitest": "^5.1.2"
   }
 }
