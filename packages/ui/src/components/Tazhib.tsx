@@ -41,25 +41,34 @@ export function TazhibPullQuote({ quote, cite, source, nastaliq = false, classNa
 }
 
 export interface PoeticEpigraphProps {
-  /** A verse (beyt) or two hemistiches. */
+  /** A verse (beyt) or two hemistiches; " / " separates the two lines. */
   verse: ReactNode;
   poet?: ReactNode;
   /** Optional translation — never set in nastaliq. */
   translation?: ReactNode;
-  /** Which margin the epigraph hangs on (logical, mirrors in RTL). */
+  /** Small manuscript kicker above the verse, e.g. «شعر در حاشیه». */
+  kicker?: ReactNode;
+  /** Optional placement hint kept for API compatibility (the tazhib frame is centred). */
   side?: 'start' | 'end';
   className?: string;
 }
 
-/** «شعر در حاشیه» (T-01): a manuscript-margin verse. Complementary, never the only copy. */
-export function PoeticEpigraph({ verse, poet, translation, side = 'end', className }: PoeticEpigraphProps) {
+/** «شعر در حاشیه» (T-01): illuminated manuscript-margin verse. Complementary, never the only copy. */
+export function PoeticEpigraph({ verse, poet, translation, kicker, side = 'end', className }: PoeticEpigraphProps) {
+  const lines = typeof verse === 'string' && verse.includes(' / ') ? verse.split(' / ') : null;
   return (
     <figure className={cn('he-epigraph', className)} data-side={side}>
-      <blockquote className="he-epigraph-verse he-nastaliq" lang="fa">
-        {verse}
+      <span className="he-epigraph-corner he-epigraph-corner-tl" aria-hidden="true" />
+      <span className="he-epigraph-corner he-epigraph-corner-tr" aria-hidden="true" />
+      <span className="he-epigraph-corner he-epigraph-corner-bl" aria-hidden="true" />
+      <span className="he-epigraph-corner he-epigraph-corner-br" aria-hidden="true" />
+      {kicker ? <span className="he-epigraph-kicker">{kicker}</span> : null}
+      <blockquote className="he-epigraph-verse" lang="fa">
+        {lines ? lines.map((line) => <span key={line}>{line}</span>) : verse}
       </blockquote>
       {translation ? <p className="he-epigraph-translation">{translation}</p> : null}
-      {poet ? <figcaption className="he-epigraph-poet">— {poet}</figcaption> : null}
+      <span className="he-epigraph-orn" aria-hidden="true"><i /></span>
+      {poet ? <figcaption className="he-epigraph-poet">{poet}</figcaption> : null}
     </figure>
   );
 }

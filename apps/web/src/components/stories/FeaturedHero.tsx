@@ -5,13 +5,33 @@ import { localizeDigits, type Locale } from '@persiana/shared-utils';
 import { Link } from '@/i18n/navigation';
 import { episodesOf, getSeriesBySlug, SERIES_BY_ID } from '@/lib/stories/data';
 import { formatPlaybackTime } from '@/lib/stories/format';
+import { storyPoster } from '@/lib/stories/posters';
 import { HERO_SHOWCASE_DEFAULTS, HERO_SHOWCASE_IMAGES } from '@/lib/stories/showcase';
 import { progressRatio, useStoryState } from '@/lib/stories/store';
 import type { Story } from '@/lib/stories/types';
+import { Picture } from '../Picture';
 import { HeroShowcase } from './hero-showcase/HeroShowcase';
 import { IconInfo, IconPlay, IconSparkle } from './icons';
 
-export function FeaturedHero({ story, locale, headingId = 'st-hero-title', labelOverride }: { story: Story; locale: Locale; headingId?: string; /** Unique variant name; disambiguates landmarks when several previews share a page (e.g. design lab). */ labelOverride?: string }) {
+export function FeaturedHero({
+  story,
+  locale,
+  headingId = 'st-hero-title',
+  labelOverride,
+  appearance = 'showcase',
+}: {
+  story: Story;
+  locale: Locale;
+  headingId?: string;
+  /** Unique variant name; disambiguates landmarks when several previews share a page (e.g. design lab). */
+  labelOverride?: string;
+  /**
+   * `showcase` is the full HeroShowcase presentation used by the design lab.
+   * `cinema` is the compact «ویترین سینمایی» banner for the top of /stories:
+   * the featured film's own poster, overlay copy and a gold play button.
+   */
+  appearance?: 'showcase' | 'cinema';
+}) {
   const t = useTranslations('Stories');
   const { state } = useStoryState();
   const series = story.seriesId ? SERIES_BY_ID.get(story.seriesId) : undefined;
@@ -22,6 +42,109 @@ export function FeaturedHero({ story, locale, headingId = 'st-hero-title', label
 
   const storyTitle = story.title[locale];
   const sectionName = labelOverride ? `${storyTitle} — ${labelOverride}` : undefined;
+  const primaryLabel = ratio > 0.02 ? t('continueWatching') : t('watchNow');
+
+  if (appearance === 'cinema') {
+    const poster = storyPoster(story.poster);
+    return (
+      <section
+        className="st-cinema"
+        {...(sectionName ? { 'aria-label': sectionName } : { 'aria-labelledby': headingId })}
+      >
+        <div className="st-cinema-frame">
+          <Picture
+            sources={poster.sources}
+            src={poster.src}
+            alt={storyTitle}
+            width={poster.width}
+            height={poster.height}
+            sizes="(min-width: 1280px) 1200px, 94vw"
+            priority
+          />
+          <span className="st-cinema-shade" aria-hidden="true" />
+          <div className="st-cinema-copy">
+            <p className="st-cinema-tags">
+              <span className="st-cinema-tag">
+                <IconSparkle width={13} height={13} />
+                {t('featuredStory')}
+              </span>
+              {series ? (
+                <Link className="st-cinema-series" href={`/stories/series/${series.slug}`}>
+                  {series.title[locale]}
+                </Link>
+              ) : null}
+              <span className="st-cinema-meta">
+                <span>{formatPlaybackTime(story.duration, locale)}</span>
+                {story.location ? <span>{story.location[locale]}</span> : null}
+              </span>
+            </p>
+            <h2 className="st-cinema-title" id={headingId}>{storyTitle}</h2>
+            <p className="st-cinema-lead">{story.description[locale]}</p>
+            <div className="st-cinema-actions">
+              <Link className="st-cinema-play" href={`/stories/${story.slug}`}>
+                <span className="st-cinema-play-icon" aria-hidden="true">
+                  <IconPlay width={15} height={15} />
+                </span>
+                {primaryLabel}
+              </Link>
+              <Link className="st-cinema-more" href={`/stories/${story.slug}`}>
+                <IconInfo width={16} height={16} />
+                {t('moreInfo')}
+              </Link>
+              {series ? (
+                <span className="st-cinema-extra">
+                  {t('episodeCount', { count: localizeDigits(episodes.length, locale) })}
+                </span>
+              ) : null}
+              <span className="st-cinema-extra">{story.creator[locale]}</span>
+            </div>
+            {ratio > 0.02 ? (
+              <div
+                className="st-cinema-progress"
+                role="progressbar"
+                aria-label={t('continueWatching')}
+                aria-valuemin={0}
+                aria-valuemax={100}
+                aria-valuenow={Math.round(ratio * 100)}
+              >
+                <span style={{ transform: `scaleX(${ratio})` }} />
+              </div>
+            ) : null}
+          </div>
+          <Link
+            className="st-cinema-disc"
+            href={`/stories/${story.slug}`}
+            aria-label={`${primaryLabel} — ${storyTitle}`}
+          >
+            <IconPlay width={22} height={22} />
+          </Link>
+        </div>
+        {series && episodes.length > 0 ? (
+          <ol className="st-cinema-episodes" aria-label={series.title[locale]}>
+            {episodes.slice(0, 4).map((episode) => {
+              const active = episode.slug === story.slug;
+              const done = state.progress[episode.slug]?.completed;
+              return (
+                <li key={episode.slug}>
+                  <Link
+                    href={`/stories/${episode.slug}`}
+                    className={active ? 'is-active' : undefined}
+                    aria-current={active ? 'true' : undefined}
+                  >
+                    <span className="st-cinema-ep-num">
+                      {done ? '✓' : localizeDigits(episode.episodeNumber ?? 1, locale)}
+                    </span>
+                    <span className="st-cinema-ep-title">{episode.title[locale]}</span>
+                    <span className="st-cinema-ep-time">{formatPlaybackTime(episode.duration, locale)}</span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ol>
+        ) : null}
+      </section>
+    );
+  }
 
   return (
     <section

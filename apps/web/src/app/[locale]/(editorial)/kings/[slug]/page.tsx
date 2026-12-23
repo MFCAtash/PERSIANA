@@ -6,6 +6,7 @@ import { Badge, Breadcrumb, Container, FactsBox, Note, Overline, buttonClass } f
 import { ReadingComfort } from '@persiana/ui/components/ReadingComfort';
 import { Timeline } from '@persiana/ui/components/Timeline';
 import { FaravaharDivider } from '@/components/FaravaharDivider';
+import { FaAmiriPreload } from '@/components/FaAmiriPreload';
 import { ArticleTools } from '@/components/ArticleTools';
 import { ReadingProgress } from '@/components/ReadingProgress';
 import { ScrollSpyToc } from '@/components/ScrollSpyToc';
@@ -121,6 +122,7 @@ export default async function KingPage({ params }: { params: Promise<Params> }) 
 
   return (
     <div className="royal-detail-page">
+      {locale === 'fa' ? <FaAmiriPreload /> : null}
       {ld.map((o, i) => (
         <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJson(o) }} />
       ))}

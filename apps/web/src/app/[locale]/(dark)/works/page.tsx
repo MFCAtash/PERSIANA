@@ -5,6 +5,7 @@ import { isLocale } from '@persiana/shared-utils';
 import { CarpetIndex } from '@persiana/ui/components/CarpetIndex';
 import { Container, Overline } from '@persiana/ui/components/primitives';
 import { FaravaharDivider } from '@/components/FaravaharDivider';
+import { FaAmiriPreload } from '@/components/FaAmiriPreload';
 import { WorkCard } from '@/components/WorkCard';
 import { WorksIsland } from '@/components/WorksIsland';
 import { WorksStaticCatalogue } from '@/components/WorksStaticCatalogue';
@@ -35,7 +36,8 @@ export default async function WorksPage({ params }: { params: Promise<{ locale: 
   const works = getWorks();
   const entries = works.map((w) => ({ item: listingItem(w, locale), card: <WorkCard key={w.slug} work={w} locale={locale} /> }));
   return (
-    <Container className="sec">
+    <Container className="sec works-archive">
+      {locale === 'fa' ? <FaAmiriPreload /> : null}
       <Overline>{t('overline')}</Overline>
       <h1 className="t-h1">{t('title')}</h1>
       <p className="lead">{t('lead')}</p>

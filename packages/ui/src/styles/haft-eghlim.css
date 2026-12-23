@@ -199,27 +199,110 @@
 .he-tazhib-source::before { content: '·'; margin-inline-end: var(--space-2); }
 
 /* ------------------------------------------------------------ PoeticEpigraph */
+/* «تذهیب نسخه‌ای» — an illuminated manuscript frame for the closing verse:
+   double gold rule, four tazhib corners, centred Amiri couplet, diamond divider
+   and an oval poet seal. Text remains real text; ornaments are aria-hidden. */
 .he-epigraph {
+  position: relative;
+  isolation: isolate;
   max-inline-size: var(--container-md);
-  margin-block: var(--space-6);
-  padding-inline-start: var(--space-6);
-  border-inline-start: var(--border-regular) solid var(--color-border-accent);
+  margin: var(--space-6) auto;
+  padding: 22px 18px 18px;
+  text-align: center;
+  border: var(--border-hairline) solid color-mix(in srgb, var(--color-border-accent) 60%, transparent);
+  border-radius: 10px;
+  background:
+    radial-gradient(240px 120px at 50% 0, color-mix(in srgb, var(--color-text-accent) 16%, transparent), transparent 72%),
+    linear-gradient(180deg, var(--color-bg-surface1), var(--color-bg-canvas));
+  box-shadow:
+    inset 0 0 0 4px var(--color-bg-canvas),
+    inset 0 0 0 5px color-mix(in srgb, var(--color-border-accent) 34%, transparent),
+    0 14px 30px color-mix(in srgb, var(--color-bg-canvas) 32%, transparent);
 }
-.he-epigraph[data-side='end'] {
-  margin-inline-start: auto;
-  padding-inline-start: 0;
-  padding-inline-end: var(--space-6);
-  border-inline-start: 0;
-  border-inline-end: var(--border-regular) solid var(--color-border-accent);
-  text-align: end;
+.he-epigraph-corner {
+  position: absolute;
+  inline-size: 16px;
+  block-size: 16px;
+  border: 0 solid var(--color-text-accent);
+  opacity: 0.85;
+  pointer-events: none;
 }
+.he-epigraph-corner-tl { inset-block-start: 9px; inset-inline-start: 9px; border-block-start-width: 1px; border-inline-start-width: 1px; }
+.he-epigraph-corner-tr { inset-block-start: 9px; inset-inline-end: 9px; border-block-start-width: 1px; border-inline-end-width: 1px; }
+.he-epigraph-corner-bl { inset-block-end: 9px; inset-inline-start: 9px; border-block-end-width: 1px; border-inline-start-width: 1px; }
+.he-epigraph-corner-br { inset-block-end: 9px; inset-inline-end: 9px; border-block-end-width: 1px; border-inline-end-width: 1px; }
+.he-epigraph-kicker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  inline-size: fit-content;
+  margin-inline: auto;
+  margin-block-end: 11px;
+  color: var(--color-text-accent);
+  font: var(--weight-medium) var(--text-caption-size) / 1.4 var(--font-ui);
+  letter-spacing: 0.1em;
+}
+.he-epigraph-kicker::before,
+.he-epigraph-kicker::after {
+  content: '';
+  inline-size: 26px;
+  block-size: 1px;
+  background: linear-gradient(90deg, transparent, var(--color-text-accent));
+}
+.he-epigraph-kicker::after { background: linear-gradient(270deg, transparent, var(--color-text-accent)); }
 .he-epigraph-verse {
   margin: 0;
-  color: var(--color-text-accent);
+  color: var(--color-text-primary);
+  font-family: 'Amiri', 'Noto Naskh Arabic', Tahoma, serif;
+  font-size: 1.2rem;
+  font-weight: var(--weight-regular);
+  line-height: 2.05;
   overflow-wrap: anywhere;
 }
-.he-epigraph-translation { margin: var(--space-2) 0 0; color: var(--color-text-secondary); font-size: var(--text-body-sm-size); line-height: 1.7; }
-.he-epigraph-poet { margin-block-start: var(--space-2); color: var(--color-text-secondary); font: var(--weight-medium) var(--text-caption-size) / 1.6 var(--font-ui); }
+.he-epigraph-verse span { display: block; }
+.he-epigraph-translation {
+  margin: var(--space-2) auto 0;
+  max-inline-size: 56ch;
+  color: var(--color-text-secondary);
+  font-size: var(--text-body-sm-size);
+  line-height: 1.7;
+}
+.he-epigraph-orn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin-block: 11px 9px;
+}
+.he-epigraph-orn::before,
+.he-epigraph-orn::after {
+  content: '';
+  inline-size: 38px;
+  block-size: 1px;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--color-border-accent) 60%, transparent));
+}
+.he-epigraph-orn::after { background: linear-gradient(270deg, transparent, color-mix(in srgb, var(--color-border-accent) 60%, transparent)); }
+.he-epigraph-orn i {
+  inline-size: 6px;
+  block-size: 6px;
+  background: var(--color-text-accent);
+  transform: rotate(45deg);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--color-text-accent) 60%, transparent);
+}
+.he-epigraph-poet {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-block-start: 0;
+  padding: 3px 12px;
+  border: var(--border-hairline) solid color-mix(in srgb, var(--color-border-accent) 34%, transparent);
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--color-text-accent) 7%, transparent);
+  color: var(--color-text-accent);
+  font: var(--weight-medium) var(--text-caption-size) / 1.5 var(--font-ui);
+  letter-spacing: 0.04em;
+}
 
 /* --------------------------------------------------------------- Mihrab */
 .he-mihrab {
@@ -1263,71 +1346,116 @@ html { scrollbar-width: thin; scrollbar-color: var(--color-border-accent) var(--
   inset-inline-end: 0;
   z-index: var(--z-dropdown);
   inline-size: min(21.5rem, calc(100vw - 24px));
-  padding: 12px;
+  padding: 11px 11px 10px;
   border: var(--border-hairline) solid var(--color-border-accent);
   border-radius: 16px;
-  background: var(--color-bg-surface1);
-  box-shadow: var(--shadow-lg);
+  background: linear-gradient(175deg, var(--color-bg-surface1), var(--color-bg-canvas));
+  box-shadow: var(--shadow-lg), 0 18px 44px color-mix(in srgb, var(--color-bg-canvas) 45%, transparent);
   animation: he-theme-in 0.16s ease-out;
+}
+.he-theme-pop::before {
+  content: '';
+  position: absolute;
+  inset-block-start: -6px;
+  inset-inline-end: 18px;
+  inline-size: 11px;
+  block-size: 11px;
+  transform: rotate(45deg);
+  background: var(--color-bg-surface1);
+  border-inline-start: var(--border-hairline) solid var(--color-border-accent);
+  border-block-start: var(--border-hairline) solid var(--color-border-accent);
 }
 @keyframes he-theme-in {
   from { opacity: 0; transform: translateY(-4px) scale(0.98); }
   to { opacity: 1; transform: none; }
 }
-.he-theme-pop-head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); margin-block-end: 10px; }
-.he-theme-pop-head strong { font: var(--weight-semibold) var(--text-body-sm-size) / 1.4 var(--font-ui); color: var(--color-text-primary); }
-.he-theme-reset { min-block-size: 28px; padding: 2px 9px; border: var(--border-hairline) solid var(--color-border-subtle); border-radius: var(--radius-pill); background: transparent; color: var(--color-text-secondary); font: var(--text-caption-size) / 1.2 var(--font-ui); cursor: pointer; }
+.he-theme-pop-head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); margin-block-end: 8px; }
+.he-theme-pop-head strong { font: var(--weight-bold) var(--text-body-sm-size) / 1.5 var(--font-display); color: var(--color-text-primary); }
+.he-theme-reset { min-block-size: 28px; padding: 2px 8px; border: var(--border-hairline) solid var(--color-border-subtle); border-radius: var(--radius-pill); background: transparent; color: var(--color-text-secondary); font: var(--text-caption-size) / 1.4 var(--font-ui); cursor: pointer; }
 .he-theme-reset:hover { color: var(--color-text-accent); border-color: var(--color-border-accent); }
+.he-theme-reset:focus-visible { outline: none; box-shadow: 0 0 0 var(--focus-ring-offset) var(--color-focus-offset), 0 0 0 calc(var(--focus-ring-offset) + var(--focus-ring-width)) var(--color-focus-ring); }
 .he-theme-modes {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 2px;
+  gap: 3px;
   padding: 3px;
-  margin-block-end: 10px;
+  margin-block-end: 9px;
   border: var(--border-hairline) solid var(--color-border-subtle);
   border-radius: var(--radius-pill);
-  background: var(--color-bg-surface2);
+  background: color-mix(in srgb, var(--color-bg-canvas) 65%, transparent);
 }
-.he-theme-modes button { min-block-size: 30px; border: 0; border-radius: var(--radius-pill); background: transparent; color: var(--color-text-secondary); font: var(--weight-medium) var(--text-caption-size) / 1.2 var(--font-ui); cursor: pointer; }
-.he-theme-modes button[aria-pressed='true'] { background: var(--color-bg-surface1); color: var(--color-text-accent); box-shadow: var(--shadow-sm); }
-.he-theme-scroll {
-  max-block-size: min(52vh, 24rem);
-  overflow: auto;
-  overscroll-behavior: contain;
-  padding-inline-end: 2px;
+.he-theme-modes button { min-block-size: 28px; border: 0; border-radius: var(--radius-pill); background: transparent; color: var(--color-text-secondary); font: var(--text-caption-size) / 1.5 var(--font-ui); cursor: pointer; }
+.he-theme-modes button:hover { color: var(--color-text-primary); }
+.he-theme-modes button[aria-pressed='true'] { background: linear-gradient(180deg, color-mix(in srgb, var(--color-text-accent) 26%, transparent), color-mix(in srgb, var(--color-text-accent) 14%, transparent)); color: var(--color-text-accent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-text-accent) 45%, transparent); }
+.he-theme-modes button:focus-visible { outline: none; box-shadow: 0 0 0 var(--focus-ring-offset) var(--color-focus-offset), 0 0 0 calc(var(--focus-ring-offset) + var(--focus-ring-width)) var(--color-focus-ring); }
+.he-theme-tabs {
+  display: flex;
+  gap: 4px;
+  margin-block-end: 9px;
+  border-block-end: var(--border-hairline) solid var(--color-border-subtle);
 }
-.he-theme-section-title {
-  margin: 8px 2px 6px;
+.he-theme-tab {
+  position: relative;
+  flex: 1;
+  min-block-size: 30px;
+  padding: 5px 4px 7px;
+  border: 0;
+  border-radius: var(--radius-xs);
+  background: transparent;
   color: var(--color-text-secondary);
-  font: var(--weight-semibold) var(--text-caption-size) / 1.3 var(--font-ui);
+  font: var(--weight-medium) var(--text-caption-size) / 1.5 var(--font-ui);
+  white-space: nowrap;
+  cursor: pointer;
 }
-.he-theme-scroll > .he-theme-section-title:first-child { margin-block-start: 2px; }
+.he-theme-tab:hover { color: var(--color-text-primary); }
+.he-theme-tab[aria-selected='true'] { color: var(--color-text-accent); }
+.he-theme-tab[aria-selected='true']::after {
+  content: '';
+  position: absolute;
+  inset-inline: 10px;
+  inset-block-end: -1px;
+  block-size: 2px;
+  border-radius: 2px;
+  background: var(--color-text-accent);
+}
+.he-theme-tab small { margin-inline-start: 3px; font-size: 0.6em; opacity: 0.65; }
+.he-theme-tab:focus-visible { outline: none; box-shadow: 0 0 0 var(--focus-ring-offset) var(--color-focus-offset), 0 0 0 calc(var(--focus-ring-offset) + var(--focus-ring-width)) var(--color-focus-ring); }
+.he-theme-pane { min-block-size: 12.9rem; }
+.he-theme-pane[data-active='false'] { display: none; }
 .he-theme-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 6px;
+  gap: 5px;
 }
-.he-theme-grid--core { grid-template-columns: 1fr; }
+.he-theme-grid--core { grid-template-columns: 1fr 1fr; }
 .he-theme-option {
   display: flex;
   align-items: center;
-  gap: 7px;
-  min-block-size: 34px;
+  gap: 6px;
+  min-block-size: 30px;
   padding: 5px 8px;
-  border: var(--border-hairline) solid transparent;
-  border-radius: 10px;
-  background: var(--color-bg-surface2);
+  border: var(--border-hairline) solid color-mix(in srgb, var(--color-text-primary) 6%, transparent);
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--color-text-primary) 3%, transparent);
   color: var(--color-text-primary);
   text-align: start;
   cursor: pointer;
 }
 .he-theme-option:hover { border-color: var(--color-border-accent); }
-.he-theme-option[aria-pressed='true'] { border-color: var(--color-border-accent); background: var(--color-state-selected); }
+.he-theme-option[aria-pressed='true'] { border-color: var(--color-border-accent); background: color-mix(in srgb, var(--color-text-accent) 14%, transparent); color: var(--color-text-accent); }
 .he-theme-option:focus-visible { outline: none; box-shadow: 0 0 0 var(--focus-ring-offset) var(--color-focus-offset), 0 0 0 calc(var(--focus-ring-offset) + var(--focus-ring-width)) var(--color-focus-ring); }
-.he-theme-swatch { inline-size: 14px; block-size: 14px; flex: none; border-radius: var(--radius-round); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-text-primary) 24%, transparent), 0 0 0 1px var(--color-border-accent); }
-.he-theme-name { font: var(--weight-medium) var(--text-caption-size) / 1.2 var(--font-ui); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.he-theme-check { margin-inline-start: auto; color: var(--color-text-accent); font-size: 11px; line-height: 1; opacity: 0; }
+.he-theme-swatch { inline-size: 9px; block-size: 9px; flex: none; border-radius: var(--radius-round); box-shadow: 0 0 0 1px color-mix(in srgb, var(--color-text-primary) 14%, transparent); }
+.he-theme-name { font: var(--weight-medium) var(--text-caption-size) / 1.4 var(--font-ui); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.he-theme-check { margin-inline-start: auto; color: var(--color-text-accent); font-size: 9px; line-height: 1; opacity: 0; }
 .he-theme-option[aria-pressed='true'] .he-theme-check { opacity: 1; }
+.he-theme-note {
+  margin-block-start: 7px;
+  padding-block-start: 6px;
+  border-block-start: 1px dashed var(--color-border-subtle);
+  color: var(--color-text-secondary);
+  font: var(--text-caption-size) / 1.5 var(--font-ui);
+  text-align: center;
+}
 
 @media (max-width: 767px) {
   .he-theme-trigger { padding-inline: 8px; gap: 6px; }
@@ -1337,10 +1465,7 @@ html { scrollbar-width: thin; scrollbar-color: var(--color-border-accent) var(--
     inset-inline: 12px;
     inset-block-start: calc(var(--header-height) + 6px);
     inline-size: auto;
-    max-block-size: 70vh;
-    overflow: auto;
   }
-  .he-theme-scroll { max-block-size: none; }
 }
 
 /* Keep the mobile header on one line: emblem-only brand, icon-only controls. */

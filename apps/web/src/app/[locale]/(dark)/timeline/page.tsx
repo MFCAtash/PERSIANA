@@ -7,7 +7,7 @@ import { FaravaharDivider } from '@/components/FaravaharDivider';
 import { RoyalTimeline, type TimelineEmpire } from '@/components/royal/RoyalTimeline';
 import { Link } from '@/i18n/navigation';
 import { routing } from '@/i18n/routing';
-import { empireName, empireSpan, getEmpires, getKings, kingName, kingReign } from '@/lib/royal';
+import { coverOf, empireName, empireSpan, getEmpires, getKings, kingName, kingReign } from '@/lib/royal';
 import { parseYearRangeFa } from '@/lib/royal/years';
 import { pageMetadata } from '@/lib/seo';
 
@@ -41,6 +41,7 @@ export default async function TimelinePage({ params }: { params: Promise<{ local
         meta: empireSpan(empire, locale),
         start: range.start,
         end: range.end,
+        cover: coverOf(empire.meta),
         kings: kings
           .filter((king) => king.meta.empire === empire.slug)
           .flatMap((king) => {
@@ -55,6 +56,7 @@ export default async function TimelinePage({ params }: { params: Promise<{ local
                 meta: kingReign(king, locale),
                 start: reign.start,
                 end: reign.end,
+                cover: coverOf(king.meta),
               },
             ];
           }),
@@ -85,12 +87,16 @@ export default async function TimelinePage({ params }: { params: Promise<{ local
           allEmpires: t('allEmpires'),
           overviewLabel: t('overviewLabel'),
           ribbonHint: t('ribbonHint'),
-          summary: t('summary'),
+          summary: t.raw('summary'),
           clearFilters: t('clearFilters'),
           legendEmpire: t('legendEmpire'),
           legendKing: t('legendKing'),
           axisNote: t('axisNote'),
           empty: t('emptyFilter'),
+          kingCount: t('kingCount'),
+          prevDynasty: t('prevDynasty'),
+          nextDynasty: t('nextDynasty'),
+          goToDynasty: t('goToDynasty'),
         }}
       />
 

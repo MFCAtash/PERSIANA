@@ -1,4 +1,6 @@
 'use client';
+import { useState } from 'react';
+import { localizeDigits } from '@persiana/shared-utils';
 import {
   CORE_MAQAMS,
   MAQAM_META,
@@ -8,13 +10,15 @@ import {
 } from './Maqam';
 import { SHORT, swatchFor } from './ThemeSwitcher';
 
+type Group = 'families' | 'core';
+
 /**
  * ThemeSwitcherPanel — the popover body, lazy-loaded on first open from ThemeSwitcher.
  *
  * It is the complete Haft-Eghlim switcher: the two light modes plus every palette in
  * the design language, grouped into the twelve art-and-architecture families and the
- * nine base maqams. The trigger button stays in the shell chunk; only this panel code
- * travels as its own chunk.
+ * nine base maqams. Both groups stay in the DOM as named groups; the calm tabs at the
+ * top show one pane at a time so the panel keeps one fixed height with no scrolling.
  */
 export function ThemeSwitcherPanel({
   locale,
@@ -32,6 +36,8 @@ export function ThemeSwitcherPanel({
   onReset: () => void;
 }) {
   const fa = locale === 'fa';
+  const [tab, setTab] = useState<Group>('families');
+
   const option = (name: MaqamName, short = false) => (
     <button
       key={name}
@@ -49,6 +55,11 @@ export function ThemeSwitcherPanel({
     </button>
   );
 
+  const tabs: { id: Group; label: string; count: number }[] = [
+    { id: 'families', label: fa ? 'خانواده‌های هنری' : 'Art families', count: THEME_FAMILY_NAMES.length },
+    { id: 'core', label: fa ? 'مقام‌های پایه' : 'Base maqams', count: CORE_MAQAMS.length },
+  ];
+
   return (
     <div className="he-theme-pop" role="dialog" aria-label={fa ? 'انتخاب تم' : 'Choose theme'}>
       <div className="he-theme-pop-head">
@@ -64,20 +75,47 @@ export function ThemeSwitcherPanel({
           </button>
         ))}
       </div>
-      <div className="he-theme-scroll">
-        <p className="he-theme-section-title">
-          {fa ? `خانواده‌های هنری (${THEME_FAMILY_NAMES.length})` : `Art families (${THEME_FAMILY_NAMES.length})`}
-        </p>
+      <div className="he-theme-tabs" role="tablist" aria-label={fa ? 'گروه تم‌ها' : 'Theme groups'}>
+        {tabs.map((t) => (
+          <button
+            key={t.id}
+            type="button"
+            role="tab"
+            id={`he-theme-tab-${t.id}`}
+            className="he-theme-tab"
+            aria-selected={tab === t.id}
+            aria-controls={`he-theme-pane-${t.id}`}
+            onClick={() => setTab(t.id)}
+          >
+            {t.label} <small>{localizeDigits(t.count, locale)}</small>
+          </button>
+        ))}
+      </div>
+      <div
+        id="he-theme-pane-families"
+        className="he-theme-pane"
+        role="tabpanel"
+        aria-labelledby="he-theme-tab-families"
+        data-active={tab === 'families'}
+      >
         <div className="he-theme-grid" role="group" aria-label={fa ? 'خانواده‌های هنری' : 'Art families'}>
           {THEME_FAMILY_NAMES.map((name) => option(name, true))}
         </div>
-        <p className="he-theme-section-title">
-          {fa ? `مقام‌های پایه (${CORE_MAQAMS.length})` : `Base maqams (${CORE_MAQAMS.length})`}
-        </p>
+      </div>
+      <div
+        id="he-theme-pane-core"
+        className="he-theme-pane"
+        role="tabpanel"
+        aria-labelledby="he-theme-tab-core"
+        data-active={tab === 'core'}
+      >
         <div className="he-theme-grid he-theme-grid--core" role="group" aria-label={fa ? 'مقام‌های پایه' : 'Base maqams'}>
           {CORE_MAQAMS.map((name) => option(name))}
         </div>
       </div>
+      <p className="he-theme-note">
+        {fa ? 'ارتفاع ثابت · بدون اسکرول · جابه‌جایی بین دو تب' : 'Fixed height · no scrolling · switch between two tabs'}
+      </p>
     </div>
   );
 }

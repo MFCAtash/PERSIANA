@@ -4,6 +4,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { isLocale } from '@persiana/shared-utils';
 import { Container, Overline, buttonClass } from '@persiana/ui/components/primitives';
 import { FaravaharDivider } from '@/components/FaravaharDivider';
+import { FaAmiriPreload } from '@/components/FaAmiriPreload';
 import { EmpireCard } from '@/components/royal/EmpireCard';
 import { RoyalBrowser } from '@/components/royal/RoyalBrowser';
 import { RoyalRail } from '@/components/royal/RoyalRail';
@@ -61,7 +62,8 @@ export default async function EmpiresPage({ params }: { params: Promise<{ locale
   });
 
   return (
-    <Container className="sec royal-archive">
+    <Container className="sec royal-archive empires-archive">
+      {locale === 'fa' ? <FaAmiriPreload /> : null}
       <Overline>{t('overline')}</Overline>
       <h1 className="t-h1">{t('title')}</h1>
       <p className="lead">{t('lead')}</p>
@@ -107,7 +109,7 @@ export default async function EmpiresPage({ params }: { params: Promise<{ locale
           sortChronology: t('sortChronology'),
           sortRecent: t('sortRecent'),
           sortName: t('sortName'),
-          count: t('count'),
+          count: t.raw('count'),
           noResults: t('noResults'),
           clear: locale === 'fa' ? 'پاک‌کردن' : 'Clear',
         }}

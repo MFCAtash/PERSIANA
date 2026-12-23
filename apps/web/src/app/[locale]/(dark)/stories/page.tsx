@@ -35,7 +35,7 @@ export default async function StoriesPage({ params }: { params: Promise<{ locale
   return (
     <>
       <VariantBoot />
-      <section className="st-masthead">
+      <section className="st-masthead st-masthead--compact">
         <div className="st-masthead-glow" aria-hidden="true" />
         <Container>
           <div className="st-masthead-grid">
@@ -77,8 +77,10 @@ export default async function StoriesPage({ params }: { params: Promise<{ locale
         </Container>
       </section>
 
-      <div className="st-hero-wrap">
-        <FeaturedHero story={featured} locale={locale} />
+      <div className="st-hero-wrap st-hero-wrap--cinema">
+        <Container>
+          <FeaturedHero story={featured} locale={locale} appearance="cinema" />
+        </Container>
       </div>
 
       <section className="st-main">

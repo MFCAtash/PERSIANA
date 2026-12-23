@@ -1,35 +1,34 @@
 import type { Locale } from '@persiana/shared-utils';
 import { Badge } from '@persiana/ui/components/primitives';
 import { Link } from '@/i18n/navigation';
-import { coverOf, getRoyalReignRange, kingDynasty, kingName, kingReign, kingSummary, kingTitle, monogramOf, type King } from '@/lib/royal';
-import { parseYearRangeFa } from '@/lib/royal/years';
-import { RoyalEmblem } from './RoyalEmblem';
+import { coverOf, kingDynasty, kingName, kingReign, kingSummary, kingTitle, monogramOf, type King } from '@/lib/royal';
 import { RoyalMedia } from './RoyalMedia';
-import { RoyalReignBar } from './RoyalReignBar';
 
-/** One king in the archive grid: emblem, portrait, reign bar, dynasty and a one-line summary. */
+/**
+ * One king in the archive grid — «قاب طاقی»: the portrait sits in an arched frame
+ * (the same arch signature as the work covers) with the dynasty badge kept on the
+ * image, and a centred plate underneath carries name, years between two hairline
+ * rules, title and a short summary. No kicker or reign bar above the name.
+ */
 export function KingCard({ king, locale, draftLabel }: { king: King; locale: Locale; draftLabel: string }) {
   const name = kingName(king, locale);
   const monogram = monogramOf(king.meta, name);
-  const range = getRoyalReignRange();
-  const years = parseYearRangeFa(king.meta.reign_fa);
+  const title = kingTitle(king, locale);
   return (
-    <article className="royal-card">
+    <article className="royal-card royal-card--king">
       <Link className="royal-card-link" href={`/kings/${king.slug}`} lang={locale}>
         <RoyalMedia
           image={coverOf(king.meta)}
           name={name}
           monogram={monogram}
-          className="royal-card-media"
+          className="royal-card-media royal-card-arch"
           sizes="(min-width: 1280px) 300px, (min-width: 768px) 33vw, 80vw"
           badge={kingDynasty(king, locale)}
         />
-        <RoyalEmblem className="royal-card-emblem" monogram={monogram} />
-        <div className="royal-card-body">
-          <p className="royal-card-kicker">{kingReign(king, locale)}</p>
-          {range && years ? <RoyalReignBar start={years.start} end={years.end} min={range.start} max={range.end} /> : null}
+        <div className="royal-card-plate">
           <h3 className="royal-card-title">{name}</h3>
-          {king.meta.title_fa ? <p className="royal-card-subtitle">{kingTitle(king, locale)}</p> : null}
+          <p className="royal-card-years">{kingReign(king, locale)}</p>
+          {title ? <p className="royal-card-subtitle">{title}</p> : null}
           <p className="royal-card-summary">{kingSummary(king, locale)}</p>
         </div>
       </Link>

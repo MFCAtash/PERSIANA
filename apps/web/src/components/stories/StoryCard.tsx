@@ -21,10 +21,11 @@ export function StoryCard({
 }: {
   story: Story;
   locale: Locale;
-  variant?: 'default' | 'wide' | 'poster' | 'glass';
+  variant?: 'default' | 'wide' | 'poster' | 'glass' | 'tile';
   preview?: boolean;
   showDescription?: boolean;
 }) {
+  const tile = variant === 'tile';
   const t = useTranslations('Stories');
   const { state, favorites, toggleFavorite } = useStoryState();
   const [hover, setHover] = useState(false);
@@ -35,9 +36,11 @@ export function StoryCard({
   const ratio = progressRatio(saved);
   const isFavorite = favorites.has(story.slug);
   const poster = storyPoster(story.poster);
-  const sizes = variant === 'wide'
-    ? '(min-width: 1024px) 900px, 100vw'
-    : '(min-width: 1200px) 320px, (min-width: 900px) 32vw, (min-width: 600px) 46vw, 100vw';
+  const sizes = tile
+    ? '(min-width: 1200px) 200px, (min-width: 768px) 22vw, 44vw'
+    : variant === 'wide'
+      ? '(min-width: 1024px) 900px, 100vw'
+      : '(min-width: 1200px) 320px, (min-width: 900px) 32vw, (min-width: 600px) 46vw, 100vw';
 
   const enter = () => {
     if (!preview) return;
@@ -69,20 +72,30 @@ export function StoryCard({
           ) : null}
         </span>
         <span className="st-card-body">
-          {series ? (
+          {!tile && series ? (
             <span className="st-card-kicker">
               {t('episodeOf', { number: localizeDigits(story.episodeNumber ?? 1, locale), total: localizeDigits(episodes.length, locale) })} · {series.title[locale]}
             </span>
-          ) : (
+          ) : null}
+          {!tile && !series ? (
             <span className="st-card-kicker">{story.location ? story.location[locale] : t('standalone')}</span>
-          )}
+          ) : null}
           <span className="st-card-title">{story.title[locale]}</span>
-          {showDescription ? <span className="st-card-desc">{story.description[locale]}</span> : null}
-          <span className="st-card-meta">
-            <span>{formatStoryDate(story.publishedAt, locale)}</span>
-            {saved && !saved.completed && ratio > 0.02 ? <span className="st-card-resume">{t('continueFrom', { time: formatPlaybackTime(saved.position, locale) })}</span> : null}
-            {saved?.completed ? <span className="st-card-done">{t('watched')}</span> : null}
-          </span>
+          {!tile && showDescription ? <span className="st-card-desc">{story.description[locale]}</span> : null}
+          {tile ? (
+            (saved && !saved.completed && ratio > 0.02) || saved?.completed ? (
+              <span className="st-card-meta">
+                {saved && !saved.completed && ratio > 0.02 ? <span className="st-card-resume">{t('continueFrom', { time: formatPlaybackTime(saved.position, locale) })}</span> : null}
+                {saved?.completed ? <span className="st-card-done">{t('watched')}</span> : null}
+              </span>
+            ) : null
+          ) : (
+            <span className="st-card-meta">
+              <span>{formatStoryDate(story.publishedAt, locale)}</span>
+              {saved && !saved.completed && ratio > 0.02 ? <span className="st-card-resume">{t('continueFrom', { time: formatPlaybackTime(saved.position, locale) })}</span> : null}
+              {saved?.completed ? <span className="st-card-done">{t('watched')}</span> : null}
+            </span>
+          )}
         </span>
       </Link>
       <button

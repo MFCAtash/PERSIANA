@@ -4,7 +4,7 @@ import { useDeferredValue, useMemo, useRef, useState, type ReactNode } from 'rea
 import { useTranslations } from 'next-intl';
 import { localizeDigits, type Locale } from '@persiana/shared-utils';
 import { Link } from '@/i18n/navigation';
-import { getSeriesWithEpisodes, STORIES } from '@/lib/stories/data';
+import { getFeaturedStory, getLatest, getSeriesWithEpisodes, STORIES } from '@/lib/stories/data';
 import { progressRatio, useStoryState } from '@/lib/stories/store';
 import type { Story } from '@/lib/stories/types';
 import { IconArrow, IconGrid, IconHistory, IconList, IconSearch, IconSparkle } from './icons';
@@ -12,50 +12,75 @@ import { SeriesCard, StoryCard } from './StoryCard';
 
 type Sort = 'newest' | 'featured' | 'popular' | 'duration';
 
-function Shelf({
+/**
+ * «ویترین سینمایی» — one horizontal, scroll-snapping row of compact poster
+ * tiles. Title + lead on the inline-start, an optional "all" link and arrow
+ * buttons on the inline-end; the row itself is the horizontal scroller.
+ */
+function ShowcaseRow({
   title,
+  kicker,
   lead,
   action,
-  children,
   note,
+  children,
 }: {
   title: string;
+  kicker?: ReactNode;
   lead?: string;
   action?: { label: string; href: string };
-  children: ReactNode;
   note?: string;
+  children: ReactNode;
 }) {
+  const t = useTranslations('Stories');
   const ref = useRef<HTMLDivElement>(null);
-  const scroll = (dir: number) => {
+  const scroll = (dir: -1 | 1) => {
     const el = ref.current;
     if (!el) return;
-    el.scrollBy({ left: dir * Math.max(280, el.clientWidth * 0.7), behavior: 'smooth' });
+    const rtl = getComputedStyle(el).direction === 'rtl';
+    const reduce =
+      typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    el.scrollBy({
+      left: dir * (rtl ? -1 : 1) * Math.max(260, el.clientWidth * 0.72),
+      behavior: reduce ? 'auto' : 'smooth',
+    });
   };
   return (
-    <section className="st-shelf">
-      <div className="st-shelf-head">
-        <div>
-          <h2 className="st-shelf-title">{title}</h2>
-          {lead ? <p className="st-shelf-lead">{lead}</p> : null}
+    <section className="st-showcase-row">
+      <div className="st-showcase-rowhead">
+        <div className="st-showcase-heading">
+          {kicker ? <p className="st-kicker">{kicker}</p> : null}
+          <h2 className="st-showcase-title">{title}</h2>
+          {lead ? <p className="st-showcase-lead">{lead}</p> : null}
         </div>
-        <div className="st-shelf-tools">
+        <div className="st-showcase-tools">
           {note ? <span className="st-shelf-note">{note}</span> : null}
           {action ? (
             <Link className="st-link-arrow" href={action.href}>
-              {action.label} <IconArrow width={16} height={16} />
+              {action.label} <IconArrow width={15} height={15} />
             </Link>
           ) : null}
           <div className="st-shelf-arrows">
-            <button type="button" className="st-round st-round-line" onClick={() => scroll(-1)} aria-label="←">
-              <IconArrow width={16} height={16} style={{ transform: 'rotate(180deg)' }} />
+            <button
+              type="button"
+              className="st-round st-round-line st-showcase-arrow st-showcase-arrow--prev"
+              onClick={() => scroll(-1)}
+              aria-label={t('rowPrev')}
+            >
+              <IconArrow width={16} height={16} />
             </button>
-            <button type="button" className="st-round st-round-line" onClick={() => scroll(1)} aria-label="→">
+            <button
+              type="button"
+              className="st-round st-round-line st-showcase-arrow st-showcase-arrow--next"
+              onClick={() => scroll(1)}
+              aria-label={t('rowNext')}
+            >
               <IconArrow width={16} height={16} />
             </button>
           </div>
         </div>
       </div>
-      <div className="st-shelf-track" ref={ref}>{children}</div>
+      <div className="st-showcase-track" ref={ref}>{children}</div>
     </section>
   );
 }
@@ -64,6 +89,7 @@ export function StoriesBrowser({ locale }: { locale: Locale }) {
   const t = useTranslations('Stories');
   const { state } = useStoryState();
   const series = useMemo(() => getSeriesWithEpisodes(), []);
+  const heroStory = useMemo(() => getFeaturedStory(), []);
   const [query, setQuery] = useState('');
   const deferredQuery = useDeferredValue(query);
   const [sort, setSort] = useState<Sort>('newest');
@@ -85,37 +111,20 @@ export function StoriesBrowser({ locale }: { locale: Locale }) {
     .filter((s): s is Story => Boolean(s))
     .slice(0, 8);
 
-  const recommended = useMemo(() => {
-    const history = Object.entries(state.progress)
-      .sort((a, b) => b[1].updatedAt - a[1].updatedAt)
-      .slice(0, 6)
-      .map(([slug]) => STORIES.find((s) => s.slug === slug))
-      .filter((s): s is Story => Boolean(s));
-    const seen = new Set(history.map((s) => s.slug));
-    if (history.length === 0) {
-      return STORIES.filter((s) => s.featured && s.order > 1).sort((a, b) => a.order - b.order).slice(0, 6);
-    }
-    const tags = new Map<string, number>();
-    const heritage = new Set<string>();
-    for (const story of history) {
-      for (const tag of story.tags) tags.set(tag, (tags.get(tag) ?? 0) + 1);
-      if (story.heritageSlug) heritage.add(story.heritageSlug);
-    }
-    return STORIES.filter((s) => !seen.has(s.slug))
-      .map((s) => ({
-        s,
-        score:
-          s.tags.reduce((sum, tag) => sum + (tags.get(tag) ?? 0), 0) * 10 +
-          (s.heritageSlug && heritage.has(s.heritageSlug) ? 25 : 0) +
-          (s.seriesId && history.some((h) => h.seriesId === s.seriesId) ? 40 : 0),
-      }))
-      .sort((a, b) => b.score - a.score || a.s.order - b.s.order)
-      .slice(0, 6)
-      .map((x) => x.s);
-  }, [state.progress]);
-
-  const latest = useMemo(() => [...STORIES].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt)), []);
-  const featured = useMemo(() => STORIES.filter((s) => s.featured).sort((a, b) => a.order - b.order), []);
+  // The hero already showcases its film, so the rows below skip it.
+  const latest = useMemo(
+    () => getLatest().filter((story) => story.slug !== heroStory.slug),
+    [heroStory.slug],
+  );
+  const featuredRow = useMemo(() => {
+    const rest = STORIES.filter((story) => story.slug !== heroStory.slug);
+    return [...rest]
+      .sort(
+        (a, b) =>
+          Number(Boolean(b.featured)) - Number(Boolean(a.featured)) || a.order - b.order,
+      )
+      .slice(0, 8);
+  }, [heroStory.slug]);
 
   const isFiltering = deferredQuery.trim().length > 0 || sort !== 'newest' || filter !== 'all';
   const results = useMemo(() => {
@@ -143,54 +152,72 @@ export function StoriesBrowser({ locale }: { locale: Locale }) {
   const sectionNote = Object.keys(state.views).length ? t('localMetrics') : undefined;
 
   return (
-    <div className="st-browser">
+    <div className="st-browser st-showcase">
       {continueStories.length > 0 ? (
-        <Shelf title={t('continueWatching')} lead={t('continueLead')} action={{ label: t('history'), href: '/stories/history' }}>
-          {continueStories.map((story) => <StoryCard key={story.slug} story={story} locale={locale} preview />)}
-        </Shelf>
+        <ShowcaseRow
+          title={t('continueWatching')}
+          lead={t('continueLead')}
+          action={{ label: t('history'), href: '/stories/history' }}
+        >
+          {continueStories.map((story) => (
+            <StoryCard key={story.slug} story={story} locale={locale} variant="tile" preview />
+          ))}
+        </ShowcaseRow>
       ) : null}
 
-      <Shelf title={t('latest')} lead={t('latestLead')} action={{ label: t('browseAll'), href: '#st-catalog' }}>
-        {latest.slice(0, 8).map((story) => <StoryCard key={story.slug} story={story} locale={locale} preview />)}
-      </Shelf>
+      <ShowcaseRow
+        title={t('latest')}
+        lead={t('latestLead')}
+        action={{ label: t('browseAll'), href: '#st-catalog' }}
+      >
+        {latest.slice(0, 8).map((story) => (
+          <StoryCard key={story.slug} story={story} locale={locale} variant="tile" preview />
+        ))}
+      </ShowcaseRow>
 
-      <section className="st-featured-block">
-        <div className="st-block-head">
-          <div>
-            <p className="st-kicker"><IconSparkle width={14} height={14} />{t('curated')}</p>
-            <h2 className="st-block-title">{t('featuredStories')}</h2>
-            <p className="st-block-lead">{t('featuredLead')}</p>
-          </div>
-          <Link className="st-link-arrow" href="#st-catalog">{t('browseAll')} <IconArrow width={16} height={16} /></Link>
-        </div>
-        <div className="st-featured-grid">
-          {featured.filter((s) => s.order !== 1).slice(0, 3).map((story, index) => (
-            <StoryCard key={story.slug} story={story} locale={locale} variant={index === 0 ? 'wide' : 'default'} preview showDescription />
-          ))}
-        </div>
-      </section>
+      <ShowcaseRow
+        title={t('featuredStories')}
+        kicker={<><IconSparkle width={13} height={13} />{t('curated')}</>}
+        action={{ label: t('browseAll'), href: '#st-catalog' }}
+      >
+        {featuredRow.map((story) => (
+          <StoryCard key={story.slug} story={story} locale={locale} variant="tile" preview />
+        ))}
+      </ShowcaseRow>
 
       {popular.length > 0 ? (
-        <Shelf title={t('popular')} lead={t('popularLead')} note={sectionNote}>
+        <ShowcaseRow title={t('popular')} lead={t('popularLead')} note={sectionNote}>
           {popular.map((story) => {
             const views = state.views[story.slug]?.count ?? 0;
             return (
-              <div key={story.slug} className="st-pop-item">
-                <span className="st-pop-count" aria-label={t('viewsOnDevice', { count: localizeDigits(views, locale) })}>{localizeDigits(views, locale)}</span>
-                <StoryCard story={story} locale={locale} />
+              <div key={story.slug} className="st-showcase-item">
+                <span
+                  className="st-showcase-views"
+                  aria-label={t('viewsOnDevice', { count: localizeDigits(views, locale) })}
+                >
+                  {localizeDigits(views, locale)}
+                </span>
+                <StoryCard story={story} locale={locale} variant="tile" preview />
               </div>
             );
           })}
-        </Shelf>
+        </ShowcaseRow>
       ) : null}
 
-      <Shelf title={t('recommended')} lead={t('recommendedLead')} note={Object.keys(state.progress).length ? t('basedOnHistory') : t('editorPick')}>
-        {recommended.map((story) => <StoryCard key={story.slug} story={story} locale={locale} />)}
-      </Shelf>
-
-      <Shelf title={t('seriesTitle')} lead={t('seriesLead')} action={{ label: t('allSeries'), href: '/stories#st-series' }}>
-        {series.map((entry) => <SeriesCard key={entry.series.id} seriesId={entry.series.id} locale={locale} />)}
-      </Shelf>
+      <section className="st-showcase-series" id="st-series" aria-labelledby="st-series-title">
+        <div className="st-showcase-rowhead">
+          <div className="st-showcase-heading">
+            <p className="st-kicker"><IconHistory width={14} height={14} />{t('collectionsKicker')}</p>
+            <h2 className="st-showcase-title" id="st-series-title">{t('seriesTitle')}</h2>
+            <p className="st-showcase-lead">{t('seriesLead')}</p>
+          </div>
+        </div>
+        <div className="st-showcase-series-grid">
+          {series.map((entry) => (
+            <SeriesCard key={entry.series.id} seriesId={entry.series.id} locale={locale} />
+          ))}
+        </div>
+      </section>
 
       <section className="st-catalog" id="st-catalog" aria-labelledby="st-catalog-title">
         <div className="st-catalog-head">
@@ -292,21 +319,6 @@ export function StoriesBrowser({ locale }: { locale: Locale }) {
             ) : null}
           </>
         )}
-      </section>
-
-      <section className="st-series-section" id="st-series" aria-labelledby="st-series-title">
-        <div className="st-block-head">
-          <div>
-            <p className="st-kicker"><IconHistory width={14} height={14} />{t('collectionsKicker')}</p>
-            <h2 className="st-block-title" id="st-series-title">{t('collectionsTitle')}</h2>
-            <p className="st-block-lead">{t('collectionsLead')}</p>
-          </div>
-        </div>
-        <div className="st-series-grid">
-          {series.map((entry) => (
-            <SeriesCard key={entry.series.id} seriesId={entry.series.id} locale={locale} />
-          ))}
-        </div>
       </section>
 
       <p className="st-note">{t('platformNote')}</p>

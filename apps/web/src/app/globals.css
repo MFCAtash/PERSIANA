@@ -1338,7 +1338,7 @@ html[data-theme='dark'] .brand-name{
 .fav-group { margin-block-start: var(--space-10); }
 .fav-group > .t-h3 { margin-block-end: var(--space-4); }
 
-/* --- unified timeline (governments + kings on one axis) --- */
+/* --- unified timeline: «کاشی‌کاری سلسله‌ها» — colour-coded dynasty tile scroller --- */
 .royal-tl { margin-block-start: var(--space-6); }
 .royal-tl-legend {
   display: flex;
@@ -1354,68 +1354,192 @@ html[data-theme='dark'] .brand-name{
   background: linear-gradient(90deg, color-mix(in srgb, var(--color-text-accent) 88%, transparent), color-mix(in srgb, var(--color-text-accent) 32%, transparent));
 }
 .royal-tl-key--king { inline-size: 10px; block-size: 10px; border-radius: 50%; background: var(--color-text-accent-strong); }
-.royal-tl-board { margin-block-start: var(--space-6); display: grid; gap: 2px; }
-.royal-tl-row {
-  display: grid;
-  grid-template-columns: var(--royal-tl-label, 10rem) minmax(0, 1fr);
+.royal-tl-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); }
+.royal-tl-summary { margin-block-start: var(--space-2); }
+.royal-tl-stage {
+  margin-block-start: var(--space-6);
+  padding: 14px 12px 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: 16px;
+  background:
+    radial-gradient(280px 160px at 85% -20%, color-mix(in srgb, var(--color-text-accent) 12%, transparent), transparent 70%),
+    linear-gradient(180deg, #0e1a2e, #0b1628);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.28);
+}
+.royal-tl-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.royal-tl-dyn {
+  display: inline-flex;
   align-items: center;
-  gap: var(--space-3);
-  min-block-size: 2rem;
+  gap: 7px;
+  min-inline-size: 0;
+  color: var(--color-text-primary);
+  font: 700 1rem / 1.5 var(--font-display);
+  text-decoration: none;
 }
-.royal-tl-row--axis { min-block-size: 1.6rem; }
-.royal-tl-row--empire { min-block-size: 2.6rem; }
-.royal-tl-row--king { min-block-size: 1.9rem; }
-a.royal-tl-row { color: inherit; text-decoration: none; border-radius: var(--radius-sm); }
-a.royal-tl-row:hover, a.royal-tl-row:focus-visible { background: var(--color-state-hover); }
-a.royal-tl-row:focus-visible { outline: 2px solid var(--color-border-accent); outline-offset: 2px; }
-.royal-tl-label { display: grid; gap: 1px; min-inline-size: 0; padding-inline: var(--space-2); }
-.royal-tl-name {
-  font-family: var(--font-display);
-  font-size: var(--text-body-sm-size);
-  line-height: 1.3;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.royal-tl-row--empire .royal-tl-name { color: var(--color-text-accent); }
-.royal-tl-meta {
-  color: var(--color-text-secondary);
-  font: var(--text-caption-size) / 1.3 var(--font-ui);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.royal-tl-track {
-  position: relative;
-  block-size: 1.4rem;
-  border-radius: var(--radius-pill);
-  background: color-mix(in srgb, var(--color-border-subtle) 50%, transparent);
-}
-.royal-tl-track--axis { background: none; border-block-end: 1px solid var(--color-border-subtle); }
-.royal-tl-tick {
-  position: absolute;
-  inset-block-end: 4px;
-  translate: -50% 0;
-  color: var(--color-text-secondary);
-  font: var(--text-caption-size) / 1 var(--font-ui);
-  white-space: nowrap;
-}
-.royal-tl-bar {
-  position: absolute;
-  inset-block: 50% auto;
-  translate: 0 -50%;
+.royal-tl-dyn i {
+  flex: none;
+  inline-size: 8px;
   block-size: 8px;
-  border-radius: var(--radius-pill);
+  border-radius: 50%;
+  background: var(--c, #d9b673);
+  box-shadow: 0 0 9px color-mix(in srgb, var(--c, #d9b673) 72%, transparent);
 }
-.royal-tl-bar--empire {
-  block-size: 12px;
-  background: linear-gradient(90deg, color-mix(in srgb, var(--color-text-accent) 88%, transparent), color-mix(in srgb, var(--color-text-accent) 30%, transparent));
-  box-shadow: 0 0 12px -3px color-mix(in srgb, var(--color-text-accent) 45%, transparent);
+.royal-tl-dyn > span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.royal-tl-dyn small { flex: none; color: var(--color-text-secondary); font: 400 var(--text-caption-size) / 1.4 var(--font-ui); white-space: nowrap; }
+a.royal-tl-dyn:hover { text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--c, #d9b673) 60%, transparent); }
+a.royal-tl-dyn:focus-visible { outline: 2px solid var(--color-border-accent); outline-offset: 3px; border-radius: 4px; }
+.royal-tl-arrows { display: flex; gap: 5px; flex: none; }
+.royal-tl-arrow {
+  inline-size: 30px;
+  block-size: 30px;
+  border-radius: 50%;
+  border: 1px solid var(--color-border-subtle);
+  display: grid;
+  place-items: center;
+  color: var(--color-text-accent);
+  background: color-mix(in srgb, var(--color-bg-surface2) 55%, transparent);
+  cursor: pointer;
+  transition: border-color var(--duration-fast) var(--ease-standard), background var(--duration-fast) var(--ease-standard);
 }
-.royal-tl-bar--king { background: var(--color-text-accent-strong); }
+.royal-tl-arrow:hover:not(:disabled) { border-color: var(--color-border-accent); background: color-mix(in srgb, var(--color-text-accent) 12%, transparent); }
+.royal-tl-arrow:disabled { opacity: 0.38; cursor: default; }
+.royal-tl-arrow:focus-visible { outline: none; box-shadow: 0 0 0 var(--focus-ring-offset) var(--color-focus-offset), 0 0 0 calc(var(--focus-ring-offset) + var(--focus-ring-width)) var(--color-focus-ring); }
+.royal-tl-arrow svg { inline-size: 13px; block-size: 13px; }
+.royal-tl-arrow.is-flip svg { transform: scaleX(-1); }
+.royal-tl-row {
+  display: flex;
+  align-items: stretch;
+  gap: 6px;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-width: thin;
+  padding-block: 2px 6px;
+  padding-inline: 2px;
+  -webkit-mask-image: linear-gradient(90deg, #000 88%, transparent 99%);
+  mask-image: linear-gradient(90deg, #000 88%, transparent 99%);
+}
+[dir='rtl'] .royal-tl-row {
+  -webkit-mask-image: linear-gradient(270deg, #000 88%, transparent 99%);
+  mask-image: linear-gradient(270deg, #000 88%, transparent 99%);
+}
+.royal-tl-group { flex: none; display: flex; align-items: stretch; gap: 6px; }
+.royal-tl-bdiv {
+  flex: 0 0 1px;
+  align-self: stretch;
+  margin-block: 8px;
+  margin-inline: 2px;
+  background: repeating-linear-gradient(180deg, color-mix(in srgb, var(--color-text-accent) 42%, transparent) 0 4px, transparent 4px 8px);
+}
+.royal-tl-tile {
+  --c: #d9b673;
+  position: relative;
+  flex: 0 0 92px;
+  min-block-size: 122px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 10px 6px 7px;
+  border-radius: 12px;
+  border: 1px solid color-mix(in srgb, var(--c) 42%, transparent);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--c) 26%, #0e1a2d), #0b1628 78%);
+  color: var(--color-text-primary);
+  text-decoration: none;
+  overflow: hidden;
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.28);
+  transition: transform var(--duration-fast) var(--ease-standard), box-shadow var(--duration-fast) var(--ease-standard), border-color var(--duration-fast) var(--ease-standard);
+}
+.royal-tl-tile::before {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: 0;
+  block-size: 4px;
+  background: linear-gradient(90deg, transparent, var(--c), transparent);
+}
+.royal-tl-tile--empire {
+  border-color: color-mix(in srgb, var(--c) 60%, transparent);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--c) 40%, #0e1a2d), #0c1729 82%);
+}
+.royal-tl-tile:hover, .royal-tl-tile:focus-visible {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--c) 72%, transparent);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--c) 55%, transparent), 0 14px 26px rgba(0, 0, 0, 0.42);
+}
+.royal-tl-tile:focus-visible { outline: none; box-shadow: 0 0 0 var(--focus-ring-offset) var(--color-focus-offset), 0 0 0 calc(var(--focus-ring-offset) + var(--focus-ring-width)) var(--color-focus-ring); }
+.royal-tl-ava {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  inline-size: 34px;
+  block-size: 34px;
+  border-radius: 50%;
+  overflow: hidden;
+  margin-block-start: 2px;
+  border: 1.5px solid color-mix(in srgb, var(--c) 70%, #fff 10%);
+  background: #0d192c;
+  display: grid;
+  place-items: center;
+}
+.royal-tl-tile picture { display: contents; }
+.royal-tl-ava img { inline-size: 100%; block-size: 100%; object-fit: cover; object-position: 50% 18%; display: block; }
+.royal-tl-ava--mono { color: var(--c); font: 700 1rem / 1 var(--font-display); }
+.royal-tl-tile b {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  margin-block-start: 6px;
+  max-inline-size: 100%;
+  font: 700 12px / 1.35 var(--font-display);
+  color: var(--color-text-primary);
+  overflow: hidden;
+}
+.royal-tl-tile small {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  margin-block-start: 3px;
+  max-inline-size: 100%;
+  font: 11px / 1.45 var(--font-ui);
+  color: color-mix(in srgb, var(--c) 45%, var(--color-text-secondary));
+  overflow: hidden;
+}
+.royal-tl-dots { display: flex; gap: 2px; justify-content: center; align-items: center; flex-wrap: wrap; }
+.royal-tl-dot {
+  display: grid;
+  place-items: center;
+  inline-size: 20px;
+  block-size: 24px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  transition: inline-size var(--duration-fast) var(--ease-standard);
+}
+.royal-tl-dot::before {
+  content: '';
+  inline-size: 14px;
+  block-size: 5px;
+  border-radius: 999px;
+  background: var(--c, #d9b673);
+  opacity: 0.42;
+  transition: inline-size var(--duration-fast) var(--ease-standard), opacity var(--duration-fast) var(--ease-standard), box-shadow var(--duration-fast) var(--ease-standard);
+}
+.royal-tl-dot:hover::before { opacity: 0.75; }
+.royal-tl-dot.is-on { inline-size: 30px; }
+.royal-tl-dot.is-on::before { inline-size: 24px; opacity: 1; box-shadow: 0 0 10px color-mix(in srgb, var(--c, #d9b673) 65%, transparent); }
+.royal-tl-dot:focus-visible { outline: none; border-radius: 999px; box-shadow: 0 0 0 var(--focus-ring-offset) var(--color-focus-offset), 0 0 0 calc(var(--focus-ring-offset) + var(--focus-ring-width)) var(--color-focus-ring); }
+.royal-tl-hint { margin: 0; text-align: center; color: var(--color-text-secondary); font: var(--text-caption-size) / 1.5 var(--font-ui); letter-spacing: 0.01em; }
 .royal-tl-note { margin-block-start: var(--space-5); color: var(--color-text-secondary); font: var(--text-caption-size) / 1.6 var(--font-ui); }
 .royal-tl-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-block-start: var(--space-10); }
-@media (max-width: 520px) { .royal-tl-row { --royal-tl-label: 6.5rem; } }
+@media (max-width: 400px) { .royal-tl-tile { flex-basis: 84px; } }
+@media (prefers-reduced-motion: reduce) {
+  .royal-tl-tile, .royal-tl-row, .royal-tl-arrow, .royal-tl-dot, .royal-tl-dot::before { transition: none; scroll-behavior: auto; }
+  .royal-tl-tile:hover { transform: none; }
+}
 
 /* Dynasty chart (/dynasties): the kings grouped under the dynasty recorded for them. */
 .dynasty { margin-block-start: var(--space-6); }
@@ -1815,17 +1939,364 @@ a.royal-tl-row:focus-visible { outline: 2px solid var(--color-border-accent); ou
 .royal-gallery-credit{ color: var(--color-text-accent); font-size: var(--text-caption-size); }
 @media (prefers-reduced-motion: reduce){ .royal-emblem{ box-shadow: inset 0 0 0 1px var(--color-border-accent); } }
 
-/* --- timeline: compact linked ribbon of the nine periods + two filter rows --- */
-.royal-tl-ribbon-wrap{ margin-block: 0 var(--space-6); }
-.royal-tl-ribbon{ display: flex; gap: 3px; list-style: none; margin: 0; padding: 2px 0 6px; overflow-x: auto; scrollbar-width: thin; }
-.royal-tl-ribbon-item{ flex: 1 1 0; min-inline-size: 4.5rem; display: flex; }
-.royal-tl-band{ display: flex; flex-direction: column; justify-content: center; gap: 1px; inline-size: 100%; min-block-size: var(--tap-target); padding: var(--space-2) var(--space-2); border: 1px solid var(--color-border-subtle); border-radius: var(--radius-sm); background: linear-gradient(180deg, color-mix(in srgb, var(--color-text-accent) 24%, var(--color-bg-surface1)), var(--color-bg-surface1)); color: var(--color-text-primary); text-decoration: none; transition: border-color var(--duration-fast) var(--ease-standard), background var(--duration-fast) var(--ease-standard); }
-.royal-tl-band:hover, .royal-tl-band:focus-visible{ border-color: var(--color-border-accent); background: linear-gradient(180deg, color-mix(in srgb, var(--color-text-accent) 38%, var(--color-bg-surface1)), var(--color-bg-surface1)); }
-.royal-tl-band:focus-visible{ outline: none; box-shadow: 0 0 0 var(--focus-ring-offset) var(--color-focus-offset), 0 0 0 calc(var(--focus-ring-offset) + var(--focus-ring-width)) var(--color-focus-ring); }
-.royal-tl-band.is-active{ border-color: var(--color-text-accent); box-shadow: inset 0 -2px 0 var(--color-text-accent); }
-.royal-tl-band-name{ font: 600 var(--text-caption-size) / 1.35 var(--font-display); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.royal-tl-band-meta{ color: var(--color-text-secondary); font: var(--text-caption-size) / 1.3 var(--font-ui); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.royal-tl-ribbon-hint{ margin: var(--space-1) 0 0; color: var(--color-text-secondary); font: var(--text-caption-size) / 1.5 var(--font-ui); }
-.royal-tl-toolbar{ display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); }
-.royal-tl-summary{ margin-block-start: var(--space-2); }
-@media (prefers-reduced-motion: reduce){ .royal-tl-band{ transition: none; } }
+/* ---- Persian description typography: works, kings & empires (Amiri 20px) ----
+   Scoped to Persian pages only; English keeps EB Garamond / Cormorant. The
+   preloaded Amiri-Regular is exposed as 'Amiri Text' (regular-only alias) so
+   bold inline labels synthesise weight from the same file instead of requesting
+   the separate, non-preloaded Amiri-Bold. */
+html[lang='fa'] {
+  --fa-desc-font: 'Amiri Text', 'Noto Naskh Arabic', Tahoma, serif;
+  --fa-desc-size: calc(20px * var(--he-reading-scale, 1));
+  --fa-desc-line: calc(1.85 * var(--he-reading-line, 1));
+}
+html[lang='fa'] .works-archive .lead,
+html[lang='fa'] .kings-archive .lead,
+html[lang='fa'] .empires-archive .lead,
+html[lang='fa'] .kings-archive .royal-card-summary,
+html[lang='fa'] .empires-archive .royal-card-summary,
+html[lang='fa'] .work-page-maqam .article .lead,
+html[lang='fa'] .royal-detail-page .royal-hero-copy .lead,
+html[lang='fa'] .royal-detail-page .royal-hero-summary,
+html[lang='fa'] .royal-detail-page .royal-card-summary,
+html[lang='fa'] .work-page-maqam .article.prose-body :where(p, li, blockquote, th, td):not(.note, .he-epigraph *, .sources *, figure *),
+html[lang='fa'] .royal-detail-page .article.prose-body :where(p, li, blockquote, th, td):not(.note, .he-epigraph *, .sources *, figure *) {
+  font-family: var(--fa-desc-font);
+  font-size: var(--fa-desc-size);
+  line-height: var(--fa-desc-line);
+}
+html[lang='fa'] .royal-detail-page .article.prose-body .royal-section .ui-tl-title,
+html[lang='fa'] .royal-detail-page .article.prose-body .royal-section .ui-tl-text {
+  font-family: var(--fa-desc-font);
+  font-size: var(--fa-desc-size);
+  line-height: var(--fa-desc-line);
+}
+@media print {
+  /* Reading-comfort scaling never inflates print; keep the chosen 20px / 1.85. */
+  html[lang='fa'] { --fa-desc-size: 20px; --fa-desc-line: 1.85; }
+  html[lang='fa'] .works-archive .lead,
+  html[lang='fa'] .kings-archive .lead,
+  html[lang='fa'] .empires-archive .lead,
+  html[lang='fa'] .kings-archive .royal-card-summary,
+  html[lang='fa'] .empires-archive .royal-card-summary,
+  html[lang='fa'] .work-page-maqam .article .lead,
+  html[lang='fa'] .royal-detail-page .royal-hero-copy .lead,
+  html[lang='fa'] .royal-detail-page .royal-hero-summary,
+  html[lang='fa'] .royal-detail-page .royal-card-summary,
+  html[lang='fa'] .work-page-maqam .article.prose-body :where(p, li, blockquote, th, td):not(.note, .he-epigraph *, .sources *, figure *),
+  html[lang='fa'] .royal-detail-page .article.prose-body :where(p, li, blockquote, th, td):not(.note, .he-epigraph *, .sources *, figure *),
+  html[lang='fa'] .royal-detail-page .article.prose-body .royal-section .ui-tl-title,
+  html[lang='fa'] .royal-detail-page .article.prose-body .royal-section .ui-tl-text {
+    font-size: var(--fa-desc-size) !important;
+    line-height: var(--fa-desc-line) !important;
+  }
+}
+
+/* ============================================================
+   «جلد خالص» — pure cover cards for the heritage works
+   ============================================================ */
+.card.card--pure {
+  inline-size: 100%;
+  background: linear-gradient(180deg, #12223a, #0d1a2e);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: 16px;
+  padding: 8px 8px 13px;
+  gap: 0;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.28);
+  transition: transform 0.25s var(--ease-standard), box-shadow 0.25s var(--ease-standard), border-color 0.25s var(--ease-standard);
+}
+.card.card--pure:hover,
+.card.card--pure:focus-within {
+  transform: translateY(-3px);
+  box-shadow: 0 20px 38px rgba(0, 0, 0, 0.4);
+  border-color: rgba(217, 184, 119, 0.42);
+}
+.card.card--pure > a { display: block; }
+.card.card--pure .card-img {
+  block-size: 146px;
+  border-radius: 64px 64px 10px 10px;
+  overflow: hidden;
+  position: relative;
+  background: linear-gradient(160deg, var(--color-bg-surface3), var(--color-bg-surface2) 55%, var(--color-ornament-subtle));
+}
+.card.card--pure .card-img::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, transparent 55%, rgba(8, 16, 29, 0.5));
+}
+.card.card--pure .card-img picture { display: block; block-size: 100%; }
+.card.card--pure .card-img img {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+.card.card--pure .card-txt { padding: 11px 4px 0; text-align: center; }
+.card.card--pure .card-orn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-block-end: 5px;
+}
+.card.card--pure .card-orn::before,
+.card.card--pure .card-orn::after {
+  content: '';
+  inline-size: 22px;
+  block-size: 1px;
+  background: linear-gradient(90deg, transparent, var(--color-border-accent));
+}
+.card.card--pure .card-orn::after { background: linear-gradient(270deg, transparent, var(--color-border-accent)); }
+.card.card--pure .card-orn i {
+  display: inline-block;
+  inline-size: 5px;
+  block-size: 5px;
+  flex: none;
+  background: var(--color-text-accent);
+  transform: rotate(45deg);
+}
+.card.card--pure h3 {
+  margin: 0;
+  font: 700 16px / 1.45 var(--font-display);
+  color: var(--color-text-primary);
+}
+.card.card--pure .meta {
+  margin: 4px 0 0;
+  font: 11px / 1.6 var(--font-ui);
+  color: var(--color-text-secondary);
+}
+.card.card--pure .card-foot {
+  margin-block-start: 9px;
+  padding-block-start: 7px;
+  padding-inline: 4px;
+  border-block-start: 1px solid color-mix(in srgb, var(--color-border-subtle) 55%, transparent);
+}
+.card.card--pure .card-foot .cap {
+  color: var(--color-text-secondary);
+  font: 10.5px / 1.5 var(--font-ui);
+}
+@media (max-width: 560px) {
+  .card.card--pure .card-img { block-size: 124px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card.card--pure,
+  .card.card--pure:hover,
+  .card.card--pure:focus-within { transform: none; transition: none; }
+}
+
+/* ============================================================
+   «قاب طاقی» — king archive cards: arched portrait + name plate
+   & «سه‌گانهٔ فرمانروا» — government covers with featured rulers
+   ============================================================ */
+.royal-card--king,
+.royal-card--empire {
+  background: linear-gradient(180deg, #12223a, #0d1a2e);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: 16px;
+  padding: 8px 8px 10px;
+  gap: 0;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.28);
+  overflow: hidden;
+}
+.royal-card--king:hover,
+.royal-card--king:focus-within,
+.royal-card--empire:hover,
+.royal-card--empire:focus-within {
+  transform: translateY(-3px);
+  border-color: color-mix(in srgb, var(--color-border-accent) 55%, transparent);
+  box-shadow: 0 20px 38px rgba(0, 0, 0, 0.4);
+}
+.royal-card--king .royal-card-link,
+.royal-card--empire .royal-card-link { gap: 0; }
+
+/* king — arched frame + centred plate */
+.royal-card--king .royal-card-arch {
+  aspect-ratio: auto;
+  block-size: 164px;
+  border-radius: 62px 62px 10px 10px;
+  border: 1px solid rgba(217, 184, 119, 0.35);
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.34);
+  background: #0d1a2e;
+}
+.royal-card--king .royal-card-arch::after {
+  background: linear-gradient(180deg, transparent 62%, rgba(8, 15, 27, 0.5));
+}
+.royal-card--king .royal-card-arch img { object-position: 50% 16%; }
+.royal-card--king .royal-card-arch .royal-media-badge {
+  inset-block-end: 9px;
+  inset-inline-start: 10px;
+  max-inline-size: calc(100% - 20px);
+}
+.royal-card--king .royal-card-plate {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 11px 6px 2px;
+  text-align: center;
+}
+.royal-card--king .royal-card-plate .royal-card-title {
+  margin: 0;
+  font: 700 1.08rem / 1.45 var(--font-display);
+  color: var(--color-text-primary);
+}
+.royal-card--king .royal-card-years {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin: 4px 0 0;
+  color: var(--color-text-accent);
+  font: var(--text-caption-size) / 1.5 var(--font-ui);
+  font-variant-numeric: tabular-nums;
+}
+.royal-card--king .royal-card-years::before,
+.royal-card--king .royal-card-years::after {
+  content: '';
+  flex: none;
+  inline-size: 14px;
+  block-size: 1px;
+  background: var(--color-border-accent);
+}
+.royal-card--king .royal-card-subtitle {
+  margin: 4px 0 0;
+  color: var(--color-text-secondary);
+  font: var(--text-caption-size) / 1.55 var(--font-ui);
+}
+.royal-card--king .royal-card-summary {
+  margin-block-start: 6px;
+  color: var(--color-text-secondary);
+  font-size: var(--text-caption-size);
+  line-height: 1.7;
+  -webkit-line-clamp: 3;
+}
+.royal-card--king .royal-card-foot,
+.royal-card--empire .royal-card-foot {
+  margin-block-start: 8px;
+  padding: 8px 6px 0;
+  border-block-start: 1px solid color-mix(in srgb, var(--color-border-subtle) 60%, transparent);
+}
+
+/* empire — cover with featured ruler(s) */
+.royal-card--empire .royal-card-cover {
+  position: relative;
+  aspect-ratio: 4 / 3.1;
+  border-radius: 11px;
+  overflow: hidden;
+  background: #0d1a2e;
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.32);
+}
+.royal-card--empire .royal-card-cover::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(180deg, transparent 36%, rgba(6, 12, 22, 0.94));
+}
+.royal-card--empire .royal-card-cover > picture { display: contents; }
+.royal-card--empire .royal-card-cover > picture img,
+.royal-card--empire .royal-card-cover > img {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  object-position: 50% 16%;
+  transition: transform 700ms var(--ease-standard);
+}
+.royal-card--empire:hover .royal-card-cover > picture img,
+.royal-card--empire:hover .royal-card-cover > img { transform: scale(1.03); }
+.royal-card-tri {
+  display: flex;
+  gap: 1px;
+  block-size: 100%;
+  background: rgba(217, 184, 119, 0.35);
+}
+.royal-card-tri-cell {
+  position: relative;
+  flex: 1 1 0;
+  min-inline-size: 0;
+  display: block;
+  overflow: hidden;
+  background: #0d1a2e;
+}
+.royal-card-tri-cell picture { display: contents; }
+.royal-card-tri-cell img {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  object-position: 50% 16%;
+  transform: scale(1.02);
+  transition: transform 700ms var(--ease-standard);
+}
+.royal-card--empire:hover .royal-card-tri-cell img { transform: scale(1.06); }
+.royal-card-cover-mono {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--color-text-accent);
+  font: 700 2.4rem / 1 var(--font-display);
+  text-shadow: 0 0 18px color-mix(in srgb, var(--color-text-accent) 45%, transparent);
+  background:
+    radial-gradient(circle at 50% 42%, color-mix(in srgb, var(--color-text-accent) 20%, transparent), transparent 64%),
+    linear-gradient(160deg, var(--color-bg-surface2), var(--color-bg-canvas));
+}
+.royal-card-tri-cell .royal-card-cover-mono {
+  position: relative;
+  block-size: 100%;
+  font-size: 1.5rem;
+}
+.royal-card--empire .royal-card-type {
+  position: absolute;
+  z-index: 2;
+  inset-block-start: 8px;
+  inset-inline-start: 8px;
+  padding: 2px 10px;
+  border: 1px solid rgba(217, 184, 119, 0.45);
+  border-radius: 999px;
+  background: rgba(8, 16, 29, 0.74);
+  color: #ecd5a1;
+  font: 600 11px / 1.8 var(--font-ui);
+  white-space: nowrap;
+}
+.royal-card--empire .royal-card-cap {
+  position: absolute;
+  z-index: 2;
+  inset-inline: 10px;
+  inset-block-end: 8px;
+  text-align: start;
+}
+.royal-card--empire .royal-card-cap .royal-card-title {
+  margin: 0;
+  font: 700 1.15rem / 1.4 var(--font-display);
+  color: #fbf4e6;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
+}
+.royal-card--empire .royal-card-rulers {
+  margin: 2px 0 0;
+  color: #e7c88d;
+  font: var(--text-caption-size) / 1.5 var(--font-ui);
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.7);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+.royal-card--empire .royal-card-body { padding: 11px 6px 4px; gap: 5px; }
+.royal-card--empire .royal-card-kicker { color: var(--color-text-accent); }
+@media (max-width: 400px) {
+  .royal-card--king .royal-card-arch { block-size: 150px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .royal-card--king,
+  .royal-card--empire,
+  .royal-card--king:hover,
+  .royal-card--king:focus-within,
+  .royal-card--empire:hover,
+  .royal-card--empire:focus-within { transition: none; transform: none; }
+  .royal-card--empire:hover .royal-card-cover > picture img,
+  .royal-card--empire:hover .royal-card-cover > img,
+  .royal-card--empire:hover .royal-card-tri-cell img { transition: none; transform: none; }
+}

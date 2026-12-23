@@ -11,9 +11,9 @@
         "italic": false,
         "version": "Version 1.002",
         "subset": true,
-        "subset_by": "inventory",
-        "woff2_bytes": 52324,
-        "woff_bytes": 65732
+        "subset_by": "inventory-arabic",
+        "woff2_bytes": 38552,
+        "woff_bytes": 48484
       },
       {
         "file": "Amiri-BoldItalic",
@@ -23,9 +23,9 @@
         "italic": true,
         "version": "Version 1.002",
         "subset": true,
-        "subset_by": "inventory",
-        "woff2_bytes": 52280,
-        "woff_bytes": 65820
+        "subset_by": "inventory-arabic",
+        "woff2_bytes": 38916,
+        "woff_bytes": 49120
       },
       {
         "file": "Amiri-Italic",
@@ -35,9 +35,9 @@
         "italic": true,
         "version": "Version 1.002",
         "subset": true,
-        "subset_by": "inventory",
-        "woff2_bytes": 51344,
-        "woff_bytes": 64624
+        "subset_by": "inventory-arabic",
+        "woff2_bytes": 38788,
+        "woff_bytes": 49188
       },
       {
         "file": "Amiri-Regular",
@@ -47,9 +47,9 @@
         "italic": false,
         "version": "Version 1.002",
         "subset": true,
-        "subset_by": "inventory",
-        "woff2_bytes": 51428,
-        "woff_bytes": 64576
+        "subset_by": "inventory-arabic",
+        "woff2_bytes": 38380,
+        "woff_bytes": 48592
       }
     ],
     "Lateef": [

@@ -11,6 +11,7 @@ import { ReadingComfort } from '@persiana/ui/components/ReadingComfort';
 import { Timeline } from '@persiana/ui/components/Timeline';
 import { VideoFacade } from '@persiana/ui/components/VideoFacade';
 import { ArticleTools } from '@/components/ArticleTools';
+import { FaAmiriPreload } from '@/components/FaAmiriPreload';
 import { ReadingProgress } from '@/components/ReadingProgress';
 import { ScrollSpyToc } from '@/components/ScrollSpyToc';
 import { LazyHeritageMap } from '@/components/LazyHeritageMap';
@@ -134,6 +135,7 @@ export default async function WorkPage({ params }: { params: Promise<Params> }) 
 
   return (
     <Maqam as="div" mode="editorial" name={workMaqam} className="work-page-maqam">
+      {locale === 'fa' ? <FaAmiriPreload /> : null}
       {ld.map((o, i) => <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJson(o) }} />)}
       <ReadingProgress />
       <Container style={{ paddingBlockStart: 'var(--space-6)' }} data-work-maqam={workMaqam}>
@@ -177,7 +179,7 @@ export default async function WorkPage({ params }: { params: Promise<Params> }) 
                 <span className="ui-secnum" aria-hidden="true">{localizeDigits(String(contentToc.length + 1).padStart(2, '0'), locale)}</span>
                 {t('poeticMargin')}
               </h2>
-              <PoeticEpigraph verse={epigraph.verse} poet={epigraph.poet} translation={epigraph.translation} side="end" />
+              <PoeticEpigraph verse={epigraph.verse} poet={epigraph.poet} translation={epigraph.translation} kicker={t('poeticMargin')} side="end" />
             </section>
             <SourcesList
               locale={locale}

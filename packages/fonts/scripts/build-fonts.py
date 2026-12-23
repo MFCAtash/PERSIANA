@@ -26,6 +26,25 @@ try:
 except ImportError:
     HAVE_WOFF2 = False
 
+# Arabic-script blocks covered by the unicode-range declared on Amiri/Lateef in
+# fonts.css. Amiri is subset to the intersection of the site inventory with these
+# ranges: Latin/punctuation never reaches Amiri (unicode-range sends it to the
+# fallback stack), and dropping those unused glyphs keeps the preloaded Regular
+# face small enough to fit alongside Gulzar in the font-preload budget.
+ARABIC_RANGES = (
+    (0x0600, 0x06FF),
+    (0x0750, 0x077F),
+    (0x08A0, 0x08FF),
+    (0xFB50, 0xFDFF),
+    (0xFE70, 0xFEFF),
+    (0x200C, 0x200D),
+)
+
+
+def in_arabic_range(cp: int) -> bool:
+    return any(lo <= cp <= hi for lo, hi in ARABIC_RANGES)
+
+
 # Persian + Arabic + Latin + punctuation needed by the site (fa and en pages).
 UNICODES = (
     list(range(0x0020, 0x007F)) + list(range(0x00A0, 0x0100)) +      # Latin basic + Latin-1 (« » · × etc.)
@@ -51,12 +70,14 @@ def collect_inventory():
 
     Amiri and Gulzar are subset to this inventory instead of the wide UNICODES
     blocks above: every glyph the current site renders stays, everything else
-    goes. Measured on the 2026-12-15 export (202 codepoints): Amiri-Regular
-    103 -> 50 KB, Amiri-Bold 104 -> 51 KB, Gulzar 171 -> 132 KB woff2, with no
-    visual change for existing content. Sources include content/heritage, so
-    unpublished drafts already count; re-run fonts:build after promoting new
-    content (fa.mdx), adding pages, or changing messages. Falls back to the
-    UNICODES blocks when the export/sources are unavailable (<50 codepoints).
+    goes. Amiri is additionally limited to the Arabic-script blocks in its
+    declared unicode-range (Latin/punctuation falls through the stack and is
+    never fetched from Amiri); the Persian description pages preload
+    Amiri-Regular alongside Gulzar, so its subset must stay compact. Gulzar
+    keeps the full inventory. Sources include content/heritage, so unpublished
+    drafts already count; re-run fonts:build after promoting new content
+    (fa.mdx), adding pages, or changing messages. Falls back to the UNICODES
+    blocks when the export/sources are unavailable (<50 codepoints).
     """
     repo = ROOT.parent.parent
     chars = set()
@@ -89,6 +110,8 @@ def collect_inventory():
 INVENTORY = collect_inventory()
 USE_INVENTORY = len(INVENTORY) >= 50
 SUBSET_UNICODES = INVENTORY if USE_INVENTORY else UNICODES
+AMIRI_SUBSET = [cp for cp in SUBSET_UNICODES if in_arabic_range(cp)]
+AMIRI_SUBSET_BY = 'inventory-arabic' if USE_INVENTORY else 'blocks-arabic'
 
 def sha(p: Path) -> str:
     return hashlib.sha256(p.read_bytes()).hexdigest()
@@ -116,18 +139,20 @@ def make_subset(src: Path, unicodes=UNICODES):
 
 manifest = {'generator': 'build-fonts.py', 'woff2': HAVE_WOFF2, 'families': {}}
 
-def emit(family: str, files, subset_it: bool):
+def emit(family: str, files, subset_it: bool, unicodes=None, subset_by: str | None = None):
     entries = []
+    subset_unicodes = SUBSET_UNICODES if unicodes is None else unicodes
+    source_label = subset_by or ('inventory' if USE_INVENTORY else 'blocks')
     for ttf in files:
         stem = ttf.stem
-        font = make_subset(ttf, SUBSET_UNICODES) if subset_it else TTFont(ttf)
+        font = make_subset(ttf, subset_unicodes) if subset_it else TTFont(ttf)
         row = {'file': stem, 'source_sha256': sha(ttf), 'ttf_bytes': ttf.stat().st_size,
                'weight': TTFont(ttf)['OS/2'].usWeightClass, 'italic': 'Italic' in stem,
                'version': TTFont(ttf)['name'].getDebugName(5), 'subset': subset_it,
-               'subset_by': ('inventory' if USE_INVENTORY else 'blocks') if subset_it else 'none'}
+               'subset_by': source_label if subset_it else 'none'}
         if HAVE_WOFF2:
             d = WEB / f'{stem}.woff2'; save(font, d, 'woff2'); row['woff2_bytes'] = d.stat().st_size
-        font = make_subset(ttf, SUBSET_UNICODES) if subset_it else TTFont(ttf)
+        font = make_subset(ttf, subset_unicodes) if subset_it else TTFont(ttf)
         d = WEB / f'{stem}.woff'; save(font, d, 'woff'); row['woff_bytes'] = d.stat().st_size
         entries.append(row)
     manifest['families'][family] = entries
@@ -152,7 +177,7 @@ lateef_used = [p for p in lateef_all if any(w in p.stem for w in ('Regular', 'Me
 gulzar = sorted((SRC / 'Gulzar').glob('*.ttf'))
 ebg = sorted((SRC / 'EBGaramond').glob('*.ttf'))
 corm = sorted((SRC / 'CormorantGaramond').glob('*.ttf'))
-emit('Amiri', amiri, True)
+emit('Amiri', amiri, True, AMIRI_SUBSET, AMIRI_SUBSET_BY)
 emit('Lateef', lateef_used, False)
 emit('Gulzar', gulzar, True)
 emit_variable('EB Garamond', ebg)
@@ -184,6 +209,13 @@ for p in amiri:
     wt = 700 if 'Bold' in p.stem else 400
     css += ['@font-face {', "  font-family: 'Amiri';", f'  font-style: {style};', f'  font-weight: {wt};',
             '  font-display: optional;', f'  unicode-range: {ARABIC_RANGE};', f'  src: {srcs(p.stem, "Amiri")};', '}', '']
+css += ['/* Amiri Text = regular-weight-only alias for the scoped Persian description',
+        '   typography. The works/kings/empires pages preload Amiri-Regular only; with a',
+        '   single 400 face, bold inline labels synthesise weight from that preloaded file',
+        '   instead of requesting the separate, non-preloaded Amiri-Bold. */',
+        '@font-face {', "  font-family: 'Amiri Text';", '  font-style: normal;', '  font-weight: 400;',
+        '  font-display: optional;', f'  unicode-range: {ARABIC_RANGE};',
+        f'  src: {srcs("Amiri-Regular", "Amiri")};', '}', '']
 css += ['/* Lateef is drawn smaller than Amiri at the same font-size (alef/lam height ratio ≈ 1.3).',
         "   'Lateef Persiana' is the same file with size-adjust so the two faces sit at one visual size.",
         '   Always reference the alias (--font-fa-ui), never plain Lateef beside Amiri. */']
@@ -227,7 +259,7 @@ nastaliq = ['/* PERSIANA · Nastaliq layer (self-hosted, SIL OFL 1.1). GENERATED
 (ROOT / 'font-manifest.json').write_text(json.dumps(manifest, indent=2, ensure_ascii=False), encoding='utf-8')
 tot = sum(r.get('woff2_bytes', r['woff_bytes']) for fam in manifest['families'].values() for r in fam)
 print(f"fonts built (woff2={'yes' if HAVE_WOFF2 else 'no: install brotli for smaller files'}); total web bytes (all faces): {tot}")
-print(f"subset unicodes: {'site inventory' if USE_INVENTORY else 'blocks'} ({len(SUBSET_UNICODES)} codepoints)")
+print(f"subset unicodes: {'site inventory' if USE_INVENTORY else 'blocks'} ({len(SUBSET_UNICODES)} codepoints; Amiri Arabic-range: {len(AMIRI_SUBSET)})")
 for fam, rows in manifest['families'].items():
     for r in rows:
         print(f"  {r['file']:<22} ttf {r['ttf_bytes']:>7}  woff {r['woff_bytes']:>7}" + (f"  woff2 {r['woff2_bytes']:>7}" if 'woff2_bytes' in r else ''))

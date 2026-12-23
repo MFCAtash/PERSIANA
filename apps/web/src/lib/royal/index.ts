@@ -47,3 +47,38 @@ export const galleryOf = (meta: { gallery?: RoyalImage[] }): RoyalImage[] => (me
 export const monogramOf = (meta: { monogram?: string }, name: string): string => meta.monogram?.trim() || ([...name.trim()][0] ?? '—');
 
 export const royalPath = (kind: 'kings' | 'empires', slug: string): string => `/${kind}/${slug}`;
+
+/**
+ * «سه‌گانهٔ فرمانروا» — the featured ruler(s) whose portraits fill each government
+ * cover: the Achaemenids show a shared triptych (Cyrus, Darius, Xerxes) and every
+ * other government shows its defining ruler. Slugs point at archive king records.
+ */
+export const EMPIRE_RULERS: Record<string, string[]> = {
+  achaemenid: ['cyrus-the-great', 'darius-the-great', 'xerxes-i'],
+  safavid: ['shah-abbas-i'],
+  qajar: ['naser-al-din-shah'],
+  parthian: ['mithridates-ii'],
+  sasanian: ['khosrow-i'],
+  saffarid: ['yaqub-ibn-layth'],
+  seljuk: ['malik-shah-i'],
+  afsharid: ['nader-shah'],
+  pahlavi: ['reza-shah'],
+};
+
+export interface EmpireRuler {
+  slug: string;
+  name: string;
+  image?: RoyalImage;
+  monogram: string;
+}
+
+/** Resolves the featured ruler(s) of a government from the archive's king records. */
+export function empireRulers(empire: Empire, kings: readonly King[], locale: Locale): EmpireRuler[] {
+  const slugs = EMPIRE_RULERS[empire.slug] ?? [];
+  return slugs.flatMap((slug) => {
+    const king = kings.find((k) => k.slug === slug);
+    if (!king) return [];
+    const name = kingName(king, locale);
+    return [{ slug, name, image: coverOf(king.meta), monogram: monogramOf(king.meta, name) }];
+  });
+}

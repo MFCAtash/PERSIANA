@@ -9,6 +9,25 @@ export interface TimelineSpanLike {
   end: number;
 }
 
+/**
+ * One dedicated hue per dynasty for the «کاشی‌کاری سلسله‌ها» timeline tiles, dots and
+ * header. Chosen for separation on the archive's dark navy surface (gold, teal,
+ * cinnabar, pistachio, lapis, violet, amber, rose, steel).
+ */
+export const EMPIRE_COLOR: Record<string, string> = {
+  achaemenid: '#e0b25c',
+  parthian: '#4fb0a5',
+  sasanian: '#d2553f',
+  saffarid: '#b7c95c',
+  seljuk: '#6f9ee0',
+  safavid: '#a78bd6',
+  afsharid: '#de8a45',
+  qajar: '#d9779b',
+  pahlavi: '#96a7b8',
+};
+
+export const empireColor = (slug: string): string => EMPIRE_COLOR[slug] ?? '#d9b673';
+
 export interface TimelineEmpireLike {
   slug: string;
   era: string;
