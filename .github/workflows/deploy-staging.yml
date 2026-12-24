@@ -19,7 +19,7 @@ jobs:
         env: { NEXT_PUBLIC_ALLOW_INDEXING: 'false' }
       - name: Deploy assets (redirects, headers, security.txt) with NO indexing for staging
         run: node scripts/deploy-assets.mjs --noindex
-      - uses: cloudflare/wrangler-action@v3
+      - uses: cloudflare/wrangler-action@v4
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
