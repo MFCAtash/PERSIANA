@@ -37,7 +37,7 @@
     "@storybook/react-vite": "^9.1.0",
     "@testing-library/dom": "^10.4.0",
     "@testing-library/react": "^16.3.0",
-    "@types/react": "^19.1.0",
+    "@types/react": "^19.3.4",
     "@vitest/coverage-v8": "^4.1.12",
     "axe-core": "^4.10.0",
     "jsdom": "^26.1.0",
